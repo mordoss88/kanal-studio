@@ -293,6 +293,9 @@ def build(out):
     d.mkdir()
     (d / "index.html").write_text(render(out), encoding="utf-8")
     store.save_json(d / "stats.json", out)
+    # Let the Channel Tracker artifact (claude.ai) read stats.json live; the data is already public by URL.
+    (BUILD / "_headers").write_text(
+        f"/{PATH}/stats.json\n  Access-Control-Allow-Origin: *\n  Cache-Control: no-store\n", encoding="utf-8")
 
 
 def deploy():
