@@ -27,7 +27,7 @@ def _n(v):
     return "–" if v is None else f"{v:,}"
 
 
-PAGE = r"""<!doctype html><html lang=en><meta charset=utf-8>
+PAGE = r"""<!doctype html><html lang=en><script>document.documentElement.dataset.theme=localStorage.theme||"dark"</script><meta charset=utf-8>
 <meta name=viewport content="width=device-width,initial-scale=1"><meta name=robots content=noindex>
 <title>Channel stats</title>
 <style>
@@ -83,12 +83,43 @@ input,select{background:var(--sf);border:0;color:var(--tx);border-radius:12px;pa
 .num{text-align:left;display:flex;align-items:baseline;gap:6px}.num small{display:inline}
 .row.s-Planned,.row.s-Scripted,.row.s-Made,.row.s-Waiting,.row.s-Scheduled{background:var(--sf)}
 .pls{margin-top:8px}.pls .tag{font-size:9.5px;padding:1px 6px}
+
+/* spacing + responsive */
+.tabs{scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
+.app>*,.side>*,.bar>*{min-width:0}html,body{overflow-x:hidden}
+.app{gap:28px;padding:24px}
+.side>*{margin-bottom:16px}
+.tabs{gap:12px}.kpi{gap:14px}
+.bar{gap:12px;padding:16px;margin-bottom:24px}
+.list{gap:20px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.row{padding:18px;gap:10px}
+@media(max-width:899px){.app{padding:14px;gap:16px}.tabs{padding:4px 2px 10px}.side .kpi{grid-template-columns:repeat(3,1fr)!important}.list{gap:14px}}
+@media(max-width:520px){.side .kpi{grid-template-columns:1fr 1fr!important}.k b{font-size:21px}.bar{grid-template-columns:1fr 1fr}.bar select{grid-column:auto}#sort{grid-column:1/-1}.list{grid-template-columns:1fr}}
+.theme{display:flex;align-items:center;justify-content:space-between;width:100%;background:var(--sf);border:0;color:var(--tx);font:inherit;font-weight:700;border-radius:14px;padding:11px 14px;box-shadow:var(--neo);cursor:pointer}
+.theme span{font-size:12px;color:var(--mu);font-weight:600}
+/* light = retro 90s */
+[data-theme=light]{--bg:#c0c0c0;--sf:#d4d0c8;--tx:#111;--mu:#4a4a4a;--lime:#6d6875;--grn:#e5989b;--pink:#e5989b;--lil:#b5838d;--yel:#ffcdb2;--fb:#6d6875;--ig:#e5989b;--yt:#ffb4a2;
+--neo:inset -2px -2px 0 #808080,inset 2px 2px 0 #fff,inset -3px -3px 0 #a0a0a0,1px 1px 0 #404040;--neoin:inset 2px 2px 0 #808080,inset -2px -2px 0 #fff,inset 3px 3px 0 #404040}
+[data-theme=light] body{background:#c0c0c0 repeating-linear-gradient(0deg,transparent 0 3px,rgba(0,0,0,.025) 3px 4px);font-family:Tahoma,Verdana,"Segoe UI",sans-serif}
+[data-theme=light] .tab,[data-theme=light] .k,[data-theme=light] .bar,[data-theme=light] .row,[data-theme=light] .chip,[data-theme=light] input,[data-theme=light] select,[data-theme=light] .upd,[data-theme=light] .theme,[data-theme=light] .av,[data-theme=light] .tag,[data-theme=light] .st{border-radius:0}
+[data-theme=light] input,[data-theme=light] select{background:#fff}
+[data-theme=light] .tab.on{background:linear-gradient(90deg,#6d6875,#b5838d);color:#fff;box-shadow:var(--neoin)}
+[data-theme=light] .chip.on{color:#111;background:#ffcdb2}
+[data-theme=light] .k:before{background:linear-gradient(90deg,#6d6875,#b5838d,#e5989b,#ffb4a2,#ffcdb2);inset:0 0 auto 0;height:5px}
+[data-theme=light] .k b,[data-theme=light] .num{color:#6d6875;font-family:"Courier New",monospace;letter-spacing:-1px}
+[data-theme=light] .logo{background:linear-gradient(90deg,#6d6875,#b5838d,#e5989b);color:#fff;padding:8px 12px;box-shadow:var(--neo)}
+[data-theme=light] .logo b{color:#ffcdb2}[data-theme=light] .logo rect{fill:#ffcdb2}
+[data-theme=light] .upd b{color:#6d6875;font-family:"Courier New",monospace}
+[data-theme=light] .upd i{background:#e5989b;box-shadow:0 0 0 3px #ffcdb2}
+[data-theme=light] .tag.Facebook{color:#fff}
+[data-theme=light] .row a{color:#111}[data-theme=light] .row a:hover{color:#b5838d}
 </style>
 <div class=app>
 <aside class=side>
 <div class=logo><svg width=34 height=34 viewBox="0 0 34 34"><defs><linearGradient id=g x1=0 y1=0 x2=1 y2=1><stop offset=0 stop-color="#d9f67a"/><stop offset=1 stop-color="#3ddc97"/></linearGradient></defs><rect width=34 height=34 rx=10 fill="url(#g)"/><path d="M13 10l12 7-12 7z" fill="#0b0c10"/></svg><span>kanal<b>studio</b></span></div>
 <div class=upd><i></i><div><small>Last updated</small><b id=upd></b></div></div>
 <nav class=tabs id=tabs></nav>
+<button class=theme id=theme></button>
 <div class=kpi id=kpi></div>
 </aside>
 <main>
@@ -159,6 +190,8 @@ function render(){
 }
 document.addEventListener("click",e=>{const t=e.target;if(t.dataset.c){ch=t.dataset.c;pl="all";render()}if(t.dataset.p){pl=t.dataset.p;render()}if(t.dataset.s){ps=t.dataset.s;render()}if(t.dataset.pp){pp=t.dataset.pp;render()}});
 ["q","sort","range","live"].forEach(i=>$(i).addEventListener("input",render));
+function th(){const l=document.documentElement.dataset.theme=="light";$("theme").innerHTML=l?"🖥️ Retro light <span>switch to dark</span>":"🌙 Dark <span>switch to retro</span>"}
+$("theme").onclick=()=>{const d=document.documentElement;d.dataset.theme=d.dataset.theme=="light"?"dark":"light";localStorage.theme=d.dataset.theme;th()};th();
 render();
 </script></html>"""
 
