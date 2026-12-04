@@ -50,7 +50,7 @@ h1x{font-size:34px;line-height:1.05;margin:4px 0 4px;letter-spacing:-1px;color:v
 .k span{color:var(--mu);font-size:11.5px;text-transform:uppercase;letter-spacing:.8px}
 .bar{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 16px;padding:12px;border-radius:18px;background:var(--sf);box-shadow:var(--neo)}
 #chips{grid-column:1/-1}input{grid-column:1/-1}
-@media(min-width:760px){.bar{grid-template-columns:1fr 160px 160px 160px}#chips{grid-column:1/-1}input{grid-column:auto}}
+@media(min-width:760px){.bar{grid-template-columns:1fr auto 160px 160px 160px}#chips{grid-column:1/-1}input{grid-column:auto}}
 #chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{border:0;background:var(--sf);color:var(--mu);border-radius:12px;padding:8px 13px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;box-shadow:var(--neo)}
 .chip.on{color:var(--lime);box-shadow:var(--neoin)}
@@ -113,6 +113,13 @@ input,select{background:var(--sf);border:0;color:var(--tx);border-radius:12px;pa
 [data-theme=light] .upd i{background:#e5989b;box-shadow:0 0 0 3px #ffcdb2}
 [data-theme=light] .tag.Facebook{color:#fff}
 [data-theme=light] .row a{color:#111}[data-theme=light] .row a:hover{color:#b5838d}
+
+#view{white-space:nowrap}
+.list.one{grid-template-columns:1fr;gap:12px}
+.list.one .row{min-height:0;grid-template-columns:1fr auto;align-items:center}
+.list.one .row b,.list.one .row a{-webkit-line-clamp:1}
+.list.one .num{justify-content:flex-end}
+@media(max-width:520px){.list.one .row{grid-template-columns:1fr}.list.one .num{justify-content:flex-start}}
 </style>
 <div class=app>
 <aside class=side>
@@ -125,6 +132,7 @@ input,select{background:var(--sf);border:0;color:var(--tx);border-radius:12px;pa
 <main>
 <div class=bar><div id=chips class=chips></div><div id=chips2 class=chips></div>
 <input id=q placeholder="Search videos..." type=search>
+<button class=chip id=view type=button></button>
 <select id=sort>
 <option value=views>Most views</option><option value=likes>Most likes</option><option value=comments>Most comments</option>
 <option value=new>Newest / soonest</option><option value=old>Oldest / latest</option></select>
@@ -190,6 +198,8 @@ function render(){
 }
 document.addEventListener("click",e=>{const t=e.target;if(t.dataset.c){ch=t.dataset.c;pl="all";render()}if(t.dataset.p){pl=t.dataset.p;render()}if(t.dataset.s){ps=t.dataset.s;render()}if(t.dataset.pp){pp=t.dataset.pp;render()}});
 ["q","sort","range","live"].forEach(i=>$(i).addEventListener("input",render));
+function vw(){const one=localStorage.view=="one";$("list").classList.toggle("one",one);$("view").textContent=one?"▦ Grid view":"☰ One per row"}
+$("view").onclick=()=>{localStorage.view=localStorage.view=="one"?"grid":"one";vw()};vw();
 function th(){const l=document.documentElement.dataset.theme=="light";$("theme").innerHTML=l?"🖥️ Retro light <span>switch to dark</span>":"🌙 Dark <span>switch to retro</span>"}
 $("theme").onclick=()=>{const d=document.documentElement;d.dataset.theme=d.dataset.theme=="light"?"dark":"light";localStorage.theme=d.dataset.theme;th()};th();
 render();
