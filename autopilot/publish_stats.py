@@ -126,6 +126,18 @@ input,select{background:var(--sf);border:0;color:var(--tx);border-radius:12px;pa
 .refresh:active,.refresh.spin{box-shadow:var(--neoin)}.refresh.spin{animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
 .runnow{display:block;font-size:12px;color:var(--mu);text-decoration:none;padding:0 4px}.runnow:hover{color:var(--lime)}
 [data-theme=light] .refresh{border-radius:0;color:#6d6875}
+
+.pcard{display:flex!important;flex-direction:column;align-items:stretch;text-align:left;gap:8px;min-height:0!important}.pcard>*{text-align:left}
+.ph{justify-content:flex-start}
+.ph{display:flex;align-items:center;gap:0;font-size:12.5px;color:var(--mu)}.ph .av{width:24px;height:24px}
+.pch{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ph .st{margin:0 0 0 8px}
+.pt{font-size:16px;line-height:1.3;margin:2px 0 0!important}
+.pw{font-size:12.5px;color:var(--mu)}.pw b{color:var(--lime);display:inline;margin:0;-webkit-line-clamp:unset}
+.pn{font-size:12.5px;color:var(--mu);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pcard .pls{margin-top:auto;display:flex;flex-wrap:wrap;gap:6px}.pcard .pls .tag{margin:0}
+.chip .av{width:18px;height:18px;margin-right:6px;box-shadow:none}
+.sep{display:inline-block;width:12px}
+.list.one .pcard .pt{-webkit-line-clamp:2}
 </style>
 <div class=app>
 <aside class=side>
@@ -141,6 +153,7 @@ input,select{background:var(--sf);border:0;color:var(--tx);border-radius:12px;pa
 <div class=bar><div id=chips class=chips></div><div id=chips2 class=chips></div>
 <input id=q placeholder="Search videos..." type=search>
 <button class=chip id=view type=button></button>
+<select id=psort><option value=when>Soonest first</option><option value=status>By status</option><option value=channel>By channel</option></select>
 <select id=sort>
 <option value=views>Most views</option><option value=likes>Most likes</option><option value=comments>Most comments</option>
 <option value=new>Newest / soonest</option><option value=old>Oldest / latest</option></select>
@@ -152,11 +165,11 @@ input,select{background:var(--sf);border:0;color:var(--tx);border-radius:12px;pa
 <script>
 const D=__DATA__;const NAMES=__NAMES__;
 const PL_={facebook:"Facebook",instagram:"Instagram",youtube:"YouTube"};const PL={facebook:"Facebook",instagram:"Instagram",youtube:"YouTube",tiktok:"TikTok"};
-let ch=location.hash.slice(1)||"all",pl="all",ps="all",pp="all";const isS=r=>r.publish_at&&new Date(r.publish_at)>Date.now();
+let ch=location.hash.slice(1)||"all",pl="all",ps="all",pp="all",pc="all";const isS=r=>r.publish_at&&new Date(r.publish_at)>Date.now();
 const fmt=d=>new Date(d).toLocaleString("sv-SE",{timeZone:"Europe/Belgrade"}).slice(0,16);
 const AV=(c,p)=>{const a=(D.avatars||{})[c]||{};const u=p?a[p]:(a.instagram||a.facebook||a.youtube);return u?`<img class=${p?"mini":"av"} src="${u}">`:""};
 const fdt=d=>d?fmt(d).replace("T"," "):"";
-const P=[...(D.planned||[])];
+const ALIAS={LoveLies:"Kiki Tells",Kiki:"Kiki Tells"};const P=(D.planned||[]).map(x=>({...x,channel:ALIAS[x.channel]||x.channel}));
 for(const c of Object.keys(D.channels))for(const[p,items]of Object.entries(D.channels[c]))for(const r of items)if(isS(r))
  P.push({title:(r.title||r.caption||"").split("\n")[0].slice(0,90),channel:(NAMES[c]||c),platforms:[p],cid:c,plat:p,status:"Scheduled",when:fmt(r.publish_at),note:""});
 
@@ -167,23 +180,28 @@ function rows(){const out=[];for(const c of chans){if(ch!="all"&&ch!=c)continue;
  for(const[p,items]of Object.entries(D.channels[c]))for(const r of items)out.push({...r,c,p});}return out}
 const chanId=n=>chans.find(c=>NAMES[c]==n)||"";
 function renderPlanned(){
+ const chip=(arr,cur,key,all,lab)=>["all",...arr].map(p=>`<button class="chip ${p==cur?"on":""}" data-${key}="${p}">${p=="all"?all:lab(p)}</button>`).join(" ");
+ const chs=[...new Set(P.map(x=>x.channel))];
+ $("chips").innerHTML=chip(chs,pc,"pc","All channels",c=>AV(chanId(c))+c);
  const sts=[...new Set(P.map(x=>x.status))];
- $("chips").innerHTML=["all",...sts].map(p=>`<button class="chip ${p==ps?"on":""}" data-s="${p}">${p=="all"?"All statuses":p}</button>`).join(" ");
- const pls=[...new Set(P.flatMap(x=>x.platforms||[]))];
- $("chips2").innerHTML=["all",...pls].map(p=>`<button class="chip ${p==pp?"on":""}" data-pp="${p}">${p=="all"?"All platforms":PL[p]||p}</button>`).join(" ");
+ $("chips2").innerHTML=chip(sts,ps,"s","All statuses",x=>x)+'<span class=sep></span>'+chip([...new Set(P.flatMap(x=>x.platforms||[]))],pp,"pp","All platforms",p=>PL[p]||p);
  const q=$("q").value.toLowerCase();
- let L=P.filter(x=>(pp=="all"||(x.platforms||[]).includes(pp))&&(ps=="all"||x.status==ps)&&(!q||(x.title+" "+x.channel).toLowerCase().includes(q)));
- const s=$("sort").value;
- L.sort((a,b)=>s=="old"?(b.when||"~").localeCompare(a.when||"~"):(a.when||"~").localeCompare(b.when||"~")||a.title.localeCompare(b.title));
- const cnt=k=>P.filter(x=>x.status==k).length;
- $("kpi").innerHTML=sts.map(k=>`<div class=k><b>${cnt(k)}</b><span>${k}</span></div>`).join("");
- $("list").innerHTML=L.length?L.map(x=>`<div class="row s-${x.status}" style="--c:var(--${{Planned:"mu",Scripted:"lil",Made:"yel",Waiting:"pink",Scheduled:"grn"}[x.status]||"lime"})"><div><span class="st s-${x.status.split(" ")[0]}">${x.status}</span><b>${x.title.replace(/</g,"&lt;")}</b>
- <div class=meta>${x.cid?AV(x.cid,x.plat):AV(chanId(x.channel))}${x.channel}${x.when?" · "+(x.status=="Scheduled"?"goes live ":"planned ")+x.when:""}${x.note?" · "+x.note.replace(/</g,"&lt;"):""}</div>
- <div class=pls>${(x.platforms||[]).map(p=>`<span class="tag ${PL[p]}">${PL[p]||p}</span>`).join("")}</div></div></div>`).join(""):'<div class=empty>Nothing here</div>';
+ let L=P.filter(x=>(pc=="all"||x.channel==pc)&&(pp=="all"||(x.platforms||[]).includes(pp))&&(ps=="all"||x.status==ps)&&(!q||(x.title+" "+x.channel+" "+(x.note||"")).toLowerCase().includes(q)));
+ const s=$("psort").value,ORD={Scheduled:0,Waiting:1,Made:2,Scripted:3,Planned:4},W=x=>x.when||"9999",cmp=(a,b)=>a<b?-1:a>b?1:0;
+ L.sort((a,b)=>s=="status"?(ORD[a.status]-ORD[b.status])||cmp(W(a),W(b)):s=="channel"?cmp(a.channel,b.channel)||(ORD[a.status]-ORD[b.status]):cmp(W(a),W(b))||(ORD[a.status]-ORD[b.status]));
+ const base=P.filter(x=>pc=="all"||x.channel==pc),cnt=k=>base.filter(x=>x.status==k).length;
+ $("kpi").innerHTML=Object.keys(ORD).filter(k=>cnt(k)).map(k=>`<div class=k><b>${cnt(k)}</b><span>${k}</span></div>`).join("");
+ const C={Planned:"mu",Scripted:"lil",Made:"yel",Waiting:"pink",Scheduled:"grn"},esc=t=>(t||"").replace(/</g,"&lt;");
+ $("list").innerHTML=L.length?L.map(x=>`<div class="row pcard" style="--c:var(--${C[x.status]||"lime"})">
+  <div class=ph>${x.cid?AV(x.cid,x.plat):AV(chanId(x.channel))}<span class=pch>${esc(x.channel)}</span><span class="st s-${x.status}">${x.status}</span></div>
+  <b class=pt>${esc(x.title)}</b>
+  ${x.when?`<div class=pw>${x.status=="Scheduled"?"Goes live":"Planned for"} <b>${x.when}</b></div>`:""}
+  ${x.note?`<div class=pn>${esc(x.note)}</div>`:""}
+  <div class=pls>${(x.platforms||[]).map(p=>`<span class="tag ${PL[p]}">${PL[p]||p}</span>`).join("")}</div></div>`).join(""):'<div class=empty>Nothing here</div>';
 }
 function render(){
  $("tabs").innerHTML=["all",...chans,"planned"].map(c=>`<button class="tab ${c==ch?"on":""}" data-c="${c}">${c=="all"||c=="planned"?"":AV(c)}${c=="all"?"All channels":c=="planned"?"Planned videos ("+P.length+")":NAMES[c]||c}</button>`).join("");
- $("live").style.display=$("range").style.display=$("sort").querySelector("option[value=likes]").hidden=ch=="planned"?"none":"";
+ $("live").style.display=$("range").style.display=$("sort").style.display=ch=="planned"?"none":"";$("psort").style.display=ch=="planned"?"":"none";
  if(ch=="planned"){return renderPlanned()}
  $("chips2").innerHTML="";
  const all=rows();
@@ -204,8 +222,8 @@ function render(){
   <div class=meta>${NAMES[r.c]||r.c} · ${fdt(r.at)} · ${n(r.likes)} likes · ${n(r.comments)} comments${r.shares!=null?" · "+n(r.shares)+" shares":""}</div></div>
   <div class=num>${isS(r)?'<span class="st s-Scheduled">Scheduled</span><small>'+fmt(r.publish_at)+'</small>':n(r.views)+'<small>views</small>'}</div></div>`}).join(""):'<div class=empty>No videos match</div>';
 }
-document.addEventListener("click",e=>{const t=e.target;if(t.dataset.c){ch=t.dataset.c;pl="all";render()}if(t.dataset.p){pl=t.dataset.p;render()}if(t.dataset.s){ps=t.dataset.s;render()}if(t.dataset.pp){pp=t.dataset.pp;render()}});
-["q","sort","range","live"].forEach(i=>$(i).addEventListener("input",render));
+document.addEventListener("click",e=>{const t=e.target.closest("button")||e.target;if(t.dataset.c){ch=t.dataset.c;pl="all";render()}if(t.dataset.p){pl=t.dataset.p;render()}if(t.dataset.s){ps=t.dataset.s;render()}if(t.dataset.pp){pp=t.dataset.pp;render()}if(t.dataset.pc){pc=t.dataset.pc;render()}});
+["q","sort","range","live","psort"].forEach(i=>$(i).addEventListener("input",render));
 $("refresh").onclick=async()=>{const b=$("refresh");b.classList.add("spin");
  try{const r=await fetch("stats.json?"+Date.now(),{cache:"no-store"});const n=await r.json();
   if(n.at!==D.at){location.reload();return}b.title="Already the newest data ("+D.at.slice(11,16)+")";}catch(e){b.title="Could not load"}
