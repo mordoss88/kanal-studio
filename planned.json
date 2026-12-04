@@ -159,53 +159,9 @@
   {
     "title": "Zašto deda kreči voćke?",
     "channel": "Zanimljiva poljoprivreda",
-    "status": "Waiting",
-    "when": "2026-12-07 19:30",
-    "note": "waiting for Facebook page rename approval",
-    "platforms": [
-      "instagram",
-      "facebook"
-    ]
-  },
-  {
-    "title": "Pčele zimi ne spavaju",
-    "channel": "Zanimljiva poljoprivreda",
-    "status": "Waiting",
-    "when": "2026-12-09 19:30",
-    "note": "waiting for Facebook page rename approval",
-    "platforms": [
-      "instagram",
-      "facebook"
-    ]
-  },
-  {
-    "title": "Krompir ti je sladak?",
-    "channel": "Zanimljiva poljoprivreda",
-    "status": "Waiting",
-    "when": "2026-12-11 19:30",
-    "note": "waiting for Facebook page rename approval",
-    "platforms": [
-      "instagram",
-      "facebook"
-    ]
-  },
-  {
-    "title": "Zašto kokoške zimi ne nose?",
-    "channel": "Zanimljiva poljoprivreda",
-    "status": "Waiting",
-    "when": "2026-12-08 19:30",
-    "note": "waiting for Facebook page rename approval",
-    "platforms": [
-      "instagram",
-      "facebook"
-    ]
-  },
-  {
-    "title": "Zašto pšenica voli sneg?",
-    "channel": "Zanimljiva poljoprivreda",
-    "status": "Waiting",
-    "when": "2026-12-10 19:30",
-    "note": "waiting for Facebook page rename approval",
+    "status": "Made",
+    "when": "after re-voice w",
+    "note": "",
     "platforms": [
       "instagram",
       "facebook"

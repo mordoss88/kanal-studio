@@ -29,7 +29,7 @@ def _n(v):
 
 PAGE = r"""<!doctype html><html lang=en><script>document.documentElement.dataset.theme=localStorage.theme||"dark"</script><meta charset=utf-8>
 <meta name=viewport content="width=device-width,initial-scale=1"><meta name=robots content=noindex>
-<title>Channel stats</title>
+<title>Kanal Studio</title>
 <style>
 :root{--bg:#0b0c10;--sf:#14161d;--tx:#f1f3f8;--mu:#8d93a6;--lime:#d9f67a;--pink:#ff5c8a;--red:#ff4d4d;--grn:#3ddc97;--lil:#c4a7ff;--yel:#ffe08a;--fb:#6ea8ff;--ig:#ff5c8a;--yt:#ff6b6b;
 --neo:8px 8px 18px rgba(0,0,0,.65),-6px -6px 14px rgba(255,255,255,.035);--neoin:inset 5px 5px 10px rgba(0,0,0,.6),inset -4px -4px 9px rgba(255,255,255,.04)}
@@ -85,6 +85,7 @@ input,select{background:var(--sf);border:0;color:var(--tx);border-radius:12px;pa
 .pls{margin-top:8px}.pls .tag{font-size:9.5px;padding:1px 6px}
 
 /* spacing + responsive */
+.side{scrollbar-width:none}.side::-webkit-scrollbar{display:none}
 .tabs{scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
 .app>*,.side>*,.bar>*{min-width:0}html,body{overflow-x:hidden}
 .app{gap:28px;padding:24px}
@@ -120,11 +121,18 @@ input,select{background:var(--sf);border:0;color:var(--tx);border-radius:12px;pa
 .list.one .row b,.list.one .row a{-webkit-line-clamp:1}
 .list.one .num{justify-content:flex-end}
 @media(max-width:520px){.list.one .row{grid-template-columns:1fr}.list.one .num{justify-content:flex-start}}
+
+.upd{position:relative}.refresh{margin-left:auto;border:0;background:var(--sf);color:var(--lime);font-size:20px;width:40px;height:40px;border-radius:12px;box-shadow:var(--neo);cursor:pointer}
+.refresh:active,.refresh.spin{box-shadow:var(--neoin)}.refresh.spin{animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.runnow{display:block;font-size:12px;color:var(--mu);text-decoration:none;padding:0 4px}.runnow:hover{color:var(--lime)}
+[data-theme=light] .refresh{border-radius:0;color:#6d6875}
 </style>
 <div class=app>
 <aside class=side>
-<div class=logo><svg width=34 height=34 viewBox="0 0 34 34"><defs><linearGradient id=g x1=0 y1=0 x2=1 y2=1><stop offset=0 stop-color="#d9f67a"/><stop offset=1 stop-color="#3ddc97"/></linearGradient></defs><rect width=34 height=34 rx=10 fill="url(#g)"/><path d="M13 10l12 7-12 7z" fill="#0b0c10"/></svg><span>kanal<b>studio</b></span></div>
-<div class=upd><i></i><div><small>Last updated</small><b id=upd></b></div></div>
+<div class=logo><svg width=34 height=34 viewBox="0 0 34 34"><defs><linearGradient id=g x1=0 y1=0 x2=1 y2=1><stop offset=0 stop-color="#d9f67a"/><stop offset=1 stop-color="#3ddc97"/></linearGradient></defs><rect width=34 height=34 rx=10 fill="url(#g)"/><path d="M13 10l12 7-12 7z" fill="#0b0c10"/></svg><span>kanal <b>studio</b></span></div>
+<div class=upd><i></i><div><small>Last updated</small><b id=upd></b></div>
+<button class=refresh id=refresh title="Load the newest data">↻</button></div>
+<a class=runnow href="https://github.com/mordoss88/kanal-studio/actions/workflows/stats.yml" target=_blank rel=noopener>Pull fresh numbers now (GitHub › Run workflow)</a>
 <nav class=tabs id=tabs></nav>
 <button class=theme id=theme></button>
 <div class=kpi id=kpi></div>
@@ -198,6 +206,10 @@ function render(){
 }
 document.addEventListener("click",e=>{const t=e.target;if(t.dataset.c){ch=t.dataset.c;pl="all";render()}if(t.dataset.p){pl=t.dataset.p;render()}if(t.dataset.s){ps=t.dataset.s;render()}if(t.dataset.pp){pp=t.dataset.pp;render()}});
 ["q","sort","range","live"].forEach(i=>$(i).addEventListener("input",render));
+$("refresh").onclick=async()=>{const b=$("refresh");b.classList.add("spin");
+ try{const r=await fetch("stats.json?"+Date.now(),{cache:"no-store"});const n=await r.json();
+  if(n.at!==D.at){location.reload();return}b.title="Already the newest data ("+D.at.slice(11,16)+")";}catch(e){b.title="Could not load"}
+ setTimeout(()=>b.classList.remove("spin"),600)};
 function vw(){const one=localStorage.view=="one";$("list").classList.toggle("one",one);$("view").textContent=one?"▦ Grid view":"☰ One per row"}
 $("view").onclick=()=>{localStorage.view=localStorage.view=="one"?"grid":"one";vw()};vw();
 function th(){const l=document.documentElement.dataset.theme=="light";$("theme").innerHTML=l?"🖥️ Retro light <span>switch to dark</span>":"🌙 Dark <span>switch to retro</span>"}
