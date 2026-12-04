@@ -3,12 +3,17 @@ on:
   schedule:
     - cron: "17 */3 * * *"   # every 3 hours
   workflow_dispatch: {}
+  push:
+    branches: [main]
+concurrency:
+  group: stats
+  cancel-in-progress: false
 jobs:
   stats:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with: { python-version: "3.12" }
       - run: pip install requests
       - name: Write tokens
@@ -21,5 +26,5 @@ jobs:
         env:
           NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
           NETLIFY_SITE_ID: 9782407f-a90a-4416-97a0-52d2cf7d31fc
-          AUTOPILOT_PROJECT_ROOT: /nonexistent
+          AUTOPILOT_PROJECT_ROOT: ${{ runner.temp }}/project
         run: python -m autopilot.publish_stats
