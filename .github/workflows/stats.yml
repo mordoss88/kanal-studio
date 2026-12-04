@@ -12,9 +12,11 @@ jobs:
         with: { python-version: "3.12" }
       - run: pip install requests
       - name: Write tokens
+        env:
+          TOKENS_JSON: ${{ secrets.TOKENS_JSON }}
         run: |
           mkdir -p secrets
-          echo '${{ secrets.TOKENS_JSON }}' > secrets/tokens.json
+          printf '%s' "$TOKENS_JSON" > secrets/tokens.json
       - name: Pull stats, build page, deploy
         env:
           NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
