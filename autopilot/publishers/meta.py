@@ -1,0 +1,147 @@
+"""Instagram Reels + Facebook Page Reels through the official Graph API.
+
+Docs (checked 2026-12-01):
+- IG: developers.facebook.com/docs/instagram-platform/content-publishing/
+  (container media_type=REELS, upload_type=resumable -> rupload -> poll
+  status_code -> media_publish; is_ai_generated on the container; 50 posts/24 h)
+- FB: developers.facebook.com/docs/video-api/guides/reels-publishing/
+  (video_reels start -> rupload -> finish with video_state PUBLISHED or
+  SCHEDULED + scheduled_publish_time 10 min..29 days ahead; is_ai_generated)
+
+Works with a Meta app in development mode for accounts whose owner is an
+admin/developer of the app, so no app review is needed for our own channels.
+"""
+import os
+import time
+
+import requests
+
+from .. import store
+
+API = "v27.0"
+GRAPH = f"https://graph.facebook.com/{API}"
+RUPLOAD = "https://rupload.facebook.com"
+
+
+def _check(r):
+    try:
+        data = r.json()
+    except ValueError:
+        r.raise_for_status()
+        raise
+    if r.status_code >= 400 or "error" in data:
+        raise RuntimeError(f"Meta API error {r.status_code}: {data.get('error', data)}")
+    return data
+
+
+# ---------- auth ----------
+
+def auth(user_token):
+    """Exchange a short-lived user token (Graph API Explorer) for never-expiring
+    Page tokens, and store page id, page token and IG user id per channel."""
+    app_id, secret = store.app_cred("META_APP_ID"), store.app_cred("META_APP_SECRET")
+    long = _check(requests.get(f"{GRAPH}/oauth/access_token", params={
+        "grant_type": "fb_exchange_token", "client_id": app_id,
+        "client_secret": secret, "fb_exchange_token": user_token}))["access_token"]
+    pages = _check(requests.get(f"{GRAPH}/me/accounts", params={
+        "access_token": long, "fields": "id,name,access_token,instagram_business_account{id,username}",
+        "limit": 100}))["data"]
+    found = []
+    for name, ch in store.channels().items():
+        m = ch.get("meta", {})
+        wants = [n.strip().lower() for n in [m.get("page_name")] + m.get("page_aliases", []) if n]
+        for p in pages:
+            if p["name"].strip().lower() in wants or (m.get("page_id") and p["id"] == m["page_id"]):
+                ig = p.get("instagram_business_account") or {}
+                store.save_account(f"meta:{name}", {
+                    "page_id": p["id"], "page_name": p["name"], "page_token": p["access_token"],
+                    "ig_user_id": ig.get("id"), "ig_username": ig.get("username")})
+                found.append(f"{name}: page '{p['name']}' ({p['id']}), IG @{ig.get('username')}")
+    others = [p["name"] for p in pages]
+    return found, others
+
+
+def _acct(channel):
+    a = store.account(f"meta:{channel}")
+    if not a:
+        raise SystemExit(f"No Meta token for '{channel}'. Run: autopilot auth meta --user-token ...")
+    return a
+
+
+def _guard_name(channel, a):
+    """Refuse to post while the live Page name differs from channels.json meta.page_name (only if require_name)."""
+    m = store.channels().get(channel, {}).get("meta", {})
+    if not m.get("require_name"):
+        return
+    live = _check(requests.get(f"{GRAPH}/{a['page_id']}", params={"access_token": a["page_token"], "fields": "name"}))["name"]
+    if live.strip().lower() != m["page_name"].strip().lower():
+        raise RuntimeError(f"Page name is still '{live}', expected '{m['page_name']}': not posting (rename not confirmed)")
+
+
+def _rupload(url, token, path):
+    size = os.path.getsize(path)
+    # Instagram's rupload rejects a streamed file without Content-Type (ProcessingFailedError, 2026-12-02)
+    with open(path, "rb") as f:
+        body = f.read()
+    r = requests.post(url, data=body, timeout=600, headers={
+        "Authorization": f"OAuth {token}", "offset": "0", "file_size": str(size),
+        "Content-Type": "application/octet-stream"})
+    return _check(r)
+
+
+# ---------- Instagram ----------
+
+def post_instagram(channel, video_path, caption, ai_label=True, dry_run=False):
+    a = _acct(channel)
+    if not a.get("ig_user_id"):
+        raise SystemExit(f"Page of '{channel}' has no linked Instagram professional account")
+    if dry_run:
+        return {"status": "dry-run", "account": a.get("ig_username")}
+    _guard_name(channel, a)
+    tok, ig = a["page_token"], a["ig_user_id"]
+    c = _check(requests.post(f"{GRAPH}/{ig}/media", data={
+        "access_token": tok, "media_type": "REELS", "upload_type": "resumable",
+        "caption": caption, "share_to_feed": "true",
+        "is_ai_generated": "true" if ai_label else "false"}))
+    cid = c["id"]
+    _rupload(c.get("uri") or f"{RUPLOAD}/ig-api-upload/{API}/{cid}", tok, video_path)
+    for _ in range(120):  # up to ~10 min of processing
+        st = _check(requests.get(f"{GRAPH}/{cid}", params={
+            "access_token": tok, "fields": "status_code,status"}))
+        if st.get("status_code") == "FINISHED":
+            break
+        if st.get("status_code") in ("ERROR", "EXPIRED"):
+            raise RuntimeError(f"Instagram processing failed: {st}")
+        time.sleep(5)
+    else:
+        raise RuntimeError("Instagram processing timed out")
+    mid = _check(requests.post(f"{GRAPH}/{ig}/media_publish", data={
+        "access_token": tok, "creation_id": cid}))["id"]
+    link = _check(requests.get(f"{GRAPH}/{mid}", params={
+        "access_token": tok, "fields": "permalink"})).get("permalink")
+    return {"status": "published", "id": mid, "url": link}
+
+
+# ---------- Facebook Page ----------
+
+def post_facebook(channel, video_path, caption, ai_label=True, publish_at=None, dry_run=False):
+    a = _acct(channel)
+    if dry_run:
+        return {"status": "dry-run", "account": a.get("page_name"),
+                "scheduled_for": publish_at.isoformat() if publish_at else None}
+    _guard_name(channel, a)
+    tok, page = a["page_token"], a["page_id"]
+    start = _check(requests.post(f"{GRAPH}/{page}/video_reels", data={
+        "access_token": tok, "upload_phase": "start"}))
+    vid = start["video_id"]
+    _rupload(start.get("upload_url") or f"{RUPLOAD}/video-upload/{API}/{vid}", tok, video_path)
+    fin = {"access_token": tok, "upload_phase": "finish", "video_id": vid,
+           "description": caption, "is_ai_generated": "true" if ai_label else "false"}
+    if publish_at:
+        fin.update(video_state="SCHEDULED", scheduled_publish_time=str(int(publish_at.timestamp())))
+    else:
+        fin["video_state"] = "PUBLISHED"
+    _check(requests.post(f"{GRAPH}/{page}/video_reels", data=fin))
+    return {"status": "scheduled" if publish_at else "published", "id": vid,
+            "url": f"https://www.facebook.com/reel/{vid}",
+            "scheduled_for": publish_at.isoformat() if publish_at else None}

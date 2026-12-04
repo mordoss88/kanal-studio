@@ -1,0 +1,329 @@
+"""autopilot: post one finished video everywhere from the tracker.
+
+  python3 -m autopilot check                       which channels have which logins
+  python3 -m autopilot post ist-zubi --dry-run     show what would be posted
+  python3 -m autopilot post ist-zubi               post to every platform of its channel
+  python3 -m autopilot post ist-zubi --only instagram,facebook
+  python3 -m autopilot queue ist-zubi               opt a video in to automatic posting at its slot
+  python3 -m autopilot plan [--channel istorija] [--apply]   next free slots for ready videos
+  python3 -m autopilot run [--dry-run]             post everything queued and due (scheduler)
+  python3 -m autopilot playlists [--channel X] [--dry-run]   create/fill YouTube playlists
+  python3 -m autopilot stats                       pull views/likes/comments
+  python3 -m autopilot due                         queued videos whose slot has come and aren't posted
+  python3 -m autopilot auth meta --user-token EAAB...
+  python3 -m autopilot auth youtube istorija [--url 'http://localhost/?code=...']
+  python3 -m autopilot auth tiktok istorija  [--url 'https://.../?code=...']
+"""
+import argparse
+import json
+import sys
+import traceback
+from datetime import timedelta
+
+from . import store
+from .publishers import meta, tiktok, youtube
+
+PLATFORMS = ["instagram", "facebook", "youtube", "tiktok"]
+DONE = {"published", "scheduled", "private-needs-tap", "in-inbox-needs-tap", "manual"}
+
+
+def _video_ctx(video_id):
+    v = store.find_video(video_id)
+    name, ch = store.channel_for_profile(v["profile"])
+    path = store.ROOT / v["file"]
+    if not path.exists():
+        raise SystemExit(f"File missing: {path}")
+    caption = v.get("caption") or ""
+    if not caption and v.get("caption_file"):
+        caption = (store.ROOT / v["caption_file"]).read_text(encoding="utf-8").strip()
+    if not caption:
+        raise SystemExit(f"Video '{video_id}' has no caption in the tracker")
+    return v, name, ch, path, caption
+
+
+def post(video_id, only=None, dry_run=False, force=False, schedule=False):
+    v, name, ch, path, caption = _video_ctx(video_id)
+    ai = ch.get("ai_label", True)
+    slot = store.parse_slot(v.get("scheduled"))
+    future = slot if (schedule and slot and slot > store.now_local() + timedelta(minutes=12)) else None
+    targets = [p for p in ch.get("platforms", []) if not only or p in only]
+    already = v.get("publish", {})
+    results = {}
+    for p in targets:
+        prev = already.get(p, {})
+        if prev.get("status") in DONE and not force:
+            results[p] = {"status": "skipped", "reason": f"already {prev['status']}", "url": prev.get("url")}
+            continue
+        try:
+            if p == "instagram":
+                if future:
+                    r = {"status": "waiting", "reason": "Instagram API can't schedule; scheduler posts at the slot"}
+                else:
+                    r = meta.post_instagram(name, path, caption, ai, dry_run)
+            elif p == "facebook":
+                r = meta.post_facebook(name, path, caption, ai, future, dry_run)
+            elif p == "youtube":
+                title = youtube.title_from_caption(caption, v.get("title", video_id))
+                r = youtube.post(name, ch, path, caption, title, ai, future, dry_run)
+            elif p == "tiktok":
+                if future:
+                    r = {"status": "waiting", "reason": "inbox upload happens at the slot"}
+                else:   # optional short TikTok cut (tracker "file_tiktok")
+                    tpath = store.ROOT / v["file_tiktok"] if v.get("file_tiktok") else path
+                    r = tiktok.post(name, tpath, dry_run)
+                    r["caption_to_paste"] = caption
+            else:
+                r = {"status": "error", "error": f"unknown platform {p}"}
+        except SystemExit as e:
+            r = {"status": "not-set-up", "error": str(e)}
+        except Exception as e:  # keep going with the other platforms
+            r = {"status": "error", "error": f"{type(e).__name__}: {e}"}
+            traceback.print_exc(file=sys.stderr)
+        r["at"] = store.now_local().strftime("%Y-%m-%d %H:%M")
+        results[p] = r
+        if not dry_run and r["status"] not in ("waiting", "not-set-up"):
+            store.record_publish(video_id, p, r)
+    return {"video": video_id, "channel": name, "file": str(path), "slot": v.get("scheduled"),
+            "results": results}
+
+
+def due(window_min=15):
+    now = store.now_local()
+    out = []
+    for v in store.tracker()["videos"]:
+        slot = store.parse_slot(v.get("scheduled"))
+        if not v.get("autopilot"):  # opt-in: hand-posted videos are never touched
+            continue
+        if not slot or slot > now + timedelta(minutes=window_min) or v.get("status") == "posted":
+            continue
+        try:
+            _, ch = store.channel_for_profile(v["profile"])
+        except SystemExit:
+            continue
+        pub = v.get("publish", {})
+        allowed = v.get("autopilot_platforms") or ch.get("platforms", [])
+        missing = [p for p in allowed if pub.get(p, {}).get("status") not in DONE]
+        if missing and slot > now - timedelta(days=2):
+            out.append({"video": v["id"], "slot": v["scheduled"], "missing": missing})
+    return out
+
+
+PLANNABLE = {"ready", "approved"}
+
+
+def _slots(ch, day):
+    conf = ch.get("slots", {})
+    times = conf.get("weekend" if day.weekday() >= 5 else "weekdays", [])
+    out = []
+    for t in times:
+        h, m = map(int, t.split(":"))
+        out.append(day.replace(hour=h, minute=m, second=0, microsecond=0))
+    return out
+
+
+def plan(channel=None, days=14, apply=False):
+    """Give every ready/approved video without a slot the next free slot of its
+    channel, oldest video first. Dry unless apply=True; applying also queues them."""
+    data = store.tracker()
+    now = store.now_local()
+    taken, todo = {}, []
+    for v in data["videos"]:
+        try:
+            name, ch = store.channel_for_profile(v["profile"])
+        except SystemExit:
+            continue
+        if channel and name != channel:
+            continue
+        slot = store.parse_slot(v.get("scheduled"))
+        if slot:
+            taken.setdefault(name, set()).add(slot.strftime("%Y-%m-%d %H:%M"))
+        elif v.get("status") in PLANNABLE and v.get("file") and (store.ROOT / v["file"]).exists():
+            todo.append((name, ch, v))
+    todo.sort(key=lambda t: (t[0], t[2].get("made", ""), t[2]["id"]))
+    out = []
+    cursor = {}
+    for name, ch, v in todo:
+        day = cursor.get(name, now)
+        found = None
+        for i in range(days + 1):
+            d = (now + timedelta(days=i))
+            for s in _slots(ch, d):
+                key = s.strftime("%Y-%m-%d %H:%M")
+                if s > now + timedelta(minutes=30) and s >= day and key not in taken.setdefault(name, set()):
+                    found = s
+                    break
+            if found:
+                break
+        if not found:
+            out.append({"video": v["id"], "channel": name, "slot": None, "note": f"no free slot in {days} days"})
+            continue
+        key = found.strftime("%Y-%m-%d %H:%M")
+        taken[name].add(key)
+        cursor[name] = found
+        out.append({"video": v["id"], "channel": name, "slot": key + " CET"})
+    if apply:
+        fresh = store.tracker()
+        by_id = {o["video"]: o for o in out if o.get("slot")}
+        for v in fresh["videos"]:
+            if v["id"] in by_id and not v.get("scheduled"):
+                v["scheduled"] = by_id[v["id"]]["slot"]
+                v["status"] = "scheduled"
+                v["autopilot"] = True
+        store.save_json(store.TRACKER, fresh)
+    return out
+
+
+def run(dry_run=False):
+    """What the scheduler calls: post every queued video whose slot has come,
+    only on the platforms still missing. Appends a line per post to runs.log."""
+    done = []
+    for item in due():
+        res = post(item["video"], only=set(item["missing"]), dry_run=dry_run)
+        statuses = {p: r["status"] for p, r in res["results"].items()}
+        done.append({"video": item["video"], "slot": item["slot"], "results": statuses})
+        if not dry_run:
+            with open(store.RUNLOG, "a", encoding="utf-8") as f:
+                f.write(json.dumps({"at": store.now_local().isoformat(timespec="minutes"),
+                                    "video": item["video"], "results": statuses}, ensure_ascii=False) + "\n")
+            if all(s in DONE for s in statuses.values()):
+                data = store.tracker()
+                for v in data["videos"]:
+                    if v["id"] == item["video"] and v.get("status") != "posted":
+                        v["status"] = "posted"
+                        v["posted"] = store.now_local().strftime("%Y-%m-%d %H:%M CET")
+                store.save_json(store.TRACKER, data)
+    if not dry_run:  # catch videos uploaded by hand or by other scripts
+        try:
+            from . import playlists
+            playlists.sync()
+        except BaseException as e:  # noqa: BLE001  never break the scheduler
+            print(f"playlists sync skipped: {e}", file=sys.stderr)
+        try:  # drama captions: previous / next / Part 1 / playlist links (episode_links.py)
+            from . import episode_links
+            episode_links.run(log=lambda m: print(m, file=sys.stderr))
+        except BaseException as e:  # noqa: BLE001
+            print(f"episode links skipped: {e}", file=sys.stderr)
+    return done
+
+
+def set_queue(video_id, on=True):
+    data = store.tracker()
+    for v in data["videos"]:
+        if v["id"] == video_id:
+            v["autopilot"] = on
+            store.save_json(store.TRACKER, data)
+            return {"video": video_id, "autopilot": on, "slot": v.get("scheduled")}
+    raise SystemExit(f"Video '{video_id}' not found")
+
+
+def check():
+    rows = {}
+    for name, ch in store.channels().items():
+        rows[name] = {}
+        for p in ch.get("platforms", []):
+            key = {"instagram": "meta", "facebook": "meta"}.get(p, p)
+            a = store.account(f"{key}:{name}")
+            rows[name][p] = "ready" if a else "needs login"
+    return rows
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(prog="autopilot", description=__doc__,
+                                 formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    p = sub.add_parser("post")
+    p.add_argument("video")
+    p.add_argument("--only", help="comma list: " + ",".join(PLATFORMS))
+    p.add_argument("--dry-run", action="store_true")
+    p.add_argument("--force", action="store_true", help="post again even if already done")
+    p.add_argument("--schedule", action="store_true",
+                   help="use native scheduling for the tracker slot where the platform has it")
+    q = sub.add_parser("queue", help="let the scheduler post this video at its tracker slot")
+    q.add_argument("video")
+    q.add_argument("--off", action="store_true")
+    pl = sub.add_parser("plan", help="give ready videos the next free slots (dry unless --apply)")
+    pl.add_argument("--channel")
+    pl.add_argument("--days", type=int, default=14)
+    pl.add_argument("--apply", action="store_true")
+    rn = sub.add_parser("run", help="post everything queued and due (what the scheduler calls)")
+    rn.add_argument("--dry-run", action="store_true")
+    sub.add_parser("due")
+    sub.add_parser("stats", help="pull views/likes/comments into stats/stats.json and the tracker")
+    sub.add_parser("check")
+    ps = sub.add_parser("playlists", help="create YouTube playlists and add uploads to them (playlists.json)")
+    ps.add_argument("--channel")
+    ps.add_argument("--dry-run", action="store_true")
+    lk = sub.add_parser("links", help="add previous/Part 1/playlist links to drama captions (YouTube, Facebook)")
+    lk.add_argument("--dry-run", action="store_true")
+    sub.add_parser("runway", help="days of scheduled content left per profile/platform (alerts under 3)")
+    cm = sub.add_parser("comments", help="Meta comments: new | seen IDS | like ID | reply ID TEXT | hide ID")
+    cm.add_argument("action", choices=["new", "seen", "like", "reply", "hide"])
+    cm.add_argument("args", nargs="*")
+    cm.add_argument("--ig", action="store_true")
+    a = sub.add_parser("auth")
+    a.add_argument("platform", choices=["meta", "youtube", "tiktok"])
+    a.add_argument("channel", nargs="?")
+    a.add_argument("--user-token")
+    a.add_argument("--url", help="the URL the browser landed on after login")
+    args = ap.parse_args(argv)
+
+    if args.cmd == "post":
+        only = set(args.only.split(",")) if args.only else None
+        out = post(args.video, only, args.dry_run, args.force, args.schedule)
+    elif args.cmd == "queue":
+        out = set_queue(args.video, not args.off)
+    elif args.cmd == "plan":
+        out = plan(args.channel, args.days, args.apply)
+    elif args.cmd == "run":
+        out = run(args.dry_run)
+    elif args.cmd == "stats":
+        from . import stats
+        print(stats.summary(stats.pull()))
+        return
+    elif args.cmd == "due":
+        out = due()
+    elif args.cmd == "runway":
+        from . import runway
+        out = runway.check()
+        out["material"], out["material_low"] = runway.material(out)
+    elif args.cmd == "playlists":
+        from . import playlists
+        out = playlists.sync(args.channel, args.dry_run)
+    elif args.cmd == "links":
+        from . import episode_links
+        log = []
+        episode_links.run(args.dry_run, log.append)
+        out = {"links": log}
+    elif args.cmd == "comments":
+        from . import comments as C
+        if args.action == "new":
+            out = C.new()
+        elif args.action == "seen":
+            out = C.mark_seen(args.args)
+        elif args.action == "like":
+            out = C.like(args.args[0])
+        elif args.action == "reply":
+            out = C.reply(args.args[0], " ".join(args.args[1:]), args.ig)
+        else:
+            out = C.hide(args.args[0], args.ig)
+    elif args.cmd == "check":
+        out = check()
+    else:
+        if args.platform == "meta":
+            if not args.user_token:
+                raise SystemExit("Need --user-token from Graph API Explorer")
+            found, pages = meta.auth(args.user_token)
+            out = {"linked": found, "pages_seen": pages}
+        elif not args.channel:
+            raise SystemExit("Name the channel, e.g. istorija")
+        elif args.platform == "youtube":
+            out = ({"channel_title": youtube.auth_finish(args.channel, args.url)} if args.url
+                   else {"open_this": youtube.auth_url()})
+        else:
+            out = ({"open_id": tiktok.auth_finish(args.channel, args.url)} if args.url
+                   else {"open_this": tiktok.auth_url(args.channel)})
+    print(json.dumps(out, ensure_ascii=False, indent=2, default=str))
+
+
+if __name__ == "__main__":
+    main()

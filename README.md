@@ -1,0 +1,71 @@
+# autopilot
+
+Posts one finished video from `tracker/tracker.json` to Instagram, Facebook, YouTube Shorts and TikTok with one command, through the official APIs only. Milestone 1 of the [automation plan](https://claude.ai/artifact/KnHHLrJoNJywJ8xK6Mw5MJ).
+
+```
+cd /mnt/project-files/tools/autopilot
+python3 -m autopilot check                    # which channel has which login
+python3 -m autopilot post ist-zubi --dry-run  # what would be sent, nothing posted
+python3 -m autopilot post ist-zubi            # post now on every platform of the channel
+python3 -m autopilot post ist-zubi --only instagram,facebook
+python3 -m autopilot post ist-zubi --schedule # FB schedules natively at the tracker slot
+python3 -m autopilot queue ist-zubi           # opt in to automatic posting at its slot (milestone 2)
+python3 -m autopilot plan                     # next free slots for ready videos (dry)
+python3 -m autopilot plan --apply             # write those slots into the tracker and queue them
+python3 -m autopilot run [--dry-run]          # post every queued video whose slot has come
+python3 -m autopilot due                      # queued videos whose slot has come
+python3 -m autopilot playlists [--dry-run]     # create YouTube playlists + add uploads (playlists.json)
+python3 -m autopilot runway                   # days of scheduled posts left per profile/platform (daily alert under 3)
+python3 -m unittest discover -s tests         # offline tests with faked APIs
+```
+
+Only `requests` is needed. Results (status, id, link) are written into the video's `publish` field in tracker.json. Running `post` again skips platforms already done (`--force` to repeat).
+
+## What each platform does today
+
+| Platform | API | Result |
+| --- | --- | --- |
+| Instagram | Graph API, Reels container, resumable upload, `is_ai_generated` | Public right away. No API scheduling, the scheduler posts at the slot |
+| Facebook Page | `video_reels` start / rupload / finish, `is_ai_generated` | Public, or natively scheduled with `--schedule` |
+| YouTube | Data API `videos.insert` resumable, `containsSyntheticMedia` | Private until the Google API audit; Milos flips to public in Studio. Set `youtube.audited: true` in channels.json after approval |
+| TikTok | Content Posting API, Upload (inbox) mode | Lands in the TikTok app inbox; Milos taps it, pastes the caption (printed as `caption_to_paste`), AI label on, Post. Max 5 pending per 24 h. Direct Post after TikTok's audit |
+
+## Configuration
+
+- `channels.json`: channel -> tracker profiles, platforms, Facebook Page name, YouTube category.
+- App credentials, from env vars or `secrets/tokens.json` `apps`: `META_APP_ID`, `META_APP_SECRET`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `TIKTOK_CLIENT_KEY`, `TIKTOK_CLIENT_SECRET`, `TIKTOK_REDIRECT_URI`.
+- Per-channel logins in `secrets/tokens.json` `accounts` (git-ignored; TikTok rotates its refresh token on every use, so this must be writable).
+
+## One-time logins
+
+1. **Meta**: in Graph API Explorer pick our app, add `pages_show_list, pages_read_engagement, pages_manage_posts, instagram_basic, instagram_content_publish, business_management` (pages_manage_metadata is not available in the app, 2026-12-03), Generate Access Token, then `python3 -m autopilot auth meta --user-token <token>`. Page tokens made this way don't expire.
+2. **YouTube**: `python3 -m autopilot auth youtube istorija` prints a URL; sign in as the channel's Google account; the browser ends on `http://localhost/?code=...` (page won't load, that's fine); `python3 -m autopilot auth youtube istorija --url '<that URL>'`.
+3. **TikTok**: same as YouTube with `auth tiktok istorija`; the redirect URI must be registered in the TikTok app.
+
+## Scheduler (milestone 2)
+
+`run` is the whole scheduler: it posts queued videos whose slot (tracker `scheduled`, Belgrade time) has come, only on platforms still missing, logs to `runs.log`, and marks the video posted. Only videos with `"autopilot": true` (set by `queue` or `plan --apply`) are touched, so hand-scheduled posts are never doubled.
+
+To stay cheap on tokens it runs as a cloud trigger at the slot times only (Istorija 19:00 weekdays / 11:00 weekends, Koma + LoveLies 18:00), on the smallest model, with the prompt: "cd /mnt/project-files/tools/autopilot && python3 -m autopilot run; report only errors." The trigger is created once the logins below exist.
+
+Slot times per channel are in `channels.json` `slots`.
+
+## Not yet
+
+- Drama episodes live in `dramas/kampala-hearts/manifest.json`, not tracker videos; `post` reads tracker videos only.
+- Scheduler run every 15 min (milestone 2), stats pull (milestone 4).
+
+## YouTube playlists (2026-12-02)
+
+`playlists.json` lists the playlists per channel (Istorija: Kraljevi i skandali, Zločini i misterije, Čudna medicina i običaji, Stari Beograd; Kiki Tells: Kampala Hearts – all episodes). A video goes to the playlists named for its YouTube id under `videos`, else by keywords in its title/description. Every `youtube.post()` adds the new upload right away and `run` syncs all uploads, so hand uploads get sorted too. Needs the `youtube` OAuth scope (added 2026-12-02; re-run `auth youtube <channel>` if a token predates it). Facebook playlists: the Graph API refuses `video_lists` creation for our app ("Application does not have the capability"), so FB playlists are made by hand.
+
+## Drama episode links (2026-12-03)
+
+`python3 -m autopilot links [--dry-run]` writes a link block into every Kampala Hearts caption: Part 1, previous episode, next episode (once posted) and, on YouTube, the all-episodes playlist. Facebook and YouTube only (Instagram links aren't clickable, TikTok has no caption-edit API). It finds post ids from manifest `youtube.id` / `facebook_id`, or by matching "Kampala Hearts ... <episode title>" in the first caption line (season 2 posts must say "S2", e.g. "Kampala Hearts • S2 Part 1: Next Door"). `run` calls it after every scheduler pass, so new episodes get linked and older ones get their "next episode" link automatically. Safe to repeat: the block is replaced, not duplicated.
+
+## Africa daily hype video (2026-12-03)
+
+`shorts/africa-daily/tools/daily.py post <date>` posts tracker video `kiki-daily-<date>` with `post --only instagram,facebook,youtube,tiktok` (Kiki Tells + LoveLies inbox). For that, channel `lovelies` now covers tracker profile `kiki` and lists all four platforms. Daily procedure: `shorts/africa-daily/RUNBOOK.md`; scheduled task fires 16:56 Belgrade, posts at 18:00 Belgrade unless Milos vetoes.
+
+## Token-free stats page
+`python3 -m autopilot.publish_stats` pulls FB/IG/YouTube stats (+ followers) for every channel in tokens.json, builds a static page and deploys it to the Netlify site at /stats-x7k2/. `.github/workflows/stats.yml` runs it every 3 h with no Claude. Needs repo secrets TOKENS_JSON (whole secrets/tokens.json) and NETLIFY_AUTH_TOKEN. Use --no-deploy to just build into build/.

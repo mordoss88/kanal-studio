@@ -1,0 +1,224 @@
+"""Pull views/likes/comments from every connected platform into stats/stats.json
+and onto each tracker video (video["stats"][platform]).
+
+Works with whatever permissions the logins have: Meta views need read_insights
+(Facebook) and instagram_manage_insights (Instagram); without them only likes
+and comments come back. TikTok needs the video.list scope (not granted yet).
+"""
+import difflib
+import json
+import requests
+
+from . import store
+
+G = "https://graph.facebook.com/v27.0/"
+YT = "https://www.googleapis.com/youtube/v3/"
+OUT = store.ROOT / "stats" / "stats.json"
+
+
+def _norm(text):
+    return " ".join((text or "").split())[:40].lower()
+
+
+def _similar(a, b):
+    a, b = " ".join((a or "").split())[:220].lower(), " ".join((b or "").split())[:220].lower()
+    return bool(a and b) and difflib.SequenceMatcher(None, a, b).ratio() > 0.6
+
+
+def _ig(a):
+    t = a["page_token"]
+    rows = []
+    r = requests.get(G + a["ig_user_id"] + "/media", params={
+        "fields": "id,caption,timestamp,permalink,like_count,comments_count",
+        "limit": 50, "access_token": t}).json()
+    for m in r.get("data", []):
+        row = {"id": m["id"], "caption": m.get("caption", ""), "at": m.get("timestamp"),
+               "url": m.get("permalink"), "likes": m.get("like_count"),
+               "comments": m.get("comments_count")}
+        ins = requests.get(G + m["id"] + "/insights", params={
+            "metric": "views,reach,shares,saved", "access_token": t}).json()
+        for x in ins.get("data", []):
+            row[x["name"]] = x["values"][0]["value"]
+        rows.append(row)
+    return rows
+
+
+def _fb(a):
+    t = a["page_token"]
+    rows = []
+    r = requests.get(G + a["page_id"] + "/video_reels", params={
+        "fields": "id,description,created_time,permalink_url,views,"
+                  "likes.summary(true).limit(0),comments.summary(true).limit(0)",
+        "limit": 50, "access_token": t}).json()
+    for v in r.get("data", []):
+        row = {"id": v["id"], "caption": v.get("description", ""), "at": v.get("created_time"),
+               "url": "https://facebook.com" + v.get("permalink_url", ""),
+               "likes": v.get("likes", {}).get("summary", {}).get("total_count"),
+               "comments": v.get("comments", {}).get("summary", {}).get("total_count"),
+               "views": v.get("views")}
+        ins = requests.get(G + v["id"] + "/video_insights", params={"access_token": t}).json()
+        for x in ins.get("data", []):
+            if x["name"] in ("blue_reels_play_count", "fb_reels_total_plays"):
+                row["views"] = x["values"][0]["value"]
+        rows.append(row)
+    return rows
+
+
+def _yt(channel):
+    from .publishers import youtube
+    tok, _ = youtube._access_token(channel)
+    h = {"Authorization": f"Bearer {tok}"}
+    ch = requests.get(YT + "channels", params={"part": "contentDetails", "mine": "true"}, headers=h).json()
+    uploads = ch["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
+    ids = [i["contentDetails"]["videoId"] for i in requests.get(
+        YT + "playlistItems", params={"part": "contentDetails", "playlistId": uploads, "maxResults": 50},
+        headers=h).json().get("items", [])]
+    rows = []
+    if ids:
+        for v in requests.get(YT + "videos", params={"part": "snippet,statistics,status", "id": ",".join(ids)},
+                              headers=h).json().get("items", []):
+            s = v.get("statistics", {})
+            rows.append({"id": v["id"], "caption": v["snippet"].get("description", ""),
+                         "title": v["snippet"]["title"], "at": v["snippet"].get("publishedAt"),
+                         "privacy": v["status"]["privacyStatus"], "publish_at": v["status"].get("publishAt"),
+                         "url": f"https://youtube.com/shorts/{v['id']}",
+                         "views": int(s.get("viewCount", 0)), "likes": int(s.get("likeCount", 0)),
+                         "comments": int(s.get("commentCount", 0))})
+    return rows
+
+
+def _followers(a):
+    t = a["page_token"]
+    out = {}
+    r = requests.get(G + a["page_id"], params={"fields": "followers_count", "access_token": t}).json()
+    out["facebook"] = r.get("followers_count")
+    r = requests.get(G + a["ig_user_id"], params={"fields": "followers_count", "access_token": t}).json()
+    out["instagram"] = r.get("followers_count")
+    return out
+
+
+def _img(url, headers=None):
+    import base64
+    r = requests.get(url, headers=headers, timeout=30)
+    r.raise_for_status()
+    return f"data:{r.headers.get('content-type', 'image/jpeg').split(';')[0]};base64," + base64.b64encode(r.content).decode()
+
+
+def _avatars(name, meta):
+    out = {}
+    if meta:
+        try:
+            out["facebook"] = _img(G + meta["page_id"] + f"/picture?width=96&height=96&access_token={meta['page_token']}")
+        except Exception:
+            pass
+        try:
+            u = requests.get(G + meta["ig_user_id"], params={"fields": "profile_picture_url",
+                                                              "access_token": meta["page_token"]}).json().get("profile_picture_url")
+            if u:
+                out["instagram"] = _img(u)
+        except Exception:
+            pass
+    if store.account(f"youtube:{name}"):
+        try:
+            from .publishers import youtube
+            tok, _ = youtube._access_token(name)
+            h = {"Authorization": f"Bearer {tok}"}
+            it = requests.get(YT + "channels", params={"part": "snippet", "mine": "true"}, headers=h).json()["items"][0]
+            out["youtube"] = _img(it["snippet"]["thumbnails"]["default"]["url"])
+        except Exception:
+            pass
+    return out
+
+
+def pull(write_tracker=True):
+    out, notes = {"at": store.now_local().isoformat(timespec="minutes"), "channels": {}}, []
+    for name in store.channels():
+        res = {}
+        meta = store.account(f"meta:{name}")
+        out.setdefault("avatars", {})[name] = _avatars(name, meta)
+        if meta:
+            try:
+                out.setdefault("followers", {})[name] = _followers(meta)
+            except Exception as e:
+                notes.append(f"{name} followers: {e}")
+            for p, fn in (("instagram", _ig), ("facebook", _fb)):
+                try:
+                    res[p] = fn(meta)
+                except Exception as e:
+                    notes.append(f"{name} {p}: {e}")
+        if store.account(f"youtube:{name}"):
+            try:
+                res["youtube"] = _yt(name)
+            except Exception as e:
+                notes.append(f"{name} youtube: {e}")
+        if res:
+            out["channels"][name] = res
+    out["notes"] = notes
+    store.save_json(OUT, out)
+    if write_tracker:
+        _to_tracker(out)
+    return out
+
+
+def _to_tracker(out):
+    """Match posts to tracker videos by the start of the caption."""
+    data = store.tracker()
+    for v in data["videos"]:
+        cap = v.get("caption") or ""
+        if not cap and v.get("caption_file"):
+            try:
+                cap = (store.ROOT / v["caption_file"]).read_text(encoding="utf-8")
+            except OSError:
+                cap = ""
+        key = _norm(cap)
+        if not key:
+            continue
+        pub_ids = {p: r.get("id") for p, r in v.get("publish", {}).items()}
+        for ch in out["channels"].values():
+            for p, rows in ch.items():
+                for r in rows:
+                    if r["id"] == pub_ids.get(p) or _norm(r["caption"]) == key or _similar(cap, r["caption"]):
+                        v.setdefault("stats", {})[p] = {k: r.get(k) for k in (
+                            "views", "likes", "comments", "shares", "url") if r.get(k) is not None}
+                        v["stats"]["updated"] = out["at"]
+    store.save_json(store.TRACKER, data)
+    _to_manifests(out)
+
+
+def _ep_match(e, caption, title):
+    first = (title or caption or "").split("\n")[0]
+    t = e.get("title", "")
+    if e["n"] == 1:
+        return first.startswith("She saved a stranger") or first.endswith("Part 1: The Crash")
+    if e["n"] == 2:
+        return first.startswith("Never!") or first.endswith("Part 2: Never!")
+    return f": {t}" in first
+
+
+def _to_manifests(out):
+    data = store.tracker()
+    for d in data.get("dramas", []):
+        ch = out["channels"].get(store.channel_for_profile(d["profile"])[0]) if d.get("profile") else None
+        if not ch:
+            continue
+        path = store.ROOT / d["manifest"]
+        m = store.load_json(path)
+        for e in m.get("episodes", []):
+            for p, rows in ch.items():
+                for r in rows:
+                    if _ep_match(e, r["caption"], r.get("title")):
+                        e.setdefault("stats", {})[p] = {k: r.get(k) for k in (
+                            "views", "likes", "comments", "shares", "url") if r.get(k) is not None}
+                        e["stats"]["updated"] = out["at"]
+        store.save_json(path, m)
+
+
+def summary(out):
+    lines = []
+    for name, ch in out["channels"].items():
+        for p, rows in ch.items():
+            for r in sorted(rows, key=lambda r: r.get("at") or ""):
+                label = (r.get("title") or r["caption"]).split("\n")[0][:45]
+                lines.append(f"{name:9} {p:9} {str(r.get('views', '-')):>6} views {str(r.get('likes', '-')):>4} likes "
+                             f"{str(r.get('comments', '-')):>3} comm  {label}")
+    return "\n".join(lines + out["notes"])

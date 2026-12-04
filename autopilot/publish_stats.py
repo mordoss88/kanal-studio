@@ -1,0 +1,263 @@
+"""Token-free stats dashboard: pull stats, build a static page, deploy it to Netlify.
+
+Runs from GitHub Actions or cron with no Claude involved:
+  python3 -m autopilot.publish_stats            # pull + build + deploy
+  python3 -m autopilot.publish_stats --no-deploy  # pull + build only (out dir: build/)
+Env: NETLIFY_AUTH_TOKEN, NETLIFY_SITE_ID (deploy); AUTOPILOT_SECRETS (tokens.json path);
+STATS_PATH (obscure folder name on the site, default 'stats-x7k2').
+"""
+import html
+import io
+import os
+import shutil
+import sys
+import zipfile
+from pathlib import Path
+
+import requests
+
+from . import stats, store
+
+BUILD = store.TOOL_DIR / "build"
+PATH = os.environ.get("STATS_PATH", "stats-x7k2")
+NAMES = {"istorija": "Istorija bez filtera", "lovelies": "Kiki Tells", "poljoprivreda": "Zanimljiva poljoprivreda"}
+
+
+def _n(v):
+    return "–" if v is None else f"{v:,}"
+
+
+PAGE = r"""<!doctype html><html lang=en><meta charset=utf-8>
+<meta name=viewport content="width=device-width,initial-scale=1"><meta name=robots content=noindex>
+<title>Channel stats</title>
+<style>
+:root{--bg:#0b0c10;--sf:#14161d;--tx:#f1f3f8;--mu:#8d93a6;--lime:#d9f67a;--pink:#ff5c8a;--red:#ff4d4d;--grn:#3ddc97;--lil:#c4a7ff;--yel:#ffe08a;--fb:#6ea8ff;--ig:#ff5c8a;--yt:#ff6b6b;
+--neo:8px 8px 18px rgba(0,0,0,.65),-6px -6px 14px rgba(255,255,255,.035);--neoin:inset 5px 5px 10px rgba(0,0,0,.6),inset -4px -4px 9px rgba(255,255,255,.04)}
+*{box-sizing:border-box}
+body{margin:0;color:var(--tx);font:15px/1.4 system-ui,-apple-system,sans-serif;min-height:100vh;
+background:radial-gradient(900px 500px at 12% -5%,rgba(255,92,138,.30),transparent 60%),radial-gradient(800px 500px at 100% 8%,rgba(196,167,255,.22),transparent 60%),radial-gradient(900px 600px at 50% 105%,rgba(61,220,151,.16),transparent 60%),var(--bg);background-attachment:fixed}
+
+h1x{font-size:34px;line-height:1.05;margin:4px 0 4px;letter-spacing:-1px;color:var(--lime);font-weight:900}
+.mu,.meta{color:var(--mu);font-size:12.5px}
+.tabs{display:flex;gap:10px;overflow-x:auto;padding:12px 4px 16px}
+.tab{background:var(--sf);border:0;color:var(--mu);padding:10px 16px;font:inherit;font-weight:700;white-space:nowrap;cursor:pointer;border-radius:14px;box-shadow:var(--neo);display:flex;align-items:center}
+.tab.on{color:#101010;background:linear-gradient(135deg,var(--lime),var(--grn));box-shadow:var(--neoin),0 0 0 1px rgba(217,246,122,.4)}
+.kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:6px 0 18px}
+
+.k{background:var(--sf);border-radius:18px;padding:14px 14px 12px;box-shadow:var(--neo);position:relative;overflow:hidden}
+.k:before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(217,246,122,.10),transparent 55%);pointer-events:none}
+.k b{display:block;font-size:26px;line-height:1.1;color:var(--lime);font-weight:900;letter-spacing:-.5px}
+.k span{color:var(--mu);font-size:11.5px;text-transform:uppercase;letter-spacing:.8px}
+.bar{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 16px;padding:12px;border-radius:18px;background:var(--sf);box-shadow:var(--neo)}
+#chips{grid-column:1/-1}input{grid-column:1/-1}
+@media(min-width:760px){.bar{grid-template-columns:1fr 160px 160px 160px}#chips{grid-column:1/-1}input{grid-column:auto}}
+#chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:0;background:var(--sf);color:var(--mu);border-radius:12px;padding:8px 13px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;box-shadow:var(--neo)}
+.chip.on{color:var(--lime);box-shadow:var(--neoin)}
+input,select{background:var(--sf);border:0;color:var(--tx);border-radius:12px;padding:10px 12px;font:inherit;font-size:14px;box-shadow:var(--neoin);min-width:0;width:100%}
+.list{display:grid;gap:12px}
+.row{display:grid;grid-template-columns:1fr auto;gap:6px 14px;align-items:center;background:var(--sf);border-radius:16px;padding:12px 14px;box-shadow:var(--neo);border-left:4px solid var(--c,var(--lime))}
+.row.Facebook{--c:var(--fb)}.row.Instagram{--c:var(--ig)}.row.YouTube{--c:var(--yt)}
+.row a{color:var(--tx);text-decoration:none;font-weight:700}.row a:hover{color:var(--lime)}
+.tag{display:inline-block;font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.6px;border-radius:8px;padding:2px 8px;margin-right:8px;color:#0b0c10}
+.tag.Facebook{background:var(--fb)}.tag.Instagram{background:var(--ig)}.tag.YouTube{background:var(--yt)}.tag.TikTok{background:#fff}
+.st{display:inline-block;font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.6px;border-radius:8px;padding:2px 8px;margin-right:8px;color:#0b0c10}
+.s-Planned{background:#aab3c5}.s-Scripted{background:var(--lil)}.s-Made{background:var(--yel)}.s-Waiting{background:#ff9f6e}.s-Scheduled{background:var(--grn)}
+.num{text-align:right;font-weight:900;font-size:24px;color:var(--lime);letter-spacing:-.5px}.num small{display:block;color:var(--mu);font-weight:500;font-size:11px;letter-spacing:0}
+.av{width:30px;height:30px;border-radius:50%;object-fit:cover;vertical-align:middle;margin-right:8px;background:#333;box-shadow:var(--neo)}
+.tab .av{width:24px;height:24px;margin-right:8px}.mini{width:18px;height:18px;border-radius:50%;vertical-align:middle;margin-right:6px}
+.empty{color:var(--mu);text-align:center;padding:34px}
+
+.app{display:grid;grid-template-columns:1fr;gap:18px;max-width:1400px;margin:auto;padding:16px}
+@media(min-width:900px){.app{grid-template-columns:300px 1fr}.side{position:sticky;top:16px;align-self:start;max-height:calc(100vh - 32px);overflow:auto;padding-right:4px}
+ .tabs{flex-direction:column;overflow:visible;padding:4px 2px 14px}.tab{width:100%}}
+.logo{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:600;letter-spacing:-.3px;padding:4px 2px 14px}.logo b{color:var(--lime);font-weight:900}
+.upd{display:flex;gap:10px;align-items:center;background:var(--sf);border-radius:16px;padding:12px 14px;box-shadow:var(--neo);margin-bottom:6px}
+.upd small{display:block;color:var(--mu);font-size:11px;text-transform:uppercase;letter-spacing:.8px}.upd b{font-size:17px;color:var(--lime)}
+.upd i{width:10px;height:10px;border-radius:50%;background:var(--grn);box-shadow:0 0 0 4px rgba(61,220,151,.18),0 0 12px var(--grn);flex:none}
+.side .kpi{grid-template-columns:1fr 1fr!important;margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;grid-column:1/-1}.chips:empty{display:none}
+.list{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.row{grid-template-columns:1fr;align-content:space-between;min-height:150px;border-left:0;border-top:4px solid var(--c,var(--lime))}
+.row b,.row a{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin-top:8px}
+.num{text-align:left;display:flex;align-items:baseline;gap:6px}.num small{display:inline}
+.row.s-Planned,.row.s-Scripted,.row.s-Made,.row.s-Waiting,.row.s-Scheduled{background:var(--sf)}
+.pls{margin-top:8px}.pls .tag{font-size:9.5px;padding:1px 6px}
+</style>
+<div class=app>
+<aside class=side>
+<div class=logo><svg width=34 height=34 viewBox="0 0 34 34"><defs><linearGradient id=g x1=0 y1=0 x2=1 y2=1><stop offset=0 stop-color="#d9f67a"/><stop offset=1 stop-color="#3ddc97"/></linearGradient></defs><rect width=34 height=34 rx=10 fill="url(#g)"/><path d="M13 10l12 7-12 7z" fill="#0b0c10"/></svg><span>kanal<b>studio</b></span></div>
+<div class=upd><i></i><div><small>Last updated</small><b id=upd></b></div></div>
+<nav class=tabs id=tabs></nav>
+<div class=kpi id=kpi></div>
+</aside>
+<main>
+<div class=bar><div id=chips class=chips></div><div id=chips2 class=chips></div>
+<input id=q placeholder="Search videos..." type=search>
+<select id=sort>
+<option value=views>Most views</option><option value=likes>Most likes</option><option value=comments>Most comments</option>
+<option value=new>Newest / soonest</option><option value=old>Oldest / latest</option></select>
+<select id=live><option value=live>Live videos</option><option value=all>Live + scheduled</option></select>
+<select id=range><option value=0>All time</option><option value=1>Last 24 h</option><option value=7>Last 7 days</option><option value=30>Last 30 days</option></select>
+</div>
+<div class=list id=list></div>
+</main></div>
+<script>
+const D=__DATA__;const NAMES=__NAMES__;
+const PL_={facebook:"Facebook",instagram:"Instagram",youtube:"YouTube"};const PL={facebook:"Facebook",instagram:"Instagram",youtube:"YouTube",tiktok:"TikTok"};
+let ch=location.hash.slice(1)||"all",pl="all",ps="all",pp="all";const isS=r=>r.publish_at&&new Date(r.publish_at)>Date.now();
+const fmt=d=>new Date(d).toLocaleString("sv-SE",{timeZone:"Europe/Belgrade"}).slice(0,16);
+const AV=(c,p)=>{const a=(D.avatars||{})[c]||{};const u=p?a[p]:(a.instagram||a.facebook||a.youtube);return u?`<img class=${p?"mini":"av"} src="${u}">`:""};
+const fdt=d=>d?fmt(d).replace("T"," "):"";
+const P=[...(D.planned||[])];
+for(const c of Object.keys(D.channels))for(const[p,items]of Object.entries(D.channels[c]))for(const r of items)if(isS(r))
+ P.push({title:(r.title||r.caption||"").split("\n")[0].slice(0,90),channel:(NAMES[c]||c),platforms:[p],cid:c,plat:p,status:"Scheduled",when:fmt(r.publish_at),note:""});
+
+const $=id=>document.getElementById(id),n=v=>v==null?"–":Number(v).toLocaleString("en");
+$("upd").textContent=D.at.slice(0,16).replace("T"," ");
+const chans=Object.keys(D.channels);
+function rows(){const out=[];for(const c of chans){if(ch!="all"&&ch!=c)continue;
+ for(const[p,items]of Object.entries(D.channels[c]))for(const r of items)out.push({...r,c,p});}return out}
+const chanId=n=>chans.find(c=>NAMES[c]==n)||"";
+function renderPlanned(){
+ const sts=[...new Set(P.map(x=>x.status))];
+ $("chips").innerHTML=["all",...sts].map(p=>`<button class="chip ${p==ps?"on":""}" data-s="${p}">${p=="all"?"All statuses":p}</button>`).join(" ");
+ const pls=[...new Set(P.flatMap(x=>x.platforms||[]))];
+ $("chips2").innerHTML=["all",...pls].map(p=>`<button class="chip ${p==pp?"on":""}" data-pp="${p}">${p=="all"?"All platforms":PL[p]||p}</button>`).join(" ");
+ const q=$("q").value.toLowerCase();
+ let L=P.filter(x=>(pp=="all"||(x.platforms||[]).includes(pp))&&(ps=="all"||x.status==ps)&&(!q||(x.title+" "+x.channel).toLowerCase().includes(q)));
+ const s=$("sort").value;
+ L.sort((a,b)=>s=="old"?(b.when||"~").localeCompare(a.when||"~"):(a.when||"~").localeCompare(b.when||"~")||a.title.localeCompare(b.title));
+ const cnt=k=>P.filter(x=>x.status==k).length;
+ $("kpi").innerHTML=sts.map(k=>`<div class=k><b>${cnt(k)}</b><span>${k}</span></div>`).join("");
+ $("list").innerHTML=L.length?L.map(x=>`<div class="row s-${x.status}" style="--c:var(--${{Planned:"mu",Scripted:"lil",Made:"yel",Waiting:"pink",Scheduled:"grn"}[x.status]||"lime"})"><div><span class="st s-${x.status.split(" ")[0]}">${x.status}</span><b>${x.title.replace(/</g,"&lt;")}</b>
+ <div class=meta>${x.cid?AV(x.cid,x.plat):AV(chanId(x.channel))}${x.channel}${x.when?" · "+(x.status=="Scheduled"?"goes live ":"planned ")+x.when:""}${x.note?" · "+x.note.replace(/</g,"&lt;"):""}</div>
+ <div class=pls>${(x.platforms||[]).map(p=>`<span class="tag ${PL[p]}">${PL[p]||p}</span>`).join("")}</div></div></div>`).join(""):'<div class=empty>Nothing here</div>';
+}
+function render(){
+ $("tabs").innerHTML=["all",...chans,"planned"].map(c=>`<button class="tab ${c==ch?"on":""}" data-c="${c}">${c=="all"||c=="planned"?"":AV(c)}${c=="all"?"All channels":c=="planned"?"Planned videos ("+P.length+")":NAMES[c]||c}</button>`).join("");
+ $("live").style.display=$("range").style.display=$("sort").querySelector("option[value=likes]").hidden=ch=="planned"?"none":"";
+ if(ch=="planned"){return renderPlanned()}
+ $("chips2").innerHTML="";
+ const all=rows();
+ const plats=[...new Set(all.map(r=>r.p))];
+ $("chips").innerHTML=["all",...plats].map(p=>`<button class="chip ${p==pl?"on":""}" data-p="${p}">${p=="all"?"All platforms":PL[p]||p}</button>`).join(" ");
+ const q=$("q").value.toLowerCase(),days=+$("range").value;
+ const lim=days?Date.now()-days*864e5:0;
+ const lv=$("live").value;
+ let L=all.filter(r=>(lv=="all"||!isS(r))&&(pl=="all"||r.p==pl)&&(!q||(r.title||r.caption||"").toLowerCase().includes(q))&&(!lim||new Date(r.at)>lim));
+ const s=$("sort").value;
+ L.sort((a,b)=>s=="new"?(b.at||"").localeCompare(a.at||""):s=="old"?(a.at||"").localeCompare(b.at||""):(b[s]||0)-(a[s]||0));
+ const sum=k=>L.reduce((t,r)=>t+(r[k]||0),0);
+ let fol=0;for(const c of chans)if(ch=="all"||ch==c)for(const[p,v]of Object.entries((D.followers||{})[c]||{}))if(pl=="all"||pl==p)fol+=v||0;
+ $("kpi").innerHTML=[["Videos",L.length],["Views",sum("views")],["Likes",sum("likes")],["Comments",sum("comments")],["Followers",fol],["Avg views",L.length?Math.round(sum("views")/L.length):0]].map(([a,b])=>`<div class=k><b>${n(b)}</b><span>${a}</span></div>`).join("");
+ $("list").innerHTML=L.length?L.map(r=>{const t=(r.title||r.caption||"(no caption)").split("\n")[0].slice(0,90).replace(/</g,"&lt;");
+  const tag=PL[r.p]||r.p;
+  return `<div class="row ${tag}"><div>${AV(r.c,r.p)}<span class="tag ${tag}">${tag}</span>${r.url?`<a href="${r.url}" target=_blank rel=noopener>${t}</a>`:t}
+  <div class=meta>${NAMES[r.c]||r.c} · ${fdt(r.at)} · ${n(r.likes)} likes · ${n(r.comments)} comments${r.shares!=null?" · "+n(r.shares)+" shares":""}</div></div>
+  <div class=num>${isS(r)?'<span class="st s-Scheduled">Scheduled</span><small>'+fmt(r.publish_at)+'</small>':n(r.views)+'<small>views</small>'}</div></div>`}).join(""):'<div class=empty>No videos match</div>';
+}
+document.addEventListener("click",e=>{const t=e.target;if(t.dataset.c){ch=t.dataset.c;pl="all";render()}if(t.dataset.p){pl=t.dataset.p;render()}if(t.dataset.s){ps=t.dataset.s;render()}if(t.dataset.pp){pp=t.dataset.pp;render()}});
+["q","sort","range","live"].forEach(i=>$(i).addEventListener("input",render));
+render();
+</script></html>"""
+
+
+def render(out):
+    import json
+    data = json.dumps(out, ensure_ascii=False).replace("</", "<\\/")
+    return PAGE.replace("__DATA__", data).replace("__NAMES__", json.dumps(NAMES, ensure_ascii=False))
+
+
+PLANNED = store.TOOL_DIR / "planned.json"
+STATUS = {"idea": "Planned", "script": "Scripted", "ready": "Made", "scheduled": "Scheduled"}
+
+
+def build_planned():
+    """Not-yet-posted videos from tracker.json, drama manifests and the Istorija batch file.
+    Saved to planned.json so the cloud runner (no project files) can reuse the last snapshot."""
+    if not os.path.exists(store.TRACKER):
+        return store.load_json(PLANNED, [])
+    import re
+    t = store.tracker()
+    names = {p["id"]: p["name"] for p in t.get("profiles", [])}
+    def plats(profile, v=None):
+        if v and v.get("autopilot_platforms"):
+            return v["autopilot_platforms"]
+        try:
+            return store.channel_for_profile(profile)[1].get("platforms", [])
+        except SystemExit:
+            txt = ((v or {}).get("platforms") or "").lower()
+            return [p for p in ("tiktok", "instagram", "facebook", "youtube") if p in txt or p[:2] in txt.split("+")]
+
+    items = []
+    for v in t["videos"]:
+        if v.get("status") not in ("idea", "ready"):
+            continue
+        note = (v.get("note") or "")
+        if note.startswith("Rejected") or "Replaced by" in note or v["id"] == "ist-kuga" or v["profile"] in ("none",):
+            continue
+        planned = v.get("planned") or ""
+        when = planned.split(" CET")[0][:16]
+        st = STATUS[v["status"]]
+        if "HOLD" in planned:
+            st, note = "Waiting", "waiting for Facebook page rename approval"
+        items.append({"title": v.get("title") or v["id"], "channel": names.get(v["profile"], v["profile"]),
+                      "status": st, "when": when, "note": note[:90], "platforms": plats(v["profile"], v)})
+    for d in t.get("dramas", []):
+        try:
+            m = store.load_json(store.ROOT / d["manifest"])
+        except Exception:
+            continue
+        for e in m.get("episodes", []):
+            if e.get("status") == "script":
+                items.append({"title": f"{d['series']} S{e.get('season', 1)} ep{e['n']}: {e.get('title')}",
+                              "channel": names.get(d["profile"], d["profile"]), "status": "Scripted",
+                              "when": "", "note": "needs images, voice and render",
+                              "platforms": plats(d["profile"])})
+    batch = store.ROOT / "shorts/srpska-istorija/BATCH-2026-12-04.md"
+    if batch.exists():
+        for line in batch.read_text(encoding="utf-8").splitlines():
+            m = re.match(r"\|\s*\d+\s*\|\s*([\w-]+)\s*\|\s*([^|]+)\|", line)
+            if m:
+                note = "waiting for Milos's go (token reset)"
+                if m.group(1) == "princ-djordje":
+                    note += ", fact check first"
+                items.append({"title": m.group(2).strip(), "channel": "Istorija bez filtera",
+                              "status": "Scripted", "when": "", "note": note,
+                              "platforms": plats("istorija")})
+    store.save_json(PLANNED, items)
+    return items
+
+
+def build(out):
+    if BUILD.exists():
+        shutil.rmtree(BUILD)
+    shutil.copytree(store.TOOL_DIR / "site", BUILD)
+    d = BUILD / PATH
+    d.mkdir()
+    (d / "index.html").write_text(render(out), encoding="utf-8")
+    store.save_json(d / "stats.json", out)
+
+
+def deploy():
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
+        for f in BUILD.rglob("*"):
+            if f.is_file():
+                z.write(f, f.relative_to(BUILD))
+    r = requests.post(
+        f"https://api.netlify.com/api/v1/sites/{os.environ['NETLIFY_SITE_ID']}/deploys",
+        headers={"Authorization": "Bearer " + os.environ["NETLIFY_AUTH_TOKEN"], "Content-Type": "application/zip"},
+        data=buf.getvalue())
+    r.raise_for_status()
+    return r.json().get("ssl_url") or r.json().get("url")
+
+
+if __name__ == "__main__":
+    out = stats.pull(write_tracker=os.path.exists(store.TRACKER))
+    out["planned"] = build_planned()
+    build(out)
+    print(stats.summary(out)[-600:])
+    if "--no-deploy" not in sys.argv:
+        print("Deployed:", deploy(), "-> /" + PATH + "/")

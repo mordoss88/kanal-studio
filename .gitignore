@@ -1,0 +1,9 @@
+secrets/
+state/
+build/
+stats/
+runs.log
+__pycache__/
+.pytest_cache/
+*.tmp
+*.bak*

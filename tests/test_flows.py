@@ -1,0 +1,121 @@
+"""Offline test: fakes every HTTP call and checks the request sequence of each publisher.
+Run: python3 -m unittest discover -s tests   (from tools/autopilot)"""
+import json, os, shutil, tempfile, unittest
+from pathlib import Path
+from unittest import mock
+
+TMP = Path(tempfile.mkdtemp())
+os.environ["AUTOPILOT_PROJECT_ROOT"] = str(TMP)
+os.environ["AUTOPILOT_SECRETS"] = str(TMP / "tokens.json")
+os.environ["AUTOPILOT_RUNLOG"] = str(TMP / "runs.log")
+for k in ["META_APP_ID", "META_APP_SECRET", "GOOGLE_CLIENT_ID", "GOOGLE_CLIENT_SECRET",
+          "TIKTOK_CLIENT_KEY", "TIKTOK_CLIENT_SECRET", "TIKTOK_REDIRECT_URI"]:
+    os.environ[k] = "x"
+
+from autopilot import cli, store  # noqa: E402
+
+
+class R:
+    def __init__(self, data=None, status=200, headers=None):
+        self._d, self.status_code, self.headers, self.text = data or {}, status, headers or {}, json.dumps(data)
+    def json(self): return self._d
+    def raise_for_status(self): pass
+
+
+calls = []
+
+def fake(method):
+    def f(url, *a, **kw):
+        calls.append((method, url, kw.get("data") if not hasattr(kw.get("data"), "read") else "<file>",
+                      kw.get("json"), kw.get("headers")))
+        if "oauth/access_token" in url: return R({"access_token": "LONG"})
+        if url.endswith("/me/accounts"): return R({"data": [{"id": "P1", "name": "Istorija bez filtera", "access_token": "PT",
+                                                              "instagram_business_account": {"id": "IG1", "username": "istorijabezfiltera"}}]})
+        if url.endswith("/IG1/media"): return R({"id": "C1", "uri": "https://rupload.facebook.com/ig-api-upload/v27.0/C1"})
+        if "rupload" in url: return R({"success": True})
+        if url.endswith("/C1"): return R({"status_code": "FINISHED"})
+        if url.endswith("/media_publish"): return R({"id": "M1"})
+        if url.endswith("/M1"): return R({"permalink": "https://instagram.com/reel/abc"})
+        if url.endswith("/video_reels"):
+            return R({"video_id": "V1", "upload_url": "https://rupload.facebook.com/video-upload/v27.0/V1"}) if kw["data"]["upload_phase"] == "start" else R({"success": True})
+        if "oauth2.googleapis.com" in url: return R({"access_token": "GA"})
+        if "upload/youtube" in url: return R({}, headers={"Location": "https://up.example/yt"})
+        if url == "https://up.example/yt": return R({"id": "Y1"})
+        if "open.tiktokapis.com/v2/oauth" in url: return R({"access_token": "TA", "refresh_token": "TR2"})
+        if "inbox/video/init" in url: return R({"data": {"publish_id": "T1", "upload_url": "https://up.example/tt"}, "error": {"code": "ok"}})
+        if url == "https://up.example/tt": return R({}, status=201)
+        raise AssertionError("unexpected " + method + " " + url)
+    return f
+
+
+class Flows(unittest.TestCase):
+    def setUp(self):
+        (TMP / "tracker").mkdir(exist_ok=True); (TMP / "ready").mkdir(exist_ok=True)
+        (TMP / "ready" / "v.mp4").write_bytes(b"0" * 1000)
+        store.save_json(TMP / "tracker" / "tracker.json", {"videos": [{"id": "v1", "profile": "istorija", "title": "T",
+            "file": "ready/v.mp4", "caption": "Naslov\nopis #istorija", "scheduled": "2030-01-01 19:00 CET"}]})
+        store.save_json(TMP / "tokens.json", {"apps": {}, "accounts": {
+            "youtube:istorija": {"refresh_token": "GR"}, "tiktok:istorija": {"refresh_token": "TR"}}})
+        calls.clear()
+
+    def run_post(self, **kw):
+        with mock.patch("requests.get", fake("GET")), mock.patch("requests.post", fake("POST")), \
+             mock.patch("requests.put", fake("PUT")), mock.patch("time.sleep"):
+            from autopilot.publishers import meta
+            meta.auth("SHORT")
+            return cli.post("v1", **kw)
+
+    def test_post_now_all_platforms(self):
+        out = self.run_post()["results"]
+        self.assertEqual(out["instagram"]["status"], "published")
+        self.assertEqual(out["instagram"]["url"], "https://instagram.com/reel/abc")
+        self.assertEqual(out["facebook"]["status"], "published")
+        self.assertEqual(out["youtube"]["status"], "private-needs-tap")
+        self.assertEqual(out["tiktok"]["status"], "in-inbox-needs-tap")
+        ig = [c for c in calls if c[1].endswith("/IG1/media")][0][2]
+        self.assertEqual((ig["media_type"], ig["is_ai_generated"]), ("REELS", "true"))
+        fin = [c for c in calls if c[1].endswith("/video_reels") and c[2]["upload_phase"] == "finish"][0][2]
+        self.assertEqual((fin["video_state"], fin["is_ai_generated"]), ("PUBLISHED", "true"))
+        # tracker got results; TikTok rotated refresh token saved
+        v = store.find_video("v1")
+        self.assertEqual(set(v["publish"]), {"instagram", "facebook", "youtube", "tiktok"})
+        self.assertEqual(store.account("tiktok:istorija")["refresh_token"], "TR2")
+
+    def test_second_run_skips(self):
+        self.run_post(); calls.clear()
+        out = self.run_post()["results"]
+        self.assertTrue(all(r["status"] == "skipped" for r in out.values()))
+
+    def test_schedule_future(self):
+        out = self.run_post(schedule=True)["results"]
+        self.assertEqual(out["instagram"]["status"], "waiting")
+        self.assertEqual(out["facebook"]["status"], "scheduled")
+        fin = [c for c in calls if c[1].endswith("/video_reels") and c[2]["upload_phase"] == "finish"][0][2]
+        self.assertEqual(fin["video_state"], "SCHEDULED")
+
+
+    def test_plan_and_run(self):
+        data = store.tracker()
+        data["videos"].append({"id": "v2", "profile": "istorija", "title": "T2", "status": "ready",
+                               "file": "ready/v.mp4", "caption": "c"})
+        data["videos"][0]["scheduled"] = "2000-01-01 19:00 CET"
+        store.save_json(store.TRACKER, data)
+        planned = cli.plan(apply=True)
+        self.assertEqual([p["video"] for p in planned], ["v2"])
+        self.assertTrue(store.find_video("v2")["autopilot"])
+        self.assertEqual(cli.due(), [])  # v1 not opted in, v2 in the future
+        cli.set_queue("v1")
+        data = store.tracker(); data["videos"][0]["scheduled"] = store.now_local().strftime("%Y-%m-%d %H:%M CET")
+        store.save_json(store.TRACKER, data)
+        with mock.patch("requests.get", fake("GET")), mock.patch("requests.post", fake("POST")), \
+             mock.patch("requests.put", fake("PUT")), mock.patch("time.sleep"):
+            from autopilot.publishers import meta
+            meta.auth("SHORT")
+            ran = cli.run()
+        self.assertEqual(ran[0]["video"], "v1")
+        self.assertEqual(store.find_video("v1")["status"], "posted")
+        self.assertEqual(cli.due(), [])
+
+
+if __name__ == "__main__":
+    unittest.main()

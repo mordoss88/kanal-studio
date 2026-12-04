@@ -1,0 +1,30 @@
+{
+  "about": "Material runway (Milos, 2026-12-04): days of content left = days until the last scheduled post (max over platforms, from `runway`) + finished-but-unscheduled videos (tracker status ready, no slot, file exists, not in ignore) + approved_unused (approved scripts/stories not yet made, 1 post = 1 day). Under min_days the daily check reminds Milos with `ask`. UPDATE approved_unused whenever scans, scripts or ideas are approved or made.",
+  "min_days": 5,
+  "channels": {
+    "istorija": {
+      "label": "Istorija bez filtera",
+      "runway_channel": "istorija",
+      "tracker_profiles": ["istorija"],
+      "ignore_ids": ["istorija-srpski-klan"],
+      "approved_unused": 0,
+      "ask": "scan 6-8 new stories from the two books (lists in shorts/srpska-istorija/stories.md) or send ideas"
+    },
+    "kiki": {
+      "label": "Kiki Tells / LoveLies",
+      "runway_channel": "lovelies",
+      "tracker_profiles": ["lovelies"],
+      "ignore_ids": [],
+      "approved_unused": 0,
+      "ask": "approve the season 2 scripts (dramas/kampala-hearts/season2-scripts-ep12-14.md) or send ideas, season 1 ends Dec 7"
+    },
+    "poljoprivreda": {
+      "label": "Zanimljiva poljoprivreda",
+      "runway_channel": null,
+      "tracker_profiles": ["poljoprivreda"],
+      "ignore_ids": [],
+      "approved_unused": 0,
+      "ask": "approve the next week's poljoprivreda scripts (channels/zanimljiva-poljoprivreda/) and pick the voice"
+    }
+  }
+}

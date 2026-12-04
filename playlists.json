@@ -1,0 +1,149 @@
+{
+  "about": "YouTube playlists per channel. 'sync' (python3 -m autopilot playlists) creates missing playlists and adds every upload of the channel to the playlists it belongs to. A video goes where 'videos' (YouTube id -> playlist keys) says; otherwise where any keyword is found in its title or description (lowercase, č/ć/š/ž/đ folded to c/s/z/dj). order: 'date' = by publish time, 'part' = by 'Part N' in the title (finale last). youtube_id is filled in automatically after the playlist is created.",
+  "istorija": {
+    "playlists": {
+      "kraljevi-i-skandali": {
+        "title": "Kraljevi i skandali 👑",
+        "description": "Kraljevi, kneževi, carevi i političari kakve nisu učili u školi. Istinite priče iz srpske istorije koje zvuče kao trač, a piše ih istorija. Nova priča svakog dana.\n\nInspirisano knjigom Momčila Petrovića „Zanimljiva istorija Srba“.",
+        "order": "date",
+        "keywords": [
+          "kralj",
+          "kraljic",
+          "car ",
+          "cara ",
+          "carsk",
+          "knez",
+          "kneginj",
+          "kneza",
+          "princ",
+          "dinastij",
+          "dvor",
+          "obrenovic",
+          "karadjordjevic",
+          "nemanj",
+          "sveti sava",
+          "poslanik",
+          "premijer",
+          "skupstin",
+          "puc "
+        ],
+        "youtube_id": "PLcDZj5NlyFvY"
+      },
+      "zlocini-i-misterije": {
+        "title": "Zločini i misterije 🔍",
+        "description": "Ubistva, narkotici, pucnjave i slučajevi koje policija nije umela da reši. Prava kriminalna istorija Srbije, kratko i bez filtera.\n\nInspirisano knjigom Momčila Petrovića „Zanimljiva istorija Srba“.",
+        "order": "date",
+        "keywords": [
+          "ubist",
+          " ubio",
+          " ubic",
+          "policij",
+          "zlocin",
+          "misterij",
+          "narkoman",
+          "kokain",
+          "pucnj",
+          "puca",
+          "suden",
+          "robij",
+          "zatvor",
+          "pljack",
+          "klan",
+          "mafij",
+          "telepat",
+          "detektiv"
+        ],
+        "youtube_id": "PLZaQiZE9XDxw"
+      },
+      "cudna-medicina-i-obicaji": {
+        "title": "Čudna medicina i običaji 🧪",
+        "description": "Operacije bez anestezije, podmlađivanje majmunskim žlezdama, travari i pijavice. Kako su naši preci lečili, verovali i živeli.\n\nInspirisano knjigom Momčila Petrovića „Zanimljiva istorija Srba“.",
+        "order": "date",
+        "keywords": [
+          "lekar",
+          "lecen",
+          "leci",
+          "medicin",
+          "operacij",
+          "bolest",
+          "kug",
+          "zub",
+          "travar",
+          "pijavic",
+          "anestez",
+          "mladost",
+          "obicaj",
+          "sujeverj",
+          "vracar",
+          "ludnic",
+          "udaj"
+        ],
+        "youtube_id": "PLTIDLPERoTYg"
+      },
+      "stari-beograd": {
+        "title": "Stari Beograd 🏙️",
+        "description": "Beograd kakav više ne postoji: kafane, skandali, zvezde i čudaci prestonice između dva rata i ranije.\n\nInspirisano knjigom Momčila Petrovića „Zanimljiva istorija Srba“.",
+        "order": "date",
+        "keywords": [
+          "beograd",
+          "beogradsk",
+          "prestonic",
+          "terazij",
+          "kalemegdan"
+        ],
+        "youtube_id": "PLcaKLmiS5t30"
+      }
+    },
+    "videos": {
+      "Nqobzcp-Y88": [
+        "cudna-medicina-i-obicaji"
+      ],
+      "fYnMmAoja4Q": [
+        "cudna-medicina-i-obicaji"
+      ],
+      "FY8qHRv1arU": [
+        "cudna-medicina-i-obicaji"
+      ],
+      "BC_V71X26so": [
+        "kraljevi-i-skandali"
+      ],
+      "WifazZlsnSE": [
+        "kraljevi-i-skandali",
+        "zlocini-i-misterije",
+        "stari-beograd"
+      ],
+      "55nii2fbnoU": [
+        "zlocini-i-misterije",
+        "stari-beograd"
+      ],
+      "U80pbpCzBqA": [
+        "zlocini-i-misterije",
+        "stari-beograd"
+      ],
+      "jBbuq_kTiOw": [
+        "zlocini-i-misterije"
+      ],
+      "HYg02cUlb8g": [
+        "kraljevi-i-skandali",
+        "stari-beograd"
+      ],
+      "U2DWsIaCobQ": [
+        "kraljevi-i-skandali"
+      ]
+    }
+  },
+  "lovelies": {
+    "playlists": {
+      "kampala-hearts": {
+        "title": "Kampala Hearts – all episodes 💛",
+        "description": "A love story from the streets of Kampala. A boda boda crash, a mama who says never, a secret, a wedding and one big \"I object\". Watch every part in order, from Part 1 to the Grand Finale.",
+        "order": "part",
+        "keywords": [
+          "kampala hearts"
+        ],
+        "youtube_id": "PLX8c_goon0Xk"
+      }
+    },
+    "videos": {}
+  }
+}

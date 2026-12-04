@@ -1,0 +1,121 @@
+{
+  "about": "One entry per channel. tracker_profiles = tracker.json profile ids that belong to it. platforms = where 'post' publishes. meta.page_name must match the Facebook Page name exactly (used by 'auth meta'). youtube.audited flips uploads from private to public once Google approves the API audit. slots: posting times (Belgrade) used by 'plan'; weekdays/weekend lists of HH:MM. meta.page_aliases: other names the page may have (e.g. before a rename); meta.page_id is filled after the first auth so later renames still match. meta.require_name: when true, posting is refused unless the live Facebook Page name equals meta.page_name (guard added 2026-12-04 for the poljoprivreda rename).",
+  "channels": {
+    "istorija": {
+      "tracker_profiles": [
+        "istorija",
+        "istorija-ig"
+      ],
+      "language": "sr",
+      "ai_label": true,
+      "platforms": [
+        "instagram",
+        "facebook",
+        "youtube",
+        "tiktok"
+      ],
+      "meta": {
+        "page_name": "Istorija bez filtera"
+      },
+      "youtube": {
+        "category_id": 27,
+        "audited": false,
+        "tags": [
+          "istorija",
+          "srbija",
+          "istorijabezfiltera"
+        ],
+        "channel_id": "UCN4pwFeoUrGrBp3kqSWgygQ",
+        "handle": "@istorijabezfiltera"
+      },
+      "slots": {
+        "weekdays": [
+          "19:00"
+        ],
+        "weekend": [
+          "11:00"
+        ]
+      }
+    },
+    "kombend": {
+      "tracker_profiles": [
+        "kombend"
+      ],
+      "language": "sr",
+      "ai_label": true,
+      "platforms": [
+        "tiktok"
+      ],
+      "youtube": {
+        "category_id": 10,
+        "audited": false
+      },
+      "slots": {
+        "weekdays": [
+          "18:00"
+        ],
+        "weekend": [
+          "18:00"
+        ]
+      }
+    },
+    "lovelies": {
+      "tracker_profiles": [
+        "lovelies",
+        "kiki"
+      ],
+      "language": "en",
+      "ai_label": true,
+      "platforms": [
+        "instagram",
+        "facebook",
+        "youtube",
+        "tiktok"
+      ],
+      "meta": {
+        "page_name": "Kiki Tells"
+      },
+      "youtube": {
+        "category_id": 24,
+        "audited": false,
+        "channel_id": "UC6tNPaEA9nH9Mlh3STC9ZWQ",
+        "handle": "@kikitellsdrama"
+      },
+      "slots": {
+        "weekdays": [
+          "18:00"
+        ],
+        "weekend": [
+          "18:00"
+        ]
+      }
+    },
+    "poljoprivreda": {
+      "tracker_profiles": [
+        "poljoprivreda"
+      ],
+      "language": "sr",
+      "ai_label": true,
+      "platforms": [
+        "instagram",
+        "facebook"
+      ],
+      "meta": {
+        "page_name": "Zanimljiva poljoprivreda",
+        "page_aliases": [
+          "Besplatne aplikacije za poljoprivrednike"
+        ],
+        "page_id": "1211224129031170",
+        "require_name": true
+      },
+      "slots": {
+        "weekdays": [
+          "19:30"
+        ],
+        "weekend": [
+          "08:00"
+        ]
+      }
+    }
+  }
+}

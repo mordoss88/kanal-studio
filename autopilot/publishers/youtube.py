@@ -1,0 +1,112 @@
+"""YouTube Shorts through the YouTube Data API v3 (videos.insert, resumable).
+
+A vertical video of 3 minutes or less is shown as a Short. Until the Google
+Cloud project passes the YouTube API audit, every API upload is locked to
+private (projects created after 2020-07-28), so we upload private and Milos
+flips it to public in Studio, or we set publishAt once audited.
+status.containsSyntheticMedia = true is YouTube's altered/synthetic disclosure.
+"""
+import json
+import os
+import urllib.parse
+
+import requests
+
+from .. import store
+
+AUTH_URL = "https://accounts.google.com/o/oauth2/v2/auth"
+TOKEN_URL = "https://oauth2.googleapis.com/token"
+UPLOAD_URL = "https://www.googleapis.com/upload/youtube/v3/videos"
+# youtube = manage playlists (added 2026-12-02); upload + readonly kept for clarity
+SCOPES = ("https://www.googleapis.com/auth/youtube https://www.googleapis.com/auth/youtube.upload "
+          "https://www.googleapis.com/auth/youtube.readonly")
+REDIRECT = "http://localhost"
+
+
+def auth_url():
+    return AUTH_URL + "?" + urllib.parse.urlencode({
+        "client_id": store.app_cred("GOOGLE_CLIENT_ID"), "redirect_uri": REDIRECT,
+        "response_type": "code", "scope": SCOPES, "access_type": "offline",
+        "prompt": "consent select_account"})
+
+
+def auth_finish(channel, redirected_url):
+    """Milos signs in as the channel's Google account; the browser lands on
+    http://localhost/?code=... (page fails to load, that's fine) -> pass that URL."""
+    q = urllib.parse.parse_qs(urllib.parse.urlparse(redirected_url).query)
+    code = q.get("code", [redirected_url])[0]
+    r = requests.post(TOKEN_URL, data={
+        "code": code, "client_id": store.app_cred("GOOGLE_CLIENT_ID"),
+        "client_secret": store.app_cred("GOOGLE_CLIENT_SECRET"),
+        "redirect_uri": REDIRECT, "grant_type": "authorization_code"})
+    tok = r.json()
+    if "refresh_token" not in tok:
+        raise RuntimeError(f"Google token exchange failed: {tok}")
+    me = requests.get("https://www.googleapis.com/youtube/v3/channels",
+                      params={"part": "snippet", "mine": "true"},
+                      headers={"Authorization": f"Bearer {tok['access_token']}"}).json()
+    title = (me.get("items") or [{}])[0].get("snippet", {}).get("title")
+    store.save_account(f"youtube:{channel}", {"refresh_token": tok["refresh_token"], "channel_title": title})
+    return title
+
+
+def _access_token(channel):
+    a = store.account(f"youtube:{channel}")
+    if not a:
+        raise SystemExit(f"No YouTube token for '{channel}'. Run: autopilot auth youtube {channel}")
+    r = requests.post(TOKEN_URL, data={
+        "client_id": store.app_cred("GOOGLE_CLIENT_ID"),
+        "client_secret": store.app_cred("GOOGLE_CLIENT_SECRET"),
+        "refresh_token": a["refresh_token"], "grant_type": "refresh_token"}).json()
+    if "access_token" not in r:
+        raise RuntimeError(f"Google token refresh failed: {r}")
+    return r["access_token"], a.get("channel_title")
+
+
+def title_from_caption(caption, fallback):
+    first = (caption or "").strip().split("\n")[0].strip() or fallback
+    return first[:100]
+
+
+def post(channel, ch_conf, video_path, caption, title, ai_label=True,
+         publish_at=None, dry_run=False):
+    yt = ch_conf.get("youtube", {})
+    audited = yt.get("audited", False)
+    privacy = "public" if audited and not publish_at else "private"
+    status = {"privacyStatus": privacy, "selfDeclaredMadeForKids": False,
+              "containsSyntheticMedia": bool(ai_label)}
+    if publish_at and audited:
+        status["publishAt"] = publish_at.astimezone(store.TZ).isoformat()
+    body = {"snippet": {"title": title, "description": caption,
+                        "categoryId": str(yt.get("category_id", 27)),
+                        "defaultLanguage": ch_conf.get("language", "sr"),
+                        "tags": yt.get("tags", [])},
+            "status": status}
+    if dry_run:
+        who = (store.account(f"youtube:{channel}") or {}).get("channel_title")
+        return {"status": "dry-run", "account": who, "request": body}
+    token, who = _access_token(channel)
+    size = os.path.getsize(video_path)
+    init = requests.post(UPLOAD_URL, params={"uploadType": "resumable", "part": "snippet,status"},
+                         headers={"Authorization": f"Bearer {token}",
+                                  "Content-Type": "application/json; charset=UTF-8",
+                                  "X-Upload-Content-Type": "video/mp4",
+                                  "X-Upload-Content-Length": str(size)},
+                         data=json.dumps(body))
+    if init.status_code >= 400:
+        raise RuntimeError(f"YouTube init failed {init.status_code}: {init.text[:500]}")
+    with open(video_path, "rb") as f:
+        up = requests.put(init.headers["Location"], data=f, timeout=1200,
+                          headers={"Content-Type": "video/mp4"})
+    if up.status_code >= 400:
+        raise RuntimeError(f"YouTube upload failed {up.status_code}: {up.text[:500]}")
+    vid = up.json()["id"]
+    state = "scheduled" if status.get("publishAt") else ("published" if privacy == "public"
+                                                         else "private-needs-tap")
+    out = {"status": state, "id": vid, "url": f"https://youtube.com/shorts/{vid}",
+           "account": who}
+    from .. import playlists   # put the new video in its playlist(s); never fails the post
+    added = playlists.add_new(channel, vid)
+    if added:
+        out["playlists"] = added
+    return out
