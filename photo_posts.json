@@ -1,0 +1,38 @@
+{
+  "about": "Facebook photo posts (reminders, stills, questions). fb_photo.py schedules entries with status 'planned'. at = Belgrade time. Drama episodes air 15:30 Belgrade = 5:30 PM Kampala.",
+  "posts": [
+    {
+      "id": "122108636949561390",
+      "channel": "lovelies",
+      "image": "dramas/kampala-hearts/episodes/ep09/shots/s03.jpg",
+      "at": "2026-12-05 11:00",
+      "message": "Mama Nakato found the receipt 🧾😳\nFive million shillings… and she knows exactly who paid.\n\nKampala Hearts Part 9 \"Blessing\" drops TODAY at 5:30 PM Kampala time 💔\n\nWill Mama give her blessing, or chase the mzungu out of the hospital? 👇\n\nAI mini-drama, AI-generated images.\n#KampalaHearts #UgandanDrama #Kampala #Uganda #MiniDrama",
+      "status": "scheduled",
+      "post_id": "1491062974088781_122108636949561390",
+      "url": "https://www.facebook.com/1491062974088781_122108636949561390",
+      "scheduled_for": "2026-12-05T11:00:00+01:00"
+    },
+    {
+      "id": "122108637003561390",
+      "channel": "lovelies",
+      "image": "dramas/kampala-hearts/episodes/ep10/shots/s02.jpg",
+      "at": "2026-12-06 11:00",
+      "message": "Grace has Nakato in her car… and she is NOT letting go 🚗🔥\n\nTHE FINAL EPISODE of Kampala Hearts drops TODAY at 5:30 PM Kampala time 💔\nPart 10: \"Which One Is Kato\"\n\nHow do you think it ends? Drop your guess before 5:30 👇\n\nAI mini-drama, AI-generated images.\n#KampalaHearts #UgandanDrama #Kampala #Uganda #MiniDrama",
+      "status": "scheduled",
+      "post_id": "1491062974088781_122108637003561390",
+      "url": "https://www.facebook.com/1491062974088781_122108637003561390",
+      "scheduled_for": "2026-12-06T11:00:00+01:00"
+    },
+    {
+      "id": "122108637099561390",
+      "channel": "lovelies",
+      "image": "dramas/kampala-hearts/episodes/ep10/shots/s19.jpg",
+      "at": "2026-12-07 18:00",
+      "message": "Kato came to the hospital with roses 🌹… and nobody was ready for what came next 😳\n\nDid you see that ending coming? Be honest 👇\nAnd should we make Season 2?\n\nMissed it? Watch Kampala Hearts from Part 1 👉 https://www.facebook.com/reel/1228109969783015\n\nAI mini-drama, AI-generated images.\n#KampalaHearts #UgandanDrama #Kampala #Uganda #MiniDrama",
+      "status": "scheduled",
+      "post_id": "1491062974088781_122108637099561390",
+      "url": "https://www.facebook.com/1491062974088781_122108637099561390",
+      "scheduled_for": "2026-12-07T18:00:00+01:00"
+    }
+  ]
+}

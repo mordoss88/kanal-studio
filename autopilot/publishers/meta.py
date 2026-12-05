@@ -145,3 +145,25 @@ def post_facebook(channel, video_path, caption, ai_label=True, publish_at=None, 
     return {"status": "scheduled" if publish_at else "published", "id": vid,
             "url": f"https://www.facebook.com/reel/{vid}",
             "scheduled_for": publish_at.isoformat() if publish_at else None}
+
+
+# ---------- Facebook photo posts (reminders, stills; added 2026-12-04) ----------
+
+def post_facebook_photo(channel, image_path, message, publish_at=None, dry_run=False):
+    """Photo post on the Page. publish_at (aware datetime, 10 min..30 days ahead) schedules it natively.
+    Photos have no is_ai_generated flag in the API, so say 'AI-generated' in the message."""
+    a = _acct(channel)
+    if dry_run:
+        return {"status": "dry-run", "account": a.get("page_name"),
+                "scheduled_for": publish_at.isoformat() if publish_at else None}
+    _guard_name(channel, a)
+    data = {"access_token": a["page_token"], "message": message}
+    if publish_at:
+        data.update(published="false", scheduled_publish_time=str(int(publish_at.timestamp())))
+    with open(image_path, "rb") as f:
+        r = _check(requests.post(f"{GRAPH}/{a['page_id']}/photos", data=data,
+                                 files={"source": (os.path.basename(image_path), f, "image/jpeg")}, timeout=300))
+    pid = r.get("post_id") or f"{a['page_id']}_{r['id']}"
+    return {"status": "scheduled" if publish_at else "published", "id": r["id"], "post_id": pid,
+            "url": f"https://www.facebook.com/{pid}",
+            "scheduled_for": publish_at.isoformat() if publish_at else None}

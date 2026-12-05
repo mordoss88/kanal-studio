@@ -69,3 +69,7 @@ Slot times per channel are in `channels.json` `slots`.
 
 ## Token-free stats page
 `python3 -m autopilot.publish_stats` pulls FB/IG/YouTube stats (+ followers) for every channel in tokens.json, builds a static page and deploys it to the Netlify site at /stats-x7k2/. `.github/workflows/stats.yml` runs it every 3 h with no Claude. Needs repo secrets TOKENS_JSON (whole secrets/tokens.json) and NETLIFY_AUTH_TOKEN. Use --no-deploy to just build into build/.
+
+## Facebook photo posts (2026-12-04)
+
+`photo_posts.json` lists photo posts (episode reminders, stills with a question). `python3 fb_photo.py [--dry-run]` schedules every `planned` entry natively on the Page (`/photos` with `scheduled_publish_time`), at no cost. Stills come from the drama `episodes/epNN/shots/`. Instagram photo posting is possible via API but can't be scheduled, so it isn't done. They show up in `runway` through Graph `scheduled_posts`.

@@ -165,6 +165,12 @@ def material(report):
         sched = 0
         rc = report["channels"].get(CHANNELS.get(c.get("runway_channel") or "", {}).get("label", ""), {})
         lasts = [date.fromisoformat(x["last"]) for x in rc.values() if x.get("last")]
+        if not lasts:  # channel not in runway report: use tracker slots of its profiles
+            for v in vids:
+                slot = store.parse_slot(v.get("scheduled"))
+                if v.get("profile") in c["tracker_profiles"] and v.get("status") == "scheduled" and slot \
+                        and slot.date() >= today:
+                    lasts.append(slot.date())
         if lasts:
             sched = max(0, (max(lasts) - today).days)
         ready = sum(1 for v in vids if v.get("profile") in c["tracker_profiles"] and v.get("status") == "ready"
