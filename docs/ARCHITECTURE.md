@@ -43,7 +43,7 @@ or from `data/videos/<id>.json` via a raw GitHub URL with a read token.
 | `stats.yml` – pull stats, write JSON to a Gist | Hourly | ~720 runs/month × <1 min |
 | `comments.yml` – fetch new comments, like obvious ones, list the rest | Daily 19:47 | small |
 | `runway.yml` – low-schedule/material alert | Daily 08:47 | small |
-| Netlify dashboard deploy | Only by hand when the page design changes | 15 credits each, max ~20/month |
+| Netlify dashboard deploy | With each hourly stats run (06:07-00:07 Belgrade) | Free: team is on the legacy Free plan (300 build minutes, 100 GB bandwidth, resets on the 1st); API zip deploys use no build minutes |
 
 Alerts and "needs Milos" items: an Action opens/updates a GitHub issue (notifies his phone through the
 GitHub app) – no Claude needed. Judgement calls (comment replies, fact checks) stay in a cheap

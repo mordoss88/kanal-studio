@@ -124,7 +124,7 @@ input,select{background:var(--sf);border:0;color:var(--tx);border-radius:12px;pa
 
 .upd{position:relative}.refresh{margin-left:auto;border:0;background:var(--sf);color:var(--lime);font-size:20px;width:40px;height:40px;border-radius:12px;box-shadow:var(--neo);cursor:pointer}
 .refresh:active,.refresh.spin{box-shadow:var(--neoin)}.refresh.spin{animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
-.runnow{display:block;font-size:12px;color:var(--mu);text-decoration:none;padding:0 4px}.runnow:hover{color:var(--lime)}
+.runnow{display:block;font-size:12px;color:var(--mu);padding:0 4px}.runnow a{color:var(--mu)}.runnow a:hover{color:var(--lime)}
 [data-theme=light] .refresh{border-radius:0;color:#6d6875}
 
 .pcard{display:flex!important;flex-direction:column;align-items:stretch;text-align:left;gap:8px;min-height:0!important}.pcard>*{text-align:left}
@@ -144,7 +144,7 @@ input,select{background:var(--sf);border:0;color:var(--tx);border-radius:12px;pa
 <div class=logo><svg width=34 height=34 viewBox="0 0 34 34"><defs><linearGradient id=g x1=0 y1=0 x2=1 y2=1><stop offset=0 stop-color="#d9f67a"/><stop offset=1 stop-color="#3ddc97"/></linearGradient></defs><rect width=34 height=34 rx=10 fill="url(#g)"/><path d="M13 10l12 7-12 7z" fill="#0b0c10"/></svg><span>kanal <b>studio</b></span></div>
 <div class=upd><i></i><div><small>Last updated</small><b id=upd></b></div>
 <button class=refresh id=refresh title="Load the newest data">↻</button></div>
-<a class=runnow href="https://github.com/mordoss88/kanal-studio/actions/workflows/stats.yml" target=_blank rel=noopener>Pull fresh numbers now (GitHub › Run workflow)</a>
+<div class=runnow><span id=rmsg>Updates itself every hour at :07.</span> <a href="https://github.com/mordoss88/kanal-studio/actions/workflows/stats.yml" target=_blank rel=noopener>Need it now? Run on GitHub</a></div>
 <nav class=tabs id=tabs></nav>
 <button class=theme id=theme></button>
 <div class=kpi id=kpi></div>
@@ -224,10 +224,13 @@ function render(){
 }
 document.addEventListener("click",e=>{const t=e.target.closest("button")||e.target;if(t.dataset.c){ch=t.dataset.c;pl="all";render()}if(t.dataset.p){pl=t.dataset.p;render()}if(t.dataset.s){ps=t.dataset.s;render()}if(t.dataset.pp){pp=t.dataset.pp;render()}if(t.dataset.pc){pc=t.dataset.pc;render()}});
 ["q","sort","range","live","psort"].forEach(i=>$(i).addEventListener("input",render));
-$("refresh").onclick=async()=>{const b=$("refresh");b.classList.add("spin");
+async function check(manual){const b=$("refresh"),m=$("rmsg");if(manual)b.classList.add("spin");
  try{const r=await fetch("stats.json?"+Date.now(),{cache:"no-store"});const n=await r.json();
-  if(n.at!==D.at){location.reload();return}b.title="Already the newest data ("+D.at.slice(11,16)+")";}catch(e){b.title="Could not load"}
- setTimeout(()=>b.classList.remove("spin"),600)};
+  if(n.at!==D.at){location.reload();return}
+  if(manual)m.textContent="Already the newest data ("+D.at.slice(11,16)+"). Next update at :07.";}
+ catch(e){if(manual)m.textContent="Could not load new data. Check your connection."}
+ setTimeout(()=>b.classList.remove("spin"),600)}
+$("refresh").onclick=()=>check(true);setInterval(()=>check(false),5*60e3);
 function vw(){const one=localStorage.view=="one";$("list").classList.toggle("one",one);$("view").textContent=one?"▦ Grid view":"☰ One per row"}
 $("view").onclick=()=>{localStorage.view=localStorage.view=="one"?"grid":"one";vw()};vw();
 function th(){const l=document.documentElement.dataset.theme=="light";$("theme").innerHTML=l?"🖥️ Retro light <span>switch to dark</span>":"🌙 Dark <span>switch to retro</span>"}

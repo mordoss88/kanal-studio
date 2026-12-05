@@ -1,6 +1,10 @@
 name: stats
 on:
   workflow_dispatch: {}
+  # Every hour at :07, 06:07-00:07 Belgrade (cron is UTC; Belgrade is UTC+1 in winter, +2 in summer).
+  # The Netlify team is on the legacy Free plan: API deploys use no build minutes and have no per-deploy cost.
+  schedule:
+    - cron: "7 5-23 * * *"
 concurrency:
   group: stats
   cancel-in-progress: false
