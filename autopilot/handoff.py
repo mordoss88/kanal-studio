@@ -1,0 +1,148 @@
+"""Hand a finished video over to Kanal Studio (docs/ARCHITECTURE.md, "Handing over a video").
+
+Run from a clone of the repo, in the Video generation project:
+
+  python3 -m autopilot.handoff <video-id> [--dry-run] [--no-push]
+
+1. Pushes the mp4 (and the optional TikTok cut, tracker "file_tiktok") to the
+   orphan branch media-inbox as inbox/<id>/<id>.mp4 and inbox/<id>/<id>-tiktok.mp4.
+2. Writes data/videos/<id>.json (the tracker entry, caption inline,
+   media.status = "pending") and pushes it to main. That push starts ingest.yml,
+   which moves the files to the Release media-<id> and fills in media.files.
+
+Files come from AUTOPILOT_PROJECT_ROOT (default /mnt/project-files). GitHub refuses
+files over 100 MB in a push.
+"""
+import argparse
+import hashlib
+import json
+import time
+
+from . import store
+from .gitops import INBOX, build_tree, commit_tree, fetch_inbox, git
+
+MAX_BYTES = 100 * 1000 * 1000
+WARN_BYTES = 50 * 1000 * 1000
+
+
+def sha256(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def media_files(v):
+    """{inbox name: local path} for the video's files."""
+    vid = v["id"]
+    if not v.get("file"):
+        raise SystemExit(f"Video '{vid}' has no file in the tracker")
+    out = {}
+    for key, suffix in (("file", ""), ("file_tiktok", "-tiktok")):
+        if not v.get(key):
+            continue
+        path = store.ROOT / v[key]
+        if not path.is_file():
+            raise SystemExit(f"File missing: {path}")
+        size = path.stat().st_size
+        if size >= MAX_BYTES:
+            raise SystemExit(f"{path} is {size / 1e6:.0f} MB; GitHub refuses files of 100 MB or more")
+        out[f"{vid}{suffix}{path.suffix.lower() or '.mp4'}"] = path
+    return out
+
+
+def video_json(v, files, old=None):
+    out = dict(v)
+    if not out.get("caption") and out.get("caption_file"):
+        out["caption"] = (store.ROOT / out["caption_file"]).read_text(encoding="utf-8").strip()
+    if not out.get("caption"):
+        raise SystemExit(f"Video '{v['id']}' has no caption")
+    sums = {name: sha256(p) for name, p in files.items()}
+    old_media = (old or {}).get("media") or {}
+    old_sums = {n: f.get("sha256") for n, f in (old_media.get("files") or {}).items()}
+    if old_media.get("status") == "ready" and old_sums == sums:
+        out["media"] = old_media      # same files already ingested: nothing to move
+        return out, False
+    out["media"] = {"status": "pending", "release": f"media-{v['id']}",
+                    "files": {n: {"sha256": s, "size": files[n].stat().st_size} for n, s in sums.items()},
+                    "handed_over": store.now_local().strftime("%Y-%m-%d %H:%M")}
+    return out, True
+
+
+def push_inbox(repo, vid, files, remote="origin", tries=4):
+    for i in range(tries):
+        tip = fetch_inbox(repo, remote)
+        add = {f"inbox/{vid}/{name}": path for name, path in files.items()}
+        tree = build_tree(repo, tip, add=add)
+        c = commit_tree(repo, tree, f"handoff {vid}", parent=tip)
+        lease = f"--force-with-lease=refs/heads/{INBOX}:{tip or ''}"
+        if git(repo, "-c", "push.negotiate=true", "push", lease, remote, f"{c}:refs/heads/{INBOX}", check=False) is not None:
+            return c
+        time.sleep(2 * (i + 1))
+    raise SystemExit("Could not push to media-inbox (kept changing); try again")
+
+
+def push_main(repo, path, message, remote="origin", branch="main", tries=4):
+    rel = path.relative_to(repo)
+    git(repo, "add", "--", str(rel))
+    if git(repo, "diff", "--cached", "--quiet", "--", str(rel), check=False) is not None:
+        return False   # nothing changed
+    git(repo, "-c", "user.name=kanal-studio", "-c", "user.email=kanal-studio@users.noreply.github.com",
+        "commit", "-m", message, "--", str(rel))
+    for i in range(tries):
+        git(repo, "pull", "--rebase", remote, branch, check=False)
+        if git(repo, "-c", "push.negotiate=true", "push", remote, f"HEAD:{branch}", check=False) is not None:
+            return True
+        time.sleep(2 * (i + 1))
+    raise SystemExit(f"Could not push {rel} to {branch}")
+
+
+def source_entry(video_id, old):
+    """The tracker.json entry wins (it is where videos are made); results that only
+    the repo copy has (posts/stats written by Actions) are kept."""
+    legacy = next((v for v in (store.load_json(store.TRACKER) or {}).get("videos", [])
+                   if v.get("id") == video_id), None)
+    if legacy is None:
+        return store.find_video(video_id)
+    v = {**(old or {}), **legacy}
+    for key in ("publish", "stats"):
+        if (old or {}).get(key):
+            v[key] = {**old[key], **legacy.get(key, {})}
+    return v
+
+
+def handoff(video_id, dry_run=False, push=True, remote="origin", branch="main"):
+    repo = store.DATA.parent
+    path = store.video_file(video_id)
+    old = store.load_json(path)
+    v = source_entry(video_id, old)
+    files = media_files(v)
+    data, new_media = video_json(v, files, old)
+    warn = [f"{n} is {p.stat().st_size / 1e6:.0f} MB (over 50 MB GitHub warns)" for n, p in files.items()
+            if p.stat().st_size > WARN_BYTES]
+    out = {"video": video_id, "files": {n: str(p) for n, p in files.items()}, "media_moves": new_media,
+           "json": str(path.relative_to(repo)), "warnings": warn}
+    if dry_run:
+        return out
+    if push and new_media:
+        out["inbox_commit"] = push_inbox(repo, video_id, files, remote)
+    store.save_json(path, data)
+    if push:
+        out["pushed_main"] = push_main(repo, path, f"handoff {video_id}", remote, branch)
+    return out
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("video")
+    ap.add_argument("--dry-run", action="store_true", help="check files and show what would happen")
+    ap.add_argument("--no-push", action="store_true", help="only write data/videos/<id>.json")
+    ap.add_argument("--remote", default="origin")
+    ap.add_argument("--branch", default="main")
+    a = ap.parse_args(argv)
+    print(json.dumps(handoff(a.video, a.dry_run, not a.no_push, a.remote, a.branch), ensure_ascii=False, indent=2))
+
+
+if __name__ == "__main__":
+    main()
