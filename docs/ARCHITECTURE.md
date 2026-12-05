@@ -1,0 +1,66 @@
+# Kanal Studio: GitHub-only backend (plan, 2026-12-05)
+
+Milos chose "GitHub only": the repo is the database and the queue, GitHub Releases hold the videos,
+GitHub Actions does all scheduled work. No new accounts, no Claude tokens for routine runs.
+
+## Who does what
+
+| Side | Job |
+|---|---|
+| Video generation project (Claude sessions) | Makes videos. Hands over finished video + plan to Kanal Studio by `git push`. Reads stats back over HTTPS. |
+| Kanal Studio repo + Actions | Stores tracker/queue, posts at slot times, pulls stats, checks comments, runway alert, dashboard data. |
+| Milos | Approves, finishes TikTok inbox posts on his phone. |
+
+## Data layout in the repo (`data/`, the "database")
+
+- `data/videos/<id>.json` – one file per video (same fields as today's tracker entry: profile, title,
+  caption, platforms, slot, status, publish results, stats). One file per video = no merge conflicts
+  between threads.
+- `data/channels.json`, `data/playlists.json`, `data/photo_posts.json` – config (moved from root).
+- `data/state/` – comments_seen.json, runs log.
+- `data/planned.json` – generated view for the Planned tab.
+
+## Handing over a video (the "API")
+
+Claude sessions can `git push` but can't create Releases, so:
+
+1. The Video generation session runs `handoff.py <id>`: it writes `data/videos/<id>.json` on `main`
+   and pushes the mp4 (+ optional TikTok cut) to the orphan branch `media-inbox` as
+   `inbox/<id>/<file>.mp4` (<100 MB per file, GitHub's limit).
+2. Workflow `ingest.yml` (on push to `media-inbox`) uploads each file as an asset of the Release
+   `media-<id>` (private, free, 2 GB/file), writes the asset URL into `data/videos/<id>.json`,
+   then force-resets `media-inbox` to empty so the repo stays small.
+3. Posting reads the video from the Release asset.
+
+Read-back: the Video generation project reads `stats.json` / per-video stats from the Gist (below)
+or from `data/videos/<id>.json` via a raw GitHub URL with a read token.
+
+## Scheduled work (Actions, private repo = 2,000 free minutes/month)
+
+| Workflow | When | Cost |
+|---|---|---|
+| `post.yml` – `autopilot run` | Only at slot minutes: 11:01, 15:31, 18:01, 18:31, 19:01, 19:31 Belgrade (cron in UTC) | ~6 short runs/day |
+| `stats.yml` – pull stats, write JSON to a Gist | Hourly | ~720 runs/month × <1 min |
+| `comments.yml` – fetch new comments, like obvious ones, list the rest | Daily 19:47 | small |
+| `runway.yml` – low-schedule/material alert | Daily 08:47 | small |
+| Netlify dashboard deploy | Only by hand when the page design changes | 15 credits each, max ~20/month |
+
+Alerts and "needs Milos" items: an Action opens/updates a GitHub issue (notifies his phone through the
+GitHub app) – no Claude needed. Judgement calls (comment replies, fact checks) stay in a cheap
+weekly or on-demand Claude run.
+
+## Secrets needed
+
+`TOKENS_JSON` (have), `NETLIFY_AUTH_TOKEN` (have), `GIST_TOKEN` (new, gist scope only).
+TikTok refresh tokens rotate on every use, so the posting workflow must write the new token back:
+store TikTok tokens in a separate secret updated via the API (needs a token with
+`secrets:write`), or keep TikTok inbox sends in a Claude/manual step. Decide during build.
+
+## Build order (weekend)
+
+1. Move tracker entries to `data/videos/*.json` (script), keep tools reading both during transition.
+2. `handoff.py` + `ingest.yml`; test with one small video.
+3. `post.yml` at slot times; dry-run first, then replace the one-shot Claude scheduled tasks one by one.
+4. Stats to Gist + dashboard reading it; Netlify deploys only on design change.
+5. `runway.yml` + `comments.yml` with GitHub issue alerts.
+6. Then retire `tools/autopilot` in the Video generation project.
