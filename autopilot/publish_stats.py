@@ -169,8 +169,8 @@ let ch=location.hash.slice(1)||"all",pl="all",ps="all",pp="all",pc="all";const i
 const fmt=d=>new Date(d).toLocaleString("sv-SE",{timeZone:"Europe/Belgrade"}).slice(0,16);
 const AV=(c,p)=>{const a=(D.avatars||{})[c]||{};const u=p?a[p]:(a.instagram||a.facebook||a.youtube);return u?`<img class=${p?"mini":"av"} src="${u}">`:""};
 const fdt=d=>d?fmt(d).replace("T"," "):"";
-const ALIAS={LoveLies:"Kiki Tells",Kiki:"Kiki Tells"};const P=(D.planned||[]).map(x=>({...x,channel:ALIAS[x.channel]||x.channel}));
-for(const c of Object.keys(D.channels))for(const[p,items]of Object.entries(D.channels[c]))for(const r of items)if(isS(r))
+const ALIAS={LoveLies:"Kiki Tells",Kiki:"Kiki Tells"};const P=(D.planned||[]).map(x=>({...x,channel:ALIAS[x.channel]||x.channel}));const YTS=new Set(P.map(x=>x.yt).filter(Boolean));
+for(const c of Object.keys(D.channels))for(const[p,items]of Object.entries(D.channels[c]))for(const r of items)if(isS(r)&&!YTS.has(r.id))
  P.push({title:(r.title||r.caption||"").split("\n")[0].slice(0,90),channel:(NAMES[c]||c),platforms:[p],cid:c,plat:p,status:"Scheduled",when:fmt(r.publish_at),note:""});
 
 const $=id=>document.getElementById(id),n=v=>v==null?"–":Number(v).toLocaleString("en");
@@ -268,6 +268,16 @@ def build_planned():
 
     items = []
     for v in t["videos"]:
+        if v.get("status") == "scheduled":
+            slot = store.parse_slot(v.get("scheduled"))
+            if not slot or slot < store.now_local():
+                continue
+            yt = v.get("publish", {}).get("youtube")
+            items.append({"title": v.get("title") or v["id"], "channel": names.get(v["profile"], v["profile"]),
+                          "status": "Scheduled", "when": slot.strftime("%Y-%m-%d %H:%M"), "note": "",
+                          "platforms": plats(v["profile"], v),
+                          "yt": yt.get("id") if isinstance(yt, dict) else yt})
+            continue
         if v.get("status") not in ("idea", "ready"):
             continue
         note = (v.get("note") or "")

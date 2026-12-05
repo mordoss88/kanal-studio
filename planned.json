@@ -1,5 +1,18 @@
 [
   {
+    "title": "Iriška kuga i Zemunski kontumac",
+    "channel": "Istorija bez filtera",
+    "status": "Scheduled",
+    "when": "2026-12-13 11:00",
+    "note": "",
+    "platforms": [
+      "instagram",
+      "facebook",
+      "youtube"
+    ],
+    "yt": "2JPko8BPG4w"
+  },
+  {
     "title": "Od čaja do operacija na mozgu (travari, pijavice)",
     "channel": "Istorija bez filtera",
     "status": "Planned",
@@ -67,6 +80,58 @@
     "platforms": [
       "tiktok"
     ]
+  },
+  {
+    "title": "Lažni kralj na radiju (puč 27. marta 1941)",
+    "channel": "Istorija bez filtera",
+    "status": "Scheduled",
+    "when": "2026-12-06 11:00",
+    "note": "",
+    "platforms": [
+      "instagram",
+      "facebook",
+      "youtube"
+    ],
+    "yt": "HYg02cUlb8g"
+  },
+  {
+    "title": "Sveti Sava to nije rekao (Istok na Zapadu)",
+    "channel": "Istorija bez filtera",
+    "status": "Scheduled",
+    "when": "2026-12-07 19:00",
+    "note": "",
+    "platforms": [
+      "instagram",
+      "facebook",
+      "youtube"
+    ],
+    "yt": "U2DWsIaCobQ"
+  },
+  {
+    "title": "Jagnje za Žozefinu Bejker (Beograd 1929)",
+    "channel": "Istorija bez filtera",
+    "status": "Scheduled",
+    "when": "2026-12-08 19:00",
+    "note": "",
+    "platforms": [
+      "instagram",
+      "facebook",
+      "youtube"
+    ],
+    "yt": "-U0KU9GeNhc"
+  },
+  {
+    "title": "Zbog udaje za Kineza u ludnicu (Čo Čeng Po)",
+    "channel": "Istorija bez filtera",
+    "status": "Scheduled",
+    "when": "2026-12-09 19:00",
+    "note": "",
+    "platforms": [
+      "instagram",
+      "facebook",
+      "youtube"
+    ],
+    "yt": "KicDWpNvAuY"
   },
   {
     "title": "Slideshow: Car Dušan: ništa nisam uradio ove godine",
@@ -159,26 +224,208 @@
   {
     "title": "Zašto deda kreči voćke?",
     "channel": "Zanimljiva poljoprivreda",
-    "status": "Made",
-    "when": "after re-voice w",
+    "status": "Scheduled",
+    "when": "2026-12-07 19:30",
     "note": "",
     "platforms": [
       "instagram",
       "facebook"
-    ]
+    ],
+    "yt": null
   },
   {
-    "title": "Kampala Hearts S2 ep12: Next Door",
-    "channel": "LoveLies",
-    "status": "Scripted",
-    "when": "",
-    "note": "needs images, voice and render",
+    "title": "Pčele zimi ne spavaju",
+    "channel": "Zanimljiva poljoprivreda",
+    "status": "Scheduled",
+    "when": "2026-12-09 19:30",
+    "note": "",
+    "platforms": [
+      "instagram",
+      "facebook"
+    ],
+    "yt": null
+  },
+  {
+    "title": "Krompir ti je sladak?",
+    "channel": "Zanimljiva poljoprivreda",
+    "status": "Scheduled",
+    "when": "2026-12-11 19:30",
+    "note": "",
+    "platforms": [
+      "instagram",
+      "facebook"
+    ],
+    "yt": null
+  },
+  {
+    "title": "Zašto kokoške zimi ne nose?",
+    "channel": "Zanimljiva poljoprivreda",
+    "status": "Scheduled",
+    "when": "2026-12-08 19:30",
+    "note": "",
+    "platforms": [
+      "instagram",
+      "facebook"
+    ],
+    "yt": null
+  },
+  {
+    "title": "Zašto pšenica voli sneg?",
+    "channel": "Zanimljiva poljoprivreda",
+    "status": "Scheduled",
+    "when": "2026-12-10 19:30",
+    "note": "",
+    "platforms": [
+      "instagram",
+      "facebook"
+    ],
+    "yt": null
+  },
+  {
+    "title": "Gosti pokrali srebrne viljuške (svadba 1922)",
+    "channel": "Istorija bez filtera",
+    "status": "Scheduled",
+    "when": "2026-12-10 19:00",
+    "note": "",
     "platforms": [
       "instagram",
       "facebook",
-      "youtube",
+      "youtube"
+    ],
+    "yt": "S22jL9TpLm4"
+  },
+  {
+    "title": "Ajnštajn, šašavi Marićev zet",
+    "channel": "Istorija bez filtera",
+    "status": "Scheduled",
+    "when": "2026-12-12 11:00",
+    "note": "",
+    "platforms": [
+      "instagram",
+      "facebook",
+      "youtube"
+    ],
+    "yt": "XYBQAKJi-jw"
+  },
+  {
+    "title": "Kit na turneji po Jugoslaviji",
+    "channel": "Istorija bez filtera",
+    "status": "Scheduled",
+    "when": "2026-12-11 19:00",
+    "note": "",
+    "platforms": [
+      "instagram",
+      "facebook",
+      "youtube"
+    ],
+    "yt": "feOgw_4mZgA"
+  },
+  {
+    "title": "Sve što nastane mora nestati (mandala loop)",
+    "channel": "Koma Trans Bend",
+    "status": "Made",
+    "when": "",
+    "note": "Buddhist quote (first sermon: whatever arises must cease). Neon 8-fold mandala tunnel loop",
+    "platforms": [
       "tiktok"
     ]
+  },
+  {
+    "title": "Najveća pobeda je pobeda nad sobom (mystic objects)",
+    "channel": "Koma Trans Bend",
+    "status": "Made",
+    "when": "",
+    "note": "Motivational Buddhist quote (Dhammapada 103). 5 Z-Image mystic objects (Buddha, singing bo",
+    "platforms": [
+      "tiktok"
+    ]
+  },
+  {
+    "title": "Med se zacementirao? Nije pokvaren",
+    "channel": "Zanimljiva poljoprivreda",
+    "status": "Scheduled",
+    "when": "2026-12-05 19:30",
+    "note": "",
+    "platforms": [
+      "instagram",
+      "facebook"
+    ],
+    "yt": null
+  },
+  {
+    "title": "Sneg lomi voćke?",
+    "channel": "Zanimljiva poljoprivreda",
+    "status": "Scheduled",
+    "when": "2026-12-06 19:30",
+    "note": "",
+    "platforms": [
+      "instagram",
+      "facebook"
+    ],
+    "yt": null
+  },
+  {
+    "title": "Paradajz u frižider? Ne!",
+    "channel": "Zanimljiva poljoprivreda",
+    "status": "Scheduled",
+    "when": "2026-12-12 19:30",
+    "note": "",
+    "platforms": [
+      "instagram",
+      "facebook"
+    ],
+    "yt": null
+  },
+  {
+    "title": "Glista je tvoj prijatelj",
+    "channel": "Zanimljiva poljoprivreda",
+    "status": "Scheduled",
+    "when": "2026-12-13 19:30",
+    "note": "",
+    "platforms": [
+      "instagram",
+      "facebook"
+    ],
+    "yt": null
+  },
+  {
+    "title": "Kampala Hearts S2 Part 1: Next Door",
+    "channel": "LoveLies",
+    "status": "Scheduled",
+    "when": "2026-12-10 15:30",
+    "note": "",
+    "platforms": [
+      "instagram",
+      "facebook",
+      "youtube"
+    ],
+    "yt": "WDmXLvcKbTc"
+  },
+  {
+    "title": "Kampala Hearts: Season 1 in 60 Seconds",
+    "channel": "LoveLies",
+    "status": "Scheduled",
+    "when": "2026-12-08 15:30",
+    "note": "",
+    "platforms": [
+      "instagram",
+      "facebook",
+      "youtube"
+    ],
+    "yt": "PuvTjTvjrlE"
+  },
+  {
+    "title": "Kampala Hearts: Grace's Top 5 Crimes",
+    "channel": "LoveLies",
+    "status": "Scheduled",
+    "when": "2026-12-09 15:30",
+    "note": "",
+    "platforms": [
+      "instagram",
+      "facebook",
+      "youtube"
+    ],
+    "yt": "azzN_n-3fJk"
   },
   {
     "title": "Kampala Hearts S2 ep13: Two Mamas",
