@@ -27,7 +27,9 @@ Claude sessions can `git push` but can't create Releases, so:
 1. The Video generation session runs `handoff.py <id>`: it writes `data/videos/<id>.json` on `main`
    and pushes the mp4 (+ optional TikTok cut) to the orphan branch `media-inbox` as
    `inbox/<id>/<file>.mp4` (<100 MB per file, GitHub's limit).
-2. Workflow `ingest.yml` (on push to `media-inbox`) uploads each file as an asset of the Release
+2. Workflow `ingest.yml` (started by handoff's push of `data/videos/<id>.json` to `main`; a push to
+   `media-inbox` itself can't start it, because GitHub reads a push workflow from the pushed branch
+   and the orphan branch has no workflows) uploads each file as an asset of the Release
    `media-<id>` (private, free, 2 GB/file), writes the asset URL into `data/videos/<id>.json`,
    then force-resets `media-inbox` to empty so the repo stays small.
 3. Posting reads the video from the Release asset.
@@ -55,6 +57,13 @@ weekly or on-demand Claude run.
 TikTok refresh tokens rotate on every use, so the posting workflow must write the new token back:
 store TikTok tokens in a separate secret updated via the API (needs a token with
 `secrets:write`), or keep TikTok inbox sends in a Claude/manual step. Decide during build.
+
+## Build status
+
+- Step 1 done in code (2026-12-05): `autopilot/store.py` reads `data/videos/*.json` and the legacy
+  tracker.json together (repo copy wins; writes go back where the video lives). Copy with
+  `python3 -m autopilot.migrate --tracker <path to tracker.json>`.
+- Step 2 done in code: `handoff.py` / `autopilot/handoff.py`, `autopilot/ingest.py`, `.github/workflows/ingest.yml`.
 
 ## Build order (weekend)
 

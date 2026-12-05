@@ -181,7 +181,7 @@ def _to_tracker(out):
                         v.setdefault("stats", {})[p] = {k: r.get(k) for k in (
                             "views", "likes", "comments", "shares", "url") if r.get(k) is not None}
                         v["stats"]["updated"] = out["at"]
-    store.save_json(store.TRACKER, data)
+    store.save_tracker(data)
     _to_manifests(out)
 
 
