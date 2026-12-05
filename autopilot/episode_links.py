@@ -133,8 +133,15 @@ def run(dry_run=False, log=print):
         if not fid:
             continue
         cur = requests.get(f"https://graph.facebook.com/v27.0/{fid}", params={"fields": "description", "access_token": a["page_token"]}).json()
-        if "error" in cur:
-            log(f"facebook {label(e)} {fid}: {cur['error'].get('message')}"); continue
+        if "error" in cur:   # Business Suite gives a scheduled reel a new id when it goes live: forget it, rediscover next run
+            log(f"facebook {label(e)} {fid}: gone ({cur['error'].get('message','')[:60]}), will rediscover")
+            if not dry_run:
+                fresh = store.load_json(MAN)
+                for f in fresh["episodes"]:
+                    if f["n"] == e["n"] and f.get("facebook_id") == fid:
+                        f["facebook_id_old"] = f.pop("facebook_id")
+                store.save_json(MAN, fresh)
+            continue
         old = cur.get("description", "")
         new = with_block(old, links_for(eps, "facebook", i))
         if new != old:

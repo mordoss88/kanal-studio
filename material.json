@@ -5,23 +5,32 @@
     "istorija": {
       "label": "Istorija bez filtera",
       "runway_channel": "istorija",
-      "tracker_profiles": ["istorija"],
-      "ignore_ids": ["istorija-srpski-klan"],
+      "tracker_profiles": [
+        "istorija"
+      ],
+      "ignore_ids": [
+        "istorija-srpski-klan"
+      ],
       "approved_unused": 0,
       "ask": "scan 6-8 new stories from the two books (lists in shorts/srpska-istorija/stories.md) or send ideas"
     },
     "kiki": {
       "label": "Kiki Tells / LoveLies",
       "runway_channel": "lovelies",
-      "tracker_profiles": ["lovelies"],
+      "tracker_profiles": [
+        "lovelies"
+      ],
       "ignore_ids": [],
-      "approved_unused": 0,
-      "ask": "approve the season 2 scripts (dramas/kampala-hearts/season2-scripts-ep12-14.md) or send ideas, season 1 ends Dec 7"
+      "approved_unused": 2,
+      "ask": "approve the season 2 scripts (dramas/kampala-hearts/season2-scripts-ep12-14.md) or send ideas, season 1 ends Dec 7",
+      "note": "2026-12-05: ep12 finished (scheduling Dec 10 in the Kiki Tells thread); ep13 and ep14 scripts approved, not made yet = 2"
     },
     "poljoprivreda": {
       "label": "Zanimljiva poljoprivreda",
       "runway_channel": null,
-      "tracker_profiles": ["poljoprivreda"],
+      "tracker_profiles": [
+        "poljoprivreda"
+      ],
       "ignore_ids": [],
       "approved_unused": 0,
       "ask": "approve the next week's poljoprivreda scripts (channels/zanimljiva-poljoprivreda/) and pick the voice"
