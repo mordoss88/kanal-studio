@@ -74,7 +74,7 @@ input,select{background:var(--sf);border:0;color:var(--tx);border-radius:12px;pa
 .logo{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:600;letter-spacing:-.3px;padding:4px 2px 14px}.logo b{color:var(--lime);font-weight:900}
 .upd{display:flex;gap:10px;align-items:center;background:var(--sf);border-radius:16px;padding:12px 14px;box-shadow:var(--neo);margin-bottom:6px}
 .upd small{display:block;color:var(--mu);font-size:11px;text-transform:uppercase;letter-spacing:.8px}.upd b{font-size:17px;color:var(--lime)}
-.upd i{width:10px;height:10px;border-radius:50%;background:var(--grn);box-shadow:0 0 0 4px rgba(61,220,151,.18),0 0 12px var(--grn);flex:none}
+.upd i.late{background:var(--yel);box-shadow:0 0 0 4px rgba(255,224,138,.18),0 0 12px var(--yel)}.upd i{width:10px;height:10px;border-radius:50%;background:var(--grn);box-shadow:0 0 0 4px rgba(61,220,151,.18),0 0 12px var(--grn);flex:none}
 .side .kpi{grid-template-columns:1fr 1fr!important;margin:0}
 .chips{display:flex;flex-wrap:wrap;gap:8px;grid-column:1/-1}.chips:empty{display:none}
 .list{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
@@ -111,7 +111,7 @@ input,select{background:var(--sf);border:0;color:var(--tx);border-radius:12px;pa
 [data-theme=light] .logo{background:linear-gradient(90deg,#6d6875,#b5838d,#e5989b);color:#fff;padding:8px 12px;box-shadow:var(--neo)}
 [data-theme=light] .logo b{color:#ffcdb2}[data-theme=light] .logo rect{fill:#ffcdb2}
 [data-theme=light] .upd b{color:#6d6875;font-family:"Courier New",monospace}
-[data-theme=light] .upd i{background:#e5989b;box-shadow:0 0 0 3px #ffcdb2}
+[data-theme=light] .upd i.late{background:var(--yel);box-shadow:0 0 0 4px rgba(255,224,138,.18),0 0 12px var(--yel)}.upd i{background:#e5989b;box-shadow:0 0 0 3px #ffcdb2}
 [data-theme=light] .tag.Facebook{color:#fff}
 [data-theme=light] .row a{color:#111}[data-theme=light] .row a:hover{color:#b5838d}
 
@@ -144,7 +144,7 @@ input,select{background:var(--sf);border:0;color:var(--tx);border-radius:12px;pa
 <div class=logo><svg width=34 height=34 viewBox="0 0 34 34"><defs><linearGradient id=g x1=0 y1=0 x2=1 y2=1><stop offset=0 stop-color="#d9f67a"/><stop offset=1 stop-color="#3ddc97"/></linearGradient></defs><rect width=34 height=34 rx=10 fill="url(#g)"/><path d="M13 10l12 7-12 7z" fill="#0b0c10"/></svg><span>kanal <b>studio</b></span></div>
 <div class=upd><i></i><div><small>Last updated</small><b id=upd></b></div>
 <button class=refresh id=refresh title="Load the newest data">↻</button></div>
-<div class=runnow><span id=rmsg>Updates itself every hour at :07.</span> <a href="https://github.com/mordoss88/kanal-studio/actions/workflows/stats.yml" target=_blank rel=noopener>Need it now? Run on GitHub</a></div>
+<div class=runnow><span id=rmsg>Updates itself twice an hour.</span> <a href="https://github.com/mordoss88/kanal-studio/actions/workflows/stats.yml" target=_blank rel=noopener>Need it now? Run on GitHub</a></div>
 <nav class=tabs id=tabs></nav>
 <button class=theme id=theme></button>
 <div class=kpi id=kpi></div>
@@ -227,9 +227,11 @@ document.addEventListener("click",e=>{const t=e.target.closest("button")||e.targ
 async function check(manual){const b=$("refresh"),m=$("rmsg");if(manual)b.classList.add("spin");
  try{const r=await fetch("stats.json?"+Date.now(),{cache:"no-store"});const n=await r.json();
   if(n.at!==D.at){location.reload();return}
-  if(manual)m.textContent="Already the newest data ("+D.at.slice(11,16)+"). Next update at :07.";}
+  if(manual)m.textContent="Already the newest data ("+D.at.slice(11,16)+"). Next update within 30 min.";}
  catch(e){if(manual)m.textContent="Could not load new data. Check your connection."}
  setTimeout(()=>b.classList.remove("spin"),600)}
+function stale(){const late=Date.now()-new Date(D.at)>75*60e3;document.querySelector(".upd i").classList.toggle("late",late);
+ if(late)$("rmsg").textContent="Auto update is late (GitHub delayed it).";}stale();
 $("refresh").onclick=()=>check(true);setInterval(()=>check(false),5*60e3);
 function vw(){const one=localStorage.view=="one";$("list").classList.toggle("one",one);$("view").textContent=one?"▦ Grid view":"☰ One per row"}
 $("view").onclick=()=>{localStorage.view=localStorage.view=="one"?"grid":"one";vw()};vw();
