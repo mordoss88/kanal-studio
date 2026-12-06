@@ -144,5 +144,43 @@ class Backend(unittest.TestCase):
             handoff.handoff("v1", dry_run=True)
 
 
+    # ---------- step 3 ----------
+    def test_runner_gate_skip_and_release_media(self):
+        from autopilot import cli
+        now = store.now_local().strftime("%Y-%m-%d %H:%M CET")
+        base = {"profile": "istorija", "caption": "c", "scheduled": now, "status": "scheduled", "autopilot": True,
+                "autopilot_platforms": ["instagram", "tiktok"]}
+        store.save_json(self.work / "data/videos/a1.json", {**base, "id": "a1", "runner": "actions",
+            "media": {"status": "ready", "files": {"a1.mp4": {"name": "a1.mp4", "size": 3, "role": "video",
+                                                             "api_url": "https://api.example/assets/1"}}}})
+        store.save_json(self.work / "data/videos/a2.json", {**base, "id": "a2", "file": "ready/v1.mp4"})
+        with mock.patch.dict(os.environ, {"AUTOPILOT_RUNNER": "actions", "AUTOPILOT_SKIP": "tiktok"}):
+            self.assertEqual([(d["video"], d["missing"]) for d in cli.due()], [("a1", ["instagram"])])
+        self.assertEqual({d["video"] for d in cli.due()} >= {"a1", "a2"}, True)   # running copy: no gate
+
+        class Resp:
+            def __enter__(s): return s
+            def __exit__(s, *a): pass
+            def raise_for_status(s): pass
+            def iter_content(s, n): yield b"abc"
+        got = {}
+        def fake_get(url, headers=None, **kw):
+            got.update(url=url, headers=headers); return Resp()
+        with mock.patch.object(store, "MEDIA_CACHE", self.tmp / "cache"), mock.patch("requests.get", fake_get), \
+             mock.patch.dict(os.environ, {"GH_TOKEN": "tok"}):
+            path = store.media_path(store.find_video("a1"))
+        self.assertEqual(path.read_bytes(), b"abc")
+        self.assertEqual(got["headers"]["Accept"], "application/octet-stream")
+        self.assertEqual(store.media_path(store.find_video("a2")), self.root / "ready/v1.mp4")
+        self.assertIsNone(store.media_path({"id": "x", "file": "nope.mp4"}))
+
+    def test_queue_runner(self):
+        from autopilot import cli
+        migrate.migrate(self.tracker)
+        self.assertEqual(cli.set_queue("v1", True, "actions")["runner"], "actions")
+        self.assertEqual(store.load_json(self.work / "data/videos/v1.json")["runner"], "actions")
+        self.assertIsNone(cli.set_queue("v1", True, "")["runner"])
+
+
 if __name__ == "__main__":
     unittest.main()

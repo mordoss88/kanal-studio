@@ -63,6 +63,11 @@ store TikTok tokens in a separate secret updated via the API (needs a token with
 - Step 1 done in code (2026-12-05): `autopilot/store.py` reads `data/videos/*.json` and the legacy
   tracker.json together (repo copy wins; writes go back where the video lives). Copy with
   `python3 -m autopilot.migrate --tracker <path to tracker.json>`.
+- Step 3 in code: `.github/workflows/post.yml` + `autopilot/actions_post.py`. Only videos with
+  `"runner": "actions"` are posted; scheduled runs stay dry until repo variable `AUTOPILOT_LIVE=true`;
+  TikTok skipped in Actions (rotating refresh token). Videos come from their Release asset.
+  Cutover per video: `handoff.py <id> --runner actions` in Video generation, stop that video's
+  one-shot scheduled task, then (once) set `AUTOPILOT_LIVE=true`.
 - Step 5 in code: `runway.yml` (08:47) and `comments.yml` (19:47) via `autopilot/alerts.py`. One
   open issue per label (`alert-runway`, `alert-comments`); comments are only listed, never acted on.
   Runway reads data/videos, so it is only as fresh as the last migrate/handoff.

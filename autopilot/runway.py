@@ -176,7 +176,7 @@ def material(report):
             sched = max(0, (max(lasts) - today).days)
         ready = sum(1 for v in vids if v.get("profile") in c["tracker_profiles"] and v.get("status") == "ready"
                     and not v.get("scheduled") and v["id"] not in c.get("ignore_ids", [])
-                    and v.get("file") and (store.ROOT / v["file"]).exists())
+                    and store.has_media(v))
         total = sched + ready + c.get("approved_unused", 0)
         out[c["label"]] = {"scheduled_days": sched, "ready_unscheduled": ready,
                            "approved_unused": c.get("approved_unused", 0), "total_days": total}

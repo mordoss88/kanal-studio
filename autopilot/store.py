@@ -139,6 +139,46 @@ def record_publish(video_id, platform, result):
     save_tracker(data)
 
 
+# ---------- media ----------
+MEDIA_CACHE = Path(os.environ.get("AUTOPILOT_MEDIA_CACHE", "/tmp/autopilot-media"))
+
+
+def has_media(v):
+    """True if the video's file is in project files or ingested into a Release."""
+    return bool((v.get("file") and (ROOT / v["file"]).is_file())
+                or (v.get("media") or {}).get("status") == "ready")
+
+
+def media_path(v, key="file"):
+    """Local path of a video's file: the project-files copy when it exists (running copy),
+    else the Release asset from handoff/ingest, downloaded once with GH_TOKEN. None if neither."""
+    if v.get(key):
+        local = ROOT / v[key]
+        if local.is_file():
+            return local
+    media = v.get("media") or {}
+    if media.get("status") != "ready":
+        return None
+    role = "tiktok" if key == "file_tiktok" else "video"
+    f = next((f for f in (media.get("files") or {}).values() if f.get("role", "video") == role), None)
+    if not f:
+        return None
+    dest = MEDIA_CACHE / v["id"] / f["name"]
+    if dest.is_file() and dest.stat().st_size == f.get("size"):
+        return dest
+    import requests
+    token = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
+    if not token:
+        raise SystemExit(f"Need GH_TOKEN to download {f['name']} from release {media.get('release')}")
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    with requests.get(f["api_url"], headers={"Authorization": f"Bearer {token}",
+                                             "Accept": "application/octet-stream"}, stream=True, timeout=300) as r:
+        r.raise_for_status()
+        with open(dest, "wb") as out:
+            out.writelines(r.iter_content(1 << 20))
+    return dest
+
+
 def parse_slot(text):
     """'2026-12-01 19:00 CET' -> aware datetime in Belgrade time."""
     if not text:
