@@ -58,6 +58,32 @@ def _video_ctx(video_id, dry_run=False):
     return v, name, ch, path, caption
 
 
+def tiktok_caption(caption, max_tags=5):
+    """TikTok takes at most 5 hashtags (Milos rule 2026-12-03): keep the first 5, drop the rest."""
+    import re
+    seen = 0
+    def keep(m):
+        nonlocal seen
+        seen += 1
+        return m.group(0) if seen <= max_tags else ""
+    out = re.sub(r"#\w+", keep, caption)
+    return re.sub(r"[ \t]+\n", "\n", re.sub(r"[ \t]{2,}", " ", out)).strip()
+
+
+def tiktok_message(video_id, title, caption):
+    """Chat message for Milos, sent when a video lands in his TikTok inbox."""
+    return (f"TikTok inbox: {title or video_id}\n"
+            "Open TikTok, tap the inbox notification, paste this caption, add a sound, "
+            "turn the AI label ON, check Stitch/Duet/Comments are ON, Post.\n\n"
+            + tiktok_caption(caption))
+
+
+def tiktok_wanted(v, ch, name):
+    """Videos of channels with TikTok get an inbox upload at the slot (opt out: tiktok_inbox=false)."""
+    return ("tiktok" in ch.get("platforms", []) and v.get("tiktok_inbox") is not False
+            and bool(store.account(f"tiktok:{name}")))
+
+
 def post(video_id, only=None, dry_run=False, force=False, schedule=False):
     v, name, ch, path, caption = _video_ctx(video_id, dry_run)
     ai = ch.get("ai_label", True)
@@ -88,7 +114,8 @@ def post(video_id, only=None, dry_run=False, force=False, schedule=False):
                 else:   # optional short TikTok cut (tracker "file_tiktok")
                     tpath = (store.media_path(v, "file_tiktok") if v.get("file_tiktok") else None) or path
                     r = tiktok.post(name, tpath, dry_run)
-                    r["caption_to_paste"] = caption
+                    r["caption_to_paste"] = tiktok_caption(caption)
+                    r["chat_message"] = tiktok_message(video_id, v.get("title"), caption)
             else:
                 r = {"status": "error", "error": f"unknown platform {p}"}
         except SystemExit as e:
@@ -116,12 +143,16 @@ def due(window_min=15):
         if not slot or slot > now + timedelta(minutes=window_min) or v.get("status") == "posted":
             continue
         try:
-            _, ch = store.channel_for_profile(v["profile"])
+            cname, ch = store.channel_for_profile(v["profile"])
         except SystemExit:
             continue
         pub = v.get("publish", {})
         allowed = v.get("autopilot_platforms") or ch.get("platforms", [])
         missing = [p for p in allowed if pub.get(p, {}).get("status") not in DONE and p not in _skipped()]
+        if ("tiktok" not in allowed and "tiktok" not in _skipped()
+                and slot > now - timedelta(hours=3)   # only at the slot, never retroactively
+                and pub.get("tiktok", {}).get("status") not in DONE and tiktok_wanted(v, ch, cname)):
+            missing.append("tiktok")
         if missing and slot > now - timedelta(days=2):
             out.append({"video": v["id"], "slot": v["scheduled"], "missing": missing})
     return out
@@ -199,7 +230,11 @@ def run(dry_run=False):
     for item in due():
         res = post(item["video"], only=set(item["missing"]), dry_run=dry_run)
         statuses = {p: r["status"] for p, r in res["results"].items()}
-        done.append({"video": item["video"], "slot": item["slot"], "results": statuses})
+        entry = {"video": item["video"], "slot": item["slot"], "results": statuses}
+        tk = res["results"].get("tiktok", {})
+        if tk.get("chat_message") and tk.get("status") == "in-inbox-needs-tap":
+            entry["POST_THIS_TO_MILOS_IN_CHAT"] = tk["chat_message"]
+        done.append(entry)
         if not dry_run:
             store.RUNLOG.parent.mkdir(parents=True, exist_ok=True)
             with open(store.RUNLOG, "a", encoding="utf-8") as f:
