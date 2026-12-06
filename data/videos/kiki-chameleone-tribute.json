@@ -1,0 +1,61 @@
+{
+  "id": "kiki-chameleone-tribute",
+  "profile": "kiki",
+  "title": "Jose Chameleone tribute",
+  "status": "posted",
+  "file": "ready/kiki/jose-chameleone-tribute-meta.mp4",
+  "length_s": 39.7,
+  "made": "2026-12-03",
+  "caption_file": "shorts/jose-chameleone-tribute/caption.md",
+  "caption": "Rest in peace, Jose Chameleone 🕊️🇺🇬\nFrom a DJ booth in a Kampala nightclub in 1996 to the voice of East Africa. Mama Mia, Valu Valu, Badilisha, Jamila… he gave us 25 years of music and left us on 1 December 2026, just days before his anniversary concert at Lugogo.\nThank you for the music, Mayanja. 🙏\n\nWhich Chameleone song takes you back? Tell us in the comments 👇\nSend this to a friend who grew up on his music.\n\nAI-generated images. Facts from Ugandan and East African news.\n#JoseChameleone #RIPChameleone #Chameleone #Uganda #Kampala #UgandanMusic #EastAfrica #ValuValu",
+  "note": "file = version with original synthesized piano bed, used on every platform (no silent TikTok files, see theme-song rule). Silent copy ready/kiki/jose-chameleone-tribute.mp4 is only for adding his song in an app. Posted 2026-12-03 15:55 Belgrade on Kiki Tells FB + IG via autopilot (piano version). TikTok: Milos by hand.",
+  "meta_page": "Kiki Tells (lovelies) FB + IG",
+  "publish": {
+    "instagram": {
+      "status": "published",
+      "id": "17923377849530172",
+      "url": "https://www.instagram.com/reel/DgfZCt9hpD6/",
+      "at": "2026-12-03 15:55"
+    },
+    "facebook": {
+      "status": "published",
+      "id": "2042243536468090",
+      "url": "https://www.facebook.com/reel/2042243536468090",
+      "scheduled_for": null,
+      "at": "2026-12-03 15:55"
+    },
+    "youtube": {
+      "status": "published",
+      "id": "LuJrB_xK5rg",
+      "url": "https://youtube.com/shorts/LuJrB_xK5rg",
+      "account": "Kiki Tells",
+      "playlists": [
+        "nothing to do"
+      ],
+      "at": "2026-12-03 16:18"
+    }
+  },
+  "posted": "2026-12-03",
+  "stats": {
+    "instagram": {
+      "views": 2,
+      "likes": 2,
+      "comments": 0,
+      "shares": 0,
+      "url": "https://www.instagram.com/reel/DgfZCt9hpD6/"
+    },
+    "updated": "2026-12-05T18:50+01:00",
+    "facebook": {
+      "views": 10,
+      "likes": 0,
+      "comments": 0,
+      "url": "https://facebook.com/reel/2042243536468090/"
+    },
+    "youtube": {
+      "views": 3,
+      "likes": 0,
+      "comments": 0,
+      "url": "https://youtube.com/shorts/LuJrB_xK5rg"
+    }
+  }
+}

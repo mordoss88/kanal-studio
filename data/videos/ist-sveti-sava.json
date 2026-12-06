@@ -1,0 +1,48 @@
+{
+  "id": "ist-sveti-sava",
+  "profile": "istorija",
+  "title": "Sveti Sava to nije rekao (Istok na Zapadu)",
+  "status": "scheduled",
+  "file": "ready/istorija-bez-filtera/11-sveti-sava-nije-rekao.mp4",
+  "file_tiktok": "ready/istorija-bez-filtera/11-sveti-sava-nije-rekao-tiktok.mp4",
+  "length_s": 65.5,
+  "length_tiktok_s": 45.4,
+  "made": "2026-12-02",
+  "caption": "„Istok na Zapadu, Zapad na Istoku“: reči koje su Svetom Savi stavljene u usta. 📜\nPrvi put su štampane tek 1980, u zbirci priča iz Krnjeva kod Velike Plane. To je dokazao akademik Sima Ćirković.\nKoji još citat mislite da je izmišljen? 👇\n#istorija #srbija #svetisava #istorijabezfiltera #zanimljivosti",
+  "scheduled": "2026-12-07 20:00 CET",
+  "autopilot": true,
+  "autopilot_platforms": [
+    "instagram",
+    "facebook",
+    "youtube"
+  ],
+  "platforms": "IG+FB+YouTube via autopilot at the slot; TikTok cut (file_tiktok) posted by Milos by hand at the same time",
+  "publish": {
+    "facebook": {
+      "status": "scheduled",
+      "id": "1882224526185085",
+      "url": "https://www.facebook.com/reel/1882224526185085",
+      "scheduled_for": "2026-12-07T20:00:00+01:00",
+      "at": "2026-12-02 14:02"
+    },
+    "youtube": {
+      "status": "scheduled",
+      "id": "U2DWsIaCobQ",
+      "url": "https://youtube.com/shorts/U2DWsIaCobQ",
+      "account": "Istorija bez filtera TV",
+      "at": "2026-12-02 13:24",
+      "publish_at": "2026-12-07 20:00 CET",
+      "note": "v1 cut and caption kept on YouTube by Milos's choice (2026-12-02)"
+    }
+  },
+  "replaced": "2026-12-02 v2 (respectful framing) on FB/IG/TikTok; YouTube keeps v1 U2DWsIaCobQ (Milos: YT viewers less bigoted)",
+  "stats": {
+    "youtube": {
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "url": "https://youtube.com/shorts/U2DWsIaCobQ"
+    },
+    "updated": "2026-12-05T18:50+01:00"
+  }
+}

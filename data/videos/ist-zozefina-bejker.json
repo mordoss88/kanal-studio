@@ -1,0 +1,49 @@
+{
+  "profile": "istorija",
+  "status": "scheduled",
+  "made": "2026-12-02",
+  "autopilot": true,
+  "autopilot_platforms": [
+    "instagram",
+    "facebook",
+    "youtube"
+  ],
+  "platforms": "IG+FB+YouTube via autopilot at the slot; TikTok cut (file_tiktok) posted by Milos by hand at the same time",
+  "id": "ist-zozefina-bejker",
+  "title": "Jagnje za Žozefinu Bejker (Beograd 1929)",
+  "file": "ready/istorija-bez-filtera/12-zozefina-bejker-prase.mp4",
+  "file_tiktok": "ready/istorija-bez-filtera/12-zozefina-bejker-prase-tiktok.mp4",
+  "length_s": 61.0,
+  "length_tiktok_s": 41.2,
+  "scheduled": "2026-12-08 20:00 CET",
+  "caption": "Pikaso i Hemingvej su je obožavali. Beograd joj je ponudio pečeno prase. 🐷🎭\nŽozefina Bejker, najveća zvezda Pariza, u Beogradu 1929: stanica puna ljudi, hotel Ekscelzior i jedan veoma gostoljubiv Beograđanin.\nČime biste vi dočekali svetsku zvezdu? 👇\n#istorija #beograd #zozefinabejker #istorijabezfiltera #zanimljivosti",
+  "publish": {
+    "facebook": {
+      "status": "scheduled",
+      "id": "1508896974494765",
+      "url": "https://www.facebook.com/reel/1508896974494765",
+      "scheduled_for": "2026-12-08T20:00:00+01:00",
+      "at": "2026-12-02 14:12"
+    },
+    "youtube": {
+      "status": "scheduled",
+      "id": "-U0KU9GeNhc",
+      "url": "https://youtube.com/shorts/-U0KU9GeNhc",
+      "account": "Istorija bez filtera TV",
+      "playlists": [
+        "nothing to do"
+      ],
+      "at": "2026-12-03 15:02",
+      "publish_at": "2026-12-08 20:00 CET"
+    }
+  },
+  "stats": {
+    "youtube": {
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "url": "https://youtube.com/shorts/-U0KU9GeNhc"
+    },
+    "updated": "2026-12-05T18:50+01:00"
+  }
+}

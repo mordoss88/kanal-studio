@@ -1,0 +1,54 @@
+{
+  "id": "istorija-bozicni-klan",
+  "profile": "istorija",
+  "title": "Božićni klan (Christmas gangster edit)",
+  "status": "scheduled",
+  "file": "ready/istorija-bez-filtera/05-bozicni-klan.mp4",
+  "length_s": 99.2,
+  "note": "Also 05-bozicni-klan-bez-muzike.mp4 to add Mariah's 'All I Want for Christmas Is You' in TikTok. Caption in shorts/srpska-istorija/srpski-klan-bozic/caption.md. Text-free photo-only cut (28.8 s, silent, for a viral Christmas sound): 05-bozicni-klan-samo-slike.mp4 (tools/render_clean.py). 2026-11-29: Milos posting the samo-slike cut on Istorija from the phone app with Mariah's song (Studio web can't add library songs).",
+  "caption": "Srpski klan slavi praznike 🎄 Ko je šef ove ekipe? 👇\n#bozic #praznici #istorija #srbija #tesla #karadjordje #njegos #gangster #fyp",
+  "scheduled": "2026-12-05 11:00 CET",
+  "autopilot": true,
+  "autopilot_platforms": [
+    "instagram",
+    "facebook"
+  ],
+  "publish": {
+    "youtube": {
+      "status": "scheduled",
+      "id": "jBbuq_kTiOw",
+      "url": "https://youtube.com/shorts/jBbuq_kTiOw",
+      "account": "Istorija bez filtera TV",
+      "at": "2026-12-01 21:21",
+      "publish_at": "2026-12-05 11:00 CET"
+    },
+    "instagram": {
+      "status": "published",
+      "id": "17924023908241889",
+      "url": "https://www.instagram.com/reel/DglGwloBmXh/",
+      "at": "2026-12-05 21:10"
+    },
+    "facebook": {
+      "status": "published",
+      "id": "29502691469362930",
+      "url": "https://www.facebook.com/reel/29502691469362930",
+      "scheduled_for": null,
+      "at": "2026-12-05 11:02"
+    }
+  },
+  "stats": {
+    "youtube": {
+      "views": 9,
+      "likes": 1,
+      "comments": 0,
+      "url": "https://youtube.com/shorts/jBbuq_kTiOw"
+    },
+    "updated": "2026-12-05T18:50+01:00",
+    "facebook": {
+      "views": 14,
+      "likes": 0,
+      "comments": 0,
+      "url": "https://facebook.com/reel/29502691469362930/"
+    }
+  }
+}

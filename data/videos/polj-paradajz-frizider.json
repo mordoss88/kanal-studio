@@ -1,0 +1,26 @@
+{
+  "profile": "poljoprivreda",
+  "status": "scheduled",
+  "made": "2026-12-05",
+  "autopilot": true,
+  "autopilot_platforms": [
+    "instagram",
+    "facebook"
+  ],
+  "platforms": "IG+FB via autopilot at the slot",
+  "id": "polj-paradajz-frizider",
+  "title": "Paradajz u frižider? Ne!",
+  "file": "ready/zanimljiva-poljoprivreda/08-paradajz-frizider.mp4",
+  "length_s": 35.3,
+  "scheduled": "2026-12-12 19:30 CET",
+  "caption": "Paradajz ne ide u frižider. 🍅\nIspod oko 12 stepeni gubi aromu. Držite ga na sobnoj temperaturi i ostaće sladak.\nGde vi držite paradajz? 👇\n#paradajz #baština #domaćinstvo #srbija #zanimljivapoljoprivreda",
+  "publish": {
+    "facebook": {
+      "status": "scheduled",
+      "id": "982151908033896",
+      "url": "https://www.facebook.com/reel/982151908033896",
+      "scheduled_for": "2026-12-12T19:30:00+01:00",
+      "at": "2026-12-05 12:21"
+    }
+  }
+}

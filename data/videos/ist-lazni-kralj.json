@@ -1,0 +1,56 @@
+{
+  "id": "ist-lazni-kralj",
+  "profile": "istorija",
+  "title": "Lažni kralj na radiju (puč 27. marta 1941)",
+  "status": "posted",
+  "file": "ready/istorija-bez-filtera/10-lazni-kralj-na-radiju.mp4",
+  "file_tiktok": "ready/istorija-bez-filtera/10-lazni-kralj-na-radiju-tiktok.mp4",
+  "length_s": 62.8,
+  "length_tiktok_s": 43.3,
+  "made": "2026-12-02",
+  "caption": "Marta 1941. „kralj“ se obratio narodu preko Radio Beograda. Samo, to nije bio kralj. 🎙️👑\nPuč 27. marta, 17-godišnji Petar II i kapetan koji je imao skoro isti glas kao kralj.\nDa li ste znali za ovo? 👇\n#istorija #srbija #27mart #istorijabezfiltera #zanimljivosti",
+  "scheduled": null,
+  "autopilot": true,
+  "autopilot_platforms": [
+    "instagram",
+    "facebook",
+    "youtube"
+  ],
+  "platforms": "IG+FB+YouTube via autopilot at the slot; TikTok cut (file_tiktok) posted by Milos by hand at the same time",
+  "publish": {
+    "facebook": {
+      "status": "published",
+      "id": "1408306714493651",
+      "url": "https://www.facebook.com/reel/1408306714493651",
+      "scheduled_for": "2026-12-06T11:00:00+01:00",
+      "at": "2026-12-05 21:19"
+    },
+    "youtube": {
+      "status": "published",
+      "id": "HYg02cUlb8g",
+      "url": "https://youtube.com/shorts/HYg02cUlb8g",
+      "account": "Istorija bez filtera TV",
+      "at": "2026-12-05 21:19"
+    },
+    "instagram": {
+      "status": "published",
+      "id": "18093430454256543",
+      "url": "https://www.instagram.com/reel/DglI0ILhiho/",
+      "at": "2026-12-05 21:35"
+    },
+    "tiktok": {
+      "status": "in-inbox-needs-tap",
+      "publish_id": "v_inbox_file~v2.7715917913080809480",
+      "at": "2026-12-05 21:23"
+    }
+  },
+  "stats": {
+    "youtube": {
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "url": "https://youtube.com/shorts/HYg02cUlb8g"
+    },
+    "updated": "2026-12-05T18:50+01:00"
+  }
+}

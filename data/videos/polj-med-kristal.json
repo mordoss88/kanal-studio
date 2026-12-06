@@ -1,0 +1,32 @@
+{
+  "profile": "poljoprivreda",
+  "status": "scheduled",
+  "made": "2026-12-05",
+  "autopilot": true,
+  "autopilot_platforms": [
+    "instagram",
+    "facebook"
+  ],
+  "platforms": "IG+FB via autopilot at the slot",
+  "id": "polj-med-kristal",
+  "title": "Med se zacementirao? Nije pokvaren",
+  "file": "ready/zanimljiva-poljoprivreda/06-med-kristal.mp4",
+  "length_s": 45.7,
+  "scheduled": "2026-12-05 19:30 CET",
+  "caption": "Med se zacementirao? Nije pokvaren. 🍯\nKristalizacija je prirodna i često znak da je med pravi. Ako ga želite tečnog, zagrejte teglu u toploj vodi, ispod 40 stepeni.\nKoji med kod vas prvi kristališe? 👇\n#med #pčelarstvo #domaćinstvo #srbija #zanimljivapoljoprivreda",
+  "publish": {
+    "facebook": {
+      "status": "scheduled",
+      "id": "3131629557180233",
+      "url": "https://www.facebook.com/reel/3131629557180233",
+      "scheduled_for": "2026-12-05T19:30:00+01:00",
+      "at": "2026-12-05 12:19"
+    },
+    "instagram": {
+      "status": "published",
+      "id": "17974374381194163",
+      "url": "https://www.instagram.com/reel/DglGp2Uzh_x/",
+      "at": "2026-12-05 21:10"
+    }
+  }
+}

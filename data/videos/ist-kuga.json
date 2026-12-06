@@ -1,0 +1,49 @@
+{
+  "id": "ist-kuga",
+  "profile": "istorija",
+  "title": "Iriška kuga i Zemunski kontumac",
+  "status": "scheduled",
+  "made": "2026-12-04",
+  "file": "ready/istorija-bez-filtera/17-iriska-kuga.mp4",
+  "file_tiktok": "ready/istorija-bez-filtera/17-iriska-kuga-tiktok.mp4",
+  "length_s": 61.7,
+  "length_tiktok_s": 42.8,
+  "scheduled": "2026-12-12 20:00 CET",
+  "caption": "Irig je 1795. imao više stanovnika od Beograda. Pa je došla kuga. 🏚️\nSkoro 2.500 od 4.800 stanovnika umrlo je za osam meseci. Bečki kordon, dvostruke drvene pregrade i karantin u Zemunu spasli su ostatak Evrope.\nDa li biste izdržali 52 dana u karantinu? 👇\n#istorija #irig #kuga #karantin #istorijabezfiltera",
+  "autopilot": true,
+  "autopilot_platforms": [
+    "instagram",
+    "facebook",
+    "youtube"
+  ],
+  "platforms": "IG+FB+YouTube via autopilot; TikTok cut by hand (or inbox) at the same time",
+  "publish": {
+    "facebook": {
+      "status": "scheduled",
+      "id": "1552912680219423",
+      "url": "https://www.facebook.com/reel/1552912680219423",
+      "scheduled_for": "2026-12-12T20:00:00+01:00",
+      "at": "2026-12-04 15:35"
+    },
+    "youtube": {
+      "status": "scheduled",
+      "id": "2JPko8BPG4w",
+      "url": "https://youtube.com/shorts/2JPko8BPG4w",
+      "account": "Istorija bez filtera TV",
+      "playlists": [
+        "nothing to do"
+      ],
+      "at": "2026-12-04 15:35",
+      "publish_at": "2026-12-12 20:00 CET"
+    }
+  },
+  "stats": {
+    "youtube": {
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "url": "https://youtube.com/shorts/2JPko8BPG4w"
+    },
+    "updated": "2026-12-05T18:50+01:00"
+  }
+}

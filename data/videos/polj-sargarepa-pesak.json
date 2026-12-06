@@ -1,0 +1,26 @@
+{
+  "profile": "poljoprivreda",
+  "status": "scheduled",
+  "made": "2026-12-06",
+  "autopilot": true,
+  "autopilot_platforms": [
+    "instagram",
+    "facebook"
+  ],
+  "platforms": "IG+FB via autopilot at the slot",
+  "id": "polj-sargarepa-pesak",
+  "title": "Šargarepa u pesku do proleća",
+  "file": "ready/zanimljiva-poljoprivreda/11-sargarepa-pesak.mp4",
+  "length_s": 37.9,
+  "scheduled": "2026-12-15 19:30 CET",
+  "caption": "Šargarepa u pesku ostaje hrskava do proleća. 🥕\nPesak drži vlagu, a podrum hladnoću. Slažite redom i pazite da se ne dodiruju.\nGde vi čuvate šargarepu preko zime? 👇\n#šargarepa #podrum #zima #srbija #zanimljivapoljoprivreda",
+  "publish": {
+    "facebook": {
+      "status": "scheduled",
+      "id": "2329070114332443",
+      "url": "https://www.facebook.com/reel/2329070114332443",
+      "scheduled_for": "2026-12-15T19:30:00+01:00",
+      "at": "2026-12-06 09:28"
+    }
+  }
+}

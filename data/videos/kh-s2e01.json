@@ -1,0 +1,47 @@
+{
+  "id": "kh-s2e01",
+  "profile": "lovelies",
+  "title": "Kampala Hearts S2 Part 1: Next Door",
+  "status": "scheduled",
+  "file": "ready/lovelies-kampala-hearts/s2/s2e01-next-door.mp4",
+  "length_s": 59.6,
+  "made": "2026-12-05",
+  "scheduled": "2026-12-10 15:30 CET",
+  "autopilot": true,
+  "autopilot_platforms": [
+    "instagram",
+    "facebook",
+    "youtube"
+  ],
+  "series": "kampala-hearts-s2",
+  "caption": "Kampala Hearts • S2 Part 1: Next Door 💔\nShe got out of prison… and moved in NEXT DOOR with a baby named Danny 😳 Then BOTH mothers showed up with suitcases.\nSeason 2 of the Kampala love story starts now 🇺🇬\nTeam Mama or Team Margaret? 👇\n#kampalahearts #ugandandrama #kampala #uganda #lovestory #minidrama #aidrama",
+  "note": "FB natively scheduled, YouTube publishAt, IG posted by autopilot run at the slot. TikTok: Milos posts from the app with a trending Ugandan sound.",
+  "publish": {
+    "facebook": {
+      "status": "scheduled",
+      "id": "1763186231412422",
+      "url": "https://www.facebook.com/reel/1763186231412422",
+      "scheduled_for": "2026-12-10T15:30:00+01:00",
+      "at": "2026-12-05 17:45"
+    },
+    "youtube": {
+      "status": "scheduled",
+      "id": "WDmXLvcKbTc",
+      "url": "https://youtube.com/shorts/WDmXLvcKbTc",
+      "account": "Kiki Tells",
+      "playlists": [
+        "nothing to do"
+      ],
+      "publish_at": "2026-12-10 15:30"
+    }
+  },
+  "stats": {
+    "youtube": {
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "url": "https://youtube.com/shorts/WDmXLvcKbTc"
+    },
+    "updated": "2026-12-05T18:50+01:00"
+  }
+}

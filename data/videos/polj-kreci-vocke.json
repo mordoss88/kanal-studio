@@ -1,0 +1,26 @@
+{
+  "profile": "poljoprivreda",
+  "status": "scheduled",
+  "made": "2026-12-04",
+  "autopilot": true,
+  "autopilot_platforms": [
+    "instagram",
+    "facebook"
+  ],
+  "platforms": "IG+FB via autopilot at the slot",
+  "id": "polj-kreci-vocke",
+  "title": "Zašto deda kreči voćke?",
+  "file": "ready/zanimljiva-poljoprivreda/01-kreci-vocke.mp4",
+  "length_s": 48.8,
+  "caption": "Deda nije krečio voćke zbog lepote. 🌳\nBela boja štiti koru od zimskog pucanja, a pukotine su ulaz za bolesti i štetočine. Najviše treba mladim voćkama.\nKrečite li vi voćke, i kada? 👇\n#poljoprivreda #voćnjak #savetizabaštu #srbija #zanimljivapoljoprivreda",
+  "scheduled": "2026-12-07 19:30 CET",
+  "publish": {
+    "facebook": {
+      "status": "scheduled",
+      "id": "2089880481671888",
+      "url": "https://www.facebook.com/reel/2089880481671888",
+      "scheduled_for": "2026-12-07T19:30:00+01:00",
+      "at": "2026-12-05 11:55"
+    }
+  }
+}

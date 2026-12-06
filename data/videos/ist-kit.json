@@ -1,0 +1,50 @@
+{
+  "id": "ist-kit",
+  "profile": "istorija",
+  "title": "Kit na turneji po Jugoslaviji",
+  "status": "scheduled",
+  "made": "2026-12-04",
+  "file": "ready/istorija-bez-filtera/18-kit-na-turneji.mp4",
+  "file_tiktok": "ready/istorija-bez-filtera/18-kit-na-turneji-tiktok.mp4",
+  "length_s": 62.1,
+  "length_tiktok_s": 41.2,
+  "caption": "Najveća zvezda Jugoslavije 1953. putovala je kamionom. Bio je to kit. 🐋\nZalutao je u luku na Pagu, a Pažani su ga preparirali i poslali na turneju od Ljubljane do Skoplja. Slikanje u kitovim ustima, naravno, samo preko veze.\nDa li su vaši stari videli kita? 👇\n#istorija #jugoslavija #kit #pag #istorijabezfiltera",
+  "autopilot": true,
+  "note": "Paid video test: 4 Kling 2.5 Turbo Pro clips on fal ($1.40) + stills. Awaiting Milos's verdict and slot.",
+  "autopilot_platforms": [
+    "instagram",
+    "facebook",
+    "youtube"
+  ],
+  "scheduled": "2026-12-11 20:00 CET",
+  "platforms": "IG+FB+YouTube via autopilot; TikTok cut by hand (or inbox) at the same time",
+  "publish": {
+    "facebook": {
+      "status": "scheduled",
+      "id": "1855269455508417",
+      "url": "https://www.facebook.com/reel/1855269455508417",
+      "scheduled_for": "2026-12-11T20:00:00+01:00",
+      "at": "2026-12-04 19:13"
+    },
+    "youtube": {
+      "status": "scheduled",
+      "id": "feOgw_4mZgA",
+      "url": "https://youtube.com/shorts/feOgw_4mZgA",
+      "account": "Istorija bez filtera TV",
+      "playlists": [
+        "nothing to do"
+      ],
+      "at": "2026-12-04 19:13",
+      "publish_at": "2026-12-11 20:00 CET"
+    }
+  },
+  "stats": {
+    "youtube": {
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "url": "https://youtube.com/shorts/feOgw_4mZgA"
+    },
+    "updated": "2026-12-05T18:50+01:00"
+  }
+}

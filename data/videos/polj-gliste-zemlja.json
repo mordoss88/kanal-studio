@@ -1,0 +1,26 @@
+{
+  "profile": "poljoprivreda",
+  "status": "scheduled",
+  "made": "2026-12-05",
+  "autopilot": true,
+  "autopilot_platforms": [
+    "instagram",
+    "facebook"
+  ],
+  "platforms": "IG+FB via autopilot at the slot",
+  "id": "polj-gliste-zemlja",
+  "title": "Glista je tvoj prijatelj",
+  "file": "ready/zanimljiva-poljoprivreda/09-gliste-zemlja.mp4",
+  "length_s": 37.6,
+  "scheduled": "2026-12-13 19:30 CET",
+  "caption": "Glista nije štetočina, ona je radnik u vašoj bašti. 🪱\nPravi tunele za vodu i vazduh, a njen izmet hrani biljke. Pokrijte zemlju slamom ili lišćem.\nImate li baštu? Šta sadite? 👇\n#bašta #zemlja #gliste #srbija #zanimljivapoljoprivreda",
+  "publish": {
+    "facebook": {
+      "status": "scheduled",
+      "id": "1168579072563505",
+      "url": "https://www.facebook.com/reel/1168579072563505",
+      "scheduled_for": "2026-12-13T19:30:00+01:00",
+      "at": "2026-12-05 12:21"
+    }
+  }
+}
