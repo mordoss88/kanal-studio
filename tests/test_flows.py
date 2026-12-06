@@ -1,12 +1,18 @@
 """Offline test: fakes every HTTP call and checks the request sequence of each publisher.
 Run: python3 -m unittest discover -s tests   (from tools/autopilot)"""
-import json
-import unittest
+import json, os, shutil, tempfile, unittest
+from pathlib import Path
 from unittest import mock
 
-from _env import TMP
+TMP = Path(tempfile.mkdtemp())
+os.environ["AUTOPILOT_PROJECT_ROOT"] = str(TMP)
+os.environ["AUTOPILOT_SECRETS"] = str(TMP / "tokens.json")
+os.environ["AUTOPILOT_RUNLOG"] = str(TMP / "runs.log")
+for k in ["META_APP_ID", "META_APP_SECRET", "GOOGLE_CLIENT_ID", "GOOGLE_CLIENT_SECRET",
+          "TIKTOK_CLIENT_KEY", "TIKTOK_CLIENT_SECRET", "TIKTOK_REDIRECT_URI"]:
+    os.environ[k] = "x"
 
-from autopilot import cli, store
+from autopilot import cli, store  # noqa: E402
 
 
 class R:
@@ -67,9 +73,9 @@ class Flows(unittest.TestCase):
         self.assertEqual(out["youtube"]["status"], "private-needs-tap")
         self.assertEqual(out["tiktok"]["status"], "in-inbox-needs-tap")
         ig = [c for c in calls if c[1].endswith("/IG1/media")][0][2]
-        self.assertEqual((ig["media_type"], ig["is_ai_generated"]), ("REELS", "true"))
+        self.assertEqual((ig["media_type"], ig["is_ai_generated"]), ("REELS", "false"))  # istorija: no Meta label since 2026-12-06
         fin = [c for c in calls if c[1].endswith("/video_reels") and c[2]["upload_phase"] == "finish"][0][2]
-        self.assertEqual((fin["video_state"], fin["is_ai_generated"]), ("PUBLISHED", "true"))
+        self.assertEqual((fin["video_state"], fin["is_ai_generated"]), ("PUBLISHED", "false"))
         # tracker got results; TikTok rotated refresh token saved
         v = store.find_video("v1")
         self.assertEqual(set(v["publish"]), {"instagram", "facebook", "youtube", "tiktok"})
@@ -93,14 +99,14 @@ class Flows(unittest.TestCase):
         data["videos"].append({"id": "v2", "profile": "istorija", "title": "T2", "status": "ready",
                                "file": "ready/v.mp4", "caption": "c"})
         data["videos"][0]["scheduled"] = "2000-01-01 19:00 CET"
-        store.save_tracker(data)
+        store.save_json(store.TRACKER, data)
         planned = cli.plan(apply=True)
         self.assertEqual([p["video"] for p in planned], ["v2"])
         self.assertTrue(store.find_video("v2")["autopilot"])
         self.assertEqual(cli.due(), [])  # v1 not opted in, v2 in the future
         cli.set_queue("v1")
         data = store.tracker(); data["videos"][0]["scheduled"] = store.now_local().strftime("%Y-%m-%d %H:%M CET")
-        store.save_tracker(data)
+        store.save_json(store.TRACKER, data)
         with mock.patch("requests.get", fake("GET")), mock.patch("requests.post", fake("POST")), \
              mock.patch("requests.put", fake("PUT")), mock.patch("time.sleep"):
             from autopilot.publishers import meta

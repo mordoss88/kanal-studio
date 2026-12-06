@@ -5,7 +5,6 @@
   python3 -m autopilot post ist-zubi               post to every platform of its channel
   python3 -m autopilot post ist-zubi --only instagram,facebook
   python3 -m autopilot queue ist-zubi               opt a video in to automatic posting at its slot
-  python3 -m autopilot queue ist-zubi --runner actions   ...and let GitHub Actions (post.yml) post it
   python3 -m autopilot plan [--channel istorija] [--apply]   next free slots for ready videos
   python3 -m autopilot run [--dry-run]             post everything queued and due (scheduler)
   python3 -m autopilot playlists [--channel X] [--dry-run]   create/fill YouTube playlists
@@ -17,7 +16,6 @@
 """
 import argparse
 import json
-import os
 import sys
 import traceback
 from datetime import timedelta
@@ -27,29 +25,14 @@ from .publishers import meta, tiktok, youtube
 
 PLATFORMS = ["instagram", "facebook", "youtube", "tiktok"]
 DONE = {"published", "scheduled", "private-needs-tap", "in-inbox-needs-tap", "manual"}
-# GitHub Actions (post.yml) sets these. AUTOPILOT_RUNNER=actions: only videos marked
-# "runner": "actions" are posted, so the Video generation copy and Actions never post the
-# same video. AUTOPILOT_SKIP=tiktok: platforms this runner leaves alone (TikTok's refresh
-# token rotates on every use and Actions can't save it back).
 
 
-def _runner_ok(v):
-    want = os.environ.get("AUTOPILOT_RUNNER")
-    return not want or v.get("runner") == want
-
-
-def _skipped():
-    return {p.strip() for p in os.environ.get("AUTOPILOT_SKIP", "").split(",") if p.strip()}
-
-
-def _video_ctx(video_id, dry_run=False):
+def _video_ctx(video_id):
     v = store.find_video(video_id)
     name, ch = store.channel_for_profile(v["profile"])
-    path = store.media_path(v)
-    if path is None:
-        if not dry_run:
-            raise SystemExit(f"File missing for '{video_id}': not in project files and no ingested release asset")
-        path = store.ROOT / (v.get("file") or "missing")   # dry run still checks logins and caption
+    path = store.ROOT / v["file"]
+    if not path.exists():
+        raise SystemExit(f"File missing: {path}")
     caption = v.get("caption") or ""
     if not caption and v.get("caption_file"):
         caption = (store.ROOT / v["caption_file"]).read_text(encoding="utf-8").strip()
@@ -58,12 +41,41 @@ def _video_ctx(video_id, dry_run=False):
     return v, name, ch, path, caption
 
 
+def tiktok_caption(caption, max_tags=5):
+    """TikTok takes at most 5 hashtags (Milos rule 2026-12-03): keep the first 5, drop the rest."""
+    import re
+    seen = 0
+    def keep(m):
+        nonlocal seen
+        seen += 1
+        return m.group(0) if seen <= max_tags else ""
+    out = re.sub(r"#\w+", keep, caption)
+    return re.sub(r"[ \t]+\n", "\n", re.sub(r"[ \t]{2,}", " ", out)).strip()
+
+
+def tiktok_message(video_id, title, caption):
+    """Chat message for Milos, sent when a video lands in his TikTok inbox."""
+    return (f"TikTok inbox: {title or video_id}\n"
+            "Open TikTok, tap the inbox notification, paste this caption, add a sound, "
+            "turn the AI label ON, check Stitch/Duet/Comments are ON, Post.\n\n"
+            + tiktok_caption(caption))
+
+
+def tiktok_wanted(v, ch, name):
+    """Videos of channels with TikTok get an inbox upload at the slot (opt out: tiktok_inbox=false)."""
+    return ("tiktok" in ch.get("platforms", []) and v.get("tiktok_inbox") is not False
+            and bool(store.account(f"tiktok:{name}")))
+
+
 def post(video_id, only=None, dry_run=False, force=False, schedule=False):
-    v, name, ch, path, caption = _video_ctx(video_id, dry_run)
-    ai = ch.get("ai_label", True)
+    v, name, ch, path, caption = _video_ctx(video_id)
+    ai = ch.get("ai_label", True)          # YouTube "altered content" flag
+    # Meta (FB+IG) label: per-video "ai_label_meta" wins, then channel "meta_ai_label", then ai_label.
+    # Istorija experiment 2026-12-06: new posts go out WITHOUT the Meta label (see guides/what-worked.md).
+    ai_meta = v.get("ai_label_meta", ch.get("meta_ai_label", ai))
     slot = store.parse_slot(v.get("scheduled"))
     future = slot if (schedule and slot and slot > store.now_local() + timedelta(minutes=12)) else None
-    targets = [p for p in ch.get("platforms", []) if (not only or p in only) and p not in _skipped()]
+    targets = [p for p in ch.get("platforms", []) if not only or p in only]
     already = v.get("publish", {})
     results = {}
     for p in targets:
@@ -76,9 +88,9 @@ def post(video_id, only=None, dry_run=False, force=False, schedule=False):
                 if future:
                     r = {"status": "waiting", "reason": "Instagram API can't schedule; scheduler posts at the slot"}
                 else:
-                    r = meta.post_instagram(name, path, caption, ai, dry_run)
+                    r = meta.post_instagram(name, path, caption, ai_meta, dry_run)
             elif p == "facebook":
-                r = meta.post_facebook(name, path, caption, ai, future, dry_run)
+                r = meta.post_facebook(name, path, caption, ai_meta, future, dry_run)
             elif p == "youtube":
                 title = youtube.title_from_caption(caption, v.get("title", video_id))
                 r = youtube.post(name, ch, path, caption, title, ai, future, dry_run)
@@ -86,9 +98,10 @@ def post(video_id, only=None, dry_run=False, force=False, schedule=False):
                 if future:
                     r = {"status": "waiting", "reason": "inbox upload happens at the slot"}
                 else:   # optional short TikTok cut (tracker "file_tiktok")
-                    tpath = (store.media_path(v, "file_tiktok") if v.get("file_tiktok") else None) or path
+                    tpath = store.ROOT / v["file_tiktok"] if v.get("file_tiktok") else path
                     r = tiktok.post(name, tpath, dry_run)
-                    r["caption_to_paste"] = caption
+                    r["caption_to_paste"] = tiktok_caption(caption)
+                    r["chat_message"] = tiktok_message(video_id, v.get("title"), caption)
             else:
                 r = {"status": "error", "error": f"unknown platform {p}"}
         except SystemExit as e:
@@ -96,8 +109,8 @@ def post(video_id, only=None, dry_run=False, force=False, schedule=False):
         except Exception as e:  # keep going with the other platforms
             r = {"status": "error", "error": f"{type(e).__name__}: {e}"}
             traceback.print_exc(file=sys.stderr)
-        if dry_run and r.get("status") == "dry-run" and not path.exists():
-            r["media"] = "missing: hand the video over with handoff.py before going live"
+        if p in ("instagram", "facebook"):
+            r["ai_label"] = bool(ai_meta)
         r["at"] = store.now_local().strftime("%Y-%m-%d %H:%M")
         results[p] = r
         if not dry_run and r["status"] not in ("waiting", "not-set-up"):
@@ -111,17 +124,22 @@ def due(window_min=15):
     out = []
     for v in store.tracker()["videos"]:
         slot = store.parse_slot(v.get("scheduled"))
-        if not v.get("autopilot") or not _runner_ok(v):  # opt-in: hand-posted videos are never touched
+        if not v.get("autopilot"):  # opt-in: hand-posted videos are never touched
             continue
         if not slot or slot > now + timedelta(minutes=window_min) or v.get("status") == "posted":
             continue
         try:
-            _, ch = store.channel_for_profile(v["profile"])
+            _ = store.channel_for_profile(v["profile"])
+            ch = _[1]
         except SystemExit:
             continue
         pub = v.get("publish", {})
         allowed = v.get("autopilot_platforms") or ch.get("platforms", [])
-        missing = [p for p in allowed if pub.get(p, {}).get("status") not in DONE and p not in _skipped()]
+        missing = [p for p in allowed if pub.get(p, {}).get("status") not in DONE]
+        if ("tiktok" not in allowed and "tiktok" not in missing
+                and slot > now - timedelta(hours=3)   # only at the slot, never retroactively
+                and pub.get("tiktok", {}).get("status") not in DONE and tiktok_wanted(v, ch, _[0])):
+            missing.append("tiktok")
         if missing and slot > now - timedelta(days=2):
             out.append({"video": v["id"], "slot": v["scheduled"], "missing": missing})
     return out
@@ -156,7 +174,7 @@ def plan(channel=None, days=14, apply=False):
         slot = store.parse_slot(v.get("scheduled"))
         if slot:
             taken.setdefault(name, set()).add(slot.strftime("%Y-%m-%d %H:%M"))
-        elif v.get("status") in PLANNABLE and store.has_media(v):
+        elif v.get("status") in PLANNABLE and v.get("file") and (store.ROOT / v["file"]).exists():
             todo.append((name, ch, v))
     todo.sort(key=lambda t: (t[0], t[2].get("made", ""), t[2]["id"]))
     out = []
@@ -188,7 +206,7 @@ def plan(channel=None, days=14, apply=False):
                 v["scheduled"] = by_id[v["id"]]["slot"]
                 v["status"] = "scheduled"
                 v["autopilot"] = True
-        store.save_tracker(fresh)
+        store.save_json(store.TRACKER, fresh)
     return out
 
 
@@ -199,9 +217,12 @@ def run(dry_run=False):
     for item in due():
         res = post(item["video"], only=set(item["missing"]), dry_run=dry_run)
         statuses = {p: r["status"] for p, r in res["results"].items()}
-        done.append({"video": item["video"], "slot": item["slot"], "results": statuses})
+        entry = {"video": item["video"], "slot": item["slot"], "results": statuses}
+        tk = res["results"].get("tiktok", {})
+        if tk.get("chat_message") and tk.get("status") == "in-inbox-needs-tap":
+            entry["POST_THIS_TO_MILOS_IN_CHAT"] = tk["chat_message"]
+        done.append(entry)
         if not dry_run:
-            store.RUNLOG.parent.mkdir(parents=True, exist_ok=True)
             with open(store.RUNLOG, "a", encoding="utf-8") as f:
                 f.write(json.dumps({"at": store.now_local().isoformat(timespec="minutes"),
                                     "video": item["video"], "results": statuses}, ensure_ascii=False) + "\n")
@@ -211,7 +232,7 @@ def run(dry_run=False):
                     if v["id"] == item["video"] and v.get("status") != "posted":
                         v["status"] = "posted"
                         v["posted"] = store.now_local().strftime("%Y-%m-%d %H:%M CET")
-                store.save_tracker(data)
+                store.save_json(store.TRACKER, data)
     if not dry_run:  # catch videos uploaded by hand or by other scripts
         try:
             from . import playlists
@@ -226,18 +247,13 @@ def run(dry_run=False):
     return done
 
 
-def set_queue(video_id, on=True, runner=None):
+def set_queue(video_id, on=True):
     data = store.tracker()
     for v in data["videos"]:
         if v["id"] == video_id:
             v["autopilot"] = on
-            if runner is not None:
-                if runner:
-                    v["runner"] = runner
-                else:
-                    v.pop("runner", None)
-            store.save_tracker(data)
-            return {"video": video_id, "autopilot": on, "runner": v.get("runner"), "slot": v.get("scheduled")}
+            store.save_json(store.TRACKER, data)
+            return {"video": video_id, "autopilot": on, "slot": v.get("scheduled")}
     raise SystemExit(f"Video '{video_id}' not found")
 
 
@@ -266,7 +282,6 @@ def main(argv=None):
     q = sub.add_parser("queue", help="let the scheduler post this video at its tracker slot")
     q.add_argument("video")
     q.add_argument("--off", action="store_true")
-    q.add_argument("--runner", help="who posts it: 'actions' = GitHub Actions post.yml; '' = clear")
     pl = sub.add_parser("plan", help="give ready videos the next free slots (dry unless --apply)")
     pl.add_argument("--channel")
     pl.add_argument("--days", type=int, default=14)
@@ -297,7 +312,7 @@ def main(argv=None):
         only = set(args.only.split(",")) if args.only else None
         out = post(args.video, only, args.dry_run, args.force, args.schedule)
     elif args.cmd == "queue":
-        out = set_queue(args.video, not args.off, args.runner)
+        out = set_queue(args.video, not args.off)
     elif args.cmd == "plan":
         out = plan(args.channel, args.days, args.apply)
     elif args.cmd == "run":
