@@ -352,20 +352,26 @@ def build(out):
 
 FUNCTIONS = store.TOOL_DIR / "netlify" / "functions"
 API = "https://api.netlify.com/api/v1"
-SCHEDULES = {"refresh": "7,37 5-23 * * *"}  # 06:07-00:37 Belgrade in winter
+# Netlify blocks URL calls to a scheduled function in production, so the same code ships twice:
+# "refresh" for the Update button, "tick" on Netlify's scheduler.
+ALIASES = {"tick": "refresh"}
+SCHEDULES = {"tick": "7,37 5-23 * * *"}  # 06:07-00:37 Belgrade in winter
+
+
+def _zip_one(name, code):
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
+        info = zipfile.ZipInfo(name + ".js", date_time=(2020, 1, 1, 0, 0, 0))
+        info.external_attr = 0o644 << 16
+        z.writestr(info, code)
+    return buf.getvalue()
 
 
 def _function_zips():
     """Each netlify/functions/<name>.js as a zip Netlify can run as-is (one self-contained file, no deps)."""
-    out = {}
-    for f in sorted(FUNCTIONS.glob("*.js")) if FUNCTIONS.exists() else []:
-        buf = io.BytesIO()
-        with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
-            info = zipfile.ZipInfo(f.name, date_time=(2020, 1, 1, 0, 0, 0))
-            info.external_attr = 0o644 << 16
-            z.writestr(info, f.read_bytes())
-        out[f.stem] = buf.getvalue()
-    return out
+    src = {f.stem: f.read_bytes() for f in sorted(FUNCTIONS.glob("*.js"))} if FUNCTIONS.exists() else {}
+    src.update({alias: src[orig] for alias, orig in ALIASES.items() if orig in src})
+    return {name: _zip_one(name, code) for name, code in src.items()}
 
 
 def deploy(draft=False):
