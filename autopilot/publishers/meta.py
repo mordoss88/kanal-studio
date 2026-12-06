@@ -80,12 +80,12 @@ def _guard_name(channel, a):
 
 def _rupload(url, token, path):
     size = os.path.getsize(path)
-    # Instagram's rupload rejects a streamed file without Content-Type (ProcessingFailedError, 2026-12-02)
+    # Instagram rupload is flaky (2026-12-05): success ~50% with Content-Type video/mp4; see retry loop in post_instagram
     with open(path, "rb") as f:
         body = f.read()
     r = requests.post(url, data=body, timeout=600, headers={
         "Authorization": f"OAuth {token}", "offset": "0", "file_size": str(size),
-        "Content-Type": "application/octet-stream"})
+        "Content-Type": "video/mp4"})
     return _check(r)
 
 
@@ -99,20 +99,38 @@ def post_instagram(channel, video_path, caption, ai_label=True, dry_run=False):
         return {"status": "dry-run", "account": a.get("ig_username")}
     _guard_name(channel, a)
     tok, ig = a["page_token"], a["ig_user_id"]
-    c = _check(requests.post(f"{GRAPH}/{ig}/media", data={
-        "access_token": tok, "media_type": "REELS", "upload_type": "resumable",
-        "caption": caption, "share_to_feed": "true",
-        "is_ai_generated": "true" if ai_label else "false"}))
-    cid = c["id"]
-    _rupload(c.get("uri") or f"{RUPLOAD}/ig-api-upload/{API}/{cid}", tok, video_path)
+    # 2026-12-05: Instagram's rupload is flaky (400 ProcessingFailedError for ~half of uploads, any Content-Type);
+    # a fresh container + retry works, so try up to 5 times.
+    cid, last = None, None
+    for attempt in range(5):
+        c = _check(requests.post(f"{GRAPH}/{ig}/media", data={
+            "access_token": tok, "media_type": "REELS", "upload_type": "resumable",
+            "caption": caption, "share_to_feed": "true",
+            "is_ai_generated": "true" if ai_label else "false"}))
+        try:
+            _rupload(c.get("uri") or f"{RUPLOAD}/ig-api-upload/{API}/{c['id']}", tok, video_path)
+            cid = c["id"]
+            break
+        except RuntimeError as e:
+            last = e
+            print(f"[instagram] upload attempt {attempt + 1} failed, retrying")
+            time.sleep(10)
+    if not cid:
+        raise RuntimeError(f"Instagram upload failed after 5 attempts: {last}")
     for _ in range(120):  # up to ~10 min of processing
-        st = _check(requests.get(f"{GRAPH}/{cid}", params={
-            "access_token": tok, "fields": "status_code,status"}))
+        try:
+            st = _check(requests.get(f"{GRAPH}/{cid}", params={
+                "access_token": tok, "fields": "status_code,status"}))
+        except RuntimeError as e:   # (#4) app limit is transient on container polls (2026-12-05): wait and retry
+            if "(#4)" not in str(e):
+                raise
+            time.sleep(30)
+            continue
         if st.get("status_code") == "FINISHED":
             break
         if st.get("status_code") in ("ERROR", "EXPIRED"):
             raise RuntimeError(f"Instagram processing failed: {st}")
-        time.sleep(5)
+        time.sleep(15)
     else:
         raise RuntimeError("Instagram processing timed out")
     mid = _check(requests.post(f"{GRAPH}/{ig}/media_publish", data={
