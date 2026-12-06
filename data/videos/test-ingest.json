@@ -1,0 +1,19 @@
+{
+  "id": "test-ingest",
+  "profile": "none",
+  "title": "ingest test (delete)",
+  "file": "ready/test-ingest.mp4",
+  "caption": "test, not for posting",
+  "status": "idea",
+  "media": {
+    "status": "pending",
+    "release": "media-test-ingest",
+    "files": {
+      "test-ingest.mp4": {
+        "sha256": "72a359efa1ca774f1a5e091ac7883ad5e6e4e52defccbf1f08bccac509e56e85",
+        "size": 2320
+      }
+    },
+    "handed_over": "2026-12-06 13:41"
+  }
+}
