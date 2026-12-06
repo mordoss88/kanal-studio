@@ -112,13 +112,15 @@ def source_entry(video_id, old):
     return v
 
 
-def handoff(video_id, dry_run=False, push=True, remote="origin", branch="main"):
+def handoff(video_id, dry_run=False, push=True, remote="origin", branch="main", runner=None):
     repo = store.DATA.parent
     path = store.video_file(video_id)
     old = store.load_json(path)
     v = source_entry(video_id, old)
     files = media_files(v)
     data, new_media = video_json(v, files, old)
+    if runner:   # e.g. "actions": post.yml posts it from now on (stop the old scheduled task first)
+        data["runner"] = runner
     warn = [f"{n} is {p.stat().st_size / 1e6:.0f} MB (over 50 MB GitHub warns)" for n, p in files.items()
             if p.stat().st_size > WARN_BYTES]
     out = {"video": video_id, "files": {n: str(p) for n, p in files.items()}, "media_moves": new_media,
@@ -140,8 +142,10 @@ def main(argv=None):
     ap.add_argument("--no-push", action="store_true", help="only write data/videos/<id>.json")
     ap.add_argument("--remote", default="origin")
     ap.add_argument("--branch", default="main")
+    ap.add_argument("--runner", help="'actions': let GitHub Actions post.yml post this video")
     a = ap.parse_args(argv)
-    print(json.dumps(handoff(a.video, a.dry_run, not a.no_push, a.remote, a.branch), ensure_ascii=False, indent=2))
+    out = handoff(a.video, a.dry_run, not a.no_push, a.remote, a.branch, a.runner)
+    print(json.dumps(out, ensure_ascii=False, indent=2))
 
 
 if __name__ == "__main__":

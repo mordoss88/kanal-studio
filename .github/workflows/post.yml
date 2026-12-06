@@ -1,0 +1,79 @@
+name: post
+# Posts queued videos at their slot (docs/ARCHITECTURE.md step 3). No Claude.
+#
+# Safety while the Video generation copy still posts:
+# - Only videos marked "runner": "actions" are touched (queue <id> --runner actions).
+# - Scheduled runs are dry runs unless the repo variable AUTOPILOT_LIVE is "true".
+# - TikTok is skipped (its refresh token rotates and Actions can't save it back).
+#
+# Cron is UTC. Belgrade is UTC+1 until 2027-03-28, then UTC+2: shift every hour by -1 then.
+# Slots in use: 08:00, 11:00, 15:30, 18:00, 19:00, 19:30, 20:00 Belgrade, each run at +1 min,
+# plus a catch-up run 15 min later because GitHub sometimes drops scheduled runs.
+on:
+  schedule:
+    - cron: "1,16 7,10,17,18,19 * * *"
+    - cron: "31,46 14,18 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run (nothing is posted)"
+        type: boolean
+        default: true
+      video:
+        description: "Optional: dry-run just this video id (any runner)"
+        type: string
+        default: ""
+permissions:
+  contents: write
+concurrency:
+  group: post
+  cancel-in-progress: false
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      AUTOPILOT_RUNNER: actions
+      AUTOPILOT_SKIP: tiktok
+      AUTOPILOT_RUNLOG: data/state/runs.log
+      AUTOPILOT_PROJECT_ROOT: ${{ runner.temp }}/project
+      GH_TOKEN: ${{ github.token }}
+      LIVE: ${{ (github.event_name == 'schedule' && vars.AUTOPILOT_LIVE == 'true') || (github.event_name == 'workflow_dispatch' && !inputs.dry_run && inputs.video == '') }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v6
+        with: { python-version: "3.12" }
+      - run: pip install requests
+      - name: Write tokens
+        env:
+          TOKENS_JSON: ${{ secrets.TOKENS_JSON }}
+        run: |
+          mkdir -p secrets
+          printf '%s' "$TOKENS_JSON" > secrets/tokens.json
+      - name: Post
+        env:
+          VIDEO: ${{ inputs.video }}
+        run: |
+          if [ -n "$VIDEO" ]; then
+            python -m autopilot.actions_post --video "$VIDEO"
+          elif [ "$LIVE" = "true" ]; then
+            python -m autopilot.actions_post --live
+          else
+            python -m autopilot.actions_post
+          fi
+      - name: Save results to main
+        if: always() && env.LIVE == 'true'
+        run: |
+          git config user.name kanal-studio
+          git config user.email kanal-studio@users.noreply.github.com
+          git add data/videos data/state
+          git diff --cached --quiet && exit 0
+          git commit -m "post: results $(date -u +%FT%H:%MZ)"
+          for i in 1 2 3 4; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            sleep $((i * 3))
+          done
+          exit 1
