@@ -1,0 +1,49 @@
+{
+  "id": "ist-viljuske",
+  "profile": "istorija",
+  "title": "Gosti pokrali srebrne viljuške (svadba 1922)",
+  "status": "scheduled",
+  "made": "2026-12-04",
+  "file": "ready/istorija-bez-filtera/14-svadba-viljuske.mp4",
+  "file_tiktok": "ready/istorija-bez-filtera/14-svadba-viljuske-tiktok.mp4",
+  "length_s": 63.6,
+  "length_tiktok_s": 39.8,
+  "scheduled": "2026-12-10 20:00 CET",
+  "caption": "Na kraljevskoj svadbi 1922. nestala je polovina srebrnih viljuški. 🍴👑\nGosti su navalili na jelo, utakmica je (verovatno) bila nameštena, a o viljuškama piše čovek kome niko nije verovao.\nŠta je najčudnije što ste videli na nekoj svadbi? 👇\n#istorija #srbija #kraljaleksandar #svadba #istorijabezfiltera",
+  "autopilot": true,
+  "autopilot_platforms": [
+    "instagram",
+    "facebook",
+    "youtube"
+  ],
+  "platforms": "IG+FB+YouTube via autopilot; TikTok cut by hand (or inbox) at the same time",
+  "publish": {
+    "facebook": {
+      "status": "scheduled",
+      "id": "1618139596302513",
+      "url": "https://www.facebook.com/reel/1618139596302513",
+      "scheduled_for": "2026-12-10T20:00:00+01:00",
+      "at": "2026-12-04 15:34"
+    },
+    "youtube": {
+      "status": "scheduled",
+      "id": "S22jL9TpLm4",
+      "url": "https://youtube.com/shorts/S22jL9TpLm4",
+      "account": "Istorija bez filtera TV",
+      "playlists": [
+        "nothing to do"
+      ],
+      "at": "2026-12-04 15:35",
+      "publish_at": "2026-12-10 20:00 CET"
+    }
+  },
+  "stats": {
+    "youtube": {
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "url": "https://youtube.com/shorts/S22jL9TpLm4"
+    },
+    "updated": "2026-12-05T18:50+01:00"
+  }
+}

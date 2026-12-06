@@ -1,0 +1,47 @@
+{
+  "id": "kh-filler-recap",
+  "profile": "lovelies",
+  "title": "Kampala Hearts: Season 1 in 60 Seconds",
+  "status": "scheduled",
+  "file": "ready/lovelies-kampala-hearts/filler-season1-recap.mp4",
+  "length_s": 68.5,
+  "made": "2026-12-03",
+  "scheduled": "2026-12-08 15:30 CET",
+  "autopilot": true,
+  "autopilot_platforms": [
+    "instagram",
+    "facebook",
+    "youtube"
+  ],
+  "series": "kampala-hearts-filler",
+  "caption": "Kampala Hearts: the whole Season 1 in 60 seconds 💛\nA boda crash, a mama who said NEVER, a burned stall, a fake baby… and a wedding nobody will forget 😳\nSeason 2 starts Thursday 🇺🇬\nTeam Nakato or Team Grace? 👇\n#kampalahearts #ugandandrama #kampala #uganda #lovestory #minidrama #aidrama",
+  "note": "FB native schedule, YT publishAt, IG by autopilot run at the slot; TikTok by hand.",
+  "publish": {
+    "facebook": {
+      "status": "scheduled",
+      "id": "990978877427977",
+      "url": "https://www.facebook.com/reel/990978877427977",
+      "scheduled_for": "2026-12-08T15:30:00+01:00",
+      "at": "2026-12-05 17:46"
+    },
+    "youtube": {
+      "status": "scheduled",
+      "id": "PuvTjTvjrlE",
+      "url": "https://youtube.com/shorts/PuvTjTvjrlE",
+      "account": "Kiki Tells",
+      "playlists": [
+        "nothing to do"
+      ],
+      "publish_at": "2026-12-08 15:30"
+    }
+  },
+  "stats": {
+    "youtube": {
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "url": "https://youtube.com/shorts/PuvTjTvjrlE"
+    },
+    "updated": "2026-12-05T18:50+01:00"
+  }
+}

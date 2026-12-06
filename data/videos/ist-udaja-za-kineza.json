@@ -1,0 +1,49 @@
+{
+  "profile": "istorija",
+  "status": "scheduled",
+  "made": "2026-12-02",
+  "autopilot": true,
+  "autopilot_platforms": [
+    "instagram",
+    "facebook",
+    "youtube"
+  ],
+  "platforms": "IG+FB+YouTube via autopilot at the slot; TikTok cut (file_tiktok) posted by Milos by hand at the same time",
+  "id": "ist-udaja-za-kineza",
+  "title": "Zbog udaje za Kineza u ludnicu (Čo Čeng Po)",
+  "file": "ready/istorija-bez-filtera/13-udaja-za-kineza.mp4",
+  "file_tiktok": "ready/istorija-bez-filtera/13-udaja-za-kineza-tiktok.mp4",
+  "length_s": 63.6,
+  "length_tiktok_s": 44.2,
+  "scheduled": "2026-12-09 20:00 CET",
+  "caption": "Zaljubila se u Kineza. Porodica ju je zbog toga odvela psihijatru. ❤️\nBeograd, tridesete: Čo Čeng Po, Gabrijela Levi, kum koji nikako da stigne i natpis „mala bašta velikog Kineza“ u Pančevu.\nDa li bi se vaši roditelji danas bunili? 👇\n#istorija #beograd #pancevo #istorijabezfiltera #zanimljivosti",
+  "publish": {
+    "facebook": {
+      "status": "scheduled",
+      "id": "1928952204755418",
+      "url": "https://www.facebook.com/reel/1928952204755418",
+      "scheduled_for": "2026-12-09T20:00:00+01:00",
+      "at": "2026-12-02 14:12"
+    },
+    "youtube": {
+      "status": "scheduled",
+      "id": "KicDWpNvAuY",
+      "url": "https://youtube.com/shorts/KicDWpNvAuY",
+      "account": "Istorija bez filtera TV",
+      "playlists": [
+        "nothing to do"
+      ],
+      "at": "2026-12-03 15:02",
+      "publish_at": "2026-12-09 20:00 CET"
+    }
+  },
+  "stats": {
+    "youtube": {
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "url": "https://youtube.com/shorts/KicDWpNvAuY"
+    },
+    "updated": "2026-12-05T18:50+01:00"
+  }
+}

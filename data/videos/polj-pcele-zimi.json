@@ -1,0 +1,26 @@
+{
+  "profile": "poljoprivreda",
+  "status": "scheduled",
+  "made": "2026-12-04",
+  "autopilot": true,
+  "autopilot_platforms": [
+    "instagram",
+    "facebook"
+  ],
+  "platforms": "IG+FB via autopilot at the slot",
+  "id": "polj-pcele-zimi",
+  "title": "Pčele zimi ne spavaju",
+  "file": "ready/zanimljiva-poljoprivreda/02-pcele-zimi.mp4",
+  "length_s": 44.3,
+  "caption": "Pčele zimi ne spavaju, one drhte. 🐝\nU klupku oko matice proizvode toplotu, a gorivo je med iz leta. Zato pčelar ne sme da uzme sav med.\nImate li pčele, ili ste ih imali nekad? 👇\n#pčele #pčelarstvo #med #srbija #zanimljivapoljoprivreda",
+  "scheduled": "2026-12-09 19:30 CET",
+  "publish": {
+    "facebook": {
+      "status": "scheduled",
+      "id": "1880581330034306",
+      "url": "https://www.facebook.com/reel/1880581330034306",
+      "scheduled_for": "2026-12-09T19:30:00+01:00",
+      "at": "2026-12-04 21:40"
+    }
+  }
+}

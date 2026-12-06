@@ -1,0 +1,202 @@
+{
+  "about": "Source for the Channel Tracker artifact. Threads update this file when a video changes state. Kampala Hearts episodes are read live from dramas/kampala-hearts/manifest.json (manifest status 'draft' shows as Ready). Statuses: idea, production, ready, approved, posted. Posted dates and links Milos taps in on the page are stored in the artifact's database and win over this file. Finished videos live in ready/<channel>/ (istorija-bez-filtera, lovelies-kampala-hearts, kiki, other); every 'file' path is relative to the project root. When a video is delivered, move it there with a clean name and update its entry here.",
+  "profiles": [
+    {
+      "id": "istorija",
+      "name": "Istorija bez filtera",
+      "handle": "@istorijabezfiltera",
+      "platform": "TikTok",
+      "state": "created",
+      "created": "2026-11-28",
+      "owner": "Milos",
+      "language": "Serbian",
+      "bio": "Mitovi srpske istorije, bez ulepšavanja 🏛️ Nova priča svakog dana",
+      "note": "Signed up on the phone 2026-11-28. Username set on web. Bio and avatar (shorts/tiktok-profiles/istorija/avatar.png) must be added in the phone app; name \"Istorija bez filtera\" after Dec 5."
+    },
+    {
+      "id": "istorija-ig",
+      "name": "Istorija bez filtera",
+      "handle": "@istorijabezfiltera",
+      "platform": "Instagram",
+      "state": "ready",
+      "created": "2026-11-29",
+      "owner": "Milos",
+      "language": "Serbian",
+      "bio": "Mitovi srpske istorije, bez ulepšavanja 🏛️ Nova priča svakog dana",
+      "note": "Creator account (Digital creator). Bio + photo set 2026-11-29. Linked to FB Page 'Istorija bez filtera' (bio, photo, cover) for scheduling in Meta Business Suite; Reels go to IG + FB. Reels 22:00, 3 h after TikTok."
+    },
+    {
+      "id": "lovelies",
+      "name": "LoveLies",
+      "handle": "@lovelies.drama",
+      "platform": "TikTok",
+      "state": "created",
+      "owner": "Kiki posts",
+      "language": "English",
+      "note": "Signed up on the phone 2026-11-28. Username set on web; bio, photo (shorts/tiktok-profiles/lovelies/avatar.png) and name (LoveLies, locked until Dec 5) must be set in the phone app.",
+      "created": "2026-11-28",
+      "email": "dramalovelies@gmail.com",
+      "bio": "Love, lies & secrets 💔 A new episode every day. Follow so you don't miss the twist"
+    },
+    {
+      "id": "kombend",
+      "name": "Koma Trans Bend",
+      "handle": "",
+      "platform": "TikTok",
+      "state": "created",
+      "owner": "Milos",
+      "language": "Serbian",
+      "bio": "Najjači, najtužniji, najnepriznatiji bend u državi 💔🦁 Nova pesma svakog dana",
+      "note": "AI songs made with Lyria in the Gemini app, cliché lyrics on trending Balkan sounds, Z-Image stills. Account made by Milos 2026-11-29 on the phone (handle not saved yet). Avatar: shorts/tiktok-profiles/komatransbend/avatar.png (lion in hoodie). Work files shorts/koma-trans-bend/."
+    },
+    {
+      "id": "kiki",
+      "name": "Kiki",
+      "handle": "",
+      "platform": "TikTok",
+      "state": "active",
+      "owner": "Kiki",
+      "language": "English",
+      "note": "Kiki's existing personal account. Uganda and Busoga shorts go here. Handle not saved yet."
+    },
+    {
+      "id": "none",
+      "name": "No channel yet",
+      "handle": "",
+      "platform": "",
+      "state": "none",
+      "note": "Test videos without a home: Vukajlija, Stefa satire."
+    },
+    {
+      "id": "istorija-yt",
+      "name": "Istorija bez filtera TV",
+      "handle": "@istorijabezfiltera",
+      "platform": "YouTube",
+      "state": "ready",
+      "created": "2026-12-01",
+      "owner": "Milos",
+      "language": "Serbian",
+      "url": "https://www.youtube.com/channel/UCN4pwFeoUrGrBp3kqSWgygQ",
+      "bio": "Mitovi srpske istorije, bez ulepšavanja 🏛️ Nova priča svakog dana",
+      "note": "Created by Milos 2026-12-01 (name 'Istorija bez filtera' refused, so '... TV'). Handle, description, banner set 2026-12-01; picture set by Milos. Shorts via autopilot YouTube API once OAuth is set.",
+      "email": "istorijabezfiltera@gmail.com"
+    },
+    {
+      "id": "kikitells-yt",
+      "name": "Kiki Tells",
+      "handle": "@kikitellsdrama",
+      "platform": "YouTube",
+      "state": "ready",
+      "created": "2026-12-01",
+      "owner": "Milos",
+      "language": "English",
+      "url": "https://www.youtube.com/channel/UC6tNPaEA9nH9Mlh3STC9ZWQ",
+      "note": "Drama channel created 2026-12-01. Handle, description, banner set 2026-12-01 (@kikitells was taken).",
+      "email": "dramalovelies@gmail.com",
+      "bio": "Love, lies & secrets 💔 Short drama stories from Kampala, a new episode every day. Follow so you don't miss the twist."
+    },
+    {
+      "id": "poljoprivreda",
+      "name": "Zanimljiva poljoprivreda",
+      "handle": "Zanimljiva poljoprivreda",
+      "platform": "Facebook",
+      "state": "ready",
+      "created": "2026-12-03",
+      "owner": "Milos",
+      "language": "Serbian",
+      "bio": "Korisni i zanimljivi saveti za poljoprivredu u Srbiji",
+      "note": "Old page 'Besplatne aplikacije za poljoprivrednike' (1,296 followers), page id 1211224129031170, autopilot channel 'poljoprivreda'."
+    },
+    {
+      "id": "poljoprivreda-ig",
+      "name": "Zanimljiva poljoprivreda",
+      "handle": "@zanimljivapoljoprivreda",
+      "platform": "Instagram",
+      "state": "ready",
+      "created": "2026-12-03",
+      "owner": "Milos",
+      "language": "Serbian",
+      "note": "Linked to the page; same videos at the same time."
+    }
+  ],
+  "dramas": [
+    {
+      "profile": "lovelies",
+      "series": "Kampala Hearts",
+      "manifest": "dramas/kampala-hearts/manifest.json",
+      "episode_count": 10,
+      "planned": {},
+      "captions": {
+        "1": "Kampala Hearts • Part 1 of 10: The Crash 💔\nShe saved a stranger in Kampala traffic... would you have stopped? 👀\n#kampalahearts #lovestory #minidrama #ugandatiktok #kampala",
+        "2": "Kampala Hearts • Part 2 of 10: Never! 💔\nHe came back with her phone... and a question. What would you answer? 👀\n#kampalahearts #lovestory #minidrama #ugandatiktok #kampala",
+        "3": "Kampala Hearts • Part 3 of 10: Not Choir Practice 💔\nShe lied to her mother... for him. Would you? 👀\n#kampalahearts #lovestory #minidrama #ugandatiktok #kampala",
+        "4": "Kampala Hearts • Part 4 of 10: Gone Viral 💔\nOne kiss. One million strangers. Would you survive this? 👀\n#kampalahearts #lovestory #minidrama #ugandatiktok #kampala",
+        "5": "Kampala Hearts • Part 5 of 10: Fiancée 💔\nShe came for him. In front of everyone. Whose side are you on? 👀\n#kampalahearts #lovestory #minidrama #ugandatiktok #kampala",
+        "6": "Kampala Hearts • Part 6 of 10: Burned 💔\nShe shut him out. Grace had other plans. Whose side are you on? 👀\n#kampalahearts #lovestory #minidrama #ugandatiktok #kampala",
+        "7": "Kampala Hearts • Part 7 of 10: Two Lines 💔\nHer stall burned. Now he wants proof. Whose side are you on? 👀\n#kampalahearts #lovestory #minidrama #ugandatiktok #kampala",
+        "8": "Kampala Hearts • Part 8 of 10: Who Paid 💔\nMama collapses. Grace has a scan. Whose side are you on? 👀\n#kampalahearts #lovestory #minidrama #ugandatiktok #kampala",
+        "9": "Kampala Hearts • Part 9 of 10: Blessing 💔\nMama knows who paid. Grace has one move left. Whose side are you on? 👀\n#kampalahearts #lovestory #minidrama #ugandatiktok #kampala",
+        "10": "Kampala Hearts • Part 10 of 10: Which One Is Kato 💔\nThe chase. The proposal. The baby. Did you see it coming? 👀\n#kampalahearts #lovestory #minidrama #ugandatiktok #kampala"
+      },
+      "posted": {
+        "1": {
+          "date": "2026-11-28",
+          "link": "https://www.tiktok.com/@lovelies.drama/video/7713229989600169234",
+          "note": "Posted from TikTok Studio web, AI label on; was under review right after posting"
+        }
+      },
+      "scheduled": {
+        "2": {
+          "date": "2026-11-28",
+          "time": "18:00 CET (20:00 Kampala)"
+        },
+        "3": {
+          "date": "2026-11-29",
+          "time": "18:00 CET (20:00 Kampala)"
+        },
+        "4": {
+          "date": "2026-11-30",
+          "time": "18:00 CET (20:00 Kampala)"
+        },
+        "5": {
+          "date": "2026-12-01",
+          "time": "18:00 CET (20:00 Kampala)"
+        },
+        "6": {
+          "date": "2026-12-02",
+          "time": "18:00 CET (20:00 Kampala)"
+        },
+        "7": {
+          "date": "2026-12-03",
+          "time": "18:00 CET (20:00 Kampala)"
+        },
+        "8": {
+          "date": "2026-12-04",
+          "time": "18:00 CET (20:00 Kampala)"
+        },
+        "9": {
+          "date": "2026-12-05",
+          "time": "18:00 CET (20:00 Kampala)"
+        }
+      },
+      "meta": {
+        "profile": "Kiki Tells (FB Page + IG dramalovelies), Business Suite asset_id 1491062974088781",
+        "posted": {
+          "1": "2026-11-30 (Milos, crossposted FB+IG)",
+          "2": "2026-11-30 (Milos, crossposted FB+IG)",
+          "3": "2026-11-30 (Milos, crossposted FB+IG)",
+          "4": "2026-11-30 (Milos, crossposted FB+IG)"
+        },
+        "scheduled": {
+          "5": "2026-12-01 15:30 CET (17:30 Kampala), FB+IG",
+          "6": "2026-12-02 15:30 CET (17:30 Kampala), FB+IG",
+          "7": "2026-12-03 15:30 CET (17:30 Kampala), FB+IG",
+          "8": "2026-12-04 15:30 CET (17:30 Kampala), FB+IG",
+          "9": "2026-12-05 15:30 CET (17:30 Kampala), FB+IG",
+          "10": "2026-12-06 15:30 Belgrade"
+        },
+        "note": "ep10 not scheduled on Meta yet (not approved). Drama post time is 17:30 Kampala = 15:30 Belgrade (Milos, 2026-12-01). TikTok LoveLies posts ep6-9 still at 18:00 CET; need moving (drama TikTok is in an incognito window the extension cannot reach)."
+      }
+    }
+  ]
+}

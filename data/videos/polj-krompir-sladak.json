@@ -1,0 +1,26 @@
+{
+  "profile": "poljoprivreda",
+  "status": "scheduled",
+  "made": "2026-12-04",
+  "autopilot": true,
+  "autopilot_platforms": [
+    "instagram",
+    "facebook"
+  ],
+  "platforms": "IG+FB via autopilot at the slot",
+  "id": "polj-krompir-sladak",
+  "title": "Krompir ti je sladak?",
+  "file": "ready/zanimljiva-poljoprivreda/03-krompir-sladak.mp4",
+  "length_s": 50.2,
+  "caption": "Ako ti je krompir sladak, bio je prehladno. 🥔\nDrži ga u mraku na oko 6-8 stepeni, a jabuke posebno, jer etilen kvari povrće.\nGde vi čuvate krompir preko zime, podrum ili trap? 👇\n#krompir #zimnica #podrum #srbija #zanimljivapoljoprivreda",
+  "scheduled": "2026-12-11 19:30 CET",
+  "publish": {
+    "facebook": {
+      "status": "scheduled",
+      "id": "1705506197884986",
+      "url": "https://www.facebook.com/reel/1705506197884986",
+      "scheduled_for": "2026-12-11T19:30:00+01:00",
+      "at": "2026-12-04 21:41"
+    }
+  }
+}

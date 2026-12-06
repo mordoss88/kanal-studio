@@ -1,0 +1,47 @@
+{
+  "id": "ist-hodzis",
+  "profile": "istorija",
+  "title": "Britanski konzul i Milošev viski",
+  "status": "on-hold",
+  "made": "2026-12-04",
+  "file": "ready/istorija-bez-filtera/15-konzul-viski.mp4",
+  "file_tiktok": "ready/istorija-bez-filtera/15-konzul-viski-tiktok.mp4",
+  "length_s": 54.8,
+  "length_tiktok_s": 36.8,
+  "scheduled": null,
+  "caption": "Britanski konzul navodno je kneza Miloša navukao na viski. 🥃\nI još mu obećao pomoć Engleske, koju London nikad nije hteo da pošalje. Za desetak meseci uspeo je da naljuti i Miloša i sve njegove protivnike.\nKoju strancu iz istorije biste vi dali konzulat? 👇\n#istorija #srbija #knezmilos #viski #istorijabezfiltera",
+  "autopilot": false,
+  "autopilot_platforms": [
+    "instagram",
+    "facebook",
+    "youtube"
+  ],
+  "platforms": "IG+FB+YouTube via autopilot; TikTok cut by hand (or inbox) at the same time",
+  "publish": {
+    "facebook": {
+      "status": "deleted",
+      "id": "1475829550609733",
+      "at": "2026-12-04 18:12"
+    },
+    "youtube": {
+      "status": "private-unscheduled",
+      "id": "JchBLNgV7XY",
+      "url": "https://youtube.com/shorts/JchBLNgV7XY",
+      "account": "Istorija bez filtera TV",
+      "playlists": [
+        "nothing to do"
+      ],
+      "at": "2026-12-04 15:35"
+    }
+  },
+  "note": "ON HOLD (Milos 2026-12-04): do not post for now. FB scheduled reel deleted; YT JchBLNgV7XY kept private, unscheduled; IG task disabled.",
+  "stats": {
+    "youtube": {
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "url": "https://youtube.com/shorts/JchBLNgV7XY"
+    },
+    "updated": "2026-12-05T18:50+01:00"
+  }
+}

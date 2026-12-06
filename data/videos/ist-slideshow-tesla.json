@@ -1,0 +1,36 @@
+{
+  "profile": "istorija",
+  "status": "ready",
+  "made": "2026-12-02",
+  "autopilot": false,
+  "platforms": "TikTok photo slideshow + Meta/YouTube mp4 with our original music; Milos posts all by hand",
+  "id": "ist-slideshow-tesla",
+  "title": "Slideshow: Tesla: ništa nisam uradio",
+  "format": "tiktok-photo-slideshow",
+  "file": "ready/istorija-bez-filtera/slideshows/06-tesla/06-tesla-dodaj-zvuk.mp4",
+  "photos": "ready/istorija-bez-filtera/slideshows/06-tesla/slike/",
+  "length_s": 22.4,
+  "scheduled": "2026-12-08 13:00 CET",
+  "sound": "Đorđe Balašević – Moja draga sad je u Japanu (trend „Imam utisak da ništa nisam uradio ove godine“)",
+  "caption": "Tesla i trend „imam utisak da ništa nisam uradio“ ⚡ Struja, Nijagara, daljinski upravljač i golubovi.\nKoji Teslin izum vam je najjači? 👇 Pošalji drugaru koji kaže da nema vremena 😂\n#istorija #tesla #nikolatesla #istorijabezfiltera #nauka",
+  "file_meta": "ready/istorija-bez-filtera/slideshows/slideshows/slideshows-meta-yt.mp4",
+  "note": "2026-12-03: earlier API post removed. Meta done by hand with the library sound. Old Dec 8 13:00 slot now applies to TikTok only.",
+  "meta_posted": "2026-12-03 ~15:20 CET by Milos by hand (IG+FB) with Balašević sound; never auto-post on Meta",
+  "autopilot_platforms": [],
+  "stats": {
+    "instagram": {
+      "views": 151,
+      "likes": 1,
+      "comments": 0,
+      "shares": 0,
+      "url": "https://www.instagram.com/reel/DgfUnQ0BbiN/"
+    },
+    "updated": "2026-12-05T18:50+01:00",
+    "facebook": {
+      "views": 1022,
+      "likes": 7,
+      "comments": 0,
+      "url": "https://facebook.com/reel/2340657243388669/"
+    }
+  }
+}

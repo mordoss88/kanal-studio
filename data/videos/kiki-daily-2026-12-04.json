@@ -1,0 +1,74 @@
+{
+  "id": "kiki-daily-2026-12-04",
+  "profile": "kiki",
+  "title": "DJ Khaled is now a Friend of Uganda",
+  "status": "posted",
+  "file": "ready/kiki/africa-daily-2026-12-04-dj-khaled-friend-of-uganda.mp4",
+  "length_s": 33.5,
+  "made": "2026-12-04",
+  "scheduled": "2026-12-04 18:00",
+  "caption": "A GRAMMY superstar just picked Uganda 🇺🇬🔥\nDJ Khaled is now an official \"Friend of Uganda\": a 12-month global tourism partnership with the Uganda Tourism Board, announced in Miami as the Pearl of Africa gets ready to co-host AFCON 2027 with Kenya and Tanzania.\n\nWill Khaled visit Uganda? Tell us in the comments 👇\n\nAI-generated images. Facts from Complex and ChimpReports.\n#DJKhaled #Uganda #AFCON2027 #PearlOfAfrica #FriendOfUganda",
+  "autopilot": false,
+  "autopilot_platforms": [
+    "instagram",
+    "facebook",
+    "youtube"
+  ],
+  "series": "africa-daily",
+  "note": "Africa daily hype video; posted by daily.py post at the slot unless Milos skips it. TikTok: LoveLies inbox / by hand.",
+  "publish": {
+    "instagram": {
+      "status": "published",
+      "id": "17918969685510081",
+      "url": "https://www.instagram.com/reel/DgiM6L9KIMe/",
+      "at": "2026-12-04 18:06"
+    },
+    "facebook": {
+      "status": "published",
+      "id": "1926108608815009",
+      "url": "https://www.facebook.com/reel/1926108608815009",
+      "scheduled_for": null,
+      "at": "2026-12-04 18:07"
+    },
+    "youtube": {
+      "status": "private-needs-tap",
+      "id": "oC6QkmBU8dE",
+      "url": "https://youtube.com/shorts/oC6QkmBU8dE",
+      "account": "Kiki Tells",
+      "playlists": [
+        "nothing to do"
+      ],
+      "at": "2026-12-04 18:07"
+    },
+    "tiktok": {
+      "status": "in-inbox-needs-tap",
+      "publish_id": "v_inbox_file~v2.7715496401887578119",
+      "note": "Open TikTok, tap the inbox notification, paste caption, turn on AI label, check Stitch + Duet + Comments are ON, post.",
+      "caption_to_paste": "A GRAMMY superstar just picked Uganda 🇺🇬🔥\nDJ Khaled is now an official \"Friend of Uganda\": a 12-month global tourism partnership with the Uganda Tourism Board, announced in Miami as the Pearl of Africa gets ready to co-host AFCON 2027 with Kenya and Tanzania.\n\nWill Khaled visit Uganda? Tell us in the comments 👇\n\nAI-generated images. Facts from Complex and ChimpReports.\n#DJKhaled #Uganda #AFCON2027 #PearlOfAfrica #FriendOfUganda",
+      "at": "2026-12-04 18:07"
+    }
+  },
+  "posted": "2026-12-04",
+  "stats": {
+    "instagram": {
+      "views": 4,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "url": "https://www.instagram.com/reel/DgiM6L9KIMe/"
+    },
+    "updated": "2026-12-05T18:50+01:00",
+    "facebook": {
+      "views": 1,
+      "likes": 0,
+      "comments": 0,
+      "url": "https://facebook.com/reel/1926108608815009/"
+    },
+    "youtube": {
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "url": "https://youtube.com/shorts/oC6QkmBU8dE"
+    }
+  }
+}

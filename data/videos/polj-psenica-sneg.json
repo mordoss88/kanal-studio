@@ -1,0 +1,26 @@
+{
+  "profile": "poljoprivreda",
+  "status": "scheduled",
+  "made": "2026-12-04",
+  "autopilot": true,
+  "autopilot_platforms": [
+    "instagram",
+    "facebook"
+  ],
+  "platforms": "IG+FB via autopilot",
+  "id": "polj-psenica-sneg",
+  "title": "Zašto pšenica voli sneg?",
+  "file": "ready/zanimljiva-poljoprivreda/05-psenica-sneg.mp4",
+  "length_s": 36.0,
+  "caption": "Pšenica voli sneg: pokriva je kao ćebe i čuva od jakih mrazeva. ❄️🌾\nI još čuva vlagu koja se u proleće polako upija u zemlju.\nImate li njivu, ili ste je nekad imali? 👇\n#pšenica #ratarstvo #njiva #srbija #zanimljivapoljoprivreda",
+  "scheduled": "2026-12-10 19:30 CET",
+  "publish": {
+    "facebook": {
+      "status": "scheduled",
+      "id": "2531368397351399",
+      "url": "https://www.facebook.com/reel/2531368397351399",
+      "scheduled_for": "2026-12-10T19:30:00+01:00",
+      "at": "2026-12-04 21:40"
+    }
+  }
+}
