@@ -91,3 +91,17 @@ video lives. Non-video tracker keys (profiles, dramas) are in `data/tracker_extr
   the asset ids into the json (media.status `ready`) and empties `media-inbox`. It uses only
   `GITHUB_TOKEN`. Run it by hand from the Actions tab with "dry run" to see what it would move.
 - Tests: `python3 -m unittest discover -s tests` (offline; the hand-over test uses local git repos).
+
+## Posting from GitHub Actions (step 3)
+
+`.github/workflows/post.yml` runs `python -m autopilot.actions_post` a minute after each slot
+(08:00, 11:00, 15:30, 18:00, 19:00, 19:30, 20:00 Belgrade) plus a catch-up run 15 minutes later.
+
+- It only posts videos marked `"runner": "actions"` (`handoff.py <id> --runner actions`, or
+  `python3 -m autopilot queue <id> --runner actions`). Everything else stays with the old runner.
+- Scheduled runs are dry runs until the repo variable `AUTOPILOT_LIVE` is `true`
+  (Settings → Secrets and variables → Actions → Variables).
+- Run it by hand from the Actions tab: "dry run" (default) or a single `video` id for a dry run of that
+  video (checks logins, caption and whether its file is in a Release).
+- TikTok is skipped in Actions; results and `data/state/runs.log` are committed back to `main`.
+- Cron is in UTC for CET; on 2027-03-28 (CEST) move every hour one earlier.

@@ -1,0 +1,59 @@
+"""What post.yml runs: the scheduler pass, a job summary, and a red run on errors.
+
+  python3 -m autopilot.actions_post [--live] [--video ID]
+
+Without --live everything is a dry run. --video ID dry-runs that one video
+(any runner), to check logins, caption and media before handing it to Actions.
+"""
+import argparse
+import json
+import os
+import sys
+
+from . import cli
+
+BAD = {"error", "not-set-up"}
+
+
+def summary(lines):
+    path = os.environ.get("GITHUB_STEP_SUMMARY")
+    if path:
+        with open(path, "a", encoding="utf-8") as f:
+            f.write("\n".join(lines) + "\n")
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--live", action="store_true")
+    ap.add_argument("--video")
+    a = ap.parse_args(argv)
+    mode = "LIVE" if a.live and not a.video else "dry run"
+    lines = [f"## autopilot post ({mode})", ""]
+    bad = []
+    if a.video:
+        os.environ.pop("AUTOPILOT_RUNNER", None)
+        res = cli.post(a.video, dry_run=True)
+        print(json.dumps(res, ensure_ascii=False, indent=2, default=str))
+        lines.append(f"**{a.video}** slot {res['slot']}")
+        for p, r in res["results"].items():
+            lines.append(f"- {p}: {r['status']} {r.get('error') or r.get('reason') or r.get('media') or ''}")
+            if r["status"] in BAD:
+                bad.append(f"{a.video}/{p}")
+    else:
+        due = cli.due()
+        lines.append(f"Due now (runner={os.environ.get('AUTOPILOT_RUNNER') or 'any'}, "
+                     f"skipping {os.environ.get('AUTOPILOT_SKIP') or 'nothing'}): {len(due)}")
+        done = cli.run(dry_run=not a.live)
+        print(json.dumps({"due": due, "done": done}, ensure_ascii=False, indent=2))
+        for d in done:
+            lines.append(f"- **{d['video']}** ({d['slot']}): " + ", ".join(f"{p} {s}" for p, s in d["results"].items()))
+            bad += [f"{d['video']}/{p}" for p, s in d["results"].items() if s in BAD]
+    if bad:
+        lines += ["", "**Problems:** " + ", ".join(bad)]
+    summary(lines)
+    if bad:
+        sys.exit(f"posting problems: {', '.join(bad)}")
+
+
+if __name__ == "__main__":
+    main()
