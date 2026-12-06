@@ -1,0 +1,33 @@
+name: runway
+# Daily low-schedule / low-material check (docs/ARCHITECTURE.md step 5). Opens or updates
+# the issue labelled alert-runway when something is low and closes it when all is fine. No Claude.
+# 08:47 Belgrade = 07:47 UTC in winter (06:47 from 2027-03-28).
+on:
+  schedule:
+    - cron: "47 7 * * *"
+  workflow_dispatch: {}
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: runway
+jobs:
+  runway:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: { python-version: "3.12" }
+      - run: pip install requests
+      - name: Write tokens
+        env:
+          TOKENS_JSON: ${{ secrets.TOKENS_JSON }}
+        run: |
+          mkdir -p secrets
+          printf '%s' "$TOKENS_JSON" > secrets/tokens.json
+      - name: Check runway
+        env:
+          GH_TOKEN: ${{ github.token }}
+          AUTOPILOT_PROJECT_ROOT: ${{ runner.temp }}/project
+        run: python -m autopilot.alerts runway

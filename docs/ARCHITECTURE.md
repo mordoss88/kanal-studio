@@ -63,6 +63,9 @@ store TikTok tokens in a separate secret updated via the API (needs a token with
 - Step 1 done in code (2026-12-05): `autopilot/store.py` reads `data/videos/*.json` and the legacy
   tracker.json together (repo copy wins; writes go back where the video lives). Copy with
   `python3 -m autopilot.migrate --tracker <path to tracker.json>`.
+- Step 5 in code: `runway.yml` (08:47) and `comments.yml` (19:47) via `autopilot/alerts.py`. One
+  open issue per label (`alert-runway`, `alert-comments`); comments are only listed, never acted on.
+  Runway reads data/videos, so it is only as fresh as the last migrate/handoff.
 - Step 2 done in code: `handoff.py` / `autopilot/handoff.py`, `autopilot/ingest.py`, `.github/workflows/ingest.yml`.
 
 ## Build order (weekend)

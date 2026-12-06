@@ -157,7 +157,8 @@ def check():
 
 def material(report):
     """Days of material per channel (scheduled + finished-unscheduled + approved-unused)."""
-    conf = store.load_json(store.ROOT / "tools" / "autopilot" / "material.json", {})
+    conf = (store.load_json(store.ROOT / "tools" / "autopilot" / "material.json")
+            or store.load_json(store.TOOL_DIR / "material.json", {}))
     today = date.fromisoformat(report["today"])
     out, low = {}, []
     vids = store.tracker().get("videos", [])

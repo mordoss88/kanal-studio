@@ -91,3 +91,13 @@ video lives. Non-video tracker keys (profiles, dramas) are in `data/tracker_extr
   the asset ids into the json (media.status `ready`) and empties `media-inbox`. It uses only
   `GITHUB_TOKEN`. Run it by hand from the Actions tab with "dry run" to see what it would move.
 - Tests: `python3 -m unittest discover -s tests` (offline; the hand-over test uses local git repos).
+
+## Daily checks as GitHub issues (step 5)
+
+- `runway.yml`, 08:47 Belgrade: `python -m autopilot.alerts runway`. Low schedule or material opens (or
+  comments on) the issue labelled `alert-runway`; it closes itself when everything is fine again.
+- `comments.yml`, 19:47 Belgrade: `python -m autopilot.alerts comments` lists new Facebook/Instagram
+  comments on the issue labelled `alert-comments` and commits the seen list to `data/state/`.
+  Nothing is liked, answered or hidden automatically. Close the issue when you've gone through it.
+- Issue comments reach your phone through the GitHub app. Locally, without `GITHUB_REPOSITORY`, the
+  text is printed instead.
