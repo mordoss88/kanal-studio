@@ -1,5 +1,6 @@
 // Netlify Function: start the GitHub "stats" workflow from the dashboard's Update button.
 // GET  -> status of the latest stats run.  POST -> start a run unless one ran in the last 4 minutes.
+// Netlify also calls it on a schedule (function_schedules in publish_stats.deploy), since GitHub's cron drops runs.
 // Needs Netlify env var GITHUB_DISPATCH_TOKEN: fine-grained token, repo kanal-studio only, Actions: read and write.
 const REPO = "mordoss88/kanal-studio", WF = "stats.yml", COOLDOWN = 4 * 60e3;
 const H = { "content-type": "application/json", "cache-control": "no-store" };

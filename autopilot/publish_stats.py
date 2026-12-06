@@ -344,6 +344,7 @@ def build(out):
 
 FUNCTIONS = store.TOOL_DIR / "netlify" / "functions"
 API = "https://api.netlify.com/api/v1"
+SCHEDULES = {"refresh": "7,37 5-23 * * *"}  # 06:07-00:37 Belgrade in winter
 
 
 def _function_zips():
@@ -367,7 +368,9 @@ def deploy(draft=False):
     fns = _function_zips()
     body = {"files": {k: hashlib.sha1(v.read_bytes()).hexdigest() for k, v in files.items()},
             "functions": {k: hashlib.sha256(v).hexdigest() for k, v in fns.items()},
-            "draft": draft}
+            "draft": draft,
+            # Netlify runs the refresh function on this schedule (UTC). GitHub's own cron drops most runs.
+            "function_schedules": [{"name": n, "cron": c} for n, c in SCHEDULES.items() if n in fns]}
     r = requests.post(f"{API}/sites/{os.environ['NETLIFY_SITE_ID']}/deploys", headers=auth, json=body)
     r.raise_for_status()
     dep = r.json()
