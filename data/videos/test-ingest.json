@@ -6,14 +6,20 @@
   "caption": "test, not for posting",
   "status": "idea",
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-test-ingest",
     "files": {
       "test-ingest.mp4": {
+        "asset_id": 840889466,
+        "name": "test-ingest.mp4",
+        "size": 2320,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/840889466",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-test-ingest/test-ingest.mp4",
         "sha256": "72a359efa1ca774f1a5e091ac7883ad5e6e4e52defccbf1f08bccac509e56e85",
-        "size": 2320
+        "role": "video"
       }
     },
-    "handed_over": "2026-12-06 13:41"
+    "handed_over": "2026-12-06 13:41",
+    "ingested": "2026-12-06 13:41"
   }
 }
