@@ -149,10 +149,6 @@ def due(window_min=15):
         pub = v.get("publish", {})
         allowed = v.get("autopilot_platforms") or ch.get("platforms", [])
         missing = [p for p in allowed if pub.get(p, {}).get("status") not in DONE and p not in _skipped()]
-        if ("tiktok" not in allowed and "tiktok" not in _skipped()
-                and slot > now - timedelta(hours=3)   # only at the slot, never retroactively
-                and pub.get("tiktok", {}).get("status") not in DONE and tiktok_wanted(v, ch, cname)):
-            missing.append("tiktok")
         if missing and slot > now - timedelta(days=2):
             out.append({"video": v["id"], "slot": v["scheduled"], "missing": missing})
     return out
@@ -308,6 +304,8 @@ def main(argv=None):
     pl.add_argument("--apply", action="store_true")
     rn = sub.add_parser("run", help="post everything queued and due (what the scheduler calls)")
     rn.add_argument("--dry-run", action="store_true")
+    te = sub.add_parser("tiktok-early", help="send TikTok inbox uploads ~75 min before the slot")
+    te.add_argument("--dry-run", action="store_true")
     sub.add_parser("due")
     sub.add_parser("stats", help="pull views/likes/comments into stats/stats.json and the tracker")
     sub.add_parser("check")
@@ -335,6 +333,8 @@ def main(argv=None):
         out = set_queue(args.video, not args.off, args.runner)
     elif args.cmd == "plan":
         out = plan(args.channel, args.days, args.apply)
+    elif args.cmd == "tiktok-early":
+        out = tiktok_early(args.dry_run)
     elif args.cmd == "run":
         out = run(args.dry_run)
     elif args.cmd == "stats":
