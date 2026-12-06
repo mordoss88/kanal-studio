@@ -169,7 +169,7 @@ def plan(channel=None, days=14, apply=False):
                 v["scheduled"] = by_id[v["id"]]["slot"]
                 v["status"] = "scheduled"
                 v["autopilot"] = True
-        store.save_json(store.TRACKER, fresh)
+        store.save_tracker(fresh)
     return out
 
 
@@ -191,7 +191,7 @@ def run(dry_run=False):
                     if v["id"] == item["video"] and v.get("status") != "posted":
                         v["status"] = "posted"
                         v["posted"] = store.now_local().strftime("%Y-%m-%d %H:%M CET")
-                store.save_json(store.TRACKER, data)
+                store.save_tracker(data)
     if not dry_run:  # catch videos uploaded by hand or by other scripts
         try:
             from . import playlists
@@ -211,7 +211,7 @@ def set_queue(video_id, on=True):
     for v in data["videos"]:
         if v["id"] == video_id:
             v["autopilot"] = on
-            store.save_json(store.TRACKER, data)
+            store.save_tracker(data)
             return {"video": video_id, "autopilot": on, "slot": v.get("scheduled")}
     raise SystemExit(f"Video '{video_id}' not found")
 

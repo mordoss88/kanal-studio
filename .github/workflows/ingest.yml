@@ -1,0 +1,35 @@
+name: ingest
+# Moves videos handed over with handoff.py from the media-inbox branch into
+# Releases (media-<id>) and records the asset in data/videos/<id>.json.
+# Started by handoff.py's push of data/videos/<id>.json to main (pushes made by
+# workflows themselves don't start it again). No Claude, no secrets beyond GITHUB_TOKEN.
+on:
+  push:
+    branches: [main]
+    paths: ["data/videos/**"]
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Only list what would be moved"
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency:
+  group: ingest
+  cancel-in-progress: false
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v6
+        with: { python-version: "3.12" }
+      - name: Move inbox files to releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -m autopilot.ingest ${{ inputs.dry_run && '--dry-run' || '' }}

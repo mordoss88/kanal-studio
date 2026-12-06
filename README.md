@@ -73,3 +73,21 @@ Slot times per channel are in `channels.json` `slots`.
 ## Facebook photo posts (2026-12-04)
 
 `photo_posts.json` lists photo posts (episode reminders, stills with a question). `python3 fb_photo.py [--dry-run]` schedules every `planned` entry natively on the Page (`/photos` with `scheduled_publish_time`), at no cost. Stills come from the drama `episodes/epNN/shots/`. Instagram photo posting is possible via API but can't be scheduled, so it isn't done. They show up in `runway` through Graph `scheduled_posts`.
+
+## Repo database and video hand-over (2026-12-05, docs/ARCHITECTURE.md steps 1-2)
+
+Videos live one file per video in `data/videos/<id>.json` (same fields as a tracker entry, caption
+inline, plus `media`). During the move, every command reads both `data/videos/` and the legacy
+`tracker/tracker.json`; a video in both is taken from `data/videos/`, and writes go back to where the
+video lives. Non-video tracker keys (profiles, dramas) are in `data/tracker_extra.json`.
+
+- Copy the tracker in: `python3 -m autopilot.migrate --tracker /mnt/project-files/tracker/tracker.json`
+  (keeps existing files unless `--force`; `--ids a,b` for some; `--dry-run`).
+- Hand a finished video over (from a clone of this repo in the Video generation project):
+  `python3 handoff.py <video-id>` (`--dry-run` checks files first). It pushes the mp4 (+ TikTok cut)
+  to the orphan branch `media-inbox` and `data/videos/<id>.json` (media.status `pending`) to `main`.
+  Files must be under 100 MB.
+- `.github/workflows/ingest.yml` then uploads the files to the private Release `media-<id>`, writes
+  the asset ids into the json (media.status `ready`) and empties `media-inbox`. It uses only
+  `GITHUB_TOKEN`. Run it by hand from the Actions tab with "dry run" to see what it would move.
+- Tests: `python3 -m unittest discover -s tests` (offline; the hand-over test uses local git repos).

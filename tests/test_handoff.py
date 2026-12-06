@@ -1,0 +1,146 @@
+"""Offline test of the step 1-2 backend: data/videos store, migrate, handoff, ingest.
+Uses local git repos (a bare 'origin' and clones) and a fake gh CLI."""
+import json
+import os
+import subprocess
+import tempfile
+import unittest
+from pathlib import Path
+from unittest import mock
+
+from autopilot import handoff, ingest, migrate, store
+
+
+def sh(cwd, *args):
+    return subprocess.run(args, cwd=cwd, check=True, capture_output=True, text=True).stdout.strip()
+
+
+class Backend(unittest.TestCase):
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp())
+        self.origin = self.tmp / "origin.git"
+        sh(self.tmp, "git", "init", "--bare", "-b", "main", str(self.origin))
+        self.work = self.clone("work", init=True)
+        self.root = self.tmp / "project"
+        (self.root / "ready").mkdir(parents=True); (self.root / "captions").mkdir()
+        (self.root / "ready" / "v1.mp4").write_bytes(b"video-1" * 100)
+        (self.root / "ready" / "v1-tt.mp4").write_bytes(b"tiktok-1" * 50)
+        (self.root / "captions" / "v1.txt").write_text("Naslov\nopis #istorija\n", encoding="utf-8")
+        self.tracker = self.root / "tracker" / "tracker.json"
+        store.save_json(self.tracker, {"profiles": [{"id": "istorija", "name": "Istorija"}], "videos": [
+            {"id": "v1", "profile": "istorija", "file": "ready/v1.mp4", "file_tiktok": "ready/v1-tt.mp4",
+             "caption_file": "captions/v1.txt", "status": "ready"},
+            {"id": "v2", "profile": "istorija", "file": "ready/v1.mp4", "caption": "c2", "status": "idea"}]})
+        self.use(self.work)
+
+    def clone(self, name, init=False):
+        d = self.tmp / name
+        if init:
+            d.mkdir()
+            sh(d, "git", "init", "-b", "main")
+            (d / "data" / "videos").mkdir(parents=True)
+            (d / "data" / "videos" / ".gitkeep").write_text("")
+            sh(d, "git", "add", "."); sh(d, "git", "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-m", "init")
+            sh(d, "git", "remote", "add", "origin", str(self.origin)); sh(d, "git", "push", "origin", "main")
+        else:
+            sh(self.tmp, "git", "clone", "-q", str(self.origin), str(d))
+        sh(d, "git", "config", "user.name", "t"); sh(d, "git", "config", "user.email", "t@t")
+        return d
+
+    def use(self, repo):
+        for p in getattr(self, "_patches", []):
+            p.stop()
+        data = repo / "data"
+        self._patches = [mock.patch.object(store, k, v) for k, v in {
+            "ROOT": self.root, "TRACKER": self.tracker, "DATA": data, "VIDEOS_DIR": data / "videos",
+            "TRACKER_EXTRA": data / "tracker_extra.json"}.items()]
+        for p in self._patches:
+            p.start()
+        self.addCleanup(lambda: [p.stop() for p in self._patches])
+
+    # ---------- step 1 ----------
+    def test_migrate(self):
+        res = migrate.migrate(self.tracker)
+        self.assertEqual(res["written"], ["v1", "v2"])
+        v1 = store.load_json(self.work / "data/videos/v1.json")
+        self.assertEqual(v1["caption"], "Naslov\nopis #istorija")
+        self.assertEqual(store.load_json(store.TRACKER_EXTRA)["profiles"][0]["id"], "istorija")
+        store.save_json(self.work / "data/videos/v1.json", {**v1, "status": "posted"})
+        self.assertEqual(migrate.migrate(self.tracker)["kept"], ["v1", "v2"])
+        self.assertEqual(store.find_video("v1")["status"], "posted")
+
+    def test_merge_and_write_back(self):
+        store.save_json(self.work / "data/videos/v1.json", {"id": "v1", "profile": "istorija", "status": "scheduled"})
+        store.save_json(self.work / "data/videos/v3.json", {"id": "v3", "profile": "istorija"})
+        self.assertEqual([v["id"] for v in store.tracker()["videos"]], ["v1", "v2", "v3"])
+        store.record_publish("v1", "facebook", {"status": "published"})
+        store.record_publish("v2", "facebook", {"status": "published"})
+        self.assertEqual(store.load_json(self.work / "data/videos/v1.json")["publish"]["facebook"]["status"], "published")
+        legacy = {v["id"]: v for v in store.load_json(self.tracker)["videos"]}
+        self.assertNotIn("publish", legacy["v1"])             # legacy copy of a repo video untouched
+        self.assertEqual(legacy["v2"]["publish"]["facebook"]["status"], "published")
+        self.assertNotIn("v3", legacy)
+        self.assertEqual(store.load_json(self.tracker)["profiles"][0]["id"], "istorija")
+
+    def test_bad_id(self):
+        with self.assertRaises(SystemExit):
+            store.video_file("../x")
+
+    # ---------- step 2 ----------
+    def test_handoff_then_ingest(self):
+        out = handoff.handoff("v1")
+        self.assertTrue(out["media_moves"] and out["pushed_main"])
+        tip = sh(self.origin, "git", "rev-parse", "media-inbox")
+        files = sh(self.origin, "git", "ls-tree", "-r", "--name-only", tip).splitlines()
+        self.assertEqual(sorted(files), ["inbox/v1/v1-tiktok.mp4", "inbox/v1/v1.mp4"])
+        main_json = json.loads(sh(self.origin, "git", "show", "main:data/videos/v1.json"))
+        self.assertEqual(main_json["media"]["status"], "pending")
+        self.assertEqual(main_json["caption"], "Naslov\nopis #istorija")
+        # a second video in the inbox with no json on main must wait
+        handoff.push_inbox(self.work, "v9", {"v9.mp4": self.root / "ready/v1.mp4"})
+
+        runner = self.clone("runner")
+        self.use(runner)
+        releases = {}
+        def fake_gh(*args, check=True):
+            if args[0] == "api":
+                tag = args[1].rsplit("/", 1)[1]
+                return json.dumps({"assets": releases[tag]}) if tag in releases else None
+            if args[:2] == ("release", "create"):
+                releases[args[2]] = []; return ""
+            if args[:2] == ("release", "upload"):
+                p = Path(args[3]); lst = releases[args[2]]
+                lst[:] = [a for a in lst if a["name"] != p.name] + [{"id": len(lst) + 1, "name": p.name,
+                         "size": p.stat().st_size, "url": f"https://api/{p.name}", "browser_download_url": f"https://dl/{p.name}"}]
+                return ""
+            raise AssertionError(args)
+        with mock.patch.object(ingest, "gh", fake_gh), mock.patch.dict(os.environ, {"GITHUB_REPOSITORY": "o/r"}):
+            res = ingest.ingest()
+        self.assertEqual([d["video"] for d in res["done"]], ["v1"])
+        self.assertEqual(res["waiting"][0]["video"], "v9")
+        self.assertTrue(res["inbox_reset"])
+        self.assertEqual(sorted(a["name"] for a in releases["media-v1"]), ["v1-tiktok.mp4", "v1.mp4"])
+        v1 = json.loads(sh(self.origin, "git", "show", "main:data/videos/v1.json"))
+        self.assertEqual(v1["media"]["status"], "ready")
+        self.assertEqual(v1["media"]["files"]["v1-tiktok.mp4"]["role"], "tiktok")
+        self.assertEqual(v1["media"]["files"]["v1.mp4"]["sha256"], handoff.sha256(self.root / "ready/v1.mp4"))
+        tip = sh(self.origin, "git", "rev-parse", "media-inbox")
+        self.assertEqual(sh(self.origin, "git", "ls-tree", "-r", "--name-only", tip), "inbox/v9/v9.mp4")
+        self.assertEqual(sh(self.origin, "git", "rev-list", "--count", tip), "1")   # history dropped
+
+        # same files again: no new media move, json stays ready
+        self.use(self.work); sh(self.work, "git", "pull", "-q", "--rebase", "origin", "main")
+        out = handoff.handoff("v1")
+        self.assertFalse(out["media_moves"])
+        self.assertEqual(store.load_json(self.work / "data/videos/v1.json")["media"]["status"], "ready")
+
+    def test_dry_run_and_size_limit(self):
+        out = handoff.handoff("v1", dry_run=True)
+        self.assertFalse((self.work / "data/videos/v1.json").exists())
+        self.assertIn("v1.mp4", out["files"])
+        with mock.patch.object(handoff, "MAX_BYTES", 10), self.assertRaises(SystemExit):
+            handoff.handoff("v1", dry_run=True)
+
+
+if __name__ == "__main__":
+    unittest.main()

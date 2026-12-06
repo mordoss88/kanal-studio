@@ -1,6 +1,7 @@
 """Project paths, tracker access, channel config and token storage."""
 import json
 import os
+import re
 import time
 from datetime import datetime
 from pathlib import Path
@@ -10,6 +11,9 @@ ROOT = Path(os.environ.get("AUTOPILOT_PROJECT_ROOT", "/mnt/project-files"))
 TOOL_DIR = Path(__file__).resolve().parent.parent
 TRACKER = ROOT / "tracker" / "tracker.json"
 CHANNELS = TOOL_DIR / "channels.json"
+DATA = Path(os.environ.get("AUTOPILOT_DATA", TOOL_DIR / "data"))
+VIDEOS_DIR = DATA / "videos"
+TRACKER_EXTRA = DATA / "tracker_extra.json"  # profiles/dramas copied from tracker.json
 SECRETS = Path(os.environ.get("AUTOPILOT_SECRETS", TOOL_DIR / "secrets" / "tokens.json"))
 RUNLOG = Path(os.environ.get("AUTOPILOT_RUNLOG", TOOL_DIR / "runs.log"))
 TZ = ZoneInfo("Europe/Belgrade")
@@ -47,20 +51,84 @@ def channel_for_profile(profile):
 
 
 # ---------- tracker ----------
+# Transition (docs/ARCHITECTURE.md step 1): videos live one file per video in
+# data/videos/<id>.json in the repo. The legacy tracker.json (Video generation
+# project) is still read; a video present in both is taken from data/videos.
+# Writes go back to where the video lives, so the running copy (no data/videos)
+# behaves exactly as before.
+
+VIDEO_ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,120}$")
+
+
+def video_file(video_id):
+    if not VIDEO_ID.match(video_id or ""):
+        raise SystemExit(f"Bad video id {video_id!r} (letters, digits, . _ - only)")
+    return VIDEOS_DIR / f"{video_id}.json"
+
+
+def repo_videos():
+    out = {}
+    if VIDEOS_DIR.is_dir():
+        for f in sorted(VIDEOS_DIR.glob("*.json")):
+            v = load_json(f)
+            if isinstance(v, dict) and v.get("id") == f.stem:
+                out[f.stem] = v
+    return out
+
+
+def has_tracker():
+    return TRACKER.exists() or any(VIDEOS_DIR.glob("*.json"))
+
 
 def tracker():
-    return load_json(TRACKER)
+    legacy = load_json(TRACKER)
+    data = dict(legacy) if legacy else dict(load_json(TRACKER_EXTRA, {}))
+    repo = repo_videos()
+    videos = [repo.pop(v["id"], v) for v in (legacy or {}).get("videos", [])]
+    videos += list(repo.values())
+    data["videos"] = videos
+    return data
+
+
+def save_video(v):
+    path = video_file(v["id"])
+    if load_json(path) != v:
+        save_json(path, v)
+
+
+def save_tracker(data):
+    """Write each video back where it lives: data/videos if it has a file there,
+    else tracker.json (new videos go to tracker.json while it exists)."""
+    in_repo = set(repo_videos())
+    legacy = load_json(TRACKER)
+    by_id = {v["id"]: v for v in data["videos"]}
+    for vid in in_repo & set(by_id):
+        save_video(by_id[vid])
+    if legacy is None:
+        for vid, v in by_id.items():
+            if vid not in in_repo:
+                save_video(v)
+        return
+    out = {k: val for k, val in data.items() if k != "videos"}
+    kept, seen = [], set()
+    for v in legacy.get("videos", []):
+        seen.add(v["id"])  # repo copy wins; legacy keeps its own entry untouched
+        kept.append(v if v["id"] in in_repo else by_id.get(v["id"], v))
+    kept += [v for vid, v in by_id.items() if vid not in seen and vid not in in_repo]
+    out["videos"] = kept
+    out["updated"] = now_local().strftime("%Y-%m-%d %H:%M")
+    save_json(TRACKER, out)
 
 
 def find_video(video_id):
     for v in tracker()["videos"]:
         if v["id"] == video_id:
             return v
-    raise SystemExit(f"Video '{video_id}' not found in {TRACKER}")
+    raise SystemExit(f"Video '{video_id}' not found in {VIDEOS_DIR} or {TRACKER}")
 
 
 def record_publish(video_id, platform, result):
-    """Re-read the tracker right before writing (other threads edit it too)."""
+    """Re-read right before writing (other threads edit it too)."""
     data = tracker()
     for v in data["videos"]:
         if v["id"] == video_id:
@@ -68,8 +136,7 @@ def record_publish(video_id, platform, result):
             break
     else:
         raise SystemExit(f"Video '{video_id}' vanished from tracker")
-    data["updated"] = now_local().strftime("%Y-%m-%d %H:%M")
-    save_json(TRACKER, data)
+    save_tracker(data)
 
 
 def parse_slot(text):
