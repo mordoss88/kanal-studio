@@ -50,7 +50,10 @@ def _fb_time(v):
     from datetime import datetime, timezone
     if isinstance(v, (int, float)) or str(v).isdigit():
         return datetime.fromtimestamp(int(v), timezone.utc).strftime("%Y-%m-%dT%H:%M:%S+0000")
-    return str(v)
+    try:  # same shape as Graph's created_time, so the dashboard's text sort stays right
+        return datetime.fromisoformat(str(v)).astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S+0000")
+    except ValueError:
+        return str(v)
 
 
 def _fb_slots():
@@ -82,7 +85,7 @@ def _fb(a):
         # A natively scheduled reel keeps its upload time in created_time (and Graph drops
         # scheduled_publish_time once it is live), so take the slot we scheduled it for instead,
         # and mark not-yet-live reels with publish_at so the dashboard shows them as Scheduled.
-        slot = _fb_time(v.get("scheduled_publish_time")) or slots.get(v["id"])
+        slot = _fb_time(v.get("scheduled_publish_time") or slots.get(v["id"]))
         if slot:
             row["at"] = slot
             if v.get("published") is False:
