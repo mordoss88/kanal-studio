@@ -273,7 +273,7 @@ STATUS = {"idea": "Planned", "script": "Scripted", "ready": "Made", "scheduled":
 def build_planned():
     """Not-yet-posted videos from tracker.json, drama manifests and the Istorija batch file.
     Saved to planned.json so the cloud runner (no project files) can reuse the last snapshot."""
-    if not os.path.exists(store.TRACKER):
+    if not store.has_tracker():  # tracker.json (running copy) or data/videos (repo)
         return store.load_json(PLANNED, [])
     import re
     t = store.tracker()
@@ -304,7 +304,7 @@ def build_planned():
         note = (v.get("note") or "")
         if note.startswith("Rejected") or "Replaced by" in note or v["id"] == "ist-kuga" or v["profile"] in ("none",):
             continue
-        planned = v.get("planned") or ""
+        planned = v.get("planned") or v.get("scheduled") or ""
         when = planned.split(" CET")[0][:16]
         st = STATUS[v["status"]]
         if "HOLD" in planned:
@@ -313,7 +313,7 @@ def build_planned():
                       "status": st, "when": when, "note": note[:90], "platforms": plats(v["profile"], v)})
     for d in t.get("dramas", []):
         try:
-            m = store.load_json(store.ROOT / d["manifest"])
+            m = store.load_json(store.ROOT / d["manifest"]) or {}
         except Exception:
             continue
         for e in m.get("episodes", []):
@@ -408,5 +408,10 @@ if __name__ == "__main__":
     out["planned"] = build_planned()
     build(out)
     print(stats.summary(out)[-600:])
+    for c, plats in out["channels"].items():  # newest posts per platform, for checking the dashboard from the log
+        for pl, rows in plats.items():
+            new = sorted(rows, key=lambda r: r.get("at") or "", reverse=True)[:3]
+            print(f"{c}/{pl}: {len(rows)} posts; newest:",
+                  "; ".join(f"{(r.get('at') or '')[:16]} {(r.get('title') or r.get('caption') or '')[:30]!r}" for r in new))
     if "--no-deploy" not in sys.argv:
         print("Deployed:", deploy(draft="--draft" in sys.argv), "-> /" + PATH + "/")

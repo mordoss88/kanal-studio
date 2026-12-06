@@ -43,11 +43,34 @@ def _ig(a):
     return rows
 
 
+def _fb_time(v):
+    """Graph returns scheduled_publish_time as a unix timestamp or an ISO string."""
+    if not v:
+        return None
+    from datetime import datetime, timezone
+    if isinstance(v, (int, float)) or str(v).isdigit():
+        return datetime.fromtimestamp(int(v), timezone.utc).strftime("%Y-%m-%dT%H:%M:%S+0000")
+    return str(v)
+
+
+def _fb_slots():
+    """Facebook reel id -> the slot autopilot scheduled it for (from tracker/data/videos)."""
+    out = {}
+    if not store.has_tracker():
+        return out
+    for v in store.tracker().get("videos", []):
+        fb = (v.get("publish") or {}).get("facebook")
+        if isinstance(fb, dict) and fb.get("id") and fb.get("scheduled_for"):
+            out[str(fb["id"])] = fb["scheduled_for"]
+    return out
+
+
 def _fb(a):
     t = a["page_token"]
     rows = []
+    slots = _fb_slots()
     r = requests.get(G + a["page_id"] + "/video_reels", params={
-        "fields": "id,description,created_time,permalink_url,views,"
+        "fields": "id,description,created_time,published,scheduled_publish_time,permalink_url,views,"
                   "likes.summary(true).limit(0),comments.summary(true).limit(0)",
         "limit": 50, "access_token": t}).json()
     for v in r.get("data", []):
@@ -56,6 +79,14 @@ def _fb(a):
                "likes": v.get("likes", {}).get("summary", {}).get("total_count"),
                "comments": v.get("comments", {}).get("summary", {}).get("total_count"),
                "views": v.get("views")}
+        # A natively scheduled reel keeps its upload time in created_time (and Graph drops
+        # scheduled_publish_time once it is live), so take the slot we scheduled it for instead,
+        # and mark not-yet-live reels with publish_at so the dashboard shows them as Scheduled.
+        slot = _fb_time(v.get("scheduled_publish_time")) or slots.get(v["id"])
+        if slot:
+            row["at"] = slot
+            if v.get("published") is False:
+                row["publish_at"] = slot
         ins = requests.get(G + v["id"] + "/video_insights", params={"access_token": t}).json()
         for x in ins.get("data", []):
             if x["name"] in ("blue_reels_play_count", "fb_reels_total_plays"):
