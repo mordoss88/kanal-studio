@@ -169,13 +169,21 @@ const PL_={facebook:"Facebook",instagram:"Instagram",youtube:"YouTube"};const PL
 let ch=location.hash.slice(1)||"all",pl="all",ps="all",pp="all",pc="all";const isS=r=>r.publish_at&&new Date(r.publish_at)>Date.now();
 const fmt=d=>new Date(d).toLocaleString("sv-SE",{timeZone:"Europe/Belgrade"}).slice(0,16);
 const AV=(c,p)=>{const a=(D.avatars||{})[c]||{};const u=p?a[p]:(a.instagram||a.facebook||a.youtube);return u?`<img class=${p?"mini":"av"} src="${u}">`:""};
-const fdt=d=>d?fmt(d).replace("T"," "):"";
+const TZ="Europe/Belgrade";
+const off=d=>{const t=new Date(d);return new Date(t.toLocaleString("en-US",{timeZone:TZ}))-new Date(t.toLocaleString("en-US",{timeZone:"UTC"}))};
+const asDate=v=>{if(!v)return null;if(/[zZ]|[+-]\d\d:?\d\d$/.test(v))return new Date(v);const u=new Date(v.replace(" ","T")+"Z");return new Date(u-off(u))};
+const day=t=>t.toLocaleDateString("en-GB",{timeZone:TZ,weekday:"short",day:"numeric",month:"short"}),hm=t=>t.toLocaleTimeString("en-GB",{timeZone:TZ,hour:"2-digit",minute:"2-digit"});
+function ago(t){const s=(Date.now()-t)/1000,a=Math.abs(s),f=s<0;if(a<60)return f?"in a moment":"just now";
+ const[v,u]=a<3600?[a/60,"min"]:a<86400?[a/3600,"h"]:a<7*86400?[a/86400,"d"]:a<30*86400?[a/604800,"w"]:a<365*86400?[a/2592000,"mo"]:[a/31536000,"y"];
+ const x=Math.floor(v)+" "+u;return f?"in "+x:x+" ago"}
+const nice=v=>{const t=asDate(v);return t&&!isNaN(t)?`${ago(t)} · ${day(t)}, ${hm(t)}`:(v||"")};
+const fdt=nice;
 const ALIAS={LoveLies:"Kiki Tells",Kiki:"Kiki Tells"};const P=(D.planned||[]).map(x=>({...x,channel:ALIAS[x.channel]||x.channel}));const YTS=new Set(P.map(x=>x.yt).filter(Boolean));
 for(const c of Object.keys(D.channels))for(const[p,items]of Object.entries(D.channels[c]))for(const r of items)if(isS(r)&&!YTS.has(r.id))
- P.push({title:(r.title||r.caption||"").split("\n")[0].slice(0,90),channel:(NAMES[c]||c),platforms:[p],cid:c,plat:p,status:"Scheduled",when:fmt(r.publish_at),note:""});
+ P.push({title:(r.title||r.caption||"").split("\n")[0].slice(0,90),channel:(NAMES[c]||c),platforms:[p],cid:c,plat:p,status:"Scheduled",when:fmt(r.publish_at).replace("T"," "),note:""});
 
 const $=id=>document.getElementById(id),n=v=>v==null?"–":Number(v).toLocaleString("en");
-$("upd").textContent=D.at.slice(0,16).replace("T"," ");
+$("upd").textContent=hm(new Date(D.at))+" · "+ago(new Date(D.at));
 const chans=Object.keys(D.channels);
 function rows(){const out=[];for(const c of chans){if(ch!="all"&&ch!=c)continue;
  for(const[p,items]of Object.entries(D.channels[c]))for(const r of items)out.push({...r,c,p});}return out}
@@ -196,7 +204,7 @@ function renderPlanned(){
  $("list").innerHTML=L.length?L.map(x=>`<div class="row pcard" style="--c:var(--${C[x.status]||"lime"})">
   <div class=ph>${x.cid?AV(x.cid,x.plat):AV(chanId(x.channel))}<span class=pch>${esc(x.channel)}</span><span class="st s-${x.status}">${x.status}</span></div>
   <b class=pt>${esc(x.title)}</b>
-  ${x.when?`<div class=pw>${x.status=="Scheduled"?"Goes live":"Planned for"} <b>${x.when}</b></div>`:""}
+  ${x.when?`<div class=pw>${x.status=="Scheduled"?"Goes live":"Planned for"} <b>${nice(x.when)}</b></div>`:""}
   ${x.note?`<div class=pn>${esc(x.note)}</div>`:""}
   <div class=pls>${(x.platforms||[]).map(p=>`<span class="tag ${PL[p]}">${PL[p]||p}</span>`).join("")}</div></div>`).join(""):'<div class=empty>Nothing here</div>';
 }
@@ -221,11 +229,11 @@ function render(){
   const tag=PL[r.p]||r.p;
   return `<div class="row ${tag}"><div>${AV(r.c,r.p)}<span class="tag ${tag}">${tag}</span>${r.url?`<a href="${r.url}" target=_blank rel=noopener>${t}</a>`:t}
   <div class=meta>${NAMES[r.c]||r.c} · ${fdt(r.at)} · ${n(r.likes)} likes · ${n(r.comments)} comments${r.shares!=null?" · "+n(r.shares)+" shares":""}</div></div>
-  <div class=num>${isS(r)?'<span class="st s-Scheduled">Scheduled</span><small>'+fmt(r.publish_at)+'</small>':n(r.views)+'<small>views</small>'}</div></div>`}).join(""):'<div class=empty>No videos match</div>';
+  <div class=num>${isS(r)?'<span class="st s-Scheduled">Scheduled</span><small>'+nice(r.publish_at)+'</small>':n(r.views)+'<small>views</small>'}</div></div>`}).join(""):'<div class=empty>No videos match</div>';
 }
 document.addEventListener("click",e=>{const t=e.target.closest("button")||e.target;if(t.dataset.c){ch=t.dataset.c;pl="all";render()}if(t.dataset.p){pl=t.dataset.p;render()}if(t.dataset.s){ps=t.dataset.s;render()}if(t.dataset.pp){pp=t.dataset.pp;render()}if(t.dataset.pc){pc=t.dataset.pc;render()}});
 ["q","sort","range","live","psort"].forEach(i=>$(i).addEventListener("input",render));
-const FN="/.netlify/functions/refresh",clock=t=>new Date(t).toLocaleTimeString("sv-SE",{timeZone:"Europe/Belgrade"}).slice(0,5);
+const FN="/.netlify/functions/refresh";
 let busy=false;const say=t=>$("rmsg").textContent=t;
 async function newer(){try{const n=await(await fetch("stats.json?"+Date.now(),{cache:"no-store"})).json();if(n.at!==D.at){say("New data found, loading…");location.reload();return true}}catch(e){}return false}
 function done(t){busy=false;const b=$("refresh");b.disabled=false;b.classList.remove("spin");$("prog").style.width="0";if(t)say(t)}
@@ -238,7 +246,7 @@ async function update(){if(busy)return;busy=true;const b=$("refresh");b.disabled
  let s;try{s=await(await fetch(FN,{method:"POST"})).json()}catch(e){s={state:"error"}}
  if(s.state=="started"||s.state=="running")return follow(s.started);
  if(await newer())return;
- if(s.state=="recent")return done("Just updated at "+clock(s.started)+". You can update again in "+Math.ceil(s.wait/60)+" min.");
+ if(s.state=="recent")return done("Just updated at "+hm(new Date(s.started))+". You can update again in "+Math.ceil(s.wait/60)+" min.");
  done(s.state=="not_set_up"?"One-tap update isn't switched on yet. Use the GitHub link.":"Couldn't start the update. Try again in a minute.")}
 function stale(){const late=Date.now()-new Date(D.at)>75*60e3;document.querySelector(".upd i").classList.toggle("late",late);
  if(late)say("Data is over an hour old. Tap ↻ to update.");}stale();
