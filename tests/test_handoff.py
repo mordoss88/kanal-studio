@@ -8,6 +8,8 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
+import _env  # noqa: F401  (test env before autopilot)
+
 from autopilot import handoff, ingest, migrate, store
 
 

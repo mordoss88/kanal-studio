@@ -12,6 +12,7 @@ political comments, flag insults to Milos and hide only after his OK.
 State: state/comments_seen.json.
 """
 import json
+import os
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -21,7 +22,7 @@ from . import store
 
 API = "https://graph.facebook.com/v23.0"
 PAGES = {"istorija": "meta:istorija", "lovelies": "meta:lovelies"}
-STATE = Path(store.TOOL_DIR) / "state" / "comments_seen.json"
+STATE = Path(os.environ.get("AUTOPILOT_STATE_DIR", Path(store.TOOL_DIR) / "state")) / "comments_seen.json"
 
 
 def _tok(page):

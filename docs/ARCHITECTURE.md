@@ -68,6 +68,9 @@ store TikTok tokens in a separate secret updated via the API (needs a token with
   TikTok skipped in Actions (rotating refresh token). Videos come from their Release asset.
   Cutover per video: `handoff.py <id> --runner actions` in Video generation, stop that video's
   one-shot scheduled task, then (once) set `AUTOPILOT_LIVE=true`.
+- Step 5 in code: `runway.yml` (08:47) and `comments.yml` (19:47) via `autopilot/alerts.py`. One
+  open issue per label (`alert-runway`, `alert-comments`); comments are only listed, never acted on.
+  Runway reads data/videos, so it is only as fresh as the last migrate/handoff.
 - Step 2 done in code: `handoff.py` / `autopilot/handoff.py`, `autopilot/ingest.py`, `.github/workflows/ingest.yml`.
 
 ## Build order (weekend)

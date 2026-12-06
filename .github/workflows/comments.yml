@@ -1,0 +1,46 @@
+name: comments
+# Daily list of new Facebook/Instagram comments (docs/ARCHITECTURE.md step 5), posted to the
+# issue labelled alert-comments. Lists only: no likes, replies or hiding. No Claude.
+# 19:47 Belgrade = 18:47 UTC in winter (17:47 from 2027-03-28).
+on:
+  schedule:
+    - cron: "47 18 * * *"
+  workflow_dispatch: {}
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: comments
+jobs:
+  comments:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v6
+        with: { python-version: "3.12" }
+      - name: Write tokens
+        env:
+          TOKENS_JSON: ${{ secrets.TOKENS_JSON }}
+        run: |
+          mkdir -p secrets
+          printf '%s' "$TOKENS_JSON" > secrets/tokens.json
+      - name: List new comments
+        env:
+          GH_TOKEN: ${{ github.token }}
+          AUTOPILOT_STATE_DIR: data/state
+        run: python -m autopilot.alerts comments
+      - name: Save seen comments
+        run: |
+          git config user.name kanal-studio
+          git config user.email kanal-studio@users.noreply.github.com
+          git add data/state
+          git diff --cached --quiet && exit 0
+          git commit -m "comments: seen list $(date -u +%F)"
+          for i in 1 2 3 4; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            sleep $((i * 3))
+          done
+          exit 1
