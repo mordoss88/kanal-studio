@@ -4,7 +4,7 @@ Runs from GitHub Actions or cron with no Claude involved:
   python3 -m autopilot.publish_stats            # pull + build + deploy
   python3 -m autopilot.publish_stats --no-deploy  # pull + build only (out dir: build/)
 Env: NETLIFY_AUTH_TOKEN, NETLIFY_SITE_ID (deploy); AUTOPILOT_SECRETS (tokens.json path);
-STATS_PATH (obscure folder name on the site, default 'stats-x7k2').
+STATS_PATH (obscure folder name on the site, default 'stats-x7k2'). --draft: draft deploy for testing.
 """
 import html
 import io
@@ -123,6 +123,7 @@ input,select{background:var(--sf);border:0;color:var(--tx);border-radius:12px;pa
 @media(max-width:520px){.list.one .row{grid-template-columns:1fr}.list.one .num{justify-content:flex-start}}
 
 .upd{position:relative}.refresh{margin-left:auto;border:0;background:var(--sf);color:var(--lime);font-size:20px;width:40px;height:40px;border-radius:12px;box-shadow:var(--neo);cursor:pointer}
+.refresh:disabled{cursor:progress;opacity:.8}.prog{position:absolute;left:14px;right:14px;bottom:6px;height:3px;border-radius:3px;overflow:hidden}.prog b{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--lime),var(--grn));transition:width .8s}
 .refresh:active,.refresh.spin{box-shadow:var(--neoin)}.refresh.spin{animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
 .runnow{display:block;font-size:12px;color:var(--mu);padding:0 4px}.runnow a{color:var(--mu)}.runnow a:hover{color:var(--lime)}
 [data-theme=light] .refresh{border-radius:0;color:#6d6875}
@@ -143,8 +144,8 @@ input,select{background:var(--sf);border:0;color:var(--tx);border-radius:12px;pa
 <aside class=side>
 <div class=logo><svg width=34 height=34 viewBox="0 0 34 34"><defs><linearGradient id=g x1=0 y1=0 x2=1 y2=1><stop offset=0 stop-color="#d9f67a"/><stop offset=1 stop-color="#3ddc97"/></linearGradient></defs><rect width=34 height=34 rx=10 fill="url(#g)"/><path d="M13 10l12 7-12 7z" fill="#0b0c10"/></svg><span>kanal <b>studio</b></span></div>
 <div class=upd><i></i><div><small>Last updated</small><b id=upd></b></div>
-<button class=refresh id=refresh title="Load the newest data">↻</button></div>
-<div class=runnow><span id=rmsg>Updates itself twice an hour.</span> <a href="https://github.com/mordoss88/kanal-studio/actions/workflows/stats.yml" target=_blank rel=noopener>Need it now? Run on GitHub</a></div>
+<button class=refresh id=refresh title="Pull the newest numbers now">↻</button><div class=prog><b id=prog></b></div></div>
+<div class=runnow><span id=rmsg>Tap ↻ to pull the newest numbers (about 1 min). Also updates itself twice an hour.</span> <a href="https://github.com/mordoss88/kanal-studio/actions/workflows/stats.yml" target=_blank rel=noopener>GitHub</a></div>
 <nav class=tabs id=tabs></nav>
 <button class=theme id=theme></button>
 <div class=kpi id=kpi></div>
@@ -224,15 +225,25 @@ function render(){
 }
 document.addEventListener("click",e=>{const t=e.target.closest("button")||e.target;if(t.dataset.c){ch=t.dataset.c;pl="all";render()}if(t.dataset.p){pl=t.dataset.p;render()}if(t.dataset.s){ps=t.dataset.s;render()}if(t.dataset.pp){pp=t.dataset.pp;render()}if(t.dataset.pc){pc=t.dataset.pc;render()}});
 ["q","sort","range","live","psort"].forEach(i=>$(i).addEventListener("input",render));
-async function check(manual){const b=$("refresh"),m=$("rmsg");if(manual)b.classList.add("spin");
- try{const r=await fetch("stats.json?"+Date.now(),{cache:"no-store"});const n=await r.json();
-  if(n.at!==D.at){location.reload();return}
-  if(manual)m.textContent="Already the newest data ("+D.at.slice(11,16)+"). Next update within 30 min.";}
- catch(e){if(manual)m.textContent="Could not load new data. Check your connection."}
- setTimeout(()=>b.classList.remove("spin"),600)}
+const FN="/.netlify/functions/refresh",clock=t=>new Date(t).toLocaleTimeString("sv-SE",{timeZone:"Europe/Belgrade"}).slice(0,5);
+let busy=false;const say=t=>$("rmsg").textContent=t;
+async function newer(){try{const n=await(await fetch("stats.json?"+Date.now(),{cache:"no-store"})).json();if(n.at!==D.at){say("New data found, loading…");location.reload();return true}}catch(e){}return false}
+function done(t){busy=false;const b=$("refresh");b.disabled=false;b.classList.remove("spin");$("prog").style.width="0";if(t)say(t)}
+function follow(started){busy=true;const b=$("refresh");b.disabled=true;b.classList.add("spin");const t0=Date.parse(started)||Date.now(),EST=60e3;
+ const tick=async()=>{const el=Date.now()-t0;$("prog").style.width=Math.min(95,5+el/EST*90)+"%";
+  say(el<EST?"Pulling fresh numbers… about "+Math.max(1,Math.round((EST-el)/1000))+" s left":"Almost there, still pulling…");
+  if(el>5*60e3)return done("This is taking longer than usual. Try again in a few minutes.");
+  if(await newer())return;setTimeout(tick,2000)};tick()}
+async function update(){if(busy)return;busy=true;const b=$("refresh");b.disabled=true;b.classList.add("spin");say("Starting update…");
+ let s;try{s=await(await fetch(FN,{method:"POST"})).json()}catch(e){s={state:"error"}}
+ if(s.state=="started"||s.state=="running")return follow(s.started);
+ if(await newer())return;
+ if(s.state=="recent")return done("Just updated at "+clock(s.started)+". You can update again in "+Math.ceil(s.wait/60)+" min.");
+ done(s.state=="not_set_up"?"One-tap update isn't switched on yet. Use the GitHub link.":"Couldn't start the update. Try again in a minute.")}
 function stale(){const late=Date.now()-new Date(D.at)>75*60e3;document.querySelector(".upd i").classList.toggle("late",late);
- if(late)$("rmsg").textContent="Auto update is late (GitHub delayed it).";}stale();
-$("refresh").onclick=()=>check(true);setInterval(()=>check(false),5*60e3);
+ if(late)say("Data is over an hour old. Tap ↻ to update.");}stale();
+$("refresh").onclick=update;setInterval(()=>{if(!busy)newer()},5*60e3);
+fetch(FN).then(r=>r.json()).then(s=>{if(s.state=="running"&&!busy)follow(s.started)}).catch(()=>{});
 function vw(){const one=localStorage.view=="one";$("list").classList.toggle("one",one);$("view").textContent=one?"▦ Grid view":"☰ One per row"}
 $("view").onclick=()=>{localStorage.view=localStorage.view=="one"?"grid":"one";vw()};vw();
 function th(){const l=document.documentElement.dataset.theme=="light";$("theme").innerHTML=l?"🖥️ Retro light <span>switch to dark</span>":"🌙 Dark <span>switch to retro</span>"}
@@ -331,18 +342,48 @@ def build(out):
         f"/{PATH}/stats.json\n  Access-Control-Allow-Origin: *\n  Cache-Control: no-store\n", encoding="utf-8")
 
 
-def deploy():
-    buf = io.BytesIO()
-    with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
-        for f in BUILD.rglob("*"):
-            if f.is_file():
-                z.write(f, f.relative_to(BUILD))
-    r = requests.post(
-        f"https://api.netlify.com/api/v1/sites/{os.environ['NETLIFY_SITE_ID']}/deploys",
-        headers={"Authorization": "Bearer " + os.environ["NETLIFY_AUTH_TOKEN"], "Content-Type": "application/zip"},
-        data=buf.getvalue())
+FUNCTIONS = store.TOOL_DIR / "netlify" / "functions"
+API = "https://api.netlify.com/api/v1"
+
+
+def _function_zips():
+    """Each netlify/functions/<name>.js as a zip Netlify can run as-is (one self-contained file, no deps)."""
+    out = {}
+    for f in sorted(FUNCTIONS.glob("*.js")) if FUNCTIONS.exists() else []:
+        buf = io.BytesIO()
+        with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
+            info = zipfile.ZipInfo(f.name, date_time=(2020, 1, 1, 0, 0, 0))
+            info.external_attr = 0o644 << 16
+            z.writestr(info, f.read_bytes())
+        out[f.stem] = buf.getvalue()
+    return out
+
+
+def deploy(draft=False):
+    """File-digest deploy: site files (SHA-1) plus functions (SHA-256 of their zip), uploading only what Netlify lacks."""
+    import hashlib
+    auth = {"Authorization": "Bearer " + os.environ["NETLIFY_AUTH_TOKEN"]}
+    files = {"/" + f.relative_to(BUILD).as_posix(): f for f in BUILD.rglob("*") if f.is_file()}
+    fns = _function_zips()
+    body = {"files": {k: hashlib.sha1(v.read_bytes()).hexdigest() for k, v in files.items()},
+            "functions": {k: hashlib.sha256(v).hexdigest() for k, v in fns.items()},
+            "draft": draft}
+    r = requests.post(f"{API}/sites/{os.environ['NETLIFY_SITE_ID']}/deploys", headers=auth, json=body)
     r.raise_for_status()
-    return r.json().get("ssl_url") or r.json().get("url")
+    dep = r.json()
+    by_sha = {}
+    for k, v in body["files"].items():
+        by_sha.setdefault(v, k)
+    for sha in dep.get("required") or []:
+        path = by_sha[sha]
+        requests.put(f"{API}/deploys/{dep['id']}/files{path}", headers={**auth, "Content-Type": "application/octet-stream"},
+                     data=files[path].read_bytes()).raise_for_status()
+    need = set(dep.get("required_functions") or [])
+    for name, data in fns.items():
+        if body["functions"][name] in need:
+            requests.put(f"{API}/deploys/{dep['id']}/functions/{name}?runtime=js",
+                         headers={**auth, "Content-Type": "application/octet-stream"}, data=data).raise_for_status()
+    return dep.get("deploy_ssl_url" if draft else "ssl_url") or dep.get("url")
 
 
 if __name__ == "__main__":
@@ -351,4 +392,4 @@ if __name__ == "__main__":
     build(out)
     print(stats.summary(out)[-600:])
     if "--no-deploy" not in sys.argv:
-        print("Deployed:", deploy(), "-> /" + PATH + "/")
+        print("Deployed:", deploy(draft="--draft" in sys.argv), "-> /" + PATH + "/")
