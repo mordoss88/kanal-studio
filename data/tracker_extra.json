@@ -117,6 +117,19 @@
       "owner": "Milos",
       "language": "Serbian",
       "note": "Linked to the page; same videos at the same time."
+    },
+    {
+      "id": "poljoprivreda-yt",
+      "name": "Zanimljiva Poljoprivreda",
+      "handle": "@zanimljivapoljoprivreda",
+      "platform": "YouTube",
+      "state": "ready",
+      "created": "2026-12-06",
+      "owner": "Milos",
+      "language": "Serbian",
+      "url": "https://www.youtube.com/channel/UCH0SkP3BBp3KoqVwx8OzFRA",
+      "bio": "Korisni i zanimljivi saveti za poljoprivredu",
+      "note": "Brand channel under Milos's main account; OAuth done 2026-12-06. Shorts via autopilot yt_one.py with publishAt."
     }
   ],
   "dramas": [

@@ -1,0 +1,39 @@
+{
+  "id": "kh-s2e05",
+  "profile": "lovelies",
+  "title": "Kampala Hearts S2 Part 5: Separate Beds",
+  "status": "scheduled",
+  "file": "ready/lovelies-kampala-hearts/s2/s2e05-separate-beds.mp4",
+  "length_s": 54.6,
+  "made": "2026-12-06",
+  "scheduled": "2026-12-18 15:30 CET",
+  "autopilot": true,
+  "autopilot_platforms": [
+    "instagram",
+    "facebook",
+    "youtube"
+  ],
+  "series": "kampala-hearts-s2",
+  "caption": "Kampala Hearts • S2 Part 5: Separate Beds 💔\nOne dinner with Brian. Two million views 📱 Nakato moved back to Mama's.\nDaniel turned down London for her… but she's walking into Brian's office at MIDNIGHT 🌙\nIs Nakato wrong? YES or NO? 👇\n#kampalahearts #ugandandrama #kampala #uganda #lovestory #minidrama #aidrama",
+  "note": "FB natively scheduled, YouTube publishAt, IG posted by autopilot run at the slot. TikTok: Milos posts from the app with a trending Ugandan sound.",
+  "publish": {
+    "facebook": {
+      "status": "scheduled",
+      "id": "1672626564516452",
+      "url": "https://www.facebook.com/reel/1672626564516452",
+      "scheduled_for": "2026-12-18T15:30:00+01:00",
+      "at": "2026-12-06 16:24"
+    },
+    "youtube": {
+      "status": "scheduled",
+      "id": "JRv3jzV_q_g",
+      "url": "https://youtube.com/shorts/JRv3jzV_q_g",
+      "account": "Kiki Tells",
+      "playlists": [
+        "nothing to do"
+      ],
+      "at": "2026-12-06 16:24",
+      "publish_at": "2026-12-18 15:30"
+    }
+  }
+}

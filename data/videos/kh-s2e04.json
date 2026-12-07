@@ -1,0 +1,39 @@
+{
+  "id": "kh-s2e04",
+  "profile": "lovelies",
+  "title": "Kampala Hearts S2 Part 4: Baby Danny",
+  "status": "scheduled",
+  "file": "ready/lovelies-kampala-hearts/s2/s2e04-baby-danny.mp4",
+  "length_s": 54.9,
+  "made": "2026-12-06",
+  "scheduled": "2026-12-16 15:30 CET",
+  "autopilot": true,
+  "autopilot_platforms": [
+    "instagram",
+    "facebook",
+    "youtube"
+  ],
+  "series": "kampala-hearts-s2",
+  "caption": "Kampala Hearts • S2 Part 4: Baby Danny 💔\nA christening, a godfather… and Grace reads Daniel's LONDON letter out loud in church ✈️\nNakato walks out and gets into the rich man's car 🚗\nShould she forgive Daniel? YES or NO? 👇\n#kampalahearts #ugandandrama #kampala #uganda #lovestory #minidrama #aidrama",
+  "note": "FB natively scheduled, YouTube publishAt, IG posted by autopilot run at the slot. TikTok: Milos posts from the app with a trending Ugandan sound.",
+  "publish": {
+    "facebook": {
+      "status": "scheduled",
+      "id": "29358072320481065",
+      "url": "https://www.facebook.com/reel/29358072320481065",
+      "scheduled_for": "2026-12-16T15:30:00+01:00",
+      "at": "2026-12-06 16:23"
+    },
+    "youtube": {
+      "status": "scheduled",
+      "id": "9SvZBKEiUbU",
+      "url": "https://youtube.com/shorts/9SvZBKEiUbU",
+      "account": "Kiki Tells",
+      "playlists": [
+        "nothing to do"
+      ],
+      "at": "2026-12-06 16:24",
+      "publish_at": "2026-12-16 15:30"
+    }
+  }
+}
