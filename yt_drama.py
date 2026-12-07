@@ -30,7 +30,7 @@ for i, e in enumerate(m["episodes"]):
     when = start + timedelta(days=i)
     path = ROOT / e["outputs"][0]
     if dry: print(n, when, title, "|", cap[:60]); continue
-    res = youtube.post("lovelies", ch2, path, cap, title, True, when, False)
+    res = youtube.post("lovelies", ch2, path, cap, title, when, False)
     res["publish_at"] = when.strftime("%Y-%m-%d %H:%M")
     fresh = store.load_json(MAN); fresh["episodes"][i]["youtube"] = res; store.save_json(MAN, fresh)
     print(n, json.dumps(res, ensure_ascii=False))

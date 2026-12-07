@@ -108,7 +108,7 @@ def post(channel, video_path, dry_run=False):
             if r.status_code not in (200, 201, 206):
                 raise RuntimeError(f"TikTok chunk {i + 1}/{count} failed {r.status_code}: {r.text[:300]}")
     return {"status": "in-inbox-needs-tap", "publish_id": pid,
-            "note": "Open TikTok, tap the inbox notification, paste caption, turn on AI label, "
+            "note": "Open TikTok, tap the inbox notification, paste caption, turn ON the AI label (mandatory, never skip), "
                     "check Stitch + Duet + Comments are ON, post."}
 
 

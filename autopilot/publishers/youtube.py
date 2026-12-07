@@ -68,13 +68,13 @@ def title_from_caption(caption, fallback):
     return first[:100]
 
 
-def post(channel, ch_conf, video_path, caption, title, ai_label=True,
+def post(channel, ch_conf, video_path, caption, title,
          publish_at=None, dry_run=False):
     yt = ch_conf.get("youtube", {})
     audited = yt.get("audited", False)
     privacy = "public" if audited and not publish_at else "private"
     status = {"privacyStatus": privacy, "selfDeclaredMadeForKids": False,
-              "containsSyntheticMedia": bool(ai_label)}
+              "containsSyntheticMedia": True}
     if publish_at and audited:
         status["publishAt"] = publish_at.astimezone(store.TZ).isoformat()
     body = {"snippet": {"title": title, "description": caption,
