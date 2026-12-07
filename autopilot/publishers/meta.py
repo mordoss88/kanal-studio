@@ -168,8 +168,12 @@ def post_facebook(channel, video_path, caption, publish_at=None, dry_run=False):
 # ---------- Facebook photo posts (reminders, stills; added 2026-12-04) ----------
 
 def post_facebook_photo(channel, image_path, message, publish_at=None, dry_run=False):
-    """Photo post on the Page. publish_at (aware datetime, 10 min..30 days ahead) schedules it natively.
-    Photos have no is_ai_generated flag in the API, so say 'AI-generated' in the message."""
+    """DISABLED (Milos, 2026-12-07): the Graph API cannot set an AI label on photos, and unlabeled
+    AI images got Kiki Tells two Facebook violations. No AI-image photo posts via API on any channel."""
+    raise SystemExit("AI-image photo posts via API are disabled: Facebook can't label photos (2026-12-07 rule)")
+
+
+def _post_facebook_photo_disabled(channel, image_path, message, publish_at=None, dry_run=False):
     a = _acct(channel)
     if dry_run:
         return {"status": "dry-run", "account": a.get("page_name"),
