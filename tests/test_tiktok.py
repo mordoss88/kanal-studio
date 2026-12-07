@@ -109,5 +109,19 @@ class Stats(unittest.TestCase):
                 stats._tt("istorija")
 
 
+class Manual(unittest.TestCase):
+    def test_manual_channel_never_posts(self):
+        from autopilot import cli
+        chans = {"kombend": {"manual": True, "tracker_profiles": ["kombend"], "platforms": ["tiktok"]}}
+        v = {"id": "k1", "profile": "kombend", "caption": "x", "autopilot": True, "scheduled": "2026-12-07 18:00 CET"}
+        with mock.patch.object(store, "channels", return_value=chans), \
+                mock.patch.object(store, "find_video", return_value=v), \
+                mock.patch.object(store, "tracker", return_value={"videos": [v]}), \
+                mock.patch.object(store, "channel_for_profile", return_value=("kombend", chans["kombend"])):
+            self.assertEqual(cli.due(window_min=10 ** 6), [])
+            with self.assertRaises(SystemExit):
+                cli.post("k1", dry_run=True)
+
+
 if __name__ == "__main__":
     unittest.main()

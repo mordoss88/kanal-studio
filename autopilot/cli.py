@@ -88,6 +88,8 @@ def post(video_id, only=None, dry_run=False, force=False, schedule=False):
     v, name, ch, path, caption = _video_ctx(video_id, dry_run)
     slot = store.parse_slot(v.get("scheduled"))
     future = slot if (schedule and slot and slot > store.now_local() + timedelta(minutes=12)) else None
+    if ch.get("manual"):  # e.g. kombend: logins are for stats only, never post (Milos 2026-12-02, 2026-12-07)
+        raise SystemExit(f"Channel '{name}' is manual: autopilot never posts there")
     targets = [p for p in ch.get("platforms", []) if (not only or p in only) and p not in _skipped()]
     already = v.get("publish", {})
     results = {}
@@ -144,6 +146,8 @@ def due(window_min=15):
         try:
             cname, ch = store.channel_for_profile(v["profile"])
         except SystemExit:
+            continue
+        if ch.get("manual"):
             continue
         pub = v.get("publish", {})
         allowed = v.get("autopilot_platforms") or ch.get("platforms", [])
