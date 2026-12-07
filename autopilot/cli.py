@@ -58,6 +58,32 @@ def _video_ctx(video_id, dry_run=False):
     return v, name, ch, path, caption
 
 
+def tiktok_caption(caption, max_tags=5):
+    """TikTok takes at most 5 hashtags (Milos rule 2026-12-03): keep the first 5, drop the rest."""
+    import re
+    seen = 0
+    def keep(m):
+        nonlocal seen
+        seen += 1
+        return m.group(0) if seen <= max_tags else ""
+    out = re.sub(r"#\w+", keep, caption)
+    return re.sub(r"[ \t]+\n", "\n", re.sub(r"[ \t]{2,}", " ", out)).strip()
+
+
+def tiktok_message(video_id, title, caption):
+    """Chat message for Milos, sent when a video lands in his TikTok inbox."""
+    return (f"TikTok inbox: {title or video_id}\n"
+            "Open TikTok, tap the inbox notification, paste this caption, add a sound, "
+            "turn the AI label ON, check Stitch/Duet/Comments are ON, Post.\n\n"
+            + tiktok_caption(caption))
+
+
+def tiktok_wanted(v, ch, name):
+    """Videos of channels with TikTok get an inbox upload at the slot (opt out: tiktok_inbox=false)."""
+    return ("tiktok" in ch.get("platforms", []) and v.get("tiktok_inbox") is not False
+            and bool(store.account(f"tiktok:{name}")))
+
+
 def post(video_id, only=None, dry_run=False, force=False, schedule=False):
     v, name, ch, path, caption = _video_ctx(video_id, dry_run)
     ai = ch.get("ai_label", True)
@@ -88,7 +114,8 @@ def post(video_id, only=None, dry_run=False, force=False, schedule=False):
                 else:   # optional short TikTok cut (tracker "file_tiktok")
                     tpath = (store.media_path(v, "file_tiktok") if v.get("file_tiktok") else None) or path
                     r = tiktok.post(name, tpath, dry_run)
-                    r["caption_to_paste"] = caption
+                    r["caption_to_paste"] = tiktok_caption(caption)
+                    r["chat_message"] = tiktok_message(video_id, v.get("title"), caption)
             else:
                 r = {"status": "error", "error": f"unknown platform {p}"}
         except SystemExit as e:
@@ -116,7 +143,7 @@ def due(window_min=15):
         if not slot or slot > now + timedelta(minutes=window_min) or v.get("status") == "posted":
             continue
         try:
-            _, ch = store.channel_for_profile(v["profile"])
+            cname, ch = store.channel_for_profile(v["profile"])
         except SystemExit:
             continue
         pub = v.get("publish", {})
@@ -199,7 +226,11 @@ def run(dry_run=False):
     for item in due():
         res = post(item["video"], only=set(item["missing"]), dry_run=dry_run)
         statuses = {p: r["status"] for p, r in res["results"].items()}
-        done.append({"video": item["video"], "slot": item["slot"], "results": statuses})
+        entry = {"video": item["video"], "slot": item["slot"], "results": statuses}
+        tk = res["results"].get("tiktok", {})
+        if tk.get("chat_message") and tk.get("status") == "in-inbox-needs-tap":
+            entry["POST_THIS_TO_MILOS_IN_CHAT"] = tk["chat_message"]
+        done.append(entry)
         if not dry_run:
             store.RUNLOG.parent.mkdir(parents=True, exist_ok=True)
             with open(store.RUNLOG, "a", encoding="utf-8") as f:
@@ -273,6 +304,8 @@ def main(argv=None):
     pl.add_argument("--apply", action="store_true")
     rn = sub.add_parser("run", help="post everything queued and due (what the scheduler calls)")
     rn.add_argument("--dry-run", action="store_true")
+    te = sub.add_parser("tiktok-early", help="send TikTok inbox uploads ~75 min before the slot")
+    te.add_argument("--dry-run", action="store_true")
     sub.add_parser("due")
     sub.add_parser("stats", help="pull views/likes/comments into stats/stats.json and the tracker")
     sub.add_parser("check")
@@ -300,6 +333,8 @@ def main(argv=None):
         out = set_queue(args.video, not args.off, args.runner)
     elif args.cmd == "plan":
         out = plan(args.channel, args.days, args.apply)
+    elif args.cmd == "tiktok-early":
+        out = tiktok_early(args.dry_run)
     elif args.cmd == "run":
         out = run(args.dry_run)
     elif args.cmd == "stats":
