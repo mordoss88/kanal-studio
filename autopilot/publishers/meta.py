@@ -13,6 +13,7 @@ admin/developer of the app, so no app review is needed for our own channels.
 """
 import os
 import time
+from datetime import datetime, timezone
 
 import requests
 
@@ -89,6 +90,40 @@ def _rupload(url, token, path):
     return _check(r)
 
 
+def _norm(text):
+    return " ".join((text or "").split())[:80].lower()
+
+
+def find_recent(channel, platform, caption, hours=36):
+    """Duplicate guard (2026-12-07): a post that 'failed' can still go live (Sveti Sava ended up twice on FB).
+    Before posting or retrying, look for a recent post on the page/account with the same caption start."""
+    a = _acct(channel)
+    tok, want = a["page_token"], _norm(caption)
+    if not want:
+        return None
+    cutoff = time.time() - hours * 3600
+    if platform == "instagram":
+        rows = _check(requests.get(f"{GRAPH}/{a['ig_user_id']}/media", params={
+            "access_token": tok, "fields": "id,caption,timestamp,permalink", "limit": 10})).get("data", [])
+        text, url = "caption", "permalink"
+    else:
+        rows = _check(requests.get(f"{GRAPH}/{a['page_id']}/video_reels", params={
+            "access_token": tok, "fields": "id,description,created_time,permalink_url", "limit": 10})).get("data", [])
+        text, url = "description", "permalink_url"
+    for r in rows:
+        ts = r.get("timestamp") or r.get("created_time") or ""
+        try:
+            t = datetime.strptime(ts[:19], "%Y-%m-%dT%H:%M:%S").replace(tzinfo=timezone.utc).timestamp()
+        except ValueError:
+            continue
+        if t >= cutoff and _norm(r.get(text)) == want:
+            link = r.get(url) or ""
+            if link.startswith("/"):
+                link = "https://www.facebook.com" + link
+            return {"status": "published", "id": r["id"], "url": link, "note": "found already live (duplicate guard)"}
+    return None
+
+
 # ---------- Instagram ----------
 
 def post_instagram(channel, video_path, caption, dry_run=False):
@@ -101,8 +136,13 @@ def post_instagram(channel, video_path, caption, dry_run=False):
     tok, ig = a["page_token"], a["ig_user_id"]
     # 2026-12-05: Instagram's rupload is flaky (400 ProcessingFailedError for ~half of uploads, any Content-Type);
     # a fresh container + retry works. 2026-12-07: 5 quick tries all failed once, so 8 tries with growing waits (~7 min max).
+    found = find_recent(channel, "instagram", caption)
+    if found:
+        return found
     cid, last = None, None
     for attempt in range(8):
+        if attempt and (found := find_recent(channel, "instagram", caption)):
+            return found
         c = _check(requests.post(f"{GRAPH}/{ig}/media", data={
             "access_token": tok, "media_type": "REELS", "upload_type": "resumable",
             "caption": caption, "share_to_feed": "true",
@@ -149,6 +189,10 @@ def post_facebook(channel, video_path, caption, publish_at=None, dry_run=False):
                 "scheduled_for": publish_at.isoformat() if publish_at else None}
     _guard_name(channel, a)
     tok, page = a["page_token"], a["page_id"]
+    if not publish_at:
+        found = find_recent(channel, "facebook", caption)
+        if found:
+            return found
     start = _check(requests.post(f"{GRAPH}/{page}/video_reels", data={
         "access_token": tok, "upload_phase": "start"}))
     vid = start["video_id"]

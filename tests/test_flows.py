@@ -17,6 +17,7 @@ class R:
 
 
 calls = []
+FEED = {}  # GET feeds for the duplicate guard: {'media': [...], 'video_reels': [...]}
 
 def fake(method):
     def f(url, *a, **kw):
@@ -25,6 +26,7 @@ def fake(method):
         if "oauth/access_token" in url: return R({"access_token": "LONG"})
         if url.endswith("/me/accounts"): return R({"data": [{"id": "P1", "name": "Istorija bez filtera", "access_token": "PT",
                                                               "instagram_business_account": {"id": "IG1", "username": "istorijabezfiltera"}}]})
+        if method == "GET" and url.endswith(("/IG1/media", "/video_reels")): return R({"data": FEED.get(url.rsplit("/", 1)[1], [])})
         if url.endswith("/IG1/media"): return R({"id": "C1", "uri": "https://rupload.facebook.com/ig-api-upload/v27.0/C1"})
         if "rupload" in url: return R({"success": True})
         if url.endswith("/C1"): return R({"status_code": "FINISHED"})
@@ -66,9 +68,9 @@ class Flows(unittest.TestCase):
         self.assertEqual(out["facebook"]["status"], "published")
         self.assertEqual(out["youtube"]["status"], "private-needs-tap")
         self.assertEqual(out["tiktok"]["status"], "in-inbox-needs-tap")
-        ig = [c for c in calls if c[1].endswith("/IG1/media")][0][2]
+        ig = [c for c in calls if c[0] == "POST" and c[1].endswith("/IG1/media")][0][2]
         self.assertEqual((ig["media_type"], ig["is_ai_generated"]), ("REELS", "true"))
-        fin = [c for c in calls if c[1].endswith("/video_reels") and c[2]["upload_phase"] == "finish"][0][2]
+        fin = [c for c in calls if c[0] == "POST" and c[1].endswith("/video_reels") and c[2]["upload_phase"] == "finish"][0][2]
         self.assertEqual((fin["video_state"], fin["is_ai_generated"]), ("PUBLISHED", "true"))
         # tracker got results; TikTok rotated refresh token saved
         v = store.find_video("v1")
@@ -80,11 +82,25 @@ class Flows(unittest.TestCase):
         out = self.run_post()["results"]
         self.assertTrue(all(r["status"] == "skipped" for r in out.values()))
 
+    def test_duplicate_guard_skips_upload(self):
+        # 2026-12-07: a "failed" post can still go live; a matching recent post is reused, not reposted
+        from datetime import datetime, timezone
+        now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S+0000")
+        FEED["media"] = [{"id": "OLD", "caption": "Naslov\nopis #istorija", "timestamp": now, "permalink": "https://instagram.com/reel/old"}]
+        FEED["video_reels"] = [{"id": "FBOLD", "description": "Naslov\nopis #istorija", "created_time": now, "permalink_url": "/reel/FBOLD/"}]
+        try:
+            out = self.run_post()["results"]
+        finally:
+            FEED.clear()
+        self.assertEqual(out["instagram"]["url"], "https://instagram.com/reel/old")
+        self.assertEqual(out["facebook"]["url"], "https://www.facebook.com/reel/FBOLD/")
+        self.assertFalse([c for c in calls if c[0] == "POST" and "rupload" in c[1]])
+
     def test_schedule_future(self):
         out = self.run_post(schedule=True)["results"]
         self.assertEqual(out["instagram"]["status"], "waiting")
         self.assertEqual(out["facebook"]["status"], "scheduled")
-        fin = [c for c in calls if c[1].endswith("/video_reels") and c[2]["upload_phase"] == "finish"][0][2]
+        fin = [c for c in calls if c[0] == "POST" and c[1].endswith("/video_reels") and c[2]["upload_phase"] == "finish"][0][2]
         self.assertEqual(fin["video_state"], "SCHEDULED")
 
 
