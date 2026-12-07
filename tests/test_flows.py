@@ -73,9 +73,9 @@ class Flows(unittest.TestCase):
         self.assertEqual(out["youtube"]["status"], "private-needs-tap")
         self.assertEqual(out["tiktok"]["status"], "in-inbox-needs-tap")
         ig = [c for c in calls if c[1].endswith("/IG1/media")][0][2]
-        self.assertEqual((ig["media_type"], ig["is_ai_generated"]), ("REELS", "false"))  # istorija: no Meta label since 2026-12-06
+        self.assertEqual((ig["media_type"], ig["is_ai_generated"]), ("REELS", "true"))
         fin = [c for c in calls if c[1].endswith("/video_reels") and c[2]["upload_phase"] == "finish"][0][2]
-        self.assertEqual((fin["video_state"], fin["is_ai_generated"]), ("PUBLISHED", "false"))
+        self.assertEqual((fin["video_state"], fin["is_ai_generated"]), ("PUBLISHED", "true"))
         # tracker got results; TikTok rotated refresh token saved
         v = store.find_video("v1")
         self.assertEqual(set(v["publish"]), {"instagram", "facebook", "youtube", "tiktok"})
