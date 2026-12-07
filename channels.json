@@ -7,7 +7,6 @@
         "istorija-ig"
       ],
       "language": "sr",
-      "ai_label": true,
       "platforms": [
         "instagram",
         "facebook",
@@ -42,7 +41,6 @@
         "kombend"
       ],
       "language": "sr",
-      "ai_label": true,
       "platforms": [
         "tiktok"
       ],
@@ -65,7 +63,6 @@
         "kiki"
       ],
       "language": "en",
-      "ai_label": true,
       "platforms": [
         "instagram",
         "facebook",
@@ -95,7 +92,6 @@
         "poljoprivreda"
       ],
       "language": "sr",
-      "ai_label": true,
       "platforms": [
         "instagram",
         "facebook"

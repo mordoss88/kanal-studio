@@ -74,7 +74,7 @@ def tiktok_message(video_id, title, caption):
     """Chat message for Milos, sent when a video lands in his TikTok inbox."""
     return (f"TikTok inbox: {title or video_id}\n"
             "Open TikTok, tap the inbox notification, paste this caption, add a sound, "
-            "turn the AI label ON, check Stitch/Duet/Comments are ON, Post.\n\n"
+            "turn the AI label ON (mandatory, never skip it), check Stitch/Duet/Comments are ON, Post.\n\n"
             + tiktok_caption(caption))
 
 
@@ -86,7 +86,6 @@ def tiktok_wanted(v, ch, name):
 
 def post(video_id, only=None, dry_run=False, force=False, schedule=False):
     v, name, ch, path, caption = _video_ctx(video_id, dry_run)
-    ai = ch.get("ai_label", True)
     slot = store.parse_slot(v.get("scheduled"))
     future = slot if (schedule and slot and slot > store.now_local() + timedelta(minutes=12)) else None
     targets = [p for p in ch.get("platforms", []) if (not only or p in only) and p not in _skipped()]
@@ -102,12 +101,12 @@ def post(video_id, only=None, dry_run=False, force=False, schedule=False):
                 if future:
                     r = {"status": "waiting", "reason": "Instagram API can't schedule; scheduler posts at the slot"}
                 else:
-                    r = meta.post_instagram(name, path, caption, ai, dry_run)
+                    r = meta.post_instagram(name, path, caption, dry_run)
             elif p == "facebook":
-                r = meta.post_facebook(name, path, caption, ai, future, dry_run)
+                r = meta.post_facebook(name, path, caption, future, dry_run)
             elif p == "youtube":
                 title = youtube.title_from_caption(caption, v.get("title", video_id))
-                r = youtube.post(name, ch, path, caption, title, ai, future, dry_run)
+                r = youtube.post(name, ch, path, caption, title, future, dry_run)
             elif p == "tiktok":
                 if future:
                     r = {"status": "waiting", "reason": "inbox upload happens at the slot"}

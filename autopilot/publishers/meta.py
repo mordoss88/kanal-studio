@@ -91,7 +91,7 @@ def _rupload(url, token, path):
 
 # ---------- Instagram ----------
 
-def post_instagram(channel, video_path, caption, ai_label=True, dry_run=False):
+def post_instagram(channel, video_path, caption, dry_run=False):
     a = _acct(channel)
     if not a.get("ig_user_id"):
         raise SystemExit(f"Page of '{channel}' has no linked Instagram professional account")
@@ -106,7 +106,7 @@ def post_instagram(channel, video_path, caption, ai_label=True, dry_run=False):
         c = _check(requests.post(f"{GRAPH}/{ig}/media", data={
             "access_token": tok, "media_type": "REELS", "upload_type": "resumable",
             "caption": caption, "share_to_feed": "true",
-            "is_ai_generated": "true" if ai_label else "false"}))
+            "is_ai_generated": "true"}))
         try:
             _rupload(c.get("uri") or f"{RUPLOAD}/ig-api-upload/{API}/{c['id']}", tok, video_path)
             cid = c["id"]
@@ -142,7 +142,7 @@ def post_instagram(channel, video_path, caption, ai_label=True, dry_run=False):
 
 # ---------- Facebook Page ----------
 
-def post_facebook(channel, video_path, caption, ai_label=True, publish_at=None, dry_run=False):
+def post_facebook(channel, video_path, caption, publish_at=None, dry_run=False):
     a = _acct(channel)
     if dry_run:
         return {"status": "dry-run", "account": a.get("page_name"),
@@ -154,7 +154,7 @@ def post_facebook(channel, video_path, caption, ai_label=True, publish_at=None, 
     vid = start["video_id"]
     _rupload(start.get("upload_url") or f"{RUPLOAD}/video-upload/{API}/{vid}", tok, video_path)
     fin = {"access_token": tok, "upload_phase": "finish", "video_id": vid,
-           "description": caption, "is_ai_generated": "true" if ai_label else "false"}
+           "description": caption, "is_ai_generated": "true"}
     if publish_at:
         fin.update(video_state="SCHEDULED", scheduled_publish_time=str(int(publish_at.timestamp())))
     else:
@@ -168,13 +168,19 @@ def post_facebook(channel, video_path, caption, ai_label=True, publish_at=None, 
 # ---------- Facebook photo posts (reminders, stills; added 2026-12-04) ----------
 
 def post_facebook_photo(channel, image_path, message, publish_at=None, dry_run=False):
-    """Photo post on the Page. publish_at (aware datetime, 10 min..30 days ahead) schedules it natively.
-    Photos have no is_ai_generated flag in the API, so say 'AI-generated' in the message."""
+    """DISABLED (Milos, 2026-12-07): the Graph API cannot set an AI label on photos, and unlabeled
+    AI images got Kiki Tells two Facebook violations. No AI-image photo posts via API on any channel."""
+    raise SystemExit("AI-image photo posts via API are disabled: Facebook can't label photos (2026-12-07 rule)")
+
+
+def _post_facebook_photo_disabled(channel, image_path, message, publish_at=None, dry_run=False):
     a = _acct(channel)
     if dry_run:
         return {"status": "dry-run", "account": a.get("page_name"),
                 "scheduled_for": publish_at.isoformat() if publish_at else None}
     _guard_name(channel, a)
+    if "ai-generated" not in message.lower():
+        message = message.rstrip() + "\n\n(AI-generated image)"
     data = {"access_token": a["page_token"], "message": message}
     if publish_at:
         data.update(published="false", scheduled_publish_time=str(int(publish_at.timestamp())))
