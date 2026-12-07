@@ -156,8 +156,8 @@ input,select{background:var(--sf);border:0;color:var(--tx);border-radius:12px;pa
 <button class=chip id=view type=button></button>
 <select id=psort><option value=when>Soonest first</option><option value=status>By status</option><option value=channel>By channel</option></select>
 <select id=sort>
-<option value=views>Most views</option><option value=likes>Most likes</option><option value=comments>Most comments</option>
-<option value=new>Newest / soonest</option><option value=old>Oldest / latest</option></select>
+<option value=new>Newest / soonest</option><option value=views>Most views</option><option value=likes>Most likes</option><option value=comments>Most comments</option>
+<option value=old>Oldest / latest</option></select>
 <select id=live><option value=live>Live videos</option><option value=all>Live + scheduled</option></select>
 <select id=range><option value=0>All time</option><option value=1>Last 24 h</option><option value=7>Last 7 days</option><option value=30>Last 30 days</option></select>
 </div>
