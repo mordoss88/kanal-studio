@@ -100,9 +100,9 @@ def post_instagram(channel, video_path, caption, ai_label=True, dry_run=False):
     _guard_name(channel, a)
     tok, ig = a["page_token"], a["ig_user_id"]
     # 2026-12-05: Instagram's rupload is flaky (400 ProcessingFailedError for ~half of uploads, any Content-Type);
-    # a fresh container + retry works, so try up to 5 times.
+    # a fresh container + retry works. 2026-12-07: 5 quick tries all failed once, so 8 tries with growing waits (~7 min max).
     cid, last = None, None
-    for attempt in range(5):
+    for attempt in range(8):
         c = _check(requests.post(f"{GRAPH}/{ig}/media", data={
             "access_token": tok, "media_type": "REELS", "upload_type": "resumable",
             "caption": caption, "share_to_feed": "true",
@@ -114,9 +114,9 @@ def post_instagram(channel, video_path, caption, ai_label=True, dry_run=False):
         except RuntimeError as e:
             last = e
             print(f"[instagram] upload attempt {attempt + 1} failed, retrying")
-            time.sleep(10)
+            time.sleep(15 * (attempt + 1))
     if not cid:
-        raise RuntimeError(f"Instagram upload failed after 5 attempts: {last}")
+        raise RuntimeError(f"Instagram upload failed after 8 attempts: {last}")
     for _ in range(120):  # up to ~10 min of processing
         try:
             st = _check(requests.get(f"{GRAPH}/{cid}", params={
