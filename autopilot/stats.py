@@ -3,7 +3,8 @@ and onto each tracker video (video["stats"][platform]).
 
 Works with whatever permissions the logins have: Meta views need read_insights
 (Facebook) and instagram_manage_insights (Instagram); without them only likes
-and comments come back. TikTok needs the video.list scope (not granted yet).
+and comments come back. TikTok needs the video.list and user.info.stats scopes
+(Display API) on a login made after they were added (tiktok_tokens.py auth).
 """
 import difflib
 import json
@@ -121,6 +122,22 @@ def _yt(channel):
     return rows
 
 
+def _tt_time(ts):
+    from datetime import datetime, timezone
+    return datetime.fromtimestamp(int(ts), timezone.utc).strftime("%Y-%m-%dT%H:%M:%S+0000") if ts else None
+
+
+def _tt(channel):
+    from .publishers import tiktok
+    rows = []
+    for v in tiktok.list_videos(channel):
+        rows.append({"id": str(v["id"]), "caption": v.get("video_description") or v.get("title") or "",
+                     "at": _tt_time(v.get("create_time")), "url": v.get("share_url"),
+                     "views": v.get("view_count"), "likes": v.get("like_count"),
+                     "comments": v.get("comment_count"), "shares": v.get("share_count")})
+    return rows
+
+
 def _followers(a):
     t = a["page_token"]
     out = {}
@@ -164,6 +181,23 @@ def _avatars(name, meta):
     return out
 
 
+def _tt_profile(name, out, notes):
+    """TikTok follower count and avatar, when that channel has a TikTok login with user.info.stats."""
+    from .publishers import tiktok
+    try:
+        u = tiktok.user_info(name)
+    except Exception as e:
+        notes.append(f"{name} tiktok profile: {e}")
+        return
+    if u.get("follower_count") is not None:
+        out.setdefault("followers", {}).setdefault(name, {})["tiktok"] = u["follower_count"]
+    if u.get("avatar_url"):
+        try:
+            out.setdefault("avatars", {}).setdefault(name, {})["tiktok"] = _img(u["avatar_url"])
+        except Exception:
+            pass
+
+
 def pull(write_tracker=True):
     out, notes = {"at": store.now_local().isoformat(timespec="minutes"), "channels": {}}, []
     for name in store.channels():
@@ -185,6 +219,12 @@ def pull(write_tracker=True):
                 res["youtube"] = _yt(name)
             except Exception as e:
                 notes.append(f"{name} youtube: {e}")
+        if store.account(f"tiktok:{name}"):
+            _tt_profile(name, out, notes)
+            try:
+                res["tiktok"] = _tt(name)
+            except Exception as e:
+                notes.append(f"{name} tiktok: {e}")
         if res:
             out["channels"][name] = res
     out["notes"] = notes

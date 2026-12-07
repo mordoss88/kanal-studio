@@ -40,7 +40,7 @@ Only `requests` is needed. Results (status, id, link) are written into the video
 
 1. **Meta**: in Graph API Explorer pick our app, add `pages_show_list, pages_read_engagement, pages_manage_posts, instagram_basic, instagram_content_publish, business_management` (pages_manage_metadata is not available in the app, 2026-12-03), Generate Access Token, then `python3 -m autopilot auth meta --user-token <token>`. Page tokens made this way don't expire.
 2. **YouTube**: `python3 -m autopilot auth youtube istorija` prints a URL; sign in as the channel's Google account; the browser ends on `http://localhost/?code=...` (page won't load, that's fine); `python3 -m autopilot auth youtube istorija --url '<that URL>'`.
-3. **TikTok**: same as YouTube with `auth tiktok istorija`; the redirect URI must be registered in the TikTok app.
+3. **TikTok**: `auth tiktok istorija` prints the login link (scopes user.info.basic, user.info.stats, video.list, video.upload). After login, callback.html hands the code to the Netlify function `tiktok-auth`, which starts `tiktok-auth.yml` to save it in secret `TIKTOK_TOKENS` for Actions (`--url` still saves a local login). Stats (views, likes, comments, shares, followers) come from the Display API. There is no TikTok comments API for creator apps.
 
 ## Scheduler (milestone 2)
 
@@ -103,7 +103,8 @@ video lives. Non-video tracker keys (profiles, dramas) are in `data/tracker_extr
   (Settings → Secrets and variables → Actions → Variables).
 - Run it by hand from the Actions tab: "dry run" (default) or a single `video` id for a dry run of that
   video (checks logins, caption and whether its file is in a Release).
-- TikTok is skipped in Actions; results and `data/state/runs.log` are committed back to `main`.
+- TikTok: inbox upload at the slot when secrets `TIKTOK_TOKENS` and `TIKTOK_SECRETS_PAT` exist (else skipped);
+  each upload opens or comments a `tiktok-inbox` issue with the caption. Results and `data/state/runs.log` are committed back to `main`.
 - Cron is in UTC for CET; on 2027-03-28 (CEST) move every hour one earlier.
 
 ## Daily checks as GitHub issues (step 5)

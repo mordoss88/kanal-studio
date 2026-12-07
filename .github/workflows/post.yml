@@ -4,7 +4,9 @@ name: post
 # Safety while the Video generation copy still posts:
 # - Only videos marked "runner": "actions" are touched (queue <id> --runner actions).
 # - Scheduled runs are dry runs unless the repo variable AUTOPILOT_LIVE is "true".
-# - TikTok is skipped (its refresh token rotates and Actions can't save it back).
+# - TikTok goes to the inbox with the logins in secret TIKTOK_TOKENS; the rotated refresh token is
+#   written back with TIKTOK_SECRETS_PAT (autopilot/tiktok_tokens.py). Without both secrets TikTok is
+#   skipped. Each inbox upload opens/comments a tiktok-inbox issue with the caption to paste.
 #
 # Cron is UTC. Belgrade is UTC+1 until 2027-03-28, then UTC+2: shift every hour by -1 then.
 # Slots in use: 08:00, 11:00, 15:30, 18:00, 19:00, 19:30, 20:00 Belgrade, each run at +1 min,
@@ -25,6 +27,7 @@ on:
         default: ""
 permissions:
   contents: write
+  issues: write
 concurrency:
   group: post
   cancel-in-progress: false
@@ -34,7 +37,6 @@ jobs:
     timeout-minutes: 30
     env:
       AUTOPILOT_RUNNER: actions
-      AUTOPILOT_SKIP: tiktok
       AUTOPILOT_RUNLOG: data/state/runs.log
       AUTOPILOT_PROJECT_ROOT: ${{ runner.temp }}/project
       GH_TOKEN: ${{ github.token }}
@@ -53,6 +55,16 @@ jobs:
         run: |
           mkdir -p secrets
           printf '%s' "$TOKENS_JSON" > secrets/tokens.json
+      - name: TikTok logins
+        env:
+          TIKTOK_TOKENS: ${{ secrets.TIKTOK_TOKENS }}
+          HAS_PAT: ${{ secrets.TIKTOK_SECRETS_PAT != '' }}
+        run: |
+          python -m autopilot.tiktok_tokens merge
+          if [ -z "$TIKTOK_TOKENS" ] || [ "$HAS_PAT" != "true" ]; then
+            echo "TikTok skipped: needs secrets TIKTOK_TOKENS and TIKTOK_SECRETS_PAT"
+            echo "AUTOPILOT_SKIP=tiktok" >> "$GITHUB_ENV"
+          fi
       - name: Post
         env:
           VIDEO: ${{ inputs.video }}
@@ -64,6 +76,11 @@ jobs:
           else
             python -m autopilot.actions_post
           fi
+      - name: Save rotated TikTok token
+        if: always() && env.AUTOPILOT_SKIP != 'tiktok'
+        env:
+          GH_TOKEN: ${{ secrets.TIKTOK_SECRETS_PAT }}
+        run: python -m autopilot.tiktok_tokens save
       - name: Save results to main
         if: always() && env.LIVE == 'true'
         run: |

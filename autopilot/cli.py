@@ -29,8 +29,8 @@ PLATFORMS = ["instagram", "facebook", "youtube", "tiktok"]
 DONE = {"published", "scheduled", "private-needs-tap", "in-inbox-needs-tap", "manual"}
 # GitHub Actions (post.yml) sets these. AUTOPILOT_RUNNER=actions: only videos marked
 # "runner": "actions" are posted, so the Video generation copy and Actions never post the
-# same video. AUTOPILOT_SKIP=tiktok: platforms this runner leaves alone (TikTok's refresh
-# token rotates on every use and Actions can't save it back).
+# same video. AUTOPILOT_SKIP=tiktok: platforms this runner leaves alone (post.yml sets it when
+# the TikTok secrets aren't there; see tiktok_tokens.py).
 
 
 def _runner_ok(v):

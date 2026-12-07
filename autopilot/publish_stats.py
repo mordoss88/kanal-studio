@@ -57,7 +57,7 @@ h1x{font-size:34px;line-height:1.05;margin:4px 0 4px;letter-spacing:-1px;color:v
 input,select{background:var(--sf);border:0;color:var(--tx);border-radius:12px;padding:10px 12px;font:inherit;font-size:14px;box-shadow:var(--neoin);min-width:0;width:100%}
 .list{display:grid;gap:12px}
 .row{display:grid;grid-template-columns:1fr auto;gap:6px 14px;align-items:center;background:var(--sf);border-radius:16px;padding:12px 14px;box-shadow:var(--neo);border-left:4px solid var(--c,var(--lime))}
-.row.Facebook{--c:var(--fb)}.row.Instagram{--c:var(--ig)}.row.YouTube{--c:var(--yt)}
+.row.Facebook{--c:var(--fb)}.row.Instagram{--c:var(--ig)}.row.YouTube{--c:var(--yt)}.row.TikTok{--c:var(--tx)}
 .row a{color:var(--tx);text-decoration:none;font-weight:700}.row a:hover{color:var(--lime)}
 .tag{display:inline-block;font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.6px;border-radius:8px;padding:2px 8px;margin-right:8px;color:#0b0c10}
 .tag.Facebook{background:var(--fb)}.tag.Instagram{background:var(--ig)}.tag.YouTube{background:var(--yt)}.tag.TikTok{background:#fff}
