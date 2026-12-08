@@ -126,6 +126,28 @@ def find_recent(channel, platform, caption, hours=36):
 
 # ---------- Instagram ----------
 
+def ig_spec_copy(video_path):
+    """2026-12-08: re-encode to a plain Reels profile before the IG upload (H.264 High yuv420p 30 fps,
+    AAC 128k 48 kHz stereo, faststart). Community reports tie rupload ProcessingFailedError to files outside
+    spec (audio >128 kbps etc.). Returns the original path if ffmpeg is missing or fails."""
+    import shutil, subprocess, tempfile
+    from pathlib import Path
+    if not shutil.which("ffmpeg"):
+        return video_path
+    out = Path(tempfile.gettempdir()) / f"igspec-{Path(video_path).stem}.mp4"
+    cmd = ["ffmpeg", "-y", "-v", "error", "-i", str(video_path), "-map", "0:v:0", "-map", "0:a:0?",
+           "-c:v", "libx264", "-profile:v", "high", "-pix_fmt", "yuv420p", "-r", "30",
+           "-preset", "medium", "-crf", "20", "-maxrate", "8M", "-bufsize", "16M",
+           "-vf", "scale=1080:1920:force_original_aspect_ratio=decrease,pad=1080:1920:(ow-iw)/2:(oh-ih)/2",
+           "-c:a", "aac", "-b:a", "128k", "-ar", "48000", "-ac", "2", "-movflags", "+faststart", str(out)]
+    try:
+        subprocess.run(cmd, check=True, timeout=600)
+        return out
+    except Exception as e:
+        print(f"[instagram] re-encode failed ({e}), uploading the original")
+        return video_path
+
+
 def post_instagram(channel, video_path, caption, dry_run=False):
     a = _acct(channel)
     if not a.get("ig_user_id"):
@@ -139,6 +161,7 @@ def post_instagram(channel, video_path, caption, dry_run=False):
     found = find_recent(channel, "instagram", caption)
     if found:
         return found
+    video_path = ig_spec_copy(video_path)
     cid, last = None, None
     for attempt in range(8):
         if attempt and (found := find_recent(channel, "instagram", caption)):
