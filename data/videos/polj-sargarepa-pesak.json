@@ -22,5 +22,17 @@
       "scheduled_for": "2026-12-15T19:30:00+01:00",
       "at": "2026-12-06 09:28"
     }
-  }
+  },
+  "media": {
+    "status": "pending",
+    "release": "media-polj-sargarepa-pesak",
+    "files": {
+      "polj-sargarepa-pesak.mp4": {
+        "sha256": "3d02ba9d893edf4e25d4ef7a39eaff1a0f351373c003135f333452fb2e229369",
+        "size": 22590139
+      }
+    },
+    "handed_over": "2026-12-08 17:13"
+  },
+  "runner": "actions"
 }
