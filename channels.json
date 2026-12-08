@@ -37,6 +37,7 @@
       }
     },
     "kombend": {
+      "manual": true,
       "tracker_profiles": [
         "kombend"
       ],

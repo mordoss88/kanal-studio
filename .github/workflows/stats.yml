@@ -29,9 +29,19 @@ jobs:
         run: |
           mkdir -p secrets
           printf '%s' "$TOKENS_JSON" > secrets/tokens.json
+      - name: TikTok logins (stats need video.list + user.info.stats)
+        env:
+          TIKTOK_TOKENS: ${{ secrets.TIKTOK_TOKENS }}
+        run: python -m autopilot.tiktok_tokens merge
       - name: Pull stats, build page, deploy
         env:
           NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
           NETLIFY_SITE_ID: 9782407f-a90a-4416-97a0-52d2cf7d31fc
           AUTOPILOT_PROJECT_ROOT: ${{ runner.temp }}/project
         run: python -m autopilot.publish_stats ${{ inputs.draft && '--draft' || '' }}
+      - name: Save rotated TikTok token
+        if: always() && env.HAS_PAT == 'true'
+        env:
+          HAS_PAT: ${{ secrets.TIKTOK_SECRETS_PAT != '' }}
+          GH_TOKEN: ${{ secrets.TIKTOK_SECRETS_PAT }}
+        run: python -m autopilot.tiktok_tokens save

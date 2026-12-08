@@ -1,0 +1,52 @@
+name: tiktok-auth
+# Saves a TikTok login for Actions. Started by the Netlify function tiktok-auth (from callback.html)
+# right after Milos logs in through the link from `python3 -m autopilot auth tiktok <channel>`;
+# can also be run by hand with the code from the callback address (codes are single-use and expire fast).
+# Needs secrets TOKENS_JSON (apps: TIKTOK_CLIENT_KEY/SECRET/REDIRECT_URI) and TIKTOK_SECRETS_PAT.
+on:
+  workflow_dispatch:
+    inputs:
+      channel:
+        description: "Channel from channels.json (istorija, lovelies)"
+        type: string
+        required: true
+      code:
+        description: "The code= value from the callback address"
+        type: string
+        required: true
+      force:
+        description: "Replace even if it is a different TikTok account"
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: tiktok-auth
+  cancel-in-progress: false
+jobs:
+  auth:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: { python-version: "3.12" }
+      - run: pip install requests
+      - name: Write tokens
+        env:
+          TOKENS_JSON: ${{ secrets.TOKENS_JSON }}
+          TIKTOK_TOKENS: ${{ secrets.TIKTOK_TOKENS }}
+        run: |
+          mkdir -p secrets
+          printf '%s' "$TOKENS_JSON" > secrets/tokens.json
+          python -m autopilot.tiktok_tokens merge
+      - name: Swap code for tokens and save
+        env:
+          CHANNEL: ${{ inputs.channel }}
+          CODE: ${{ inputs.code }}
+          FORCE: ${{ inputs.force && '--force' || '' }}
+          GH_TOKEN: ${{ secrets.TIKTOK_SECRETS_PAT }}
+        run: |
+          echo "::add-mask::$CODE"
+          python -m autopilot.tiktok_tokens auth --channel "$CHANNEL" --code "$CODE" $FORCE
+          python -m autopilot.tiktok_tokens save

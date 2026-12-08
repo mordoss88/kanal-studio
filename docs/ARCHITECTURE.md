@@ -54,9 +54,11 @@ weekly or on-demand Claude run.
 ## Secrets needed
 
 `TOKENS_JSON` (have), `NETLIFY_AUTH_TOKEN` (have), `GIST_TOKEN` (new, gist scope only).
-TikTok refresh tokens rotate on every use, so the posting workflow must write the new token back:
-store TikTok tokens in a separate secret updated via the API (needs a token with
-`secrets:write`), or keep TikTok inbox sends in a Claude/manual step. Decide during build.
+TikTok refresh tokens rotate, so workflows write the new token back (decided 2026-12-07): TikTok
+logins live in their own secret `TIKTOK_TOKENS`, saved with `gh secret set` using `TIKTOK_SECRETS_PAT`
+(fine-grained, this repo, Secrets read/write). Access tokens are cached ~24 h, so most runs don't
+refresh. Logins: link from `autopilot auth tiktok <channel>` → callback.html → Netlify function
+`tiktok-auth` → `tiktok-auth.yml`. See `autopilot/tiktok_tokens.py`.
 
 ## Build status
 
@@ -65,7 +67,7 @@ store TikTok tokens in a separate secret updated via the API (needs a token with
   `python3 -m autopilot.migrate --tracker <path to tracker.json>`.
 - Step 3 in code: `.github/workflows/post.yml` + `autopilot/actions_post.py`. Only videos with
   `"runner": "actions"` are posted; scheduled runs stay dry until repo variable `AUTOPILOT_LIVE=true`;
-  TikTok skipped in Actions (rotating refresh token). Videos come from their Release asset.
+  TikTok inbox uploads run in Actions once `TIKTOK_TOKENS` and `TIKTOK_SECRETS_PAT` exist. Videos come from their Release asset.
   Cutover per video: `handoff.py <id> --runner actions` in Video generation, stop that video's
   one-shot scheduled task, then (once) set `AUTOPILOT_LIVE=true`.
 - Step 5 in code: `runway.yml` (08:47) and `comments.yml` (19:47) via `autopilot/alerts.py`. One

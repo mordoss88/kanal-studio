@@ -1,0 +1,107 @@
+"""TikTok logins for GitHub Actions, kept in their own repo secret TIKTOK_TOKENS.
+
+TikTok can hand out a new refresh token on every refresh, so whatever a workflow
+used must be written back, or the next run starts from a dead token. Workflows:
+
+  python3 -m autopilot.tiktok_tokens merge   # after "Write tokens": put TIKTOK_TOKENS into secrets/tokens.json
+  python3 -m autopilot.tiktok_tokens save    # at the end: write changed TikTok logins back to the secret
+  python3 -m autopilot.tiktok_tokens auth --channel istorija --code CODE   # tiktok-auth.yml
+
+TIKTOK_TOKENS is JSON: {"tiktok:istorija": {...}, "tiktok:lovelies": {...}}. Any
+tiktok:* entry in TOKENS_JSON is dropped in Actions, so Actions never refreshes a
+login that another runner also uses. `save` needs GH_TOKEN with Secrets read/write
+on this repo (secret TIKTOK_SECRETS_PAT); it runs `gh secret set`, which encrypts.
+`auth` refuses to replace a channel's login with a different TikTok account unless
+--force is given (open_id check), so a stray code can't swap the account.
+"""
+import argparse
+import hashlib
+import json
+import os
+import subprocess
+import sys
+
+from . import store
+
+SECRET = "TIKTOK_TOKENS"
+SNAP = store.SECRETS.parent / ".tiktok_before"
+
+
+def _tiktok(accounts):
+    return {k: v for k, v in (accounts or {}).items() if k.startswith("tiktok:")}
+
+
+def _digest(d):
+    return hashlib.sha256(json.dumps(d, sort_keys=True).encode()).hexdigest()
+
+
+def merge(raw=None):
+    raw = os.environ.get(SECRET, "") if raw is None else raw
+    incoming = _tiktok(json.loads(raw)) if raw.strip() else {}
+    s = store.secrets()
+    acc = {k: v for k, v in s.get("accounts", {}).items() if not k.startswith("tiktok:")}
+    acc.update(incoming)
+    s["accounts"] = acc
+    store.SECRETS.parent.mkdir(parents=True, exist_ok=True)
+    store.save_json(store.SECRETS, s)
+    os.chmod(store.SECRETS, 0o600)
+    SNAP.write_text(_digest(incoming))
+    return sorted(incoming)
+
+
+def changed():
+    now = _tiktok(store.secrets().get("accounts"))
+    before = SNAP.read_text().strip() if SNAP.exists() else ""
+    return now, _digest(now) != before
+
+
+def save(dry_run=False):
+    now, diff = changed()
+    if not diff:
+        return {"saved": False, "reason": "no TikTok login changed"}
+    if dry_run or not os.environ.get("GITHUB_REPOSITORY"):
+        return {"saved": False, "reason": "dry run", "channels": sorted(now)}
+    r = subprocess.run(["gh", "secret", "set", SECRET, "--repo", os.environ["GITHUB_REPOSITORY"]],
+                       input=json.dumps(now), capture_output=True, text=True, check=False)
+    if r.returncode:
+        raise SystemExit(f"Could not save {SECRET} (is TIKTOK_SECRETS_PAT set, Secrets read/write?): "
+                         f"{r.stderr.strip()}")
+    SNAP.write_text(_digest(now))
+    return {"saved": True, "channels": sorted(now)}
+
+
+def auth(channel, code, force=False):
+    from .publishers import tiktok
+    if channel not in store.channels() or "tiktok" not in store.channels()[channel].get("platforms", []):
+        raise SystemExit(f"'{channel}' is not a channel with TikTok in channels.json")
+    t = tiktok.exchange_code(code)
+    prev = store.account(f"tiktok:{channel}")
+    if prev and prev.get("open_id") and prev["open_id"] != t.get("open_id") and not force:
+        raise SystemExit(f"This login is a different TikTok account than the one saved for '{channel}'. "
+                         "Not replacing it (run with force to replace).")
+    store.save_account(f"tiktok:{channel}", tiktok._keep(t))
+    return {"channel": channel, "open_id": t.get("open_id"), "scope": t.get("scope")}
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    sub.add_parser("merge")
+    s = sub.add_parser("save")
+    s.add_argument("--dry-run", action="store_true")
+    a = sub.add_parser("auth")
+    a.add_argument("--channel", required=True)
+    a.add_argument("--code", required=True)
+    a.add_argument("--force", action="store_true")
+    args = ap.parse_args(argv)
+    if args.cmd == "merge":
+        out = {"tiktok_logins": merge()}
+    elif args.cmd == "save":
+        out = save(args.dry_run)
+    else:
+        out = auth(args.channel, args.code, args.force)
+    print(json.dumps(out))
+
+
+if __name__ == "__main__":
+    sys.exit(main())

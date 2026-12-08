@@ -22,6 +22,19 @@ def summary(lines):
             f.write("\n".join(lines) + "\n")
 
 
+def tiktok_inbox_issue(entry):
+    """Ping Milos on his phone: a TikTok upload is waiting in the inbox (caption ready to copy)."""
+    from . import alerts
+    msg = entry["POST_THIS_TO_MILOS_IN_CHAT"]
+    head, _, caption = msg.partition("\n\n")
+    body = (f"{head}\n\nCaption to paste:\n\n```\n{caption.strip()}\n```\n\n"
+            "Close this issue once it is posted.")
+    try:
+        alerts.report("tiktok-inbox", f"TikTok inbox: {entry['video']} waiting for you", body, True)
+    except BaseException as e:  # noqa: BLE001  a failed ping must not hide the post result
+        print(f"tiktok inbox issue failed: {e}", file=sys.stderr)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--live", action="store_true")
@@ -46,6 +59,8 @@ def main(argv=None):
         done = cli.run(dry_run=not a.live)
         print(json.dumps({"due": due, "done": done}, ensure_ascii=False, indent=2))
         for d in done:
+            if a.live and d.get("POST_THIS_TO_MILOS_IN_CHAT"):
+                tiktok_inbox_issue(d)
             lines.append(f"- **{d['video']}** ({d['slot']}): " + ", ".join(f"{p} {s}" for p, s in d["results"].items()))
             bad += [f"{d['video']}/{p}" for p, s in d["results"].items() if s in BAD]
     if bad:

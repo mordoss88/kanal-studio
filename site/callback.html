@@ -1,4 +1,14 @@
 <!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Autopilot: login finished</title><link rel="stylesheet" href="style.css">
-<h1>Login finished</h1><p>Copy this whole address and paste it to Claude:</p><p><code id="u"></code></p>
+<h1>Login finished</h1><p id="msg">Copy this whole address and paste it to Claude:</p><p><code id="u"></code></p>
 <button onclick="navigator.clipboard.writeText(location.href);this.textContent='Copied'">Copy</button>
-<script>document.getElementById('u').textContent=location.href</script>
+<script>
+document.getElementById('u').textContent=location.href;
+// TikTok logins for GitHub Actions (state "tiktok:<channel>") are saved automatically by tiktok-auth.yml.
+const q=new URLSearchParams(location.search),st=q.get('state')||'',code=q.get('code');
+if(code&&st.startsWith('tiktok:')){const msg=document.getElementById('msg');msg.textContent='Saving the TikTok login…';
+ fetch('/.netlify/functions/tiktok-auth',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({code,state:st})})
+ .then(r=>r.json()).then(j=>{msg.textContent=j.state==='started'
+   ?'TikTok login for '+j.channel+' sent to GitHub. It is saved in about a minute; nothing to paste. If it fails, a red tiktok-auth run shows in GitHub Actions.'
+   :'Could not start the save ('+(j.detail||j.state)+'). Copy this address and paste it to Claude:'})
+ .catch(()=>{msg.textContent='Could not reach the save function. Copy this address and paste it to Claude:'});}
+</script>
