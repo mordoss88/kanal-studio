@@ -24,15 +24,21 @@
     }
   },
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-polj-sargarepa-pesak",
     "files": {
       "polj-sargarepa-pesak.mp4": {
+        "asset_id": 851223820,
+        "name": "polj-sargarepa-pesak.mp4",
+        "size": 22590139,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/851223820",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-polj-sargarepa-pesak/polj-sargarepa-pesak.mp4",
         "sha256": "3d02ba9d893edf4e25d4ef7a39eaff1a0f351373c003135f333452fb2e229369",
-        "size": 22590139
+        "role": "video"
       }
     },
-    "handed_over": "2026-12-08 17:13"
+    "handed_over": "2026-12-08 17:13",
+    "ingested": "2026-12-08 17:14"
   },
   "runner": "actions"
 }
