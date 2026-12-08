@@ -11,8 +11,9 @@ TIKTOK_TOKENS is JSON: {"tiktok:istorija": {...}, "tiktok:lovelies": {...}}. Any
 tiktok:* entry in TOKENS_JSON is dropped in Actions, so Actions never refreshes a
 login that another runner also uses. `save` needs GH_TOKEN with Secrets read/write
 on this repo (secret TIKTOK_SECRETS_PAT); it runs `gh secret set`, which encrypts.
-`auth` refuses to replace a channel's login with a different TikTok account unless
---force is given (open_id check), so a stray code can't swap the account.
+`auth` refuses a TikTok account that is already saved for another channel, and refuses to
+replace a channel's login with a different account unless --force is given or the saved
+one was such a duplicate (open_id checks), so a stray code can't swap the account.
 """
 import argparse
 import hashlib
@@ -75,8 +76,17 @@ def auth(channel, code, force=False):
     if channel not in store.channels() or "tiktok" not in store.channels()[channel].get("platforms", []):
         raise SystemExit(f"'{channel}' is not a channel with TikTok in channels.json")
     t = tiktok.exchange_code(code)
+    oid = t.get("open_id")
+    others = {k.split(":", 1)[1]: v.get("open_id") for k, v in _tiktok(store.secrets().get("accounts")).items()
+              if k != f"tiktok:{channel}"}
+    taken = [c for c, o in others.items() if o and o == oid]
+    if taken and not force:   # Dec 8: three links opened in one Chrome profile saved one account three times
+        raise SystemExit(f"This TikTok account is already saved for '{taken[0]}'. Open the '{channel}' link in the "
+                         f"Chrome profile that is logged in to the '{channel}' TikTok account.")
     prev = store.account(f"tiktok:{channel}")
-    if prev and prev.get("open_id") and prev["open_id"] != t.get("open_id") and not force:
+    prev_oid = (prev or {}).get("open_id")
+    duplicate = prev_oid and prev_oid in others.values()   # the saved one was that same mix-up: fine to replace
+    if prev_oid and prev_oid != oid and not duplicate and not force:
         raise SystemExit(f"This login is a different TikTok account than the one saved for '{channel}'. "
                          "Not replacing it (run with force to replace).")
     store.save_account(f"tiktok:{channel}", tiktok._keep(t))
