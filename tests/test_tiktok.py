@@ -82,6 +82,21 @@ class Secret(unittest.TestCase):
         self.assertEqual(store.account("tiktok:istorija")["open_id"], "STRANGER")
 
 
+    def test_auth_refuses_account_of_another_channel_and_fixes_duplicates(self):
+        chans = {"istorija": {"platforms": ["tiktok"]}, "lovelies": {"platforms": ["tiktok"]}}
+        reset({"tiktok:lovelies": {"refresh_token": "L", "open_id": "LOVE"},
+               "tiktok:istorija": {"refresh_token": "DUP", "open_id": "LOVE"}})   # the Dec 8 mix-up
+        with mock.patch.object(store, "channels", return_value=chans):
+            with mock.patch("requests.post", return_value=R({"access_token": "A", "refresh_token": "R",
+                                                             "open_id": "LOVE"})):
+                with self.assertRaises(SystemExit):
+                    tiktok_tokens.auth("istorija", "CODE")
+            with mock.patch("requests.post", return_value=R({"access_token": "A", "refresh_token": "IST",
+                                                             "open_id": "ISTORIJA"})):
+                tiktok_tokens.auth("istorija", "CODE")
+        self.assertEqual(store.account("tiktok:istorija")["open_id"], "ISTORIJA")
+
+
 class Stats(unittest.TestCase):
     def test_video_rows_and_paging(self):
         reset({"tiktok:istorija": {"refresh_token": "R1", "access_token": "A1",

@@ -17,11 +17,16 @@ exports.handler = async (event) => {
   const m = /^tiktok:([a-z0-9_-]{1,40})$/.exec(b.state || "");
   const code = String(b.code || "");
   if (!m || !code || code.length > 512) return res(400, { state: "bad_request" });
-  const d = await fetch(`https://api.github.com/repos/${REPO}/actions/workflows/${WF}/dispatches`, {
-    method: "POST",
-    headers: { authorization: "Bearer " + tok, accept: "application/vnd.github+json",
-      "x-github-api-version": "2022-11-28", "user-agent": "kanal-studio-tiktok-auth" },
-    body: JSON.stringify({ ref: "main", inputs: { channel: m[1], code } }) });
+  const gh = (p, o = {}) => fetch(`https://api.github.com/repos/${REPO}/actions/workflows/${WF}` + p, {
+    ...o, headers: { authorization: "Bearer " + tok, accept: "application/vnd.github+json",
+      "x-github-api-version": "2022-11-28", "user-agent": "kanal-studio-tiktok-auth" } });
+  // GitHub keeps only one pending run per concurrency group and cancels the older one, so while a
+  // login is being saved, answer "busy" and let callback.html retry (two logins in a row lost one on Dec 8).
+  for (const st of ["queued", "in_progress", "pending", "waiting"]) {
+    const r = await gh(`/runs?status=${st}&per_page=1`);
+    if (r.ok && ((await r.json()).total_count || 0) > 0) return res(409, { state: "busy" });
+  }
+  const d = await gh("/dispatches", { method: "POST", body: JSON.stringify({ ref: "main", inputs: { channel: m[1], code } }) });
   if (d.status !== 204) return res(502, { state: "error", detail: "dispatch " + d.status });
   return res(202, { state: "started", channel: m[1] });
 };
