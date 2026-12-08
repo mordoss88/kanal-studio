@@ -53,6 +53,7 @@ class Flows(unittest.TestCase):
         store.save_json(TMP / "tokens.json", {"apps": {}, "accounts": {
             "youtube:istorija": {"refresh_token": "GR"}, "tiktok:istorija": {"refresh_token": "TR"}}})
         calls.clear()
+        (TMP / "data" / "state" / "posted_ledger.json").unlink(missing_ok=True)
 
     def run_post(self, **kw):
         with mock.patch("requests.get", fake("GET")), mock.patch("requests.post", fake("POST")), \
@@ -95,6 +96,47 @@ class Flows(unittest.TestCase):
         self.assertEqual(out["instagram"]["url"], "https://instagram.com/reel/old")
         self.assertEqual(out["facebook"]["url"], "https://www.facebook.com/reel/FBOLD/")
         self.assertFalse([c for c in calls if c[0] == "POST" and "rupload" in c[1]])
+
+    def test_same_file_other_id_is_skipped(self):
+        # 2026-12-08 (Milos): the same video must never go out twice on the same account
+        self.run_post(); calls.clear()
+        data = store.tracker()
+        data["videos"].append({"id": "v1-copy", "profile": "istorija", "title": "Other title",
+                               "file": "ready/v.mp4", "caption": "Drugi opis"})
+        store.save_tracker(data)
+        with mock.patch("requests.get", fake("GET")), mock.patch("requests.post", fake("POST")), \
+             mock.patch("requests.put", fake("PUT")), mock.patch("time.sleep"):
+            out = cli.post("v1-copy")["results"]
+        self.assertTrue(all(r["status"] == "skipped-duplicate" for r in out.values()), out)
+        self.assertEqual(out["instagram"]["url"], "https://instagram.com/reel/abc")
+        self.assertFalse([c for c in calls if c[0] in ("POST", "PUT")])
+
+    def test_different_file_posts(self):
+        self.run_post(); calls.clear()
+        (TMP / "ready" / "w.mp4").write_bytes(b"1" * 1000)
+        data = store.tracker()
+        data["videos"].append({"id": "w1", "profile": "istorija", "title": "W",
+                               "file": "ready/w.mp4", "caption": "Drugi video"})
+        store.save_tracker(data)
+        with mock.patch("requests.get", fake("GET")), mock.patch("requests.post", fake("POST")), \
+             mock.patch("requests.put", fake("PUT")), mock.patch("time.sleep"):
+            out = cli.post("w1")["results"]
+        self.assertEqual(out["instagram"]["status"], "published")
+        self.assertEqual(out["facebook"]["status"], "published")
+
+    def test_ledger_seeds_from_tracker(self):
+        data = store.tracker()
+        data["videos"][0]["publish"] = {"facebook": {"status": "published", "url": "https://fb/old"}}
+        data["videos"].append({"id": "v9", "profile": "istorija", "title": "Same file",
+                               "file": "ready/v.mp4", "caption": "x"})
+        store.save_tracker(data)
+        with mock.patch("requests.get", fake("GET")), mock.patch("requests.post", fake("POST")), \
+             mock.patch("requests.put", fake("PUT")), mock.patch("time.sleep"):
+            from autopilot.publishers import meta
+            meta.auth("SHORT")
+            out = cli.post("v9", only=["facebook"])["results"]
+        self.assertEqual(out["facebook"]["status"], "skipped-duplicate")
+        self.assertEqual(out["facebook"]["url"], "https://fb/old")
 
     def test_schedule_future(self):
         out = self.run_post(schedule=True)["results"]

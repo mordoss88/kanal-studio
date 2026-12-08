@@ -22,7 +22,7 @@ import sys
 import traceback
 from datetime import timedelta
 
-from . import store
+from . import ledger, store
 from .publishers import meta, tiktok, youtube
 
 PLATFORMS = ["instagram", "facebook", "youtube", "tiktok"]
@@ -96,6 +96,11 @@ def post(video_id, only=None, dry_run=False, force=False, schedule=False):
         if prev.get("status") in DONE and not force:
             results[p] = {"status": "skipped", "reason": f"already {prev['status']}", "url": prev.get("url")}
             continue
+        dup = None if force else ledger.check(name, p, v)
+        if dup:   # same video file already live on this account under another id (2026-12-08)
+            results[p] = {"status": "skipped-duplicate", "url": dup.get("url"),
+                          "reason": f"same video file already {dup.get('status')} here as {dup['video']}"}
+            continue
         try:
             if p == "instagram":
                 if future:
@@ -128,6 +133,7 @@ def post(video_id, only=None, dry_run=False, force=False, schedule=False):
         results[p] = r
         if not dry_run and r["status"] not in ("waiting", "not-set-up"):
             store.record_publish(video_id, p, r)
+            ledger.record(name, p, v, r)
     return {"video": video_id, "channel": name, "file": str(path), "slot": v.get("scheduled"),
             "results": results}
 
