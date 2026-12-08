@@ -38,7 +38,7 @@ jobs:
     env:
       AUTOPILOT_RUNNER: actions
       AUTOPILOT_RUNLOG: data/state/runs.log
-      AUTOPILOT_PROJECT_ROOT: ${{ runner.temp }}/project
+      AUTOPILOT_PROJECT_ROOT: /tmp/project
       GH_TOKEN: ${{ github.token }}
       LIVE: ${{ (github.event_name == 'schedule' && vars.AUTOPILOT_LIVE == 'true') || (github.event_name == 'workflow_dispatch' && !inputs.dry_run && inputs.video == '') }}
     steps:
