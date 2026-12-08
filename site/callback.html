@@ -6,9 +6,12 @@ document.getElementById('u').textContent=location.href;
 // TikTok logins for GitHub Actions (state "tiktok:<channel>") are saved automatically by tiktok-auth.yml.
 const q=new URLSearchParams(location.search),st=q.get('state')||'',code=q.get('code');
 if(code&&st.startsWith('tiktok:')){const msg=document.getElementById('msg');msg.textContent='Saving the TikTok login…';
- fetch('/.netlify/functions/tiktok-auth',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({code,state:st})})
- .then(r=>r.json()).then(j=>{msg.textContent=j.state==='started'
-   ?'TikTok login for '+j.channel+' sent to GitHub. It is saved in about a minute; nothing to paste. If it fails, a red tiktok-auth run shows in GitHub Actions.'
-   :'Could not start the save ('+(j.detail||j.state)+'). Copy this address and paste it to Claude:'})
- .catch(()=>{msg.textContent='Could not reach the save function. Copy this address and paste it to Claude:'});}
+ const fail=t=>{msg.textContent=t+' Copy this address and paste it to Claude:'};
+ const send=n=>fetch('/.netlify/functions/tiktok-auth',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({code,state:st})})
+  .then(r=>r.json()).then(j=>{
+   if(j.state==='started')msg.textContent='TikTok login for '+j.channel+' sent to GitHub. It is saved in about a minute; nothing to paste. If it fails, a red tiktok-auth run shows in GitHub Actions.';
+   else if(j.state==='busy'&&n<12){msg.textContent='Another TikTok login is being saved, waiting… ('+(n+1)+')';setTimeout(()=>send(n+1),15000)}
+   else fail('Could not start the save ('+(j.detail||j.state)+').')})
+  .catch(()=>fail('Could not reach the save function.'));
+ send(0);}
 </script>
