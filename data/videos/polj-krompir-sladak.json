@@ -41,15 +41,21 @@
     "updated": "2026-12-08T09:31+01:00"
   },
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-polj-krompir-sladak",
     "files": {
       "polj-krompir-sladak.mp4": {
+        "asset_id": 857309903,
+        "name": "polj-krompir-sladak.mp4",
+        "size": 30459273,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/857309903",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-polj-krompir-sladak/polj-krompir-sladak.mp4",
         "sha256": "79ad38dfd039d3b823531ee9680b3b3f3dcd2ddf6915de93f17d8ccc66aa31bc",
-        "size": 30459273
+        "role": "video"
       }
     },
-    "handed_over": "2026-12-09 22:19"
+    "handed_over": "2026-12-09 22:19",
+    "ingested": "2026-12-09 22:21"
   },
   "runner": "actions"
 }
