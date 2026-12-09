@@ -41,15 +41,21 @@
     "updated": "2026-12-08T09:31+01:00"
   },
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-polj-paradajz-frizider",
     "files": {
       "polj-paradajz-frizider.mp4": {
+        "asset_id": 857312734,
+        "name": "polj-paradajz-frizider.mp4",
+        "size": 22045048,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/857312734",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-polj-paradajz-frizider/polj-paradajz-frizider.mp4",
         "sha256": "2e6dee5e09cfc6cb1eb1141116603fe86eccab1ef46d3da7471e9bc51e09e88e",
-        "size": 22045048
+        "role": "video"
       }
     },
-    "handed_over": "2026-12-09 22:20"
+    "handed_over": "2026-12-09 22:20",
+    "ingested": "2026-12-09 22:21"
   },
   "runner": "actions"
 }
