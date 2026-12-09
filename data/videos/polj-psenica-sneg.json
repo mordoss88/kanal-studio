@@ -41,15 +41,21 @@
     "updated": "2026-12-08T09:31+01:00"
   },
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-polj-psenica-sneg",
     "files": {
       "polj-psenica-sneg.mp4": {
+        "asset_id": 857305384,
+        "name": "polj-psenica-sneg.mp4",
+        "size": 20786700,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/857305384",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-polj-psenica-sneg/polj-psenica-sneg.mp4",
         "sha256": "1572d70aa66f374c7bfb11da7d49477cd0721a843dcbd9ec62917d42c385b654",
-        "size": 20786700
+        "role": "video"
       }
     },
-    "handed_over": "2026-12-09 22:19"
+    "handed_over": "2026-12-09 22:19",
+    "ingested": "2026-12-09 22:21"
   },
   "runner": "actions"
 }
