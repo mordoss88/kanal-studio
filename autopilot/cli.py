@@ -5,6 +5,9 @@
   python3 -m autopilot post ist-zubi               post to every platform of its channel
   python3 -m autopilot post ist-zubi --only instagram,facebook
   python3 -m autopilot queue ist-zubi               opt a video in to automatic posting at its slot
+  python3 -m autopilot seo suggest "imt traktor" [--lang sr] [--expand]   real search phrases (free autocomplete)
+  python3 -m autopilot seo brief VIDEO_ID "topic"   save the best phrases on the video
+  python3 -m autopilot seo check VIDEO_ID [--script script.json]   caption/hook/voice use them?
   python3 -m autopilot queue ist-zubi --runner actions   ...and let GitHub Actions (post.yml) post it
   python3 -m autopilot plan [--channel istorija] [--apply]   next free slots for ready videos
   python3 -m autopilot run [--dry-run]             post everything queued and due (scheduler)
@@ -56,6 +59,14 @@ def _video_ctx(video_id, dry_run=False):
     if not caption:
         raise SystemExit(f"Video '{video_id}' has no caption in the tracker")
     return v, name, ch, path, caption
+
+
+def seo_note(v, caption):
+    """Search-phrase check of the caption (TikTok/YouTube search SEO, Milos 2026-12-09)."""
+    from . import seo
+    phrases = (v.get("seo") or {}).get("phrases") or []
+    res = seo.check(caption, phrases)
+    return {"ok": res["ok"], "problems": res["problems"]}
 
 
 def tiktok_caption(caption, max_tags=5):
@@ -136,8 +147,10 @@ def post(video_id, only=None, dry_run=False, force=False, schedule=False):
         if not dry_run and r["status"] not in ("waiting", "not-set-up"):
             store.record_publish(video_id, p, r)
             ledger.record(name, p, v, r)
-    return {"video": video_id, "channel": name, "file": str(path), "slot": v.get("scheduled"),
-            "results": results}
+    out = {"video": video_id, "channel": name, "file": str(path), "slot": v.get("scheduled"),
+           "results": results}
+    out["seo"] = seo_note(v, caption)   # warning only: never blocks a post
+    return out
 
 
 def due(window_min=15):
@@ -292,6 +305,31 @@ def check():
     return rows
 
 
+def seo_cmd(args):
+    from . import seo
+    if args.action == "suggest":
+        return seo.suggest(" ".join(args.args), args.lang, args.expand)[:args.top * 3]
+    if args.action == "brief":
+        video_id, topic = args.args[0], " ".join(args.args[1:])
+        if not topic:
+            raise SystemExit('Usage: seo brief VIDEO_ID "topic words"')
+        found = seo.suggest(topic, args.lang, args.expand)[:args.top]
+        v = store.find_video(video_id)
+        v["seo"] = {"topic": topic, "lang": args.lang, "phrases": [f["phrase"] for f in found],
+                    "at": store.now_local().strftime("%Y-%m-%d")}
+        data = store.tracker()
+        for i, x in enumerate(data["videos"]):
+            if x["id"] == video_id:
+                data["videos"][i] = v
+        store.save_tracker(data)
+        return v["seo"]
+    v, _, _, _, caption = _video_ctx(args.args[0], dry_run=True)
+    hook = voice = ""
+    if args.script:
+        hook, voice = seo.script_texts(args.script)
+    return seo.check(caption, (v.get("seo") or {}).get("phrases") or [], hook, voice)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="autopilot", description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -316,6 +354,13 @@ def main(argv=None):
     te = sub.add_parser("tiktok-early", help="send TikTok inbox uploads ~75 min before the slot")
     te.add_argument("--dry-run", action="store_true")
     sub.add_parser("due")
+    so = sub.add_parser("seo", help="search phrases for captions/hooks/voiceover (free autocomplete)")
+    so.add_argument("action", choices=["suggest", "brief", "check"])
+    so.add_argument("args", nargs="+")
+    so.add_argument("--lang", default="sr")
+    so.add_argument("--expand", action="store_true", help="also try 'topic a'..'topic z' (slower)")
+    so.add_argument("--top", type=int, default=8)
+    so.add_argument("--script", help="render script.json to check hook + voiceover")
     sub.add_parser("stats", help="pull views/likes/comments into stats/stats.json and the tracker")
     sub.add_parser("check")
     ps = sub.add_parser("playlists", help="create YouTube playlists and add uploads to them (playlists.json)")
@@ -350,6 +395,8 @@ def main(argv=None):
         from . import stats
         print(stats.summary(stats.pull()))
         return
+    elif args.cmd == "seo":
+        out = seo_cmd(args)
     elif args.cmd == "due":
         out = due()
     elif args.cmd == "runway":
