@@ -87,14 +87,25 @@ def comments():
     return out, res
 
 
+def post_failed():
+    """post.yml failed: open/comment on one issue (phone push) with the run link."""
+    url = os.environ.get("RUN_URL", "")
+    body = (f"A posting run failed ({store.now_local():%Y-%m-%d %H:%M} Belgrade). Run: {url}\n\n"
+            "Open the run's summary for the video and platform. Videos not posted stay queued and the next "
+            "run (15 min later) retries platforms that are still missing.")
+    return report("alert-post", "Posting problem: a post run failed", body, True)
+
+
 def main(argv=None):
     which = (argv or sys.argv[1:] or [""])[0]
     if which == "runway":
         out, _ = runway()
     elif which == "comments":
         out, _ = comments()
+    elif which == "post-failed":
+        out = post_failed()
     else:
-        raise SystemExit("usage: python3 -m autopilot.alerts runway|comments")
+        raise SystemExit("usage: python3 -m autopilot.alerts runway|comments|post-failed")
     print(json.dumps(out, ensure_ascii=False))
 
 
