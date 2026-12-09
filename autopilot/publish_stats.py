@@ -51,7 +51,7 @@ h1x{font-size:34px;line-height:1.05;margin:4px 0 4px;letter-spacing:-1px;color:v
 .k span{color:var(--mu);font-size:11.5px;text-transform:uppercase;letter-spacing:.8px}
 .bar{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 16px;padding:12px;border-radius:18px;background:var(--sf);box-shadow:var(--neo)}
 #chips{grid-column:1/-1}input{grid-column:1/-1}
-@media(min-width:760px){.bar{grid-template-columns:1fr auto 160px 160px 160px}#chips{grid-column:1/-1}input{grid-column:auto}}
+@media(min-width:760px){.bar{grid-template-columns:1fr auto auto 150px 150px 150px}#chips{grid-column:1/-1}input{grid-column:auto}}
 #chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{border:0;background:var(--sf);color:var(--mu);border-radius:12px;padding:8px 13px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;box-shadow:var(--neo)}
 .chip.on{color:var(--lime);box-shadow:var(--neoin)}
@@ -70,9 +70,9 @@ input,select{background:var(--sf);border:0;color:var(--tx);border-radius:12px;pa
 .empty{color:var(--mu);text-align:center;padding:34px}
 
 .app{display:grid;grid-template-columns:1fr;gap:18px;max-width:1400px;margin:auto;padding:16px}
-@media(min-width:900px){.app{grid-template-columns:300px 1fr}.side{position:sticky;top:16px;align-self:start;max-height:calc(100vh - 32px);overflow:auto;padding-right:4px}
+@media(min-width:900px){.app{grid-template-columns:300px 1fr}.side{align-self:start}
  .tabs{flex-direction:column;overflow:visible;padding:4px 2px 14px}.tab{width:100%}}
-.logo{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:600;letter-spacing:-.3px;padding:4px 2px 14px}.logo b{color:var(--lime);font-weight:900}
+.logo{display:flex;align-items:center;gap:12px;padding:4px 2px 14px;font-size:26px;font-weight:900;letter-spacing:-1.2px;line-height:1;text-transform:uppercase}.logo svg{flex:none}.logo i{font-style:normal;color:var(--lime)}
 .upd{display:flex;gap:10px;align-items:center;background:var(--sf);border-radius:16px;padding:12px 14px;box-shadow:var(--neo);margin-bottom:6px}
 .upd small{display:block;color:var(--mu);font-size:11px;text-transform:uppercase;letter-spacing:.8px}.upd b{font-size:17px;color:var(--lime)}
 .upd i.late{background:var(--yel);box-shadow:0 0 0 4px rgba(255,224,138,.18),0 0 12px var(--yel)}.upd i{width:10px;height:10px;border-radius:50%;background:var(--grn);box-shadow:0 0 0 4px rgba(61,220,151,.18),0 0 12px var(--grn);flex:none}
@@ -88,7 +88,7 @@ input,select{background:var(--sf);border:0;color:var(--tx);border-radius:12px;pa
 /* spacing + responsive */
 .side{scrollbar-width:none}.side::-webkit-scrollbar{display:none}
 .tabs{scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
-.app>*,.side>*,.bar>*{min-width:0}html,body{overflow-x:hidden}
+.app>*,.side>*,.bar>*{min-width:0}body{overflow-x:clip}
 .app{gap:28px;padding:24px}
 .side>*{margin-bottom:16px}
 .tabs{gap:12px}.kpi{gap:14px}
@@ -96,7 +96,7 @@ input,select{background:var(--sf);border:0;color:var(--tx);border-radius:12px;pa
 .list{gap:20px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
 .row{padding:18px;gap:10px}
 @media(max-width:899px){.app{padding:14px;gap:16px}.tabs{padding:4px 2px 10px}.side .kpi{grid-template-columns:repeat(3,1fr)!important}.list{gap:14px}}
-@media(max-width:520px){.side .kpi{grid-template-columns:1fr 1fr!important}.k b{font-size:21px}.bar{grid-template-columns:1fr 1fr}.bar select{grid-column:auto}#sort{grid-column:1/-1}.list{grid-template-columns:1fr}}
+@media(max-width:520px){.side .kpi{grid-template-columns:1fr 1fr!important}.k b{font-size:21px}.bar{grid-template-columns:1fr 1fr}.bar select{grid-column:auto}.list{grid-template-columns:1fr}#view{display:none}.seg button{padding:10px 8px}}
 .theme{display:flex;align-items:center;justify-content:space-between;width:100%;background:var(--sf);border:0;color:var(--tx);font:inherit;font-weight:700;border-radius:14px;padding:11px 14px;box-shadow:var(--neo);cursor:pointer}
 .theme span{font-size:12px;color:var(--mu);font-weight:600}
 /* light = retro 90s */
@@ -110,7 +110,7 @@ input,select{background:var(--sf);border:0;color:var(--tx);border-radius:12px;pa
 [data-theme=light] .k:before{background:linear-gradient(90deg,#6d6875,#b5838d,#e5989b,#ffb4a2,#ffcdb2);inset:0 0 auto 0;height:5px}
 [data-theme=light] .k b,[data-theme=light] .num{color:#6d6875;font-family:"Courier New",monospace;letter-spacing:-1px}
 [data-theme=light] .logo{background:linear-gradient(90deg,#6d6875,#b5838d,#e5989b);color:#fff;padding:8px 12px;box-shadow:var(--neo)}
-[data-theme=light] .logo b{color:#ffcdb2}[data-theme=light] .logo rect{fill:#ffcdb2}
+[data-theme=light] .logo i{color:#ffcdb2}[data-theme=light] .logo rect{fill:#111}[data-theme=light] .logo path{fill:#ffcdb2}
 [data-theme=light] .upd b{color:#6d6875;font-family:"Courier New",monospace}
 [data-theme=light] .upd i.late{background:var(--yel);box-shadow:0 0 0 4px rgba(255,224,138,.18),0 0 12px var(--yel)}.upd i{background:#e5989b;box-shadow:0 0 0 3px #ffcdb2}
 [data-theme=light] .tag.Facebook{color:#fff}
@@ -139,11 +139,17 @@ input,select{background:var(--sf);border:0;color:var(--tx);border-radius:12px;pa
 .pcard .pls{margin-top:auto;display:flex;flex-wrap:wrap;gap:6px}.pcard .pls .tag{margin:0}
 .chip .av{width:18px;height:18px;margin-right:6px;box-shadow:none}
 .sep{display:inline-block;width:12px}
+.pchip{display:inline-flex;align-items:center;justify-content:center;min-width:40px;height:36px;padding:0 12px}.ic{width:18px;height:18px;display:block}
+.pchip.facebook.on{color:var(--fb)}.pchip.instagram.on{color:var(--ig)}.pchip.youtube.on{color:var(--yt)}.pchip.tiktok.on{color:var(--tx)}
+.seg{display:flex;gap:4px;padding:4px;border-radius:12px;box-shadow:var(--neoin);background:var(--sf)}
+.seg button{flex:1;border:0;background:none;color:var(--mu);font:inherit;font-size:13px;font-weight:700;padding:6px 12px;border-radius:9px;cursor:pointer;white-space:nowrap}
+.seg button.on{color:#101010;background:linear-gradient(135deg,var(--lime),var(--grn))}
+[data-theme=light] .seg,[data-theme=light] .seg button{border-radius:0}[data-theme=light] .seg button.on{color:#fff;background:linear-gradient(90deg,#6d6875,#b5838d)}
 .list.one .pcard .pt{-webkit-line-clamp:2}
 </style>
 <div class=app>
 <aside class=side>
-<div class=logo><svg width=34 height=34 viewBox="0 0 34 34"><defs><linearGradient id=g x1=0 y1=0 x2=1 y2=1><stop offset=0 stop-color="#d9f67a"/><stop offset=1 stop-color="#3ddc97"/></linearGradient></defs><rect width=34 height=34 rx=10 fill="url(#g)"/><path d="M13 10l12 7-12 7z" fill="#0b0c10"/></svg><span>kanal <b>studio</b></span></div>
+<div class=logo title="Kanal Studio"><svg width=36 height=36 viewBox="0 0 36 36"><rect width=36 height=36 rx=4 fill="#d9f67a"/><path d="M8 7h6v22H8zM15 18L28 7v22z" fill="#0b0c10"/></svg><span>Kanal<i>.</i></span></div>
 <div class=upd><i></i><div><small>Last updated</small><b id=upd></b></div>
 <button class=refresh id=refresh title="Pull the newest numbers now">↻</button><div class=prog><b id=prog></b></div></div>
 <div class=runnow><span id=rmsg>Tap ↻ to pull the newest numbers (about 1 min). Also updates itself twice an hour.</span> <a href="https://github.com/mordoss88/kanal-studio/actions/workflows/stats.yml" target=_blank rel=noopener>GitHub</a></div>
@@ -156,9 +162,8 @@ input,select{background:var(--sf);border:0;color:var(--tx);border-radius:12px;pa
 <input id=q placeholder="Search videos..." type=search>
 <button class=chip id=view type=button></button>
 <select id=psort><option value=when>Soonest first</option><option value=status>By status</option><option value=channel>By channel</option></select>
-<select id=sort>
-<option value=new>Newest / soonest</option><option value=views>Most views</option><option value=likes>Most likes</option><option value=comments>Most comments</option>
-<option value=old>Oldest / latest</option></select>
+<div class=seg id=seg><button type=button data-sort=new>Latest</button><button type=button data-sort=views>Top views</button></div>
+<select id=sort><option value="" hidden>More sorts…</option><option value=likes>Most likes</option><option value=comments>Most comments</option><option value=old>Oldest first</option></select>
 <select id=live><option value=live>Live videos</option><option value=all>Live + scheduled</option></select>
 <select id=range><option value=0>All time</option><option value=1>Last 24 h</option><option value=7>Last 7 days</option><option value=30>Last 30 days</option></select>
 </div>
@@ -166,8 +171,13 @@ input,select{background:var(--sf);border:0;color:var(--tx);border-radius:12px;pa
 </main></div>
 <script>
 const D=__DATA__;const NAMES=__NAMES__;
-const PL_={facebook:"Facebook",instagram:"Instagram",youtube:"YouTube"};const PL={facebook:"Facebook",instagram:"Instagram",youtube:"YouTube",tiktok:"TikTok"};
-let ch=location.hash.slice(1)||"all",pl="all",ps="all",pp="all",pc="all";const isS=r=>r.publish_at&&new Date(r.publish_at)>Date.now();
+const IC={facebook:'<path d="M13.4 21v-7.3h2.5l.4-2.9h-2.9V9c0-.8.2-1.4 1.4-1.4h1.6V5.1c-.3 0-1.2-.1-2.3-.1-2.2 0-3.8 1.4-3.8 3.9v2.1H7.8v2.9h2.5V21z"/>',
+ instagram:'<rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.3"/>',
+ youtube:'<path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15V9l5.2 3z"/>',
+ tiktok:'<path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6l.8.1V9.7a5.7 5.7 0 1 0 4.9 5.7V9.1a7.3 7.3 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.2-1.6z"/>'};
+const ICO=p=>IC[p]?`<svg class=ic viewBox="0 0 24 24" fill="currentColor">${IC[p]}</svg>`:(PL[p]||p);
+const pchip=(p,on,key)=>`<button class="chip pchip ${p} ${on?"on":""}" data-${key}="${p}" title="${p=="all"?"All platforms":PL[p]||p}">${p=="all"?"All":ICO(p)}</button>`;const PL={facebook:"Facebook",instagram:"Instagram",youtube:"YouTube",tiktok:"TikTok"};
+let sortv="new",ch=location.hash.slice(1)||"all",pl="all",ps="all",pp="all",pc="all";const isS=r=>r.publish_at&&new Date(r.publish_at)>Date.now();
 const fmt=d=>new Date(d).toLocaleString("sv-SE",{timeZone:"Europe/Belgrade"}).slice(0,16);
 const AV=(c,p)=>{const a=(D.avatars||{})[c]||{};const u=p?a[p]:(a.instagram||a.facebook||a.youtube);return u?`<img class=${p?"mini":"av"} src="${u}">`:""};
 const TZ="Europe/Belgrade";
@@ -194,7 +204,7 @@ function renderPlanned(){
  const chs=[...new Set(P.map(x=>x.channel))];
  $("chips").innerHTML=chip(chs,pc,"pc","All channels",c=>AV(chanId(c))+c);
  const sts=[...new Set(P.map(x=>x.status))];
- $("chips2").innerHTML=chip(sts,ps,"s","All statuses",x=>x)+'<span class=sep></span>'+chip([...new Set(P.flatMap(x=>x.platforms||[]))],pp,"pp","All platforms",p=>PL[p]||p);
+ $("chips2").innerHTML=chip(sts,ps,"s","All statuses",x=>x)+'<span class=sep></span>'+["all",...new Set(P.flatMap(x=>x.platforms||[]))].map(p=>pchip(p,p==pp,"pp")).join(" ");
  const q=$("q").value.toLowerCase();
  let L=P.filter(x=>(pc=="all"||x.channel==pc)&&(pp=="all"||(x.platforms||[]).includes(pp))&&(ps=="all"||x.status==ps)&&(!q||(x.title+" "+x.channel+" "+(x.note||"")).toLowerCase().includes(q)));
  const s=$("psort").value,ORD={Scheduled:0,Waiting:1,Made:2,Scripted:3,Planned:4},W=x=>x.when||"9999",cmp=(a,b)=>a<b?-1:a>b?1:0;
@@ -211,17 +221,17 @@ function renderPlanned(){
 }
 function render(){
  $("tabs").innerHTML=["all",...chans,"planned"].map(c=>`<button class="tab ${c==ch?"on":""}" data-c="${c}">${c=="all"||c=="planned"?"":AV(c)}${c=="all"?"All channels":c=="planned"?"Planned videos ("+P.length+")":NAMES[c]||c}</button>`).join("");
- $("live").style.display=$("range").style.display=$("sort").style.display=ch=="planned"?"none":"";$("psort").style.display=ch=="planned"?"":"none";
+ $("live").style.display=$("range").style.display=$("sort").style.display=$("seg").style.display=ch=="planned"?"none":"";$("psort").style.display=ch=="planned"?"":"none";
  if(ch=="planned"){return renderPlanned()}
  $("chips2").innerHTML="";
  const all=rows();
  const plats=[...new Set(all.map(r=>r.p))];
- $("chips").innerHTML=["all",...plats].map(p=>`<button class="chip ${p==pl?"on":""}" data-p="${p}">${p=="all"?"All platforms":PL[p]||p}</button>`).join(" ");
+ $("chips").innerHTML=["all",...plats].map(p=>pchip(p,p==pl,"p")).join(" ");
  const q=$("q").value.toLowerCase(),days=+$("range").value;
  const lim=days?Date.now()-days*864e5:0;
  const lv=$("live").value;
  let L=all.filter(r=>(lv=="all"||!isS(r))&&(pl=="all"||r.p==pl)&&(!q||(r.title||r.caption||"").toLowerCase().includes(q))&&(!lim||new Date(r.at)>lim));
- const s=$("sort").value;
+ const s=sortv;$("sort").value=["new","views"].includes(s)?"":s;document.querySelectorAll("#seg button").forEach(b=>b.classList.toggle("on",b.dataset.sort==s));
  L.sort((a,b)=>s=="new"?(b.at||"").localeCompare(a.at||""):s=="old"?(a.at||"").localeCompare(b.at||""):(b[s]||0)-(a[s]||0));
  const sum=k=>L.reduce((t,r)=>t+(r[k]||0),0);
  let fol=0;for(const c of chans)if(ch=="all"||ch==c)for(const[p,v]of Object.entries((D.followers||{})[c]||{}))if(pl=="all"||pl==p)fol+=v||0;
@@ -232,8 +242,8 @@ function render(){
   <div class=meta>${NAMES[r.c]||r.c} · ${fdt(r.at)} · ${n(r.likes)} likes · ${n(r.comments)} comments${r.shares!=null?" · "+n(r.shares)+" shares":""}</div></div>
   <div class=num>${isS(r)?'<span class="st s-Scheduled">Scheduled</span><small>'+nice(r.publish_at)+'</small>':n(r.views)+'<small>views</small>'}</div></div>`}).join(""):'<div class=empty>No videos match</div>';
 }
-document.addEventListener("click",e=>{const t=e.target.closest("button")||e.target;if(t.dataset.c){ch=t.dataset.c;pl="all";render()}if(t.dataset.p){pl=t.dataset.p;render()}if(t.dataset.s){ps=t.dataset.s;render()}if(t.dataset.pp){pp=t.dataset.pp;render()}if(t.dataset.pc){pc=t.dataset.pc;render()}});
-["q","sort","range","live","psort"].forEach(i=>$(i).addEventListener("input",render));
+document.addEventListener("click",e=>{const t=e.target.closest("button")||e.target;if(t.dataset.c){ch=t.dataset.c;pl="all";render()}if(t.dataset.p){pl=t.dataset.p;render()}if(t.dataset.s){ps=t.dataset.s;render()}if(t.dataset.pp){pp=t.dataset.pp;render()}if(t.dataset.pc){pc=t.dataset.pc;render()}if(t.dataset.sort){sortv=t.dataset.sort;render()}});
+["q","range","live","psort"].forEach(i=>$(i).addEventListener("input",render));$("sort").addEventListener("input",e=>{sortv=e.target.value||"new";render()});
 const FN="/.netlify/functions/refresh";
 let busy=false;const say=t=>$("rmsg").textContent=t;
 async function newer(){try{const n=await(await fetch("stats.json?"+Date.now(),{cache:"no-store"})).json();if(n.at!==D.at){say("New data found, loading…");location.reload();return true}}catch(e){}return false}
