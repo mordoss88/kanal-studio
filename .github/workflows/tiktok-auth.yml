@@ -11,7 +11,7 @@ on:
         type: string
         required: true
       code:
-        description: "The code= value from the callback address"
+        description: "The code= value from the callback address, or forget to remove this channel's login"
         type: string
         required: true
       force:
@@ -47,6 +47,10 @@ jobs:
           FORCE: ${{ inputs.force && '--force' || '' }}
           GH_TOKEN: ${{ secrets.TIKTOK_SECRETS_PAT }}
         run: |
-          echo "::add-mask::$CODE"
-          python -m autopilot.tiktok_tokens auth --channel "$CHANNEL" --code "$CODE" $FORCE
+          [ "$CODE" = "forget" ] || echo "::add-mask::$CODE"
+          if [ "$CODE" = "forget" ]; then
+            python -m autopilot.tiktok_tokens forget --channel "$CHANNEL"
+          else
+            python -m autopilot.tiktok_tokens auth --channel "$CHANNEL" --code "$CODE" $FORCE
+          fi
           python -m autopilot.tiktok_tokens save

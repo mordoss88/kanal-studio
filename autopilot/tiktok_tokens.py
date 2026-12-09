@@ -6,6 +6,7 @@ used must be written back, or the next run starts from a dead token. Workflows:
   python3 -m autopilot.tiktok_tokens merge   # after "Write tokens": put TIKTOK_TOKENS into secrets/tokens.json
   python3 -m autopilot.tiktok_tokens save    # at the end: write changed TikTok logins back to the secret
   python3 -m autopilot.tiktok_tokens auth --channel istorija --code CODE   # tiktok-auth.yml
+  python3 -m autopilot.tiktok_tokens forget --channel kombend   # tiktok-auth.yml with code "forget"
 
 TIKTOK_TOKENS is JSON: {"tiktok:istorija": {...}, "tiktok:lovelies": {...}}. Any
 tiktok:* entry in TOKENS_JSON is dropped in Actions, so Actions never refreshes a
@@ -93,6 +94,14 @@ def auth(channel, code, force=False):
     return {"channel": channel, "open_id": t.get("open_id"), "scope": t.get("scope")}
 
 
+def forget(channel):
+    """Drop a channel's TikTok login (e.g. one saved with the wrong account) so it can log in again."""
+    s = store.secrets()
+    gone = s.get("accounts", {}).pop(f"tiktok:{channel}", None)
+    store.save_json(store.SECRETS, s)
+    return {"channel": channel, "removed": bool(gone)}
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -103,11 +112,15 @@ def main(argv=None):
     a.add_argument("--channel", required=True)
     a.add_argument("--code", required=True)
     a.add_argument("--force", action="store_true")
+    f = sub.add_parser("forget")
+    f.add_argument("--channel", required=True)
     args = ap.parse_args(argv)
     if args.cmd == "merge":
         out = {"tiktok_logins": merge()}
     elif args.cmd == "save":
         out = save(args.dry_run)
+    elif args.cmd == "forget":
+        out = forget(args.channel)
     else:
         out = auth(args.channel, args.code, args.force)
     print(json.dumps(out))
