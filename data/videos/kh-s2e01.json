@@ -42,6 +42,18 @@
       "comments": 0,
       "url": "https://youtube.com/shorts/WDmXLvcKbTc"
     },
-    "updated": "2026-12-05T18:50+01:00"
-  }
+    "updated": "2026-12-08T09:31+01:00"
+  },
+  "media": {
+    "status": "pending",
+    "release": "media-kh-s2e01",
+    "files": {
+      "kh-s2e01.mp4": {
+        "sha256": "ae2e3f8e68ffbc9784e9e584c5725f090f48ce63293b2358579421fa81908f85",
+        "size": 28788204
+      }
+    },
+    "handed_over": "2026-12-09 22:18"
+  },
+  "runner": "actions"
 }
