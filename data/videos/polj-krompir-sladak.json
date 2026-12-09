@@ -21,6 +21,35 @@
       "url": "https://www.facebook.com/reel/1705506197884986",
       "scheduled_for": "2026-12-11T19:30:00+01:00",
       "at": "2026-12-04 21:41"
+    },
+    "youtube": {
+      "status": "scheduled",
+      "id": "tBCzOptcaLY",
+      "url": "https://youtube.com/shorts/tBCzOptcaLY",
+      "account": "Zanimljiva Poljoprivreda",
+      "at": "2026-12-07 21:41",
+      "publish_at": "2026-12-11 19:30"
     }
-  }
+  },
+  "stats": {
+    "youtube": {
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "url": "https://youtube.com/shorts/tBCzOptcaLY"
+    },
+    "updated": "2026-12-08T09:31+01:00"
+  },
+  "media": {
+    "status": "pending",
+    "release": "media-polj-krompir-sladak",
+    "files": {
+      "polj-krompir-sladak.mp4": {
+        "sha256": "79ad38dfd039d3b823531ee9680b3b3f3dcd2ddf6915de93f17d8ccc66aa31bc",
+        "size": 30459273
+      }
+    },
+    "handed_over": "2026-12-09 22:19"
+  },
+  "runner": "actions"
 }
