@@ -44,6 +44,23 @@
       "comments": 0,
       "url": "https://youtube.com/shorts/2JPko8BPG4w"
     },
-    "updated": "2026-12-05T18:50+01:00"
-  }
+    "updated": "2026-12-08T09:31+01:00"
+  },
+  "ai_label_meta": true,
+  "media": {
+    "status": "pending",
+    "release": "media-ist-kuga",
+    "files": {
+      "ist-kuga.mp4": {
+        "sha256": "143c8320c7a5bb7d97c0c571c34683ffd3dd2f9ee210f3a6c2ecfd33afc32faf",
+        "size": 36932570
+      },
+      "ist-kuga-tiktok.mp4": {
+        "sha256": "6245d1a8584a78dc7eab6e13e018f1b8c4186dbfa050d36df38aad734eafe6a7",
+        "size": 24881125
+      }
+    },
+    "handed_over": "2026-12-09 22:20"
+  },
+  "runner": "actions"
 }
