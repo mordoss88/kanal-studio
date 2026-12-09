@@ -323,7 +323,10 @@ def seo_cmd(args):
                 data["videos"][i] = v
         store.save_tracker(data)
         return v["seo"]
-    v, _, _, _, caption = _video_ctx(args.args[0], dry_run=True)
+    v = store.find_video(args.args[0])   # no media file needed for a text check
+    caption = v.get("caption") or ""
+    if not caption and v.get("caption_file"):
+        caption = (store.ROOT / v["caption_file"]).read_text(encoding="utf-8").strip()
     hook = voice = ""
     if args.script:
         hook, voice = seo.script_texts(args.script)
