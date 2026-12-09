@@ -62,7 +62,7 @@ input,select{background:var(--sf);border:0;color:var(--tx);border-radius:12px;pa
 .tag{display:inline-block;font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.6px;border-radius:8px;padding:2px 8px;margin-right:8px;color:#0b0c10}
 .tag.Facebook{background:var(--fb)}.tag.Instagram{background:var(--ig)}.tag.YouTube{background:var(--yt)}.tag.TikTok{background:#fff}
 .st{display:inline-block;font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.6px;border-radius:8px;padding:2px 8px;margin-right:8px;color:#0b0c10}
-.s-Planned{background:#aab3c5}.s-Scripted{background:var(--lil)}.s-Made{background:var(--yel)}.s-Waiting{background:#ff9f6e}.s-Scheduled{background:var(--grn)}
+.s-hot{background:linear-gradient(135deg,var(--yel),var(--pink))}.s-Planned{background:#aab3c5}.s-Scripted{background:var(--lil)}.s-Made{background:var(--yel)}.s-Waiting{background:#ff9f6e}.s-Scheduled{background:var(--grn)}
 .num{text-align:right;font-weight:900;font-size:24px;color:var(--lime);letter-spacing:-.5px}.num small{display:block;color:var(--mu);font-weight:500;font-size:11px;letter-spacing:0}
 .av{width:30px;height:30px;border-radius:50%;object-fit:cover;vertical-align:middle;margin-right:8px;background:#333;box-shadow:var(--neo)}
 .tab .av{width:24px;height:24px;margin-right:8px}.mini{width:18px;height:18px;border-radius:50%;vertical-align:middle;margin-right:6px}
@@ -157,7 +157,7 @@ input,select{background:var(--sf);border:0;color:var(--tx);border-radius:12px;pa
 <select id=psort><option value=when>Soonest first</option><option value=status>By status</option><option value=channel>By channel</option></select>
 <select id=sort>
 <option value=new>Newest / soonest</option><option value=views>Most views</option><option value=likes>Most likes</option><option value=comments>Most comments</option>
-<option value=old>Oldest / latest</option></select>
+<option value=hot>Doing better than usual</option><option value=old>Oldest / latest</option></select>
 <select id=live><option value=live>Live videos</option><option value=all>Live + scheduled</option></select>
 <select id=range><option value=0>All time</option><option value=1>Last 24 h</option><option value=7>Last 7 days</option><option value=30>Last 30 days</option></select>
 </div>
@@ -221,13 +221,14 @@ function render(){
  const lv=$("live").value;
  let L=all.filter(r=>(lv=="all"||!isS(r))&&(pl=="all"||r.p==pl)&&(!q||(r.title||r.caption||"").toLowerCase().includes(q))&&(!lim||new Date(r.at)>lim));
  const s=$("sort").value;
- L.sort((a,b)=>s=="new"?(b.at||"").localeCompare(a.at||""):s=="old"?(a.at||"").localeCompare(b.at||""):(b[s]||0)-(a[s]||0));
+ L.sort((a,b)=>s=="new"?(b.at||"").localeCompare(a.at||""):s=="old"?(a.at||"").localeCompare(b.at||""):s=="hot"?((b.hot||{}).x||0)-((a.hot||{}).x||0)||(b.at||"").localeCompare(a.at||""):(b[s]||0)-(a[s]||0));
+ if(s=="hot")L=L.filter(r=>r.hot);
  const sum=k=>L.reduce((t,r)=>t+(r[k]||0),0);
  let fol=0;for(const c of chans)if(ch=="all"||ch==c)for(const[p,v]of Object.entries((D.followers||{})[c]||{}))if(pl=="all"||pl==p)fol+=v||0;
  $("kpi").innerHTML=[["Videos",L.length],["Views",sum("views")],["Likes",sum("likes")],["Comments",sum("comments")],["Followers",fol],["Avg views",L.length?Math.round(sum("views")/L.length):0]].map(([a,b])=>`<div class=k><b>${n(b)}</b><span>${a}</span></div>`).join("");
  $("list").innerHTML=L.length?L.map(r=>{const t=(r.title||r.caption||"(no caption)").split("\n")[0].slice(0,90).replace(/</g,"&lt;");
   const tag=PL[r.p]||r.p;
-  return `<div class="row ${tag}"><div>${AV(r.c,r.p)}<span class="tag ${tag}">${tag}</span>${r.url?`<a href="${r.url}" target=_blank rel=noopener>${t}</a>`:t}
+  return `<div class="row ${tag}"><div>${AV(r.c,r.p)}<span class="tag ${tag}">${tag}</span>${r.hot?`<span class="st s-hot" title="${r.hot.level}: vs this account's usual on ${tag}">${{viral:"🚀",breakout:"🔥",loved:"💜"}[r.hot.level]} ${r.hot.level=="loved"?"loved":r.hot.x+"×"}</span>`:""}${r.url?`<a href="${r.url}" target=_blank rel=noopener>${t}</a>`:t}
   <div class=meta>${NAMES[r.c]||r.c} · ${fdt(r.at)} · ${n(r.likes)} likes · ${n(r.comments)} comments${r.shares!=null?" · "+n(r.shares)+" shares":""}</div></div>
   <div class=num>${isS(r)?'<span class="st s-Scheduled">Scheduled</span><small>'+nice(r.publish_at)+'</small>':n(r.views)+'<small>views</small>'}</div></div>`}).join(""):'<div class=empty>No videos match</div>';
 }
@@ -337,7 +338,7 @@ def build_planned():
     return items
 
 
-def build(out):
+def build(out, history=None):
     if BUILD.exists():
         shutil.rmtree(BUILD)
     shutil.copytree(store.TOOL_DIR / "site", BUILD)
@@ -345,9 +346,12 @@ def build(out):
     d.mkdir()
     (d / "index.html").write_text(render(out), encoding="utf-8")
     store.save_json(d / "stats.json", out)
+    if history is not None:  # breakout.py reads it back from the live site next run
+        store.save_json(d / "history.json", history)
     # Let the Channel Tracker artifact (claude.ai) read stats.json live; the data is already public by URL.
     (BUILD / "_headers").write_text(
-        f"/{PATH}/stats.json\n  Access-Control-Allow-Origin: *\n  Cache-Control: no-store\n", encoding="utf-8")
+        f"/{PATH}/stats.json\n  Access-Control-Allow-Origin: *\n  Cache-Control: no-store\n"
+        f"/{PATH}/history.json\n  Cache-Control: no-store\n", encoding="utf-8")
 
 
 FUNCTIONS = store.TOOL_DIR / "netlify" / "functions"
@@ -403,10 +407,32 @@ def deploy(draft=False):
     return dep.get("deploy_ssl_url" if draft else "ssl_url") or dep.get("url")
 
 
+def breakouts(out):
+    """Mark hot posts for the dashboard and alert new ones (breakout.py). Never stops the deploy."""
+    from datetime import datetime, timezone
+    from . import breakout
+    try:
+        hist, err = breakout.fetch_history(PATH)
+        now = datetime.now(timezone.utc)
+        breakout.update_history(hist, out, now)
+        found = breakout.check(out, hist, now)
+        if err:  # history lost: remember today's hot posts without re-alerting old ones
+            out["notes"].append(err + " (no alerts this run)")
+        elif found and "--draft" not in sys.argv:
+            print("Breakouts:", breakout.alert(found))
+        print("\n".join(breakout.text(found)) or "No new breakouts")
+        return hist
+    except Exception as e:  # noqa: BLE001
+        out["notes"].append(f"breakout check: {e}")
+        print("breakout check failed:", e)
+        return None
+
+
 if __name__ == "__main__":
     out = stats.pull(write_tracker=os.path.exists(store.TRACKER))
     out["planned"] = build_planned()
-    build(out)
+    history = breakouts(out)
+    build(out, history)
     print(stats.summary(out)[-600:])
     for c, plats in out["channels"].items():  # newest posts per platform, for checking the dashboard from the log
         for pl, rows in plats.items():

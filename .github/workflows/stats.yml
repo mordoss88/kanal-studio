@@ -12,6 +12,9 @@ on:
   # The Netlify team is on the legacy Free plan: API deploys use no build minutes and have no per-deploy cost.
   schedule:
     - cron: "7,37 5-23 * * *"
+permissions:
+  contents: read
+  issues: write   # breakout alerts (autopilot/breakout.py) go to the issue labelled alert-breakout
 concurrency:
   group: stats
   cancel-in-progress: false
@@ -33,11 +36,12 @@ jobs:
         env:
           TIKTOK_TOKENS: ${{ secrets.TIKTOK_TOKENS }}
         run: python -m autopilot.tiktok_tokens merge
-      - name: Pull stats, build page, deploy
+      - name: Pull stats, breakout alerts, build page, deploy
         env:
           NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
           NETLIFY_SITE_ID: 9782407f-a90a-4416-97a0-52d2cf7d31fc
           AUTOPILOT_PROJECT_ROOT: ${{ runner.temp }}/project
+          GH_TOKEN: ${{ github.token }}
         run: python -m autopilot.publish_stats ${{ inputs.draft && '--draft' || '' }}
       - name: Save rotated TikTok token
         if: always() && env.HAS_PAT == 'true'
