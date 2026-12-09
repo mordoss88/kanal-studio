@@ -21,6 +21,35 @@
       "url": "https://www.facebook.com/reel/2531368397351399",
       "scheduled_for": "2026-12-10T19:30:00+01:00",
       "at": "2026-12-04 21:40"
+    },
+    "youtube": {
+      "status": "scheduled",
+      "id": "ESmjd_UxM4I",
+      "url": "https://youtube.com/shorts/ESmjd_UxM4I",
+      "account": "Zanimljiva Poljoprivreda",
+      "at": "2026-12-07 21:41",
+      "publish_at": "2026-12-10 19:30"
     }
-  }
+  },
+  "stats": {
+    "youtube": {
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "url": "https://youtube.com/shorts/ESmjd_UxM4I"
+    },
+    "updated": "2026-12-08T09:31+01:00"
+  },
+  "media": {
+    "status": "pending",
+    "release": "media-polj-psenica-sneg",
+    "files": {
+      "polj-psenica-sneg.mp4": {
+        "sha256": "1572d70aa66f374c7bfb11da7d49477cd0721a843dcbd9ec62917d42c385b654",
+        "size": 20786700
+      }
+    },
+    "handed_over": "2026-12-09 22:19"
+  },
+  "runner": "actions"
 }
