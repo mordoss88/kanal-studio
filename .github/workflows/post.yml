@@ -82,6 +82,11 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.TIKTOK_SECRETS_PAT }}
         run: python -m autopilot.tiktok_tokens save
+      - name: Alert Milos (GitHub issue, phone push) if the run failed
+        if: failure() && (github.event_name == 'schedule' || !inputs.dry_run)
+        env:
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: python -m autopilot.alerts post-failed
       - name: Save results to main
         if: always() && env.LIVE == 'true'
         run: |

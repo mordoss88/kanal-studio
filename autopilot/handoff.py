@@ -135,15 +135,48 @@ def handoff(video_id, dry_run=False, push=True, remote="origin", branch="main", 
     return out
 
 
+def upcoming_ids():
+    """Queued (autopilot) tracker videos whose slot is today or later and that still miss a platform."""
+    now = store.now_local()
+    ids = []
+    for v in (store.load_json(store.TRACKER) or {}).get("videos", []):
+        slot = store.parse_slot(v.get("scheduled"))
+        if not v.get("autopilot") or v.get("status") == "posted" or not slot or slot.date() < now.date():
+            continue
+        try:
+            _, ch = store.channel_for_profile(v["profile"])
+        except SystemExit:
+            continue
+        pub = v.get("publish", {})
+        allowed = v.get("autopilot_platforms") or ch.get("platforms", [])
+        from .cli import DONE
+        if any(pub.get(p, {}).get("status") not in DONE for p in allowed):
+            ids.append(v["id"])
+    return ids
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("video")
+    ap.add_argument("video", nargs="?")
+    ap.add_argument("--upcoming", action="store_true",
+                    help="every queued tracker.json video not yet posted on all its platforms (batch cutover)")
     ap.add_argument("--dry-run", action="store_true", help="check files and show what would happen")
     ap.add_argument("--no-push", action="store_true", help="only write data/videos/<id>.json")
     ap.add_argument("--remote", default="origin")
     ap.add_argument("--branch", default="main")
     ap.add_argument("--runner", help="'actions': let GitHub Actions post.yml post this video")
     a = ap.parse_args(argv)
+    if a.upcoming:
+        out = []
+        for vid in upcoming_ids():
+            try:
+                out.append(handoff(vid, a.dry_run, not a.no_push, a.remote, a.branch, a.runner))
+            except SystemExit as e:
+                out.append({"video": vid, "error": str(e)})
+        print(json.dumps(out, ensure_ascii=False, indent=2))
+        return
+    if not a.video:
+        raise SystemExit("give a video id or --upcoming")
     out = handoff(a.video, a.dry_run, not a.no_push, a.remote, a.branch, a.runner)
     print(json.dumps(out, ensure_ascii=False, indent=2))
 
