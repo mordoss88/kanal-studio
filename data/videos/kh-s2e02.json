@@ -6,7 +6,7 @@
   "file": "ready/lovelies-kampala-hearts/s2/s2e02-two-mamas.mp4",
   "length_s": 57.7,
   "made": "2026-12-06",
-  "scheduled": "2026-12-12 15:30 CET",
+  "scheduled": "2026-12-11 15:30 CET",
   "autopilot": true,
   "autopilot_platforms": [
     "instagram",
@@ -15,7 +15,7 @@
   ],
   "series": "kampala-hearts-s2",
   "caption": "Kampala Hearts • S2 Part 2: Two Mamas 💔\nTwo mothers. One kitchen. Matooke vs full English 🍳🍌 And poor Daniel has to eat BOTH 😭\nThen a rich stranger walks into Nakato's stall… and kisses her hand.\nIs Brian trouble? YES or NO? 👇\n#kampalahearts #ugandandrama #kampala #uganda #lovestory #minidrama #aidrama",
-  "note": "FB natively scheduled, YouTube publishAt, IG posted by autopilot run at the slot. TikTok: Milos posts from the app with a trending Ugandan sound.",
+  "note": "YouTube publishAt; Facebook + Instagram posted LIVE by autopilot run at the slot (IG task). TikTok by hand.",
   "publish": {
     "facebook": {
       "status": "scheduled",
@@ -33,7 +33,7 @@
         "nothing to do"
       ],
       "at": "2026-12-06 11:22",
-      "publish_at": "2026-12-12 15:30"
+      "publish_at": "2026-12-11 15:30"
     }
   },
   "replaced": [
@@ -56,6 +56,36 @@
         "at": "2026-12-06 11:04",
         "publish_at": "2026-12-12 15:30"
       }
+    },
+    {
+      "facebook": {
+        "status": "scheduled",
+        "id": "3299782683539176",
+        "url": "https://www.facebook.com/reel/3299782683539176",
+        "scheduled_for": "2026-12-12T15:30:00+01:00",
+        "at": "2026-12-06 11:22"
+      }
     }
-  ]
+  ],
+  "stats": {
+    "youtube": {
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "url": "https://youtube.com/shorts/K4tmxJrZPM8"
+    },
+    "updated": "2026-12-08T09:31+01:00"
+  },
+  "media": {
+    "status": "pending",
+    "release": "media-kh-s2e02",
+    "files": {
+      "kh-s2e02.mp4": {
+        "sha256": "26446ad8159dcbad691e9d1ad0695340971d9d63a554975803821ed31029695b",
+        "size": 27506075
+      }
+    },
+    "handed_over": "2026-12-09 22:19"
+  },
+  "runner": "actions"
 }
