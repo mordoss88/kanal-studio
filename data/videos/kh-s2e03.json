@@ -6,7 +6,7 @@
   "file": "ready/lovelies-kampala-hearts/s2/s2e03-the-offer.mp4",
   "length_s": 56.5,
   "made": "2026-12-06",
-  "scheduled": "2026-12-14 15:30 CET",
+  "scheduled": "2026-12-12 15:30 CET",
   "autopilot": true,
   "autopilot_platforms": [
     "instagram",
@@ -15,7 +15,7 @@
   ],
   "series": "kampala-hearts-s2",
   "caption": "Kampala Hearts • S2 Part 3: The Offer 💔\nHe's hiding a job letter for LONDON ✈️ She's hiding a business card from the rich man 💼\nTwo secrets in one bed… and Grace just found one of them in the rubbish 😈\nShould Daniel tell her tonight? YES or NO? 👇\n#kampalahearts #ugandandrama #kampala #uganda #lovestory #minidrama #aidrama",
-  "note": "FB natively scheduled, YouTube publishAt, IG posted by autopilot run at the slot. TikTok: Milos posts from the app with a trending Ugandan sound.",
+  "note": "YouTube publishAt; Facebook + Instagram posted LIVE by autopilot run at the slot (IG task). TikTok by hand.",
   "publish": {
     "facebook": {
       "status": "scheduled",
@@ -33,7 +33,39 @@
         "nothing to do"
       ],
       "at": "2026-12-06 11:22",
-      "publish_at": "2026-12-14 15:30"
+      "publish_at": "2026-12-12 15:30"
     }
-  }
+  },
+  "replaced": [
+    {
+      "facebook": {
+        "status": "scheduled",
+        "id": "1168210932269412",
+        "url": "https://www.facebook.com/reel/1168210932269412",
+        "scheduled_for": "2026-12-14T15:30:00+01:00",
+        "at": "2026-12-06 11:22"
+      }
+    }
+  ],
+  "stats": {
+    "youtube": {
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "url": "https://youtube.com/shorts/6KVbiT9MgWg"
+    },
+    "updated": "2026-12-08T09:31+01:00"
+  },
+  "media": {
+    "status": "pending",
+    "release": "media-kh-s2e03",
+    "files": {
+      "kh-s2e03.mp4": {
+        "sha256": "6d9f2a4c3791ca0375e47b033d19856d5ee418ffedc99fe1412f2978c1f7c5b2",
+        "size": 20166210
+      }
+    },
+    "handed_over": "2026-12-09 22:20"
+  },
+  "runner": "actions"
 }
