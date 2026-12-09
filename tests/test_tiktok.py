@@ -97,6 +97,15 @@ class Secret(unittest.TestCase):
         self.assertEqual(store.account("tiktok:istorija")["open_id"], "ISTORIJA")
 
 
+    def test_forget_removes_one_channel_and_saves(self):
+        reset()
+        tiktok_tokens.merge(json.dumps({"tiktok:istorija": {"open_id": "I"}, "tiktok:kombend": {"open_id": "I"}}))
+        self.assertTrue(tiktok_tokens.forget("kombend")["removed"])
+        now, diff = tiktok_tokens.changed()
+        self.assertEqual(sorted(now), ["tiktok:istorija"])
+        self.assertTrue(diff)
+
+
 class Stats(unittest.TestCase):
     def test_video_rows_and_paging(self):
         reset({"tiktok:istorija": {"refresh_token": "R1", "access_token": "A1",

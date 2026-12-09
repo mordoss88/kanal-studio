@@ -16,7 +16,7 @@ exports.handler = async (event) => {
   try { b = JSON.parse(event.body || "{}"); } catch { return res(400, { state: "bad_body" }); }
   const m = /^tiktok:([a-z0-9_-]{1,40})$/.exec(b.state || "");
   const code = String(b.code || "");
-  if (!m || !code || code.length > 512) return res(400, { state: "bad_request" });
+  if (!m || !code || code === "forget" || code.length > 512) return res(400, { state: "bad_request" });  // forget: manual runs only
   const gh = (p, o = {}) => fetch(`https://api.github.com/repos/${REPO}/actions/workflows/${WF}` + p, {
     ...o, headers: { authorization: "Bearer " + tok, accept: "application/vnd.github+json",
       "x-github-api-version": "2022-11-28", "user-agent": "kanal-studio-tiktok-auth" } });
