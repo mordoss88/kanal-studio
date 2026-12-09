@@ -21,6 +21,35 @@
       "url": "https://www.facebook.com/reel/982151908033896",
       "scheduled_for": "2026-12-12T19:30:00+01:00",
       "at": "2026-12-05 12:21"
+    },
+    "youtube": {
+      "status": "scheduled",
+      "id": "pOXwFZ8AHjI",
+      "url": "https://youtube.com/shorts/pOXwFZ8AHjI",
+      "account": "Zanimljiva Poljoprivreda",
+      "at": "2026-12-07 21:41",
+      "publish_at": "2026-12-12 19:30"
     }
-  }
+  },
+  "stats": {
+    "youtube": {
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "url": "https://youtube.com/shorts/pOXwFZ8AHjI"
+    },
+    "updated": "2026-12-08T09:31+01:00"
+  },
+  "media": {
+    "status": "pending",
+    "release": "media-polj-paradajz-frizider",
+    "files": {
+      "polj-paradajz-frizider.mp4": {
+        "sha256": "2e6dee5e09cfc6cb1eb1141116603fe86eccab1ef46d3da7471e9bc51e09e88e",
+        "size": 22045048
+      }
+    },
+    "handed_over": "2026-12-09 22:20"
+  },
+  "runner": "actions"
 }
