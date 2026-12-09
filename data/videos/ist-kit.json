@@ -40,11 +40,28 @@
   },
   "stats": {
     "youtube": {
-      "views": 0,
+      "views": 1,
       "likes": 0,
       "comments": 0,
       "url": "https://youtube.com/shorts/feOgw_4mZgA"
     },
-    "updated": "2026-12-05T18:50+01:00"
-  }
+    "updated": "2026-12-08T09:31+01:00"
+  },
+  "ai_label_meta": true,
+  "media": {
+    "status": "pending",
+    "release": "media-ist-kit",
+    "files": {
+      "ist-kit.mp4": {
+        "sha256": "a1cf1a77e3db0824fb9b8573d7293840b4cd5b1b15f089973930674c0c212ce4",
+        "size": 36343107
+      },
+      "ist-kit-tiktok.mp4": {
+        "sha256": "d82a166ffb9c8cc8147d5d0c8f01e7e6b5ba3a5ef5072b9f6722b54ef7b6d1c4",
+        "size": 23201133
+      }
+    },
+    "handed_over": "2026-12-09 22:19"
+  },
+  "runner": "actions"
 }
