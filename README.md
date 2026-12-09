@@ -15,6 +15,7 @@ python3 -m autopilot plan --apply             # write those slots into the track
 python3 -m autopilot run [--dry-run]          # post every queued video whose slot has come
 python3 -m autopilot due                      # queued videos whose slot has come
 python3 -m autopilot playlists [--dry-run]     # create YouTube playlists + add uploads (playlists.json)
+python3 -m autopilot seo suggest "imt traktor"   # real search phrases (free autocomplete), also: seo brief VIDEO "topic", seo check VIDEO --script script.json
 python3 -m autopilot runway                   # days of scheduled posts left per profile/platform (daily alert under 3)
 python3 -m unittest discover -s tests         # offline tests with faked APIs
 ```
