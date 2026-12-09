@@ -116,3 +116,7 @@ video lives. Non-video tracker keys (profiles, dramas) are in `data/tracker_extr
   Nothing is liked, answered or hidden automatically. Close the issue when you've gone through it.
 - Issue comments reach your phone through the GitHub app. Locally, without `GITHUB_REPOSITORY`, the
   text is printed instead.
+
+## Breakout alerts (2026-12-09)
+
+`autopilot/breakout.py` runs inside every stats run. A live post up to 7 days old is compared only with the last 20 posts of the **same account on the same platform**: views at the same age (from `history.json`, which is deployed next to `stats.json` and read back next run), or, while that history is still thin, their median lifetime views. 🔥 breakout = 2x usual (1.5x the lifetime median), 🚀 viral = 5x, 💜 loved = likes+comments+shares per view at 2x usual. Each level is alerted once per post as a comment on the open GitHub issue labelled `alert-breakout`; the dashboard shows the badge and has a "Doing better than usual" sort. Tune with env `BREAKOUT_X`, `BREAKOUT_VIRAL_X`, `BREAKOUT_MIN_VIEWS` (default 100).
