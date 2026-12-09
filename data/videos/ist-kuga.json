@@ -48,19 +48,30 @@
   },
   "ai_label_meta": true,
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-ist-kuga",
     "files": {
-      "ist-kuga.mp4": {
-        "sha256": "143c8320c7a5bb7d97c0c571c34683ffd3dd2f9ee210f3a6c2ecfd33afc32faf",
-        "size": 36932570
-      },
       "ist-kuga-tiktok.mp4": {
+        "asset_id": 857308875,
+        "name": "ist-kuga-tiktok.mp4",
+        "size": 24881125,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/857308875",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-ist-kuga/ist-kuga-tiktok.mp4",
         "sha256": "6245d1a8584a78dc7eab6e13e018f1b8c4186dbfa050d36df38aad734eafe6a7",
-        "size": 24881125
+        "role": "tiktok"
+      },
+      "ist-kuga.mp4": {
+        "asset_id": 857309077,
+        "name": "ist-kuga.mp4",
+        "size": 36932570,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/857309077",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-ist-kuga/ist-kuga.mp4",
+        "sha256": "143c8320c7a5bb7d97c0c571c34683ffd3dd2f9ee210f3a6c2ecfd33afc32faf",
+        "role": "video"
       }
     },
-    "handed_over": "2026-12-09 22:20"
+    "handed_over": "2026-12-09 22:20",
+    "ingested": "2026-12-09 22:21"
   },
   "runner": "actions"
 }
