@@ -44,6 +44,23 @@
       "comments": 0,
       "url": "https://youtube.com/shorts/S22jL9TpLm4"
     },
-    "updated": "2026-12-05T18:50+01:00"
-  }
+    "updated": "2026-12-08T09:31+01:00"
+  },
+  "ai_label_meta": true,
+  "media": {
+    "status": "pending",
+    "release": "media-ist-viljuske",
+    "files": {
+      "ist-viljuske.mp4": {
+        "sha256": "d151fb83d24aee38a5a47a029ed5957edc4120c485458fa3e60dc0d9f2e3e9a6",
+        "size": 37850501
+      },
+      "ist-viljuske-tiktok.mp4": {
+        "sha256": "6ab47ebead553fff0a6d11490909f21615551f4ec83b76b68877389d030d22e1",
+        "size": 23018755
+      }
+    },
+    "handed_over": "2026-12-09 22:19"
+  },
+  "runner": "actions"
 }
