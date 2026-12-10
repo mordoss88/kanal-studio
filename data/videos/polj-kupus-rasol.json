@@ -22,5 +22,17 @@
       "scheduled_for": "2026-12-17T19:30:00+01:00",
       "at": "2026-12-06 09:28"
     }
-  }
+  },
+  "media": {
+    "status": "pending",
+    "release": "media-polj-kupus-rasol",
+    "files": {
+      "polj-kupus-rasol.mp4": {
+        "sha256": "d4cfabd24b386a481f24dcd02c25685a8f170474dfff6002faae258824764837",
+        "size": 22930398
+      }
+    },
+    "handed_over": "2026-12-10 13:58"
+  },
+  "runner": "actions"
 }
