@@ -1,0 +1,31 @@
+{
+  "id": "kh-s2-x11-best-lines",
+  "profile": "lovelies",
+  "title": "Kampala Hearts S2 Special: Best Lines of Season 2",
+  "status": "scheduled",
+  "file": "ready/lovelies-kampala-hearts/s2/special-x11-best-lines.mp4",
+  "length_s": 46.7,
+  "made": "2026-12-07",
+  "scheduled": "2026-12-28 15:30 CET",
+  "autopilot": true,
+  "autopilot_platforms": [
+    "instagram",
+    "facebook",
+    "youtube"
+  ],
+  "series": "kampala-hearts-s2-specials",
+  "caption": "Kampala Hearts • S2 Special: Best Lines of Season 2 💔\n\"Early release. I ran the prison choir.\" 😂\nThe funniest lines of Kampala Hearts Season 2.\nWhich line wins? Best? 👇\n#kampalahearts #ugandandrama #kampala #uganda #lovestory #minidrama #aidrama",
+  "note": "Facebook, Instagram and YouTube all posted LIVE by autopilot run at the slot (task 15:31; YouTube daily upload cap was hit on 2026-12-07 so no publishAt). TikTok by hand.",
+  "media": {
+    "status": "pending",
+    "release": "media-kh-s2-x11-best-lines",
+    "files": {
+      "kh-s2-x11-best-lines.mp4": {
+        "sha256": "0390f29684c41652e0a6a3365468a51108e4617d4d355f15ec9baa4b50bacf70",
+        "size": 18637703
+      }
+    },
+    "handed_over": "2026-12-10 14:00"
+  },
+  "runner": "actions"
+}
