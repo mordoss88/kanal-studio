@@ -213,17 +213,17 @@ function renderPlanned(){
  $("chips2").innerHTML=chip(sts,ps,"s","All statuses",x=>x)+'<span class=sep></span>'+["all",...new Set(P.flatMap(x=>x.platforms||[]))].map(p=>pchip(p,p==pp,"pp")).join(" ");
  const q=$("q").value.toLowerCase();
  let L=P.filter(x=>(pc=="all"||x.channel==pc)&&(pp=="all"||(x.platforms||[]).includes(pp))&&(ps=="all"||x.status==ps)&&(!q||(x.title+" "+x.channel+" "+(x.note||"")).toLowerCase().includes(q)));
- const s=$("psort").value,ORD={Scheduled:0,Waiting:1,Made:2,Scripted:3,Planned:4},W=x=>x.when||"9999",cmp=(a,b)=>a<b?-1:a>b?1:0;
+ const s=$("psort").value,ORD={Overdue:-1,Scheduled:0,Waiting:1,Made:2,Scripted:3,Planned:4},W=x=>x.when||"9999",cmp=(a,b)=>a<b?-1:a>b?1:0;
  L.sort((a,b)=>s=="status"?(ORD[a.status]-ORD[b.status])||cmp(W(a),W(b)):s=="channel"?cmp(a.channel,b.channel)||(ORD[a.status]-ORD[b.status]):cmp(W(a),W(b))||(ORD[a.status]-ORD[b.status]));
  const base=P.filter(x=>pc=="all"||x.channel==pc),cnt=k=>base.filter(x=>x.status==k).length;
  $("kpi").innerHTML=Object.keys(ORD).filter(k=>cnt(k)).map(k=>`<div class=k><b>${cnt(k)}</b><span>${k}</span></div>`).join("");
- const C={Planned:"mu",Scripted:"lil",Made:"yel",Waiting:"pink",Scheduled:"grn"},esc=t=>(t||"").replace(/</g,"&lt;");
+ const C={Planned:"mu",Scripted:"lil",Made:"yel",Waiting:"pink",Overdue:"pink",Scheduled:"grn"},esc=t=>(t||"").replace(/</g,"&lt;");
  $("list").innerHTML=L.length?L.map(x=>`<div class="row pcard" style="--c:var(--${C[x.status]||"lime"})">
   <div class=ph>${x.cid?AV(x.cid,x.plat):AV(chanId(x.channel))}<span class=pch>${esc(x.channel)}</span><span class="st s-${x.status}">${x.status}</span></div>
   <b class=pt>${esc(x.title)}</b>
   ${x.when?`<div class=pw>${x.status=="Scheduled"?"Goes live":"Planned for"} <b>${nice(x.when)}</b></div>`:""}
   ${x.note?`<div class=pn>${esc(x.note)}</div>`:""}
-  <div class=pls>${(x.platforms||[]).map(p=>`<span class="tag ${PL[p]}">${PL[p]||p}</span>`).join("")}</div></div>`).join(""):'<div class=empty>Nothing here</div>';
+  <div class=pls>${(x.platforms||[]).map(p=>{const q=(x.ps||{})[p],m={done:"\u2713 ",inbox:"\u23f3 ",error:"\u2717 ",wait:""}[q]||"";return `<span class="tag ${PL[p]}" title="${q||""}">${m}${PL[p]||p}</span>`}).join("")}</div></div>`).join(""):'<div class=empty>Nothing here</div>';
 }
 function render(){
  $("tabs").innerHTML=["all",...chans,"planned"].map(c=>`<button class="tab ${c==ch?"on":""}" data-c="${c}">${c=="all"||c=="planned"?"":AV(c)}${c=="all"?"All channels":c=="planned"?"Planned videos ("+P.length+")":NAMES[c]||c}</button>`).join("");
@@ -280,12 +280,28 @@ render();
 
 def render(out):
     import json
+from datetime import timedelta
     data = json.dumps(out, ensure_ascii=False).replace("</", "<\\/")
     return PAGE.replace("__DATA__", data).replace("__NAMES__", json.dumps(NAMES, ensure_ascii=False))
 
 
 PLANNED = store.TOOL_DIR / "planned.json"
 STATUS = {"idea": "Planned", "script": "Scripted", "ready": "Made", "scheduled": "Scheduled"}
+
+
+def _plat_state(r):
+    """done = live or natively scheduled; inbox = in the TikTok inbox waiting for Milos's tap (or private YouTube);
+    error = last try failed; wait = nothing yet."""
+    st = (r or {}).get("status") if isinstance(r, dict) else None
+    if not st:
+        return "wait"
+    if st in ("published", "scheduled", "manual", "posted-by-hand", "dry-run-ok"):
+        return "done"
+    if st in ("in-inbox-needs-tap", "private-needs-tap"):
+        return "inbox"
+    if "error" in st or st == "not-set-up":
+        return "error"
+    return "wait"
 
 
 def build_planned():
@@ -309,12 +325,26 @@ def build_planned():
     for v in t["videos"]:
         if v.get("status") == "scheduled":
             slot = store.parse_slot(v.get("scheduled"))
-            if not slot or slot < store.now_local():
+            if not slot:
                 continue
-            yt = v.get("publish", {}).get("youtube")
+            pub = v.get("publish", {})
+            platforms = list(plats(v["profile"], v))
+            if "tiktok" in pub and "tiktok" not in platforms:
+                platforms.append("tiktok")
+            ps = {p: _plat_state(pub.get(p)) for p in platforms}
+            late = slot < store.now_local()
+            if late and (not v.get("autopilot") or slot < store.now_local() - timedelta(days=2)):
+                continue   # old or hand-posted: not tracked as overdue
+            missing = [p for p, st in ps.items() if st in ("wait", "error")]
+            if late and not missing:
+                continue   # everything went out
+            yt = pub.get("youtube")
+            note = ""
+            if late:
+                note = "slot passed: " + ", ".join(f"{p} {'failed' if ps[p] == 'error' else 'not posted'}" for p in missing)
             items.append({"title": v.get("title") or v["id"], "channel": names.get(v["profile"], v["profile"]),
-                          "status": "Scheduled", "when": slot.strftime("%Y-%m-%d %H:%M"), "note": "",
-                          "platforms": plats(v["profile"], v),
+                          "status": "Overdue" if late else "Scheduled", "when": slot.strftime("%Y-%m-%d %H:%M"),
+                          "note": note, "platforms": platforms, "ps": ps, "id": v["id"],
                           "yt": yt.get("id") if isinstance(yt, dict) else yt})
             continue
         if v.get("status") not in ("idea", "ready"):
