@@ -17,15 +17,21 @@
   "caption": "Kampala Hearts • S2 Special: Season 2 in 60 Seconds 💔\nA neighbour from hell, two mamas, a stolen collection… and TWINS 👶👶\nAll of Season 2 in one minute.\nYour favourite part? Which? 👇\n#kampalahearts #ugandandrama #kampala #uganda #lovestory #minidrama #aidrama",
   "note": "Facebook, Instagram and YouTube all posted LIVE by autopilot run at the slot (task 15:31; YouTube daily upload cap was hit on 2026-12-07 so no publishAt). TikTok by hand.",
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-kh-s2-x03-s2-recap",
     "files": {
       "kh-s2-x03-s2-recap.mp4": {
+        "asset_id": 860410207,
+        "name": "kh-s2-x03-s2-recap.mp4",
+        "size": 21060738,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/860410207",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-kh-s2-x03-s2-recap/kh-s2-x03-s2-recap.mp4",
         "sha256": "67a904d976b7ae07c88de58b6a4f2e81269c305f1a8802e265334e08084e6d91",
-        "size": 21060738
+        "role": "video"
       }
     },
-    "handed_over": "2026-12-10 13:59"
+    "handed_over": "2026-12-10 13:59",
+    "ingested": "2026-12-10 14:02"
   },
   "runner": "actions"
 }
