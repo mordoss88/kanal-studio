@@ -21,6 +21,35 @@
       "url": "https://www.facebook.com/reel/1168579072563505",
       "scheduled_for": "2026-12-13T19:30:00+01:00",
       "at": "2026-12-05 12:21"
+    },
+    "youtube": {
+      "status": "scheduled",
+      "id": "QZgtn1R12AQ",
+      "url": "https://youtube.com/shorts/QZgtn1R12AQ",
+      "account": "Zanimljiva Poljoprivreda",
+      "at": "2026-12-07 21:41",
+      "publish_at": "2026-12-13 19:30"
     }
-  }
+  },
+  "stats": {
+    "youtube": {
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "url": "https://youtube.com/shorts/QZgtn1R12AQ"
+    },
+    "updated": "2026-12-08T09:31+01:00"
+  },
+  "media": {
+    "status": "pending",
+    "release": "media-polj-gliste-zemlja",
+    "files": {
+      "polj-gliste-zemlja.mp4": {
+        "sha256": "b056f6f19fda06b90376e5708e6b3611cd4c0180b76ed346619e041f50cc54e9",
+        "size": 21944745
+      }
+    },
+    "handed_over": "2026-12-10 13:57"
+  },
+  "runner": "actions"
 }
