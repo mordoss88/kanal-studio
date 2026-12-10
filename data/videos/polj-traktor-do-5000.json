@@ -25,15 +25,21 @@
     }
   },
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-polj-traktor-do-5000",
     "files": {
       "polj-traktor-do-5000.mp4": {
+        "asset_id": 860350679,
+        "name": "polj-traktor-do-5000.mp4",
+        "size": 11815734,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/860350679",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-polj-traktor-do-5000/polj-traktor-do-5000.mp4",
         "sha256": "4dfb7c0affdd085a5e052ff96cad2516f42147cc5da20cb1f87e83bffcae22d6",
-        "size": 11815734
+        "role": "video"
       }
     },
-    "handed_over": "2026-12-10 13:43"
+    "handed_over": "2026-12-10 13:43",
+    "ingested": "2026-12-10 13:44"
   },
   "runner": "actions"
 }
