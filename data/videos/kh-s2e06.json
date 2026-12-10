@@ -1,0 +1,65 @@
+{
+  "id": "kh-s2e06",
+  "profile": "lovelies",
+  "title": "Kampala Hearts S2 Part 6: Kato Investigates",
+  "status": "scheduled",
+  "file": "ready/lovelies-kampala-hearts/s2/s2e06-kato-investigates.mp4",
+  "length_s": 49.2,
+  "made": "2026-12-07",
+  "scheduled": "2026-12-15 15:30 CET",
+  "autopilot": true,
+  "autopilot_platforms": [
+    "instagram",
+    "facebook",
+    "youtube"
+  ],
+  "series": "kampala-hearts-s2",
+  "caption": "Kampala Hearts • S2 Part 6: Kato Investigates 💔\nKampala's worst detectives: Grace and Kato go undercover on Brian 🕵️\nHis phone has no password… and the 10 million shillings came from someone we ALL know 😱\nWho paid Brian? Guess? 👇\n#kampalahearts #ugandandrama #kampala #uganda #lovestory #minidrama #aidrama",
+  "note": "YouTube publishAt; Facebook + Instagram posted LIVE by autopilot run at the slot (IG task). TikTok by hand.",
+  "publish": {
+    "youtube": {
+      "status": "scheduled",
+      "id": "2WDxjS54cig",
+      "url": "https://youtube.com/shorts/2WDxjS54cig",
+      "account": "Kiki Tells",
+      "playlists": [
+        "nothing to do"
+      ],
+      "at": "2026-12-07 09:21",
+      "publish_at": "2026-12-15 15:30"
+    }
+  },
+  "replaced": [
+    {
+      "facebook": {
+        "status": "scheduled",
+        "id": "1684458423061530",
+        "url": "https://www.facebook.com/reel/1684458423061530",
+        "scheduled_for": "2026-12-20T15:30:00+01:00",
+        "ai_label": true,
+        "at": "2026-12-07 09:21"
+      }
+    }
+  ],
+  "stats": {
+    "youtube": {
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "url": "https://youtube.com/shorts/2WDxjS54cig"
+    },
+    "updated": "2026-12-08T09:31+01:00"
+  },
+  "media": {
+    "status": "pending",
+    "release": "media-kh-s2e06",
+    "files": {
+      "kh-s2e06.mp4": {
+        "sha256": "b1b12a48690384ca8bb19996c7245e7c2ff152bb88d3f25c8fd2507c35343c5c",
+        "size": 18593927
+      }
+    },
+    "handed_over": "2026-12-10 13:58"
+  },
+  "runner": "actions"
+}
