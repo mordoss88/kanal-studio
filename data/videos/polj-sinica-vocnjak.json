@@ -24,15 +24,21 @@
     }
   },
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-polj-sinica-vocnjak",
     "files": {
       "polj-sinica-vocnjak.mp4": {
+        "asset_id": 860403158,
+        "name": "polj-sinica-vocnjak.mp4",
+        "size": 23185548,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/860403158",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-polj-sinica-vocnjak/polj-sinica-vocnjak.mp4",
         "sha256": "7ff74c02867cab4b2955bf7bf469205308eb970eed414e12af501c662c66005e",
-        "size": 23185548
+        "role": "video"
       }
     },
-    "handed_over": "2026-12-10 13:58"
+    "handed_over": "2026-12-10 13:58",
+    "ingested": "2026-12-10 14:02"
   },
   "runner": "actions"
 }
