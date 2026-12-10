@@ -22,5 +22,17 @@
       "scheduled_for": "2026-12-18T19:30:00+01:00",
       "at": "2026-12-06 09:28"
     }
-  }
+  },
+  "media": {
+    "status": "pending",
+    "release": "media-polj-jaja-ne-peri",
+    "files": {
+      "polj-jaja-ne-peri.mp4": {
+        "sha256": "e676c9e3e23436c38c8688884243c205067e9f06a00981e77a9e2a7627cb665d",
+        "size": 23400027
+      }
+    },
+    "handed_over": "2026-12-10 13:58"
+  },
+  "runner": "actions"
 }
