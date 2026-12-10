@@ -18,15 +18,21 @@
   "caption": "How to know he's cheating: 3 signs he's cheating 💔\n1️⃣ His phone is always hidden, even in the bathroom.\n2️⃣ A new \"friend\" he never mentions.\n3️⃣ He makes YOU feel crazy for asking. (This is the one that gets us.)\nTrust your gut. It already knows.\n\nHas this happened to you? Tell us in the comments 👇\nSend this to a friend who needs it.\n\nAI-generated scenes from our Kampala Hearts cast.\n#signsofcheating #cheatingsigns #relationshipadvice #kampala #uganda #kikitells",
   "note": "First how-to test (Milos 2026-12-10): scenes reuse Kampala Hearts cast stills, Sulafat voice, loud mix. Posted by Actions; TikTok inbox, Milos finishes in app with a sound.",
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-kiki-howto-cheating-signs",
     "files": {
       "kiki-howto-cheating-signs.mp4": {
+        "asset_id": 861632915,
+        "name": "kiki-howto-cheating-signs.mp4",
+        "size": 14920340,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/861632915",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-kiki-howto-cheating-signs/kiki-howto-cheating-signs.mp4",
         "sha256": "05d916c0caefadd4afa6a8645326d99d2289575a8a37f442ff801994ca9d4345",
-        "size": 14920340
+        "role": "video"
       }
     },
-    "handed_over": "2026-12-10 19:08"
+    "handed_over": "2026-12-10 19:08",
+    "ingested": "2026-12-10 19:09"
   },
   "runner": "actions"
 }
