@@ -68,6 +68,31 @@ def title_from_caption(caption, fallback):
     return first[:100]
 
 
+def find_recent(token, title, hours=36):
+    """Duplicate guard (2026-12-10): a run that was cancelled after uploading lost its results and the next run
+    uploaded the same Short again. Look at the channel's latest uploads for the same title. Never raises."""
+    import time
+    from datetime import datetime, timezone
+    try:
+        h = {"Authorization": f"Bearer {token}"}
+        ch = requests.get("https://www.googleapis.com/youtube/v3/channels", params={
+            "part": "contentDetails", "mine": "true"}, headers=h, timeout=60).json()
+        up = ch["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
+        rows = requests.get("https://www.googleapis.com/youtube/v3/playlistItems", params={
+            "part": "snippet,contentDetails", "playlistId": up, "maxResults": 15}, headers=h, timeout=60).json()["items"]
+        cutoff = time.time() - hours * 3600
+        for r in rows:
+            sn = r["snippet"]
+            t = datetime.strptime(r["contentDetails"].get("videoPublishedAt", sn["publishedAt"])[:19],
+                                  "%Y-%m-%dT%H:%M:%S").replace(tzinfo=timezone.utc).timestamp()
+            if t >= cutoff and " ".join(sn["title"].split()).lower() == " ".join(title.split()).lower():
+                vid = sn["resourceId"]["videoId"]
+                return {"id": vid, "url": f"https://youtube.com/shorts/{vid}"}
+    except Exception as e:  # noqa: BLE001
+        print(f"[youtube] duplicate check skipped: {e}")
+    return None
+
+
 def post(channel, ch_conf, video_path, caption, title,
          publish_at=None, dry_run=False):
     yt = ch_conf.get("youtube", {})
@@ -86,6 +111,10 @@ def post(channel, ch_conf, video_path, caption, title,
         who = (store.account(f"youtube:{channel}") or {}).get("channel_title")
         return {"status": "dry-run", "account": who, "request": body}
     token, who = _access_token(channel)
+    dup = find_recent(token, title)
+    if dup:
+        return {"status": "private-needs-tap" if privacy != "public" else "published", **dup, "account": who,
+                "note": "found already uploaded (duplicate guard)"}
     size = os.path.getsize(video_path)
     init = requests.post(UPLOAD_URL, params={"uploadType": "resumable", "part": "snippet,status"},
                          headers={"Authorization": f"Bearer {token}",
