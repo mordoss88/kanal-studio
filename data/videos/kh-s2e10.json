@@ -1,0 +1,65 @@
+{
+  "id": "kh-s2e10",
+  "profile": "lovelies",
+  "title": "Kampala Hearts S2 Part 10: Kato's Wedding",
+  "status": "scheduled",
+  "file": "ready/lovelies-kampala-hearts/s2/s2e10-katos-wedding.mp4",
+  "length_s": 53.2,
+  "made": "2026-12-07",
+  "scheduled": "2026-12-19 15:30 CET",
+  "autopilot": true,
+  "autopilot_platforms": [
+    "instagram",
+    "facebook",
+    "youtube"
+  ],
+  "series": "kampala-hearts-s2",
+  "caption": "Kampala Hearts • S2 Part 10: Kato's Wedding 💔\nSEASON FINALE 💍 Kato marries Grace (yes, that Grace)\nMama and Margaret fight over the twins' names… and Nakato's water breaks at the altar 😱\nSeason 3? YES or YES? 👇 Follow Kiki Tells\n#kampalahearts #ugandandrama #kampala #uganda #lovestory #minidrama #aidrama",
+  "note": "YouTube publishAt; Facebook + Instagram posted LIVE by autopilot run at the slot (IG task). TikTok by hand.",
+  "publish": {
+    "youtube": {
+      "status": "scheduled",
+      "id": "mTeAbJrxGQM",
+      "url": "https://youtube.com/shorts/mTeAbJrxGQM",
+      "account": "Kiki Tells",
+      "playlists": [
+        "nothing to do"
+      ],
+      "at": "2026-12-07 09:30",
+      "publish_at": "2026-12-19 15:30"
+    }
+  },
+  "replaced": [
+    {
+      "facebook": {
+        "status": "scheduled",
+        "id": "1675066614114154",
+        "url": "https://www.facebook.com/reel/1675066614114154",
+        "scheduled_for": "2026-12-28T15:30:00+01:00",
+        "ai_label": true,
+        "at": "2026-12-07 09:30"
+      }
+    }
+  ],
+  "stats": {
+    "youtube": {
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "url": "https://youtube.com/shorts/mTeAbJrxGQM"
+    },
+    "updated": "2026-12-08T09:31+01:00"
+  },
+  "media": {
+    "status": "pending",
+    "release": "media-kh-s2e10",
+    "files": {
+      "kh-s2e10.mp4": {
+        "sha256": "e0c093805894b04e65475d2299726b1fc1eb99f071a54707d71c5bc9a44c419d",
+        "size": 23254066
+      }
+    },
+    "handed_over": "2026-12-10 13:59"
+  },
+  "runner": "actions"
+}
