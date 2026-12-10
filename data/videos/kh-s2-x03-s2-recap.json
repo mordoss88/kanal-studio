@@ -1,0 +1,31 @@
+{
+  "id": "kh-s2-x03-s2-recap",
+  "profile": "lovelies",
+  "title": "Kampala Hearts S2 Special: Season 2 in 60 Seconds",
+  "status": "scheduled",
+  "file": "ready/lovelies-kampala-hearts/s2/special-x03-s2-recap.mp4",
+  "length_s": 53.0,
+  "made": "2026-12-07",
+  "scheduled": "2026-12-20 15:30 CET",
+  "autopilot": true,
+  "autopilot_platforms": [
+    "instagram",
+    "facebook",
+    "youtube"
+  ],
+  "series": "kampala-hearts-s2-specials",
+  "caption": "Kampala Hearts • S2 Special: Season 2 in 60 Seconds 💔\nA neighbour from hell, two mamas, a stolen collection… and TWINS 👶👶\nAll of Season 2 in one minute.\nYour favourite part? Which? 👇\n#kampalahearts #ugandandrama #kampala #uganda #lovestory #minidrama #aidrama",
+  "note": "Facebook, Instagram and YouTube all posted LIVE by autopilot run at the slot (task 15:31; YouTube daily upload cap was hit on 2026-12-07 so no publishAt). TikTok by hand.",
+  "media": {
+    "status": "pending",
+    "release": "media-kh-s2-x03-s2-recap",
+    "files": {
+      "kh-s2-x03-s2-recap.mp4": {
+        "sha256": "67a904d976b7ae07c88de58b6a4f2e81269c305f1a8802e265334e08084e6d91",
+        "size": 21060738
+      }
+    },
+    "handed_over": "2026-12-10 13:59"
+  },
+  "runner": "actions"
+}
