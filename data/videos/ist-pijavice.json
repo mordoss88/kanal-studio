@@ -1,0 +1,53 @@
+{
+  "id": "ist-pijavice",
+  "profile": "istorija",
+  "title": "Srbija je izvozila pijavice (3D manekeni test)",
+  "status": "scheduled",
+  "made": "2026-12-08",
+  "file": "ready/istorija-bez-filtera/20-pijavice-izvoz-krvi.mp4",
+  "length_s": 57.9,
+  "scheduled": "2026-12-13 20:00 CET",
+  "caption": "Srbija je izvozila pijavice. A država je naplaćivala carinu na krv. 🩸\nU 19. veku lečilo se puštanjem krvi, a samo pariske bolnice trošile su 5 do 6 miliona pijavica godišnje. Naše močvare su opštine davale pod zakup, a država je naplaćivala izvoznu taksu.\nDa li biste dali da vas leče pijavicama? 👇\n#istorija #pijavice #medicina #srbija #istorijabezfiltera",
+  "autopilot": true,
+  "autopilot_platforms": [
+    "instagram",
+    "facebook",
+    "youtube"
+  ],
+  "platforms": "IG+FB+YouTube via autopilot; TikTok by hand",
+  "ai_label_meta": true,
+  "note": "format test: faceless 3D mannequin style, shorts/srpska-istorija/pijavice-3d",
+  "publish": {
+    "facebook": {
+      "status": "scheduled",
+      "id": "1754324953086469",
+      "url": "https://www.facebook.com/reel/1754324953086469",
+      "scheduled_for": "2026-12-13T20:00:00+01:00",
+      "ai_label": true,
+      "at": "2026-12-08 23:39"
+    },
+    "youtube": {
+      "status": "private-needs-tap",
+      "id": "iX7pGe1krLk",
+      "url": "https://youtube.com/shorts/iX7pGe1krLk",
+      "account": "Istorija bez filtera TV",
+      "playlists": [
+        "nothing to do"
+      ],
+      "at": "2026-12-08 23:39",
+      "publish_at": "2026-12-13 20:00"
+    }
+  },
+  "media": {
+    "status": "pending",
+    "release": "media-ist-pijavice",
+    "files": {
+      "ist-pijavice.mp4": {
+        "sha256": "3ae609699edecca1907f9c8b2eeb0b1c2639be2a88ba59d52ae89e86d84638be",
+        "size": 34755358
+      }
+    },
+    "handed_over": "2026-12-10 14:00"
+  },
+  "runner": "actions"
+}
