@@ -17,15 +17,21 @@
   "caption": "Kampala Hearts • S2 Special: Mama's Craziest Schemes 💔\nMatooke wars, reverse psychology and 10 million shillings 💸\nMama Nakato will do ANYTHING for her daughter.\nIs your mama like this? Yes? 👇\n#kampalahearts #ugandandrama #kampala #uganda #lovestory #minidrama #aidrama",
   "note": "Facebook, Instagram and YouTube all posted LIVE by autopilot run at the slot (task 15:31; YouTube daily upload cap was hit on 2026-12-07 so no publishAt). TikTok by hand.",
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-kh-s2-x05-mama-schemes",
     "files": {
       "kh-s2-x05-mama-schemes.mp4": {
+        "asset_id": 860411190,
+        "name": "kh-s2-x05-mama-schemes.mp4",
+        "size": 20533897,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/860411190",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-kh-s2-x05-mama-schemes/kh-s2-x05-mama-schemes.mp4",
         "sha256": "cf88ef6c4756fdfcce8aa894c42bdbff9862cf95a45f5590faa56dcf617e4576",
-        "size": 20533897
+        "role": "video"
       }
     },
-    "handed_over": "2026-12-10 13:59"
+    "handed_over": "2026-12-10 13:59",
+    "ingested": "2026-12-10 14:02"
   },
   "runner": "actions"
 }
