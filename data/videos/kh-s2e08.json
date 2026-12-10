@@ -1,0 +1,65 @@
+{
+  "id": "kh-s2e08",
+  "profile": "lovelies",
+  "title": "Kampala Hearts S2 Part 8: Stolen",
+  "status": "scheduled",
+  "file": "ready/lovelies-kampala-hearts/s2/s2e08-stolen.mp4",
+  "length_s": 51.0,
+  "made": "2026-12-07",
+  "scheduled": "2026-12-17 15:30 CET",
+  "autopilot": true,
+  "autopilot_platforms": [
+    "instagram",
+    "facebook",
+    "youtube"
+  ],
+  "series": "kampala-hearts-s2",
+  "caption": "Kampala Hearts • S2 Part 8: Stolen 💔\nHer dresses. HIS label 👗 Brian stole Nakato's whole collection.\nNow Grace, the woman who burned her stall, wants to help take him down 🔥\nShould Grace help? YES or NO? 👇\n#kampalahearts #ugandandrama #kampala #uganda #lovestory #minidrama #aidrama",
+  "note": "YouTube publishAt; Facebook + Instagram posted LIVE by autopilot run at the slot (IG task). TikTok by hand.",
+  "publish": {
+    "youtube": {
+      "status": "scheduled",
+      "id": "YBjNiYU0ipw",
+      "url": "https://youtube.com/shorts/YBjNiYU0ipw",
+      "account": "Kiki Tells",
+      "playlists": [
+        "nothing to do"
+      ],
+      "at": "2026-12-07 09:30",
+      "publish_at": "2026-12-17 15:30"
+    }
+  },
+  "replaced": [
+    {
+      "facebook": {
+        "status": "scheduled",
+        "id": "5515957691961834",
+        "url": "https://www.facebook.com/reel/5515957691961834",
+        "scheduled_for": "2026-12-24T15:30:00+01:00",
+        "ai_label": true,
+        "at": "2026-12-07 09:30"
+      }
+    }
+  ],
+  "stats": {
+    "youtube": {
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "url": "https://youtube.com/shorts/YBjNiYU0ipw"
+    },
+    "updated": "2026-12-08T09:31+01:00"
+  },
+  "media": {
+    "status": "pending",
+    "release": "media-kh-s2e08",
+    "files": {
+      "kh-s2e08.mp4": {
+        "sha256": "169c846c7d5b7356adbc95037b0358df05055135780c4abd3dd1569ab8b0f1a0",
+        "size": 20069613
+      }
+    },
+    "handed_over": "2026-12-10 13:59"
+  },
+  "runner": "actions"
+}
