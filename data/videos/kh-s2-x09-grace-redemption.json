@@ -17,15 +17,21 @@
   "caption": "Kampala Hearts • S2 Special: Grace: Villain to Bride 💔\nShe burned a market 🔥 She stole a christening. Then she said \"I do\" 💍\nGrace's whole Season 2 redemption.\nHas Grace changed? Really? 👇\n#kampalahearts #ugandandrama #kampala #uganda #lovestory #minidrama #aidrama",
   "note": "Facebook, Instagram and YouTube all posted LIVE by autopilot run at the slot (task 15:31; YouTube daily upload cap was hit on 2026-12-07 so no publishAt). TikTok by hand.",
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-kh-s2-x09-grace-redemption",
     "files": {
       "kh-s2-x09-grace-redemption.mp4": {
+        "asset_id": 860417959,
+        "name": "kh-s2-x09-grace-redemption.mp4",
+        "size": 23556990,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/860417959",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-kh-s2-x09-grace-redemption/kh-s2-x09-grace-redemption.mp4",
         "sha256": "5ebeeff58f5bd506d1b87097aa6334cb37c992b8396f4d04d1591211961dc493",
-        "size": 23556990
+        "role": "video"
       }
     },
-    "handed_over": "2026-12-10 14:00"
+    "handed_over": "2026-12-10 14:00",
+    "ingested": "2026-12-10 14:02"
   },
   "runner": "actions"
 }
