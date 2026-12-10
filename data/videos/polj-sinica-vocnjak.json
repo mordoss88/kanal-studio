@@ -22,5 +22,17 @@
       "scheduled_for": "2026-12-16T19:30:00+01:00",
       "at": "2026-12-06 09:28"
     }
-  }
+  },
+  "media": {
+    "status": "pending",
+    "release": "media-polj-sinica-vocnjak",
+    "files": {
+      "polj-sinica-vocnjak.mp4": {
+        "sha256": "7ff74c02867cab4b2955bf7bf469205308eb970eed414e12af501c662c66005e",
+        "size": 23185548
+      }
+    },
+    "handed_over": "2026-12-10 13:58"
+  },
+  "runner": "actions"
 }
