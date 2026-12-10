@@ -24,15 +24,21 @@
     }
   },
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-polj-jaja-ne-peri",
     "files": {
       "polj-jaja-ne-peri.mp4": {
+        "asset_id": 860406682,
+        "name": "polj-jaja-ne-peri.mp4",
+        "size": 23400027,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/860406682",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-polj-jaja-ne-peri/polj-jaja-ne-peri.mp4",
         "sha256": "e676c9e3e23436c38c8688884243c205067e9f06a00981e77a9e2a7627cb665d",
-        "size": 23400027
+        "role": "video"
       }
     },
-    "handed_over": "2026-12-10 13:58"
+    "handed_over": "2026-12-10 13:58",
+    "ingested": "2026-12-10 14:02"
   },
   "runner": "actions"
 }
