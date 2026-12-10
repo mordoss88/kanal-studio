@@ -7,6 +7,7 @@ Env: NETLIFY_AUTH_TOKEN, NETLIFY_SITE_ID (deploy); AUTOPILOT_SECRETS (tokens.jso
 STATS_PATH (obscure folder name on the site, default 'stats-x7k2'). --draft: draft deploy for testing.
 """
 import html
+from datetime import timedelta
 import io
 import os
 import shutil
@@ -280,7 +281,6 @@ render();
 
 def render(out):
     import json
-from datetime import timedelta
     data = json.dumps(out, ensure_ascii=False).replace("</", "<\\/")
     return PAGE.replace("__DATA__", data).replace("__NAMES__", json.dumps(NAMES, ensure_ascii=False))
 
