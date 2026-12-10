@@ -1,0 +1,40 @@
+{
+  "profile": "poljoprivreda",
+  "status": "scheduled",
+  "made": "2026-12-11",
+  "id": "polj-malina-2027-short",
+  "title": "Da li se malina isplati u 2027? (Short)",
+  "file": "ready/zanimljiva-poljoprivreda/malina-2027-short.mp4",
+  "length_s": 47.5,
+  "caption": "Da li se malina isplati u 2027? 🍓 Na 40 ari, pri 400 din/kg, tvoja dnevnica je oko 11.800 din (≈100 €). A pri 250 din/kg? Manja od berača kog plaćaš!\n\nCeo račun (7 min: ulaganje, subvencije, berači, 3 scenarija cene) je na našem YouTube kanalu Zanimljiva poljoprivreda: https://youtu.be/zaMykVbYiHQ\n\nKoliko ste vi dobili po kilogramu ove godine? 👇\n#malina #poljoprivreda #voćarstvo #isplativost #srbija",
+  "scheduled": "2026-12-11 13:00 CET",
+  "autopilot": true,
+  "autopilot_platforms": [
+    "instagram",
+    "facebook"
+  ],
+  "ai_label_meta": true,
+  "runner": "actions",
+  "platforms": "IG+FB via Actions 13:00; YouTube Short scheduled natively (7vDJxleGxjo) linking to long video zaMykVbYiHQ; TikTok by Milos",
+  "publish": {
+    "youtube": {
+      "status": "scheduled",
+      "id": "7vDJxleGxjo",
+      "url": "https://youtube.com/shorts/7vDJxleGxjo",
+      "account": "Zanimljiva Poljoprivreda",
+      "at": "2026-12-11 00:57",
+      "publish_at": "2026-12-11 13:00"
+    }
+  },
+  "media": {
+    "status": "pending",
+    "release": "media-polj-malina-2027-short",
+    "files": {
+      "polj-malina-2027-short.mp4": {
+        "sha256": "b9efdd8cd326c6420f0f2225f274693410a8982f20b0200ec9fa3002343b4f34",
+        "size": 3997621
+      }
+    },
+    "handed_over": "2026-12-11 00:56"
+  }
+}
