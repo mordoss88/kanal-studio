@@ -24,15 +24,21 @@
     }
   },
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-polj-grudve-njiva",
     "files": {
       "polj-grudve-njiva.mp4": {
+        "asset_id": 860402904,
+        "name": "polj-grudve-njiva.mp4",
+        "size": 23423021,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/860402904",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-polj-grudve-njiva/polj-grudve-njiva.mp4",
         "sha256": "4189baceb9ded712cbfa8b4392e7ff73152c6ed100e1eecadb4fbccfdfdd8860",
-        "size": 23423021
+        "role": "video"
       }
     },
-    "handed_over": "2026-12-10 13:57"
+    "handed_over": "2026-12-10 13:57",
+    "ingested": "2026-12-10 14:02"
   },
   "runner": "actions"
 }
