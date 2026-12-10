@@ -17,15 +17,21 @@
   "caption": "Kampala Hearts • S2 Special: Brian's Top Lies 💔\nFree rent. Five hundred pieces. \"The designer trusts me completely.\" 🐍\nEvery lie Brian Ssali told, until the runway caught him.\nWorst villain: Brian or Grace? Who? 👇\n#kampalahearts #ugandandrama #kampala #uganda #lovestory #minidrama #aidrama",
   "note": "Facebook, Instagram and YouTube all posted LIVE by autopilot run at the slot (task 15:31; YouTube daily upload cap was hit on 2026-12-07 so no publishAt). TikTok by hand.",
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-kh-s2-x04-brian-lies",
     "files": {
       "kh-s2-x04-brian-lies.mp4": {
+        "asset_id": 860410605,
+        "name": "kh-s2-x04-brian-lies.mp4",
+        "size": 21597283,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/860410605",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-kh-s2-x04-brian-lies/kh-s2-x04-brian-lies.mp4",
         "sha256": "c93aac56d0081eb500a1ca20c444c340783290d78ebab1cd99b6cb2059c41b7e",
-        "size": 21597283
+        "role": "video"
       }
     },
-    "handed_over": "2026-12-10 13:59"
+    "handed_over": "2026-12-10 13:59",
+    "ingested": "2026-12-10 14:02"
   },
   "runner": "actions"
 }
