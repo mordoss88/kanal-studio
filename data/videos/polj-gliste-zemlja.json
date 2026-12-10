@@ -41,15 +41,21 @@
     "updated": "2026-12-08T09:31+01:00"
   },
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-polj-gliste-zemlja",
     "files": {
       "polj-gliste-zemlja.mp4": {
+        "asset_id": 860402649,
+        "name": "polj-gliste-zemlja.mp4",
+        "size": 21944745,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/860402649",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-polj-gliste-zemlja/polj-gliste-zemlja.mp4",
         "sha256": "b056f6f19fda06b90376e5708e6b3611cd4c0180b76ed346619e041f50cc54e9",
-        "size": 21944745
+        "role": "video"
       }
     },
-    "handed_over": "2026-12-10 13:57"
+    "handed_over": "2026-12-10 13:57",
+    "ingested": "2026-12-10 14:02"
   },
   "runner": "actions"
 }
