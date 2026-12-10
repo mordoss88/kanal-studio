@@ -1,0 +1,31 @@
+{
+  "id": "kh-s2-x09-grace-redemption",
+  "profile": "lovelies",
+  "title": "Kampala Hearts S2 Special: Grace: Villain to Bride",
+  "status": "scheduled",
+  "file": "ready/lovelies-kampala-hearts/s2/special-x09-grace-redemption.mp4",
+  "length_s": 59.4,
+  "made": "2026-12-07",
+  "scheduled": "2026-12-26 15:30 CET",
+  "autopilot": true,
+  "autopilot_platforms": [
+    "instagram",
+    "facebook",
+    "youtube"
+  ],
+  "series": "kampala-hearts-s2-specials",
+  "caption": "Kampala Hearts • S2 Special: Grace: Villain to Bride 💔\nShe burned a market 🔥 She stole a christening. Then she said \"I do\" 💍\nGrace's whole Season 2 redemption.\nHas Grace changed? Really? 👇\n#kampalahearts #ugandandrama #kampala #uganda #lovestory #minidrama #aidrama",
+  "note": "Facebook, Instagram and YouTube all posted LIVE by autopilot run at the slot (task 15:31; YouTube daily upload cap was hit on 2026-12-07 so no publishAt). TikTok by hand.",
+  "media": {
+    "status": "pending",
+    "release": "media-kh-s2-x09-grace-redemption",
+    "files": {
+      "kh-s2-x09-grace-redemption.mp4": {
+        "sha256": "5ebeeff58f5bd506d1b87097aa6334cb37c992b8396f4d04d1591211961dc493",
+        "size": 23556990
+      }
+    },
+    "handed_over": "2026-12-10 14:00"
+  },
+  "runner": "actions"
+}
