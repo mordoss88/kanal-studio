@@ -39,15 +39,21 @@
     }
   },
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-ist-pijavice",
     "files": {
       "ist-pijavice.mp4": {
+        "asset_id": 860416979,
+        "name": "ist-pijavice.mp4",
+        "size": 34755358,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/860416979",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-ist-pijavice/ist-pijavice.mp4",
         "sha256": "3ae609699edecca1907f9c8b2eeb0b1c2639be2a88ba59d52ae89e86d84638be",
-        "size": 34755358
+        "role": "video"
       }
     },
-    "handed_over": "2026-12-10 14:00"
+    "handed_over": "2026-12-10 14:00",
+    "ingested": "2026-12-10 14:02"
   },
   "runner": "actions"
 }
