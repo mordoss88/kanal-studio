@@ -1,0 +1,31 @@
+{
+  "id": "kh-s2-x07-two-mamas-fights",
+  "profile": "lovelies",
+  "title": "Kampala Hearts S2 Special: Two Mamas: Every Fight",
+  "status": "scheduled",
+  "file": "ready/lovelies-kampala-hearts/s2/special-x07-two-mamas-fights.mp4",
+  "length_s": 59.2,
+  "made": "2026-12-07",
+  "scheduled": "2026-12-24 15:30 CET",
+  "autopilot": true,
+  "autopilot_platforms": [
+    "instagram",
+    "facebook",
+    "youtube"
+  ],
+  "series": "kampala-hearts-s2-specials",
+  "caption": "Kampala Hearts • S2 Special: Two Mamas: Every Fight 💔\nMatooke vs full English 🍌☕ One Ugandan mama, one British mum, one house.\nEvery round of the mother-in-law war.\nTeam Mama or Team Margaret? Which? 👇\n#kampalahearts #ugandandrama #kampala #uganda #lovestory #minidrama #aidrama",
+  "note": "Facebook, Instagram and YouTube all posted LIVE by autopilot run at the slot (task 15:31; YouTube daily upload cap was hit on 2026-12-07 so no publishAt). TikTok by hand.",
+  "media": {
+    "status": "pending",
+    "release": "media-kh-s2-x07-two-mamas-fights",
+    "files": {
+      "kh-s2-x07-two-mamas-fights.mp4": {
+        "sha256": "a335921edf06e0bb66d6eabad6b8e9b362be88113017d2e46613f1760094b323",
+        "size": 22534224
+      }
+    },
+    "handed_over": "2026-12-10 14:00"
+  },
+  "runner": "actions"
+}
