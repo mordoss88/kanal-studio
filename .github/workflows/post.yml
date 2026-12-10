@@ -25,6 +25,10 @@ on:
         description: "TikTok early send (inbox ~75 min before the slot) instead of the normal post pass"
         type: boolean
         default: false
+      tiktok_video:
+        description: "Send just this video id to the TikTok inbox now (live)"
+        type: string
+        default: ""
       video:
         description: "Optional: dry-run just this video id (any runner)"
         type: string
@@ -74,8 +78,11 @@ jobs:
         env:
           VIDEO: ${{ inputs.video }}
           EARLY: ${{ inputs.early }}
+          TT: ${{ inputs.tiktok_video }}
         run: |
-          if [ "$EARLY" = "true" ] && [ "$LIVE" = "true" ]; then
+          if [ -n "$TT" ]; then
+            python -m autopilot.actions_post --tiktok "$TT"
+          elif [ "$EARLY" = "true" ] && [ "$LIVE" = "true" ]; then
             python -m autopilot.actions_post --early --live
           elif [ "$EARLY" = "true" ]; then
             python -m autopilot.actions_post --early
