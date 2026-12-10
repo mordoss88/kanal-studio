@@ -51,15 +51,21 @@
     "updated": "2026-12-08T09:31+01:00"
   },
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-kh-s2e10",
     "files": {
       "kh-s2e10.mp4": {
+        "asset_id": 860413187,
+        "name": "kh-s2e10.mp4",
+        "size": 23254066,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/860413187",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-kh-s2e10/kh-s2e10.mp4",
         "sha256": "e0c093805894b04e65475d2299726b1fc1eb99f071a54707d71c5bc9a44c419d",
-        "size": 23254066
+        "role": "video"
       }
     },
-    "handed_over": "2026-12-10 13:59"
+    "handed_over": "2026-12-10 13:59",
+    "ingested": "2026-12-10 14:02"
   },
   "runner": "actions"
 }
