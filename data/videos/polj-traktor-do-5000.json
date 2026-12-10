@@ -1,0 +1,39 @@
+{
+  "profile": "poljoprivreda",
+  "status": "scheduled",
+  "made": "2026-12-09",
+  "autopilot": true,
+  "autopilot_platforms": [
+    "instagram",
+    "facebook"
+  ],
+  "platforms": "IG+FB live at 13:00 via one-shot task; YouTube scheduled natively; TikTok by Milos",
+  "id": "polj-traktor-do-5000",
+  "title": "Najbolji traktor do 5.000 evra",
+  "file": "ready/other/traktor-do-5000.mp4",
+  "length_s": 53.5,
+  "caption": "Ne kupuj polovni traktor dok ne vidiš ovo! 🚜 Traktor do 5000 evra: top 5 polovnih traktora, od Univerzala do IMT 539. Cene su okvirne, sa oglasa u Srbiji. Koji bi ti uzeo za 5.000 €? 👇\n\nFoto: Wikimedia Commons (CC BY-SA / CC0), razni autori.\n#traktor #polovnitraktori #imt539 #poljoprivreda #srbija",
+  "scheduled": "2026-12-10 13:00 CET",
+  "publish": {
+    "youtube": {
+      "status": "scheduled",
+      "id": "UJiX7ibl1MY",
+      "url": "https://youtube.com/shorts/UJiX7ibl1MY",
+      "account": "Zanimljiva Poljoprivreda",
+      "at": "2026-12-09 22:19",
+      "publish_at": "2026-12-10 13:00"
+    }
+  },
+  "media": {
+    "status": "pending",
+    "release": "media-polj-traktor-do-5000",
+    "files": {
+      "polj-traktor-do-5000.mp4": {
+        "sha256": "4dfb7c0affdd085a5e052ff96cad2516f42147cc5da20cb1f87e83bffcae22d6",
+        "size": 11815734
+      }
+    },
+    "handed_over": "2026-12-10 13:43"
+  },
+  "runner": "actions"
+}
