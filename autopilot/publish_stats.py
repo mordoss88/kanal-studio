@@ -32,14 +32,14 @@ PAGE = r"""<!doctype html><html lang=en><script>document.documentElement.dataset
 <meta name=viewport content="width=device-width,initial-scale=1"><meta name=robots content=noindex>
 <title>Kanal Studio</title>
 <style>
-:root{--bg:#0b0c10;--sf:#14161d;--tx:#f1f3f8;--mu:#8d93a6;--lime:#d9f67a;--pink:#ff5c8a;--red:#ff4d4d;--grn:#3ddc97;--lil:#c4a7ff;--yel:#ffe08a;--fb:#6ea8ff;--ig:#ff5c8a;--yt:#ff6b6b;
---neo:8px 8px 18px rgba(0,0,0,.65),-6px -6px 14px rgba(255,255,255,.035);--neoin:inset 5px 5px 10px rgba(0,0,0,.6),inset -4px -4px 9px rgba(255,255,255,.04)}
+:root{--bg:#090a0e;--sf:#1a1d27;--tx:#f8f9fc;--mu:#b4bacb;--lime:#d9f67a;--pink:#ff5c8a;--red:#ff4d4d;--grn:#3ddc97;--lil:#c4a7ff;--yel:#ffe08a;--fb:#6ea8ff;--ig:#ff5c8a;--yt:#ff6b6b;
+--neo:inset 0 0 0 1px rgba(255,255,255,.08),inset 0 1px 0 rgba(255,255,255,.06),8px 8px 20px rgba(0,0,0,.7),-6px -6px 14px rgba(255,255,255,.03);--neoin:inset 0 0 0 1px rgba(255,255,255,.07),inset 5px 5px 10px rgba(0,0,0,.6),inset -4px -4px 9px rgba(255,255,255,.04)}
 *{box-sizing:border-box}
 body{margin:0;color:var(--tx);font:15px/1.4 system-ui,-apple-system,sans-serif;min-height:100vh;
 background:radial-gradient(900px 500px at 12% -5%,rgba(255,92,138,.30),transparent 60%),radial-gradient(800px 500px at 100% 8%,rgba(196,167,255,.22),transparent 60%),radial-gradient(900px 600px at 50% 105%,rgba(61,220,151,.16),transparent 60%),var(--bg);background-attachment:fixed}
 
 h1x{font-size:34px;line-height:1.05;margin:4px 0 4px;letter-spacing:-1px;color:var(--lime);font-weight:900}
-.mu,.meta{color:var(--mu);font-size:12.5px}
+.mu,.meta{color:var(--mu);font-size:13px}
 .tabs{display:flex;gap:10px;overflow-x:auto;padding:12px 4px 16px}
 .tab{background:var(--sf);border:0;color:var(--mu);padding:10px 16px;font:inherit;font-weight:700;white-space:nowrap;cursor:pointer;border-radius:14px;box-shadow:var(--neo);display:flex;align-items:center}
 .tab.on{color:#101010;background:linear-gradient(135deg,var(--lime),var(--grn));box-shadow:var(--neoin),0 0 0 1px rgba(217,246,122,.4)}
@@ -59,6 +59,7 @@ input,select{background:var(--sf);border:0;color:var(--tx);border-radius:12px;pa
 .list{display:grid;gap:12px}
 .row{display:grid;grid-template-columns:1fr auto;gap:6px 14px;align-items:center;background:var(--sf);border-radius:16px;padding:12px 14px;box-shadow:var(--neo);border-left:4px solid var(--c,var(--lime))}
 .row.Facebook{--c:var(--fb)}.row.Instagram{--c:var(--ig)}.row.YouTube{--c:var(--yt)}.row.TikTok{--c:var(--tx)}
+.row{transition:transform .18s,box-shadow .18s}.row:hover{transform:translateY(-3px);box-shadow:var(--neo),0 0 0 1px rgba(217,246,122,.35),0 10px 30px rgba(217,246,122,.08)}
 .row a{color:var(--tx);text-decoration:none;font-weight:700}.row a:hover{color:var(--lime)}
 .tag{display:inline-block;font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.6px;border-radius:8px;padding:2px 8px;margin-right:8px;color:#0b0c10}
 .tag.Facebook{background:var(--fb)}.tag.Instagram{background:var(--ig)}.tag.YouTube{background:var(--yt)}.tag.TikTok{background:#fff}
@@ -114,7 +115,7 @@ input,select{background:var(--sf);border:0;color:var(--tx);border-radius:12px;pa
 [data-theme=light] .upd b{color:#6d6875;font-family:"Courier New",monospace}
 [data-theme=light] .upd i.late{background:var(--yel);box-shadow:0 0 0 4px rgba(255,224,138,.18),0 0 12px var(--yel)}.upd i{background:#e5989b;box-shadow:0 0 0 3px #ffcdb2}
 [data-theme=light] .tag.Facebook{color:#fff}
-[data-theme=light] .row a{color:#111}[data-theme=light] .row a:hover{color:#b5838d}
+[data-theme=light] .row:hover{box-shadow:var(--neo)}[data-theme=light] .row a{color:#111}[data-theme=light] .row a:hover{color:#b5838d}
 
 #view{white-space:nowrap}
 .list.one{grid-template-columns:1fr;gap:12px}
@@ -125,7 +126,12 @@ input,select{background:var(--sf);border:0;color:var(--tx);border-radius:12px;pa
 
 .upd{position:relative}.refresh{margin-left:auto;border:0;background:var(--sf);color:var(--lime);font-size:20px;width:40px;height:40px;border-radius:12px;box-shadow:var(--neo);cursor:pointer}
 .refresh:disabled{cursor:progress;opacity:.8}.prog{position:absolute;left:14px;right:14px;bottom:6px;height:3px;border-radius:3px;overflow:hidden}.prog b{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--lime),var(--grn));transition:width .8s}
-.refresh:active,.refresh.spin{box-shadow:var(--neoin)}.refresh.spin{animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.refresh{position:relative;display:grid;place-items:center;flex:none}.refresh .ri{width:20px;height:20px;transition:opacity .2s,transform .4s}.refresh:hover:not(:disabled) .ri{transform:rotate(-60deg)}
+.refresh .ld{position:absolute;inset:9px;border-radius:50%;border:2.5px solid color-mix(in srgb,var(--lime) 20%,transparent);border-top-color:var(--lime);border-right-color:var(--lime);opacity:0;transition:opacity .2s;animation:sp .75s cubic-bezier(.5,.15,.5,.85) infinite}
+.refresh:active,.refresh.spin{box-shadow:var(--neoin)}.refresh.spin .ri{opacity:0;transform:scale(.4)}.refresh.spin .ld{opacity:1}@keyframes sp{to{transform:rotate(360deg)}}
+.prog b{background:linear-gradient(90deg,var(--lime),var(--grn),var(--lime));background-size:200% 100%;animation:sh 1.4s linear infinite}@keyframes sh{to{background-position:-200% 0}}
+.upd:has(.spin) i{animation:pu 1.2s ease-in-out infinite}@keyframes pu{50%{transform:scale(.6);opacity:.5}}
+@media(prefers-reduced-motion:reduce){.refresh .ld{animation-duration:2s}.prog b,.upd:has(.spin) i{animation:none}}
 .runnow{display:block;font-size:12px;color:var(--mu);padding:0 4px}.runnow a{color:var(--mu)}.runnow a:hover{color:var(--lime)}
 [data-theme=light] .refresh{border-radius:0;color:#6d6875}
 
@@ -151,7 +157,7 @@ input,select{background:var(--sf);border:0;color:var(--tx);border-radius:12px;pa
 <aside class=side>
 <div class=logo title="Kanal Studio"><svg width=36 height=36 viewBox="0 0 36 36"><rect width=36 height=36 rx=4 fill="#d9f67a"/><path d="M8 7h6v22H8zM15 18L28 7v22z" fill="#0b0c10"/></svg><span>Kanal<i>.</i></span></div>
 <div class=upd><i></i><div><small>Last updated</small><b id=upd></b></div>
-<button class=refresh id=refresh title="Pull the newest numbers now">↻</button><div class=prog><b id=prog></b></div></div>
+<button class=refresh id=refresh title="Pull the newest numbers now" aria-label="Update now"><svg class=ri viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2.4 stroke-linecap=round stroke-linejoin=round><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/></svg><span class=ld></span></button><div class=prog><b id=prog></b></div></div>
 <div class=runnow><span id=rmsg>Tap ↻ to pull the newest numbers (about 1 min). Also updates itself twice an hour.</span> <a href="https://github.com/mordoss88/kanal-studio/actions/workflows/stats.yml" target=_blank rel=noopener>GitHub</a></div>
 <nav class=tabs id=tabs></nav>
 <button class=theme id=theme></button>
