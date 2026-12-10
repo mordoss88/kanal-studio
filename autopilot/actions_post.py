@@ -39,8 +39,19 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--live", action="store_true")
     ap.add_argument("--video")
+    ap.add_argument("--tiktok", metavar="VIDEO", help="send just this video to the TikTok inbox now (any runner), live")
     ap.add_argument("--early", action="store_true", help="TikTok inbox sends ~75 min before the slot (cli.tiktok_early)")
     a = ap.parse_args(argv)
+    if a.tiktok:
+        res = cli.post(a.tiktok, only={"tiktok"}, dry_run=False)
+        tk = res["results"].get("tiktok", {})
+        print(json.dumps(res, ensure_ascii=False, indent=2, default=str))
+        if tk.get("chat_message") and tk.get("status") == "in-inbox-needs-tap":
+            tiktok_inbox_issue({"video": a.tiktok, "POST_THIS_TO_MILOS_IN_CHAT": tk["chat_message"]})
+        summary([f"## TikTok inbox: {a.tiktok}", "", f"{tk.get('status')} {tk.get('error') or ''}"])
+        if tk.get("status") in BAD:
+            sys.exit(f"TikTok problem: {a.tiktok}")
+        return
     if a.early:
         done = cli.tiktok_early(dry_run=not a.live)
         print(json.dumps(done, ensure_ascii=False, indent=2))
