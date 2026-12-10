@@ -39,7 +39,23 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--live", action="store_true")
     ap.add_argument("--video")
+    ap.add_argument("--early", action="store_true", help="TikTok inbox sends ~75 min before the slot (cli.tiktok_early)")
     a = ap.parse_args(argv)
+    if a.early:
+        done = cli.tiktok_early(dry_run=not a.live)
+        print(json.dumps(done, ensure_ascii=False, indent=2))
+        lines = ["## autopilot TikTok early (" + ("LIVE" if a.live else "dry run") + ")", ""]
+        bad = []
+        for d in done:
+            if a.live and d.get("POST_THIS_TO_MILOS_IN_CHAT"):
+                tiktok_inbox_issue(d)
+            lines.append(f"- **{d['video']}** ({d['slot']}): tiktok {d['tiktok']} {d.get('error') or ''}")
+            if d["tiktok"] in BAD or d.get("error"):
+                bad.append(d["video"])
+        summary(lines)
+        if bad:
+            sys.exit(f"TikTok early problems: {', '.join(bad)}")
+        return
     mode = "LIVE" if a.live and not a.video else "dry run"
     lines = [f"## autopilot post ({mode})", ""]
     bad = []

@@ -375,10 +375,12 @@ FUNCTIONS = store.TOOL_DIR / "netlify" / "functions"
 API = "https://api.netlify.com/api/v1"
 # Netlify blocks URL calls to a scheduled function in production, so the same code ships twice:
 # "refresh" for the Update button, "tick" on Netlify's scheduler.
-ALIASES = {"tick": "refresh", "post-tick": "post-run"}
+ALIASES = {"tick": "refresh", "post-tick": "post-run", "early-tick": "post-early"}
 SCHEDULES = {"tick": "7,37 5-23 * * *",  # 06:07-00:37 Belgrade in winter
              # post.yml at the slot times (08:00 11:00 13:00 15:30 18:00 19:00 19:30 20:00 Belgrade) +1 min, with 15-min catch-ups
-             "post-tick": "1,16,31,46 7,10,12,14,17,18,19 * * *"}
+             "post-tick": "1,16,31,46 7,10,12,14,17,18,19 * * *",
+             # TikTok early inbox send: Kiki Tells 14:15 and Istorija 18:45 Belgrade (+30 min retry; idempotent)
+             "early-tick": "15,45 13,17 * * *"}
 
 
 def _zip_one(name, code):

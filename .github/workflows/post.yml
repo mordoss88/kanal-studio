@@ -21,6 +21,10 @@ on:
         description: "Dry run (nothing is posted)"
         type: boolean
         default: true
+      early:
+        description: "TikTok early send (inbox ~75 min before the slot) instead of the normal post pass"
+        type: boolean
+        default: false
       video:
         description: "Optional: dry-run just this video id (any runner)"
         type: string
@@ -69,8 +73,13 @@ jobs:
       - name: Post
         env:
           VIDEO: ${{ inputs.video }}
+          EARLY: ${{ inputs.early }}
         run: |
-          if [ -n "$VIDEO" ]; then
+          if [ "$EARLY" = "true" ] && [ "$LIVE" = "true" ]; then
+            python -m autopilot.actions_post --early --live
+          elif [ "$EARLY" = "true" ]; then
+            python -m autopilot.actions_post --early
+          elif [ -n "$VIDEO" ]; then
             python -m autopilot.actions_post --video "$VIDEO"
           elif [ "$LIVE" = "true" ]; then
             python -m autopilot.actions_post --live

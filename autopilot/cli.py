@@ -279,6 +279,34 @@ def run(dry_run=False):
     return done
 
 
+def tiktok_early(dry_run=False, lead_min=90):
+    """TikTok inbox deliveries arrive ~1 h late (Milos 2026-12-06), so send them ~75 min BEFORE the
+    slot: every queued video (of this runner) whose slot is within lead_min and not yet in the inbox.
+    Separate from `run` (FB/IG/YouTube at the slot)."""
+    now = store.now_local()
+    done = []
+    for v in store.tracker()["videos"]:
+        slot = store.parse_slot(v.get("scheduled"))
+        if not v.get("autopilot") or not _runner_ok(v) or not slot or v.get("status") == "posted":
+            continue
+        if not (now - timedelta(hours=1) < slot <= now + timedelta(minutes=lead_min)):
+            continue
+        try:
+            name, ch = store.channel_for_profile(v["profile"])
+        except SystemExit:
+            continue
+        if v.get("publish", {}).get("tiktok", {}).get("status") in DONE or not tiktok_wanted(v, ch, name) \
+                or "tiktok" in _skipped():
+            continue
+        res = post(v["id"], only={"tiktok"}, dry_run=dry_run)
+        tk = res["results"].get("tiktok", {})
+        entry = {"video": v["id"], "slot": v["scheduled"], "tiktok": tk.get("status"), "error": tk.get("error")}
+        if tk.get("chat_message") and tk.get("status") == "in-inbox-needs-tap":
+            entry["POST_THIS_TO_MILOS_IN_CHAT"] = tk["chat_message"]
+        done.append(entry)
+    return done
+
+
 def set_queue(video_id, on=True, runner=None):
     data = store.tracker()
     for v in data["videos"]:
