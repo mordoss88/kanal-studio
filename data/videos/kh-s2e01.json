@@ -2,7 +2,7 @@
   "id": "kh-s2e01",
   "profile": "lovelies",
   "title": "Kampala Hearts S2 Part 1: Next Door",
-  "status": "scheduled",
+  "status": "posted",
   "file": "ready/lovelies-kampala-hearts/s2/s2e01-next-door.mp4",
   "length_s": 59.6,
   "made": "2026-12-05",
@@ -33,6 +33,13 @@
         "nothing to do"
       ],
       "publish_at": "2026-12-10 15:30"
+    },
+    "instagram": {
+      "status": "published",
+      "id": "18036483482681590",
+      "url": "https://www.instagram.com/reel/Dgx4MrqsCSu/",
+      "note": "found already live (duplicate guard)",
+      "at": "2026-12-10 20:19"
     }
   },
   "stats": {
@@ -61,5 +68,6 @@
     "handed_over": "2026-12-09 22:18",
     "ingested": "2026-12-09 22:21"
   },
-  "runner": "actions"
+  "runner": "actions",
+  "posted": "2026-12-10 20:19 CET"
 }

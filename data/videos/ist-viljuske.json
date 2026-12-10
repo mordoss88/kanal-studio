@@ -2,7 +2,7 @@
   "id": "ist-viljuske",
   "profile": "istorija",
   "title": "Gosti pokrali srebrne viljuške (svadba 1922)",
-  "status": "scheduled",
+  "status": "posted",
   "made": "2026-12-04",
   "file": "ready/istorija-bez-filtera/14-svadba-viljuske.mp4",
   "file_tiktok": "ready/istorija-bez-filtera/14-svadba-viljuske-tiktok.mp4",
@@ -35,6 +35,12 @@
       ],
       "at": "2026-12-04 15:35",
       "publish_at": "2026-12-10 20:00 CET"
+    },
+    "instagram": {
+      "status": "published",
+      "id": "18118312457123803",
+      "url": "https://www.instagram.com/reel/Dgx43g9OfeN/",
+      "at": "2026-12-10 20:19"
     }
   },
   "stats": {
@@ -73,5 +79,6 @@
     "handed_over": "2026-12-09 22:19",
     "ingested": "2026-12-09 22:21"
   },
-  "runner": "actions"
+  "runner": "actions",
+  "posted": "2026-12-10 20:19 CET"
 }
