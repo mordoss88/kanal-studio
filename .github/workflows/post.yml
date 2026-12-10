@@ -9,11 +9,11 @@ name: post
 #   skipped. Each inbox upload opens/comments a tiktok-inbox issue with the caption to paste.
 #
 # Cron is UTC. Belgrade is UTC+1 until 2027-03-28, then UTC+2: shift every hour by -1 then.
-# Slots in use: 08:00, 11:00, 15:30, 18:00, 19:00, 19:30, 20:00 Belgrade, each run at +1 min,
+# Slots in use: 08:00, 11:00, 13:00, 15:30, 18:00, 19:00, 19:30, 20:00 Belgrade, each run at +1 min,
 # plus a catch-up run 15 min later because GitHub sometimes drops scheduled runs.
 on:
   schedule:
-    - cron: "1,16 7,10,17,18,19 * * *"
+    - cron: "1,16 7,10,12,17,18,19 * * *"
     - cron: "31,46 14,18 * * *"
   workflow_dispatch:
     inputs:
@@ -82,11 +82,6 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.TIKTOK_SECRETS_PAT }}
         run: python -m autopilot.tiktok_tokens save
-      - name: Alert Milos (GitHub issue, phone push) if the run failed
-        if: failure() && (github.event_name == 'schedule' || !inputs.dry_run)
-        env:
-          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-        run: python -m autopilot.alerts post-failed
       - name: Save results to main
         if: always() && env.LIVE == 'true'
         run: |
@@ -101,3 +96,8 @@ jobs:
             sleep $((i * 3))
           done
           exit 1
+      - name: Alert Milos (GitHub issue, phone push) if the run failed
+        if: failure() && (github.event_name == 'schedule' || !inputs.dry_run)
+        env:
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: python -m autopilot.alerts post-failed
