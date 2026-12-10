@@ -15,7 +15,7 @@
   "file_tiktok": "ready/istorija-bez-filtera/13-udaja-za-kineza-tiktok.mp4",
   "length_s": 63.6,
   "length_tiktok_s": 44.2,
-  "scheduled": "2026-12-09 20:00 CET",
+  "scheduled": "2026-12-14 20:00 CET",
   "caption": "Zaljubila se u Kineza. Porodica ju je zbog toga odvela psihijatru. ❤️\nBeograd, tridesete: Čo Čeng Po, Gabrijela Levi, kum koji nikako da stigne i natpis „mala bašta velikog Kineza“ u Pančevu.\nDa li bi se vaši roditelji danas bunili? 👇\n#istorija #beograd #pancevo #istorijabezfiltera #zanimljivosti",
   "publish": {
     "facebook": {
@@ -34,7 +34,7 @@
         "nothing to do"
       ],
       "at": "2026-12-03 15:02",
-      "publish_at": "2026-12-09 20:00 CET"
+      "publish_at": "2026-12-14 20:00"
     }
   },
   "stats": {
@@ -44,6 +44,23 @@
       "comments": 0,
       "url": "https://youtube.com/shorts/KicDWpNvAuY"
     },
-    "updated": "2026-12-05T18:50+01:00"
-  }
+    "updated": "2026-12-08T09:31+01:00"
+  },
+  "ai_label_meta": true,
+  "media": {
+    "status": "pending",
+    "release": "media-ist-udaja-za-kineza",
+    "files": {
+      "ist-udaja-za-kineza.mp4": {
+        "sha256": "43dae14cd56aa98c6f7999cc3723696e5f562e82092976b7bb7a99314bdf1050",
+        "size": 38336978
+      },
+      "ist-udaja-za-kineza-tiktok.mp4": {
+        "sha256": "983cc2ca643c29f5454da6533afbeff2739bd76b5de2173a37adca23ac0aa6e6",
+        "size": 26232567
+      }
+    },
+    "handed_over": "2026-12-10 13:57"
+  },
+  "runner": "actions"
 }
