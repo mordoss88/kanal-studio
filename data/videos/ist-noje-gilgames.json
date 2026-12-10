@@ -20,14 +20,20 @@
   "platforms": "IG+FB+YouTube via Actions at the slot; TikTok inbox",
   "note": "Format test (detective dossier, evidence-board skill), off the 20:00 schedule on purpose.",
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-ist-noje-gilgames",
     "files": {
       "ist-noje-gilgames.mp4": {
+        "asset_id": 862380663,
+        "name": "ist-noje-gilgames.mp4",
+        "size": 32591457,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/862380663",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-ist-noje-gilgames/ist-noje-gilgames.mp4",
         "sha256": "46ea46fbc0ceb65a947eedda90b9b0dc49cfa2549c73a81438e49143634b39f4",
-        "size": 32591457
+        "role": "video"
       }
     },
-    "handed_over": "2026-12-10 22:19"
+    "handed_over": "2026-12-10 22:19",
+    "ingested": "2026-12-10 22:20"
   }
 }
