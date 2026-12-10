@@ -1,0 +1,31 @@
+{
+  "id": "kh-s2-x05-mama-schemes",
+  "profile": "lovelies",
+  "title": "Kampala Hearts S2 Special: Mama's Craziest Schemes",
+  "status": "scheduled",
+  "file": "ready/lovelies-kampala-hearts/s2/special-x05-mama-schemes.mp4",
+  "length_s": 53.4,
+  "made": "2026-12-07",
+  "scheduled": "2026-12-22 15:30 CET",
+  "autopilot": true,
+  "autopilot_platforms": [
+    "instagram",
+    "facebook",
+    "youtube"
+  ],
+  "series": "kampala-hearts-s2-specials",
+  "caption": "Kampala Hearts • S2 Special: Mama's Craziest Schemes 💔\nMatooke wars, reverse psychology and 10 million shillings 💸\nMama Nakato will do ANYTHING for her daughter.\nIs your mama like this? Yes? 👇\n#kampalahearts #ugandandrama #kampala #uganda #lovestory #minidrama #aidrama",
+  "note": "Facebook, Instagram and YouTube all posted LIVE by autopilot run at the slot (task 15:31; YouTube daily upload cap was hit on 2026-12-07 so no publishAt). TikTok by hand.",
+  "media": {
+    "status": "pending",
+    "release": "media-kh-s2-x05-mama-schemes",
+    "files": {
+      "kh-s2-x05-mama-schemes.mp4": {
+        "sha256": "cf88ef6c4756fdfcce8aa894c42bdbff9862cf95a45f5590faa56dcf617e4576",
+        "size": 20533897
+      }
+    },
+    "handed_over": "2026-12-10 13:59"
+  },
+  "runner": "actions"
+}
