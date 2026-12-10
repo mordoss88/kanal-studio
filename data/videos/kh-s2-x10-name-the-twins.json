@@ -1,0 +1,31 @@
+{
+  "id": "kh-s2-x10-name-the-twins",
+  "profile": "lovelies",
+  "title": "Kampala Hearts S2 Special: Name the Twins",
+  "status": "scheduled",
+  "file": "ready/lovelies-kampala-hearts/s2/special-x10-name-the-twins.mp4",
+  "length_s": 44.4,
+  "made": "2026-12-07",
+  "scheduled": "2026-12-27 15:30 CET",
+  "autopilot": true,
+  "autopilot_platforms": [
+    "instagram",
+    "facebook",
+    "youtube"
+  ],
+  "series": "kampala-hearts-s2-specials",
+  "caption": "Kampala Hearts • S2 Special: Name the Twins 💔\nTwo babies. Two grandmas. Zero agreement 👶👶\nMama wants Kato and Florence. Margaret wants Charles and Elizabeth.\nWhat would you name them? Names? 👇\n#kampalahearts #ugandandrama #kampala #uganda #lovestory #minidrama #aidrama",
+  "note": "Facebook, Instagram and YouTube all posted LIVE by autopilot run at the slot (task 15:31; YouTube daily upload cap was hit on 2026-12-07 so no publishAt). TikTok by hand.",
+  "media": {
+    "status": "pending",
+    "release": "media-kh-s2-x10-name-the-twins",
+    "files": {
+      "kh-s2-x10-name-the-twins.mp4": {
+        "sha256": "1f2e80e2b5211bf3851c95e32b1e4e482b5b941afd759ac956218c30e1ce10e0",
+        "size": 19025172
+      }
+    },
+    "handed_over": "2026-12-10 14:00"
+  },
+  "runner": "actions"
+}
