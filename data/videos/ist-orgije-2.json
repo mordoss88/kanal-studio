@@ -1,0 +1,33 @@
+{
+  "autopilot": true,
+  "autopilot_platforms": [
+    "instagram",
+    "facebook",
+    "youtube",
+    "tiktok"
+  ],
+  "ai_label_meta": true,
+  "runner": "actions",
+  "profile": "istorija",
+  "status": "scheduled",
+  "made": "2026-12-11",
+  "platforms": "IG+FB+YouTube via Actions at the slot; same file to TikTok inbox",
+  "id": "ist-orgije-2",
+  "title": "Petar Živković, 2. deo: od orgija do diktature",
+  "file": "ready/istorija-bez-filtera/24-premijer-sa-orgija-2.mp4",
+  "length_s": 59.1,
+  "scheduled": "2026-12-16 20:00 CET",
+  "caption": "Petar Živković, 2. deo: general sa orgija postaje premijer Šestojanuarske diktature. ⚖️\nSolunski proces, ubistva protivnika režima, apel koji je potpisao Ajnštajn, a on umire mirno u Londonu.\nKo je po vama najgori premijer u našoj istoriji? 👇\n#istorija #petarzivkovic #sestojanuarskadiktatura #kraljaleksandar #istorijabezfiltera",
+  "note": "Split story (Milos 2026-12-11: shorter, part 1 ends with 'zaprati za drugi deo'). Work files shorts/srpska-istorija/orgije-premijer/",
+  "media": {
+    "status": "pending",
+    "release": "media-ist-orgije-2",
+    "files": {
+      "ist-orgije-2.mp4": {
+        "sha256": "a132ba6ea6f431aa374e462be12fc72e081fdcc2e7969a8c878d2e00aefb2775",
+        "size": 11556076
+      }
+    },
+    "handed_over": "2026-12-11 22:38"
+  }
+}
