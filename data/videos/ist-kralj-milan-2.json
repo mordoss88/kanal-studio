@@ -20,14 +20,20 @@
   "caption": "Kralj Milan Obrenović, 2. deo: razvod na silu, a kraljici Nataliji nemačka policija oduzima sina. 💔\nPisma za ucenu otkupio turski sultan, a kraljica je Srbiji ostavila svoju imovinu.\nNa čijoj ste strani, Milanovoj ili Natalijinoj? 👇\n#istorija #kraljmilan #kraljicanatalija #obrenovic #istorijabezfiltera",
   "note": "Split story (Milos 2026-12-11: shorter, part 1 ends with 'zaprati za drugi deo'). Work files shorts/srpska-istorija/kralj-artemiza/",
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-ist-kralj-milan-2",
     "files": {
       "ist-kralj-milan-2.mp4": {
+        "asset_id": 867371059,
+        "name": "ist-kralj-milan-2.mp4",
+        "size": 9732968,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/867371059",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-ist-kralj-milan-2/ist-kralj-milan-2.mp4",
         "sha256": "e702b6dca816dab1cc3a2d178697b82a0bc08762a817dea9e73a1b4b7e9ecd30",
-        "size": 9732968
+        "role": "video"
       }
     },
-    "handed_over": "2026-12-11 22:39"
+    "handed_over": "2026-12-11 22:39",
+    "ingested": "2026-12-11 22:39"
   }
 }
