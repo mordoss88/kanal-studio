@@ -342,6 +342,41 @@
    "video": "ist-viljuske",
    "url": null,
    "status": "in-inbox-needs-tap"
+  },
+  {
+   "key": "istorija:facebook",
+   "sha256": "46ea46fbc0ceb65a947eedda90b9b0dc49cfa2549c73a81438e49143634b39f4",
+   "video": "ist-noje-gilgames",
+   "url": "https://www.facebook.com/reel/1683476983560362",
+   "status": "published"
+  },
+  {
+   "key": "istorija:youtube",
+   "sha256": "46ea46fbc0ceb65a947eedda90b9b0dc49cfa2549c73a81438e49143634b39f4",
+   "video": "ist-noje-gilgames",
+   "url": "https://youtube.com/shorts/jeCFvLJRQ1g",
+   "status": "private-needs-tap"
+  },
+  {
+   "key": "istorija:tiktok",
+   "sha256": "46ea46fbc0ceb65a947eedda90b9b0dc49cfa2549c73a81438e49143634b39f4",
+   "video": "ist-noje-gilgames",
+   "url": null,
+   "status": "in-inbox-needs-tap"
+  },
+  {
+   "key": "poljoprivreda:instagram",
+   "sha256": "b9efdd8cd326c6420f0f2225f274693410a8982f20b0200ec9fa3002343b4f34",
+   "video": "polj-malina-2027-short",
+   "url": "https://www.instagram.com/reel/Dgztgwzg1Q2/",
+   "status": "published"
+  },
+  {
+   "key": "poljoprivreda:facebook",
+   "sha256": "b9efdd8cd326c6420f0f2225f274693410a8982f20b0200ec9fa3002343b4f34",
+   "video": "polj-malina-2027-short",
+   "url": "https://www.facebook.com/reel/1467953621630692",
+   "status": "published"
   }
  ]
 }

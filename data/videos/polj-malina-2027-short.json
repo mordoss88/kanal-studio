@@ -1,6 +1,6 @@
 {
   "profile": "poljoprivreda",
-  "status": "scheduled",
+  "status": "posted",
   "made": "2026-12-11",
   "id": "polj-malina-2027-short",
   "title": "Da li se malina isplati u 2027? (Short)",
@@ -24,6 +24,19 @@
       "account": "Zanimljiva Poljoprivreda",
       "at": "2026-12-11 00:57",
       "publish_at": "2026-12-11 13:00"
+    },
+    "instagram": {
+      "status": "published",
+      "id": "18115283324340296",
+      "url": "https://www.instagram.com/reel/Dgztgwzg1Q2/",
+      "at": "2026-12-11 13:18"
+    },
+    "facebook": {
+      "status": "published",
+      "id": "1467953621630692",
+      "url": "https://www.facebook.com/reel/1467953621630692",
+      "scheduled_for": null,
+      "at": "2026-12-11 13:18"
     }
   },
   "media": {
@@ -42,5 +55,6 @@
     },
     "handed_over": "2026-12-11 00:56",
     "ingested": "2026-12-11 00:56"
-  }
+  },
+  "posted": "2026-12-11 13:18 CET"
 }
