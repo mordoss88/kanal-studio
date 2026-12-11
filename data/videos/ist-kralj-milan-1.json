@@ -20,14 +20,20 @@
   "caption": "Kralj Milan Obrenović svaki dan je kod ljubavnice išao državnom kočijom sa grbom i ostavljao je da čeka u Knez Mihailovoj. 👑\nNatalija udata sa 16, a ljubavnica Artemiza Hristić. Drugi deo sutra u 20h.\nKo je ovde veći skandal, kralj ili Artemiza? 👇\n#istorija #kraljmilan #kraljicanatalija #obrenovic #istorijabezfiltera",
   "note": "Split story (Milos 2026-12-11: shorter, part 1 ends with 'zaprati za drugi deo'). Work files shorts/srpska-istorija/kralj-artemiza/",
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-ist-kralj-milan-1",
     "files": {
       "ist-kralj-milan-1.mp4": {
+        "asset_id": 867370856,
+        "name": "ist-kralj-milan-1.mp4",
+        "size": 11100746,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/867370856",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-ist-kralj-milan-1/ist-kralj-milan-1.mp4",
         "sha256": "d83e60689525e31c058e85f5b47b7e05957a8c64e584ee6852ad2305bace06e4",
-        "size": 11100746
+        "role": "video"
       }
     },
-    "handed_over": "2026-12-11 22:38"
+    "handed_over": "2026-12-11 22:38",
+    "ingested": "2026-12-11 22:39"
   }
 }
