@@ -20,14 +20,20 @@
   "caption": "Sin Nikole Pašića, 2. deo: platina u diplomatskim kovčezima, prodata nemačkim agentima usred rata. ✈️\nOrtak oslobođen, platina vraćena, a Rade Pašić pred sud nikad nije ni izašao.\nDa li bi se ovo i danas zataškalo? 👇\n#istorija #nikolapasic #radepasic #prvisvetskirat #istorijabezfiltera",
   "note": "Split story (Milos 2026-12-11: shorter, part 1 ends with 'zaprati za drugi deo'). Work files shorts/srpska-istorija/pasic-platina/",
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-ist-pasic-2",
     "files": {
       "ist-pasic-2.mp4": {
+        "asset_id": 867368301,
+        "name": "ist-pasic-2.mp4",
+        "size": 11177438,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/867368301",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-ist-pasic-2/ist-pasic-2.mp4",
         "sha256": "cba1b61574c72f4516a5f5ad9d94f5c8cd09f6845fc4dbaa7fa411561c5ad10c",
-        "size": 11177438
+        "role": "video"
       }
     },
-    "handed_over": "2026-12-11 22:38"
+    "handed_over": "2026-12-11 22:38",
+    "ingested": "2026-12-11 22:39"
   }
 }
