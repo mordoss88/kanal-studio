@@ -20,14 +20,20 @@
   "caption": "Sin Nikole Pašića je usred Prvog svetskog rata u Parizu uzeo dragi kamen od 350.000 franaka (oko 100 kg zlata) na kaparu. 💎\nKao garanciju naveo je srpsko poslanstvo. Drugi deo sutra u 20h: platina za Nemce.\nDa li bi ovo danas prošlo? 👇\n#istorija #nikolapasic #radepasic #prvisvetskirat #istorijabezfiltera",
   "note": "Split story (Milos 2026-12-11: shorter, part 1 ends with 'zaprati za drugi deo'). Work files shorts/srpska-istorija/pasic-platina/",
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-ist-pasic-1",
     "files": {
       "ist-pasic-1.mp4": {
+        "asset_id": 867368119,
+        "name": "ist-pasic-1.mp4",
+        "size": 9849413,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/867368119",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-ist-pasic-1/ist-pasic-1.mp4",
         "sha256": "7129dfbeec34e1d4cef0f4f34e3ab0f8662216805a112bbfceddb1082b1f08f4",
-        "size": 9849413
+        "role": "video"
       }
     },
-    "handed_over": "2026-12-11 22:38"
+    "handed_over": "2026-12-11 22:38",
+    "ingested": "2026-12-11 22:39"
   }
 }
