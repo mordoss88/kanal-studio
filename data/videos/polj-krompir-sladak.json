@@ -1,6 +1,6 @@
 {
   "profile": "poljoprivreda",
-  "status": "scheduled",
+  "status": "posted",
   "made": "2026-12-04",
   "autopilot": true,
   "autopilot_platforms": [
@@ -31,9 +31,10 @@
       "publish_at": "2026-12-11 19:30"
     },
     "instagram": {
-      "status": "error",
-      "error": "RuntimeError: Instagram upload failed after 5 attempts: Meta API error 400: {'debug_info': {'retriable': False, 'type': 'ProcessingFailedError', 'message': 'Request processing failed'}}",
-      "at": "2026-12-11 19:34"
+      "status": "published",
+      "id": "18025984970931461",
+      "url": "https://www.instagram.com/reel/Dg0cr8useiN/",
+      "at": "2026-12-11 20:11"
     }
   },
   "stats": {
@@ -62,5 +63,6 @@
     "handed_over": "2026-12-09 22:19",
     "ingested": "2026-12-09 22:21"
   },
-  "runner": "actions"
+  "runner": "actions",
+  "posted": "2026-12-11 20:11 CET"
 }

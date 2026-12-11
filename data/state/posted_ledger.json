@@ -398,6 +398,13 @@
    "video": "ist-kit",
    "url": null,
    "status": "in-inbox-needs-tap"
+  },
+  {
+   "key": "poljoprivreda:instagram",
+   "sha256": "79ad38dfd039d3b823531ee9680b3b3f3dcd2ddf6915de93f17d8ccc66aa31bc",
+   "video": "polj-krompir-sladak",
+   "url": "https://www.instagram.com/reel/Dg0cr8useiN/",
+   "status": "published"
   }
  ]
 }
