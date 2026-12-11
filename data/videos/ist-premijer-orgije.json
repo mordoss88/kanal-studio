@@ -37,18 +37,29 @@
     "at": "2026-12-11"
   },
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-ist-premijer-orgije",
     "files": {
-      "ist-premijer-orgije.mp4": {
-        "sha256": "2687e70f8c153d751a338cf1013f92eefb5a8c5885ace9bf3bd2ed3124ffe199",
-        "size": 25222397
-      },
       "ist-premijer-orgije-tiktok.mp4": {
+        "asset_id": 865630751,
+        "name": "ist-premijer-orgije-tiktok.mp4",
+        "size": 9865835,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/865630751",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-ist-premijer-orgije/ist-premijer-orgije-tiktok.mp4",
         "sha256": "06b7d386c913b56ab25aa89ebe974b70472d4612956a07337070b697804c148d",
-        "size": 9865835
+        "role": "tiktok"
+      },
+      "ist-premijer-orgije.mp4": {
+        "asset_id": 865630859,
+        "name": "ist-premijer-orgije.mp4",
+        "size": 25222397,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/865630859",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-ist-premijer-orgije/ist-premijer-orgije.mp4",
+        "sha256": "2687e70f8c153d751a338cf1013f92eefb5a8c5885ace9bf3bd2ed3124ffe199",
+        "role": "video"
       }
     },
-    "handed_over": "2026-12-11 14:57"
+    "handed_over": "2026-12-11 14:57",
+    "ingested": "2026-12-11 14:57"
   }
 }
