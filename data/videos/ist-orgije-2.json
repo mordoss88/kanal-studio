@@ -20,14 +20,20 @@
   "caption": "Petar Živković, 2. deo: general sa orgija postaje premijer Šestojanuarske diktature. ⚖️\nSolunski proces, ubistva protivnika režima, apel koji je potpisao Ajnštajn, a on umire mirno u Londonu.\nKo je po vama najgori premijer u našoj istoriji? 👇\n#istorija #petarzivkovic #sestojanuarskadiktatura #kraljaleksandar #istorijabezfiltera",
   "note": "Split story (Milos 2026-12-11: shorter, part 1 ends with 'zaprati za drugi deo'). Work files shorts/srpska-istorija/orgije-premijer/",
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-ist-orgije-2",
     "files": {
       "ist-orgije-2.mp4": {
+        "asset_id": 867367095,
+        "name": "ist-orgije-2.mp4",
+        "size": 11556076,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/867367095",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-ist-orgije-2/ist-orgije-2.mp4",
         "sha256": "a132ba6ea6f431aa374e462be12fc72e081fdcc2e7969a8c878d2e00aefb2775",
-        "size": 11556076
+        "role": "video"
       }
     },
-    "handed_over": "2026-12-11 22:38"
+    "handed_over": "2026-12-11 22:38",
+    "ingested": "2026-12-11 22:39"
   }
 }
