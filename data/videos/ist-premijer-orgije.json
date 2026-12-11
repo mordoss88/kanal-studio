@@ -1,0 +1,54 @@
+{
+  "id": "ist-premijer-orgije",
+  "profile": "istorija",
+  "title": "Vojska u bici, general na orgijama (Petar Živković)",
+  "status": "scheduled",
+  "made": "2026-12-11",
+  "file": "ready/istorija-bez-filtera/23-premijer-sa-orgija.mp4",
+  "file_tiktok": "ready/istorija-bez-filtera/23-premijer-sa-orgija-tiktok.mp4",
+  "length_s": 123.3,
+  "length_tiktok_s": 46.9,
+  "scheduled": "2026-12-15 20:00 CET",
+  "caption": "Petar Živković, premijer Šestojanuarske diktature: dok je vojska 1913. opsedala Jedrene, on je bio na „žurci“ sa vojnicima. 🍷\nOtključao vrata zaverenicima u Majskom prevratu, osnovao Belu ruku, namestio Solunski proces, a umro mirno u Londonu.\nKo je po vama najgori premijer u našoj istoriji? 👇\n#istorija #petarzivkovic #kraljaleksandar #srbija #istorijabezfiltera",
+  "autopilot": true,
+  "autopilot_platforms": [
+    "instagram",
+    "facebook",
+    "youtube",
+    "tiktok"
+  ],
+  "ai_label_meta": true,
+  "runner": "actions",
+  "platforms": "IG+FB+YouTube via Actions at the slot; TikTok cut to inbox",
+  "note": "Book 2 p.374-376 (Orgije predsednika vlade). Work files shorts/srpska-istorija/orgije-premijer/.",
+  "seo": {
+    "topic": "petar zivkovic",
+    "lang": "sr",
+    "phrases": [
+      "petar zivkovic",
+      "petar zivkovic student",
+      "petar zivkovic prnjavor",
+      "petar zivkovic senke nad balkanom",
+      "petar zivkovic misko",
+      "petar zivkovic general",
+      "petar zivkovic cetinje",
+      "general petar zivkovic biografija"
+    ],
+    "at": "2026-12-11"
+  },
+  "media": {
+    "status": "pending",
+    "release": "media-ist-premijer-orgije",
+    "files": {
+      "ist-premijer-orgije.mp4": {
+        "sha256": "2687e70f8c153d751a338cf1013f92eefb5a8c5885ace9bf3bd2ed3124ffe199",
+        "size": 25222397
+      },
+      "ist-premijer-orgije-tiktok.mp4": {
+        "sha256": "06b7d386c913b56ab25aa89ebe974b70472d4612956a07337070b697804c148d",
+        "size": 9865835
+      }
+    },
+    "handed_over": "2026-12-11 14:57"
+  }
+}
