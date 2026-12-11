@@ -1,0 +1,33 @@
+{
+  "autopilot": true,
+  "autopilot_platforms": [
+    "instagram",
+    "facebook",
+    "youtube",
+    "tiktok"
+  ],
+  "ai_label_meta": true,
+  "runner": "actions",
+  "profile": "istorija",
+  "status": "scheduled",
+  "made": "2026-12-11",
+  "platforms": "IG+FB+YouTube via Actions at the slot; same file to TikTok inbox",
+  "id": "ist-pasic-2",
+  "title": "Sin Nikole Pašića prodavao platinu Nemcima (2. deo)",
+  "file": "ready/istorija-bez-filtera/26-pasicev-sin-2.mp4",
+  "length_s": 55.1,
+  "scheduled": "2026-12-18 20:00 CET",
+  "caption": "Sin Nikole Pašića, 2. deo: platina u diplomatskim kovčezima, prodata nemačkim agentima usred rata. ✈️\nOrtak oslobođen, platina vraćena, a Rade Pašić pred sud nikad nije ni izašao.\nDa li bi se ovo i danas zataškalo? 👇\n#istorija #nikolapasic #radepasic #prvisvetskirat #istorijabezfiltera",
+  "note": "Split story (Milos 2026-12-11: shorter, part 1 ends with 'zaprati za drugi deo'). Work files shorts/srpska-istorija/pasic-platina/",
+  "media": {
+    "status": "pending",
+    "release": "media-ist-pasic-2",
+    "files": {
+      "ist-pasic-2.mp4": {
+        "sha256": "cba1b61574c72f4516a5f5ad9d94f5c8cd09f6845fc4dbaa7fa411561c5ad10c",
+        "size": 11177438
+      }
+    },
+    "handed_over": "2026-12-11 22:38"
+  }
+}
