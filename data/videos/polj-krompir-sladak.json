@@ -29,6 +29,11 @@
       "account": "Zanimljiva Poljoprivreda",
       "at": "2026-12-07 21:41",
       "publish_at": "2026-12-11 19:30"
+    },
+    "instagram": {
+      "status": "error",
+      "error": "RuntimeError: Instagram upload failed after 5 attempts: Meta API error 400: {'debug_info': {'retriable': False, 'type': 'ProcessingFailedError', 'message': 'Request processing failed'}}",
+      "at": "2026-12-11 19:34"
     }
   },
   "stats": {
