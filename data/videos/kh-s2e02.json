@@ -2,7 +2,7 @@
   "id": "kh-s2e02",
   "profile": "lovelies",
   "title": "Kampala Hearts S2 Part 2: Two Mamas",
-  "status": "scheduled",
+  "status": "posted",
   "file": "ready/lovelies-kampala-hearts/s2/s2e02-two-mamas.mp4",
   "length_s": 57.7,
   "made": "2026-12-06",
@@ -44,9 +44,10 @@
       "at": "2026-12-11 14:16"
     },
     "instagram": {
-      "status": "error",
-      "error": "RuntimeError: Instagram upload failed after 5 attempts: Meta API error 400: {'debug_info': {'retriable': False, 'type': 'ProcessingFailedError', 'message': 'Request processing failed'}}",
-      "at": "2026-12-11 15:33"
+      "status": "published",
+      "id": "18122332508053444",
+      "url": "https://www.instagram.com/reel/Dgz_9xQNSFr/",
+      "at": "2026-12-11 16:00"
     }
   },
   "replaced": [
@@ -106,5 +107,6 @@
     "handed_over": "2026-12-09 22:19",
     "ingested": "2026-12-09 22:21"
   },
-  "runner": "actions"
+  "runner": "actions",
+  "posted": "2026-12-11 16:00 CET"
 }

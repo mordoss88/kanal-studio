@@ -384,6 +384,13 @@
    "video": "kh-s2e02",
    "url": null,
    "status": "in-inbox-needs-tap"
+  },
+  {
+   "key": "lovelies:instagram",
+   "sha256": "26446ad8159dcbad691e9d1ad0695340971d9d63a554975803821ed31029695b",
+   "video": "kh-s2e02",
+   "url": "https://www.instagram.com/reel/Dgz_9xQNSFr/",
+   "status": "published"
   }
  ]
 }
