@@ -1,0 +1,33 @@
+{
+  "autopilot": true,
+  "autopilot_platforms": [
+    "instagram",
+    "facebook",
+    "youtube",
+    "tiktok"
+  ],
+  "ai_label_meta": true,
+  "runner": "actions",
+  "profile": "istorija",
+  "status": "scheduled",
+  "made": "2026-12-11",
+  "platforms": "IG+FB+YouTube via Actions at the slot; same file to TikTok inbox",
+  "id": "ist-kralj-milan-2",
+  "title": "Kralj Milan, 2. deo: otima sina kraljici",
+  "file": "ready/istorija-bez-filtera/28-kralj-milan-2.mp4",
+  "length_s": 50.6,
+  "scheduled": "2026-12-20 20:00 CET",
+  "caption": "Kralj Milan Obrenović, 2. deo: razvod na silu, a kraljici Nataliji nemačka policija oduzima sina. 💔\nPisma za ucenu otkupio turski sultan, a kraljica je Srbiji ostavila svoju imovinu.\nNa čijoj ste strani, Milanovoj ili Natalijinoj? 👇\n#istorija #kraljmilan #kraljicanatalija #obrenovic #istorijabezfiltera",
+  "note": "Split story (Milos 2026-12-11: shorter, part 1 ends with 'zaprati za drugi deo'). Work files shorts/srpska-istorija/kralj-artemiza/",
+  "media": {
+    "status": "pending",
+    "release": "media-ist-kralj-milan-2",
+    "files": {
+      "ist-kralj-milan-2.mp4": {
+        "sha256": "e702b6dca816dab1cc3a2d178697b82a0bc08762a817dea9e73a1b4b7e9ecd30",
+        "size": 9732968
+      }
+    },
+    "handed_over": "2026-12-11 22:39"
+  }
+}
