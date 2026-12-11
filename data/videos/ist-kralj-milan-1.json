@@ -1,0 +1,33 @@
+{
+  "autopilot": true,
+  "autopilot_platforms": [
+    "instagram",
+    "facebook",
+    "youtube",
+    "tiktok"
+  ],
+  "ai_label_meta": true,
+  "runner": "actions",
+  "profile": "istorija",
+  "status": "scheduled",
+  "made": "2026-12-11",
+  "platforms": "IG+FB+YouTube via Actions at the slot; same file to TikTok inbox",
+  "id": "ist-kralj-milan-1",
+  "title": "Kralj Milan Obrenović kočijom do ljubavnice (1. deo)",
+  "file": "ready/istorija-bez-filtera/27-kralj-milan-1.mp4",
+  "length_s": 53.6,
+  "scheduled": "2026-12-19 20:00 CET",
+  "caption": "Kralj Milan Obrenović svaki dan je kod ljubavnice išao državnom kočijom sa grbom i ostavljao je da čeka u Knez Mihailovoj. 👑\nNatalija udata sa 16, a ljubavnica Artemiza Hristić. Drugi deo sutra u 20h.\nKo je ovde veći skandal, kralj ili Artemiza? 👇\n#istorija #kraljmilan #kraljicanatalija #obrenovic #istorijabezfiltera",
+  "note": "Split story (Milos 2026-12-11: shorter, part 1 ends with 'zaprati za drugi deo'). Work files shorts/srpska-istorija/kralj-artemiza/",
+  "media": {
+    "status": "pending",
+    "release": "media-ist-kralj-milan-1",
+    "files": {
+      "ist-kralj-milan-1.mp4": {
+        "sha256": "d83e60689525e31c058e85f5b47b7e05957a8c64e584ee6852ad2305bace06e4",
+        "size": 11100746
+      }
+    },
+    "handed_over": "2026-12-11 22:38"
+  }
+}
