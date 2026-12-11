@@ -20,14 +20,20 @@
   "caption": "General Petar Živković bio je na orgijama sa vojnicima dok je srpska vojska 1913. opsedala Jedrene. 🍷\nPa je otključao vrata zaverenicima u Majskom prevratu i osnovao Belu ruku. Drugi deo sutra u 20h.\nDa li ste znali za njega? 👇\n#istorija #petarzivkovic #majskiprevrat #srbija #istorijabezfiltera",
   "note": "Split story (Milos 2026-12-11: shorter, part 1 ends with 'zaprati za drugi deo'). Work files shorts/srpska-istorija/orgije-premijer/",
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-ist-orgije-1",
     "files": {
       "ist-orgije-1.mp4": {
+        "asset_id": 867366198,
+        "name": "ist-orgije-1.mp4",
+        "size": 11046683,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/867366198",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-ist-orgije-1/ist-orgije-1.mp4",
         "sha256": "decebbf0f87e07e3d19c0a5cb8ebb7e1f57317df735e277b2e97debd7b50e690",
-        "size": 11046683
+        "role": "video"
       }
     },
-    "handed_over": "2026-12-11 22:38"
+    "handed_over": "2026-12-11 22:38",
+    "ingested": "2026-12-11 22:38"
   }
 }
