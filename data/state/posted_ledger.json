@@ -405,6 +405,20 @@
    "video": "polj-krompir-sladak",
    "url": "https://www.instagram.com/reel/Dg0cr8useiN/",
    "status": "published"
+  },
+  {
+   "key": "istorija:instagram",
+   "sha256": "a1cf1a77e3db0824fb9b8573d7293840b4cd5b1b15f089973930674c0c212ce4",
+   "video": "ist-kit",
+   "url": "https://www.instagram.com/reel/Dg0uZITNWGd/",
+   "status": "published"
+  },
+  {
+   "key": "istorija:instagram",
+   "sha256": "46ea46fbc0ceb65a947eedda90b9b0dc49cfa2549c73a81438e49143634b39f4",
+   "video": "ist-noje-gilgames",
+   "url": "https://www.instagram.com/reel/Dg0o_nZNl2G/",
+   "status": "published"
   }
  ]
 }

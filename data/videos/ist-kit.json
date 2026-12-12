@@ -2,7 +2,7 @@
   "id": "ist-kit",
   "profile": "istorija",
   "title": "Kit na turneji po Jugoslaviji",
-  "status": "scheduled",
+  "status": "posted",
   "made": "2026-12-04",
   "file": "ready/istorija-bez-filtera/18-kit-na-turneji.mp4",
   "file_tiktok": "ready/istorija-bez-filtera/18-kit-na-turneji-tiktok.mp4",
@@ -46,9 +46,11 @@
       "at": "2026-12-11 18:46"
     },
     "instagram": {
-      "status": "error",
-      "error": "RuntimeError: Instagram upload failed after 5 attempts: Meta API error 400: {'debug_info': {'retriable': False, 'type': 'ProcessingFailedError', 'message': 'Request processing failed'}}",
-      "at": "2026-12-11 20:55"
+      "status": "published",
+      "id": "18157732651530892",
+      "url": "https://www.instagram.com/reel/Dg0uZITNWGd/",
+      "note": "found already live (duplicate guard)",
+      "at": "2026-12-12 04:12"
     }
   },
   "stats": {
@@ -87,5 +89,6 @@
     "handed_over": "2026-12-09 22:19",
     "ingested": "2026-12-09 22:21"
   },
-  "runner": "actions"
+  "runner": "actions",
+  "posted": "2026-12-12 04:12 CET"
 }
