@@ -2,7 +2,7 @@
   "id": "ist-kuga",
   "profile": "istorija",
   "title": "Iriška kuga i Zemunski kontumac",
-  "status": "scheduled",
+  "status": "posted",
   "made": "2026-12-04",
   "file": "ready/istorija-bez-filtera/17-iriska-kuga.mp4",
   "file_tiktok": "ready/istorija-bez-filtera/17-iriska-kuga-tiktok.mp4",
@@ -43,6 +43,12 @@
       "caption_to_paste": "Irig je 1795. imao više stanovnika od Beograda. Pa je došla kuga. 🏚️\nSkoro 2.500 od 4.800 stanovnika umrlo je za osam meseci. Bečki kordon, dvostruke drvene pregrade i karantin u Zemunu spasli su ostatak Evrope.\nDa li biste izdržali 52 dana u karantinu? 👇\n#istorija #irig #kuga #karantin #istorijabezfiltera",
       "chat_message": "TikTok inbox: Iriška kuga i Zemunski kontumac\nOpen TikTok, tap the inbox notification, paste this caption, add a sound, turn the AI label ON (mandatory, never skip it), check Stitch/Duet/Comments are ON, Post.\n\nIrig je 1795. imao više stanovnika od Beograda. Pa je došla kuga. 🏚️\nSkoro 2.500 od 4.800 stanovnika umrlo je za osam meseci. Bečki kordon, dvostruke drvene pregrade i karantin u Zemunu spasli su ostatak Evrope.\nDa li biste izdržali 52 dana u karantinu? 👇\n#istorija #irig #kuga #karantin #istorijabezfiltera",
       "at": "2026-12-12 18:46"
+    },
+    "instagram": {
+      "status": "published",
+      "id": "17924081208531370",
+      "url": "https://www.instagram.com/reel/Dg2-4hYBwSu/",
+      "at": "2026-12-12 19:48"
     }
   },
   "stats": {
@@ -81,5 +87,6 @@
     "handed_over": "2026-12-09 22:20",
     "ingested": "2026-12-09 22:21"
   },
-  "runner": "actions"
+  "runner": "actions",
+  "posted": "2026-12-12 19:48 CET"
 }
