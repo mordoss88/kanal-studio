@@ -25,15 +25,21 @@
     }
   },
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-polj-kupus-rasol",
     "files": {
       "polj-kupus-rasol.mp4": {
+        "asset_id": 875891305,
+        "name": "polj-kupus-rasol.mp4",
+        "size": 5075011,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/875891305",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-polj-kupus-rasol/polj-kupus-rasol.mp4",
         "sha256": "ab1fd36b8a695a9ab820e395efdb4ff3b08d7bd34544f90d95d2474ff36dff8a",
-        "size": 5075011
+        "role": "video"
       }
     },
-    "handed_over": "2026-12-13 19:41"
+    "handed_over": "2026-12-13 19:41",
+    "ingested": "2026-12-13 19:42"
   },
   "runner": "actions",
   "note_pace": "re-rendered 25% faster 2026-12-13 (Milos: advice videos too slow); FB posts live at slot"
