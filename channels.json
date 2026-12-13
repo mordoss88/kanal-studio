@@ -110,7 +110,8 @@
           "Besplatne aplikacije za poljoprivrednike"
         ],
         "page_id": "1211224129031170",
-        "require_name": true
+        "require_name": true,
+        "fb_account": "poljo-fb"
       },
       "slots": {
         "weekdays": [
@@ -120,6 +121,32 @@
           "08:00"
         ]
       }
+    },
+    "poljo-fb": {
+      "tracker_profiles": [
+        "poljo-fb"
+      ],
+      "language": "sr",
+      "ai_label": true,
+      "platforms": [
+        "facebook"
+      ],
+      "meta": {
+        "page_name": "Zanimljiva poljoprivreda Srbija",
+        "page_id": "1480478261825840",
+        "require_name": true
+      },
+      "slots": {
+        "weekdays": [
+          "11:00",
+          "15:30"
+        ],
+        "weekend": [
+          "11:00",
+          "15:30"
+        ]
+      },
+      "note": "New FB page made 2026-12-13 (old page dead for Reels). Backfill of old poljo videos, 2/day, FB only. Channel poljoprivreda posts its FB to this page via meta.fb_account (falls back to the old page if the token is missing)."
     }
   }
 }

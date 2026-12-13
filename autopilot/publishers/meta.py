@@ -62,7 +62,13 @@ def auth(user_token):
     return found, others
 
 
-def _acct(channel):
+def _acct(channel, platform=None):
+    """Facebook can post to another channel's Page via channels.json meta.fb_account
+    (2026-12-13: poljoprivreda FB -> new page 'poljo-fb'); falls back to the channel's own token if that one is missing."""
+    if platform == "facebook":
+        alt = store.channels().get(channel, {}).get("meta", {}).get("fb_account")
+        if alt and store.account(f"meta:{alt}"):
+            return store.account(f"meta:{alt}")
     a = store.account(f"meta:{channel}")
     if not a:
         raise SystemExit(f"No Meta token for '{channel}'. Run: autopilot auth meta --user-token ...")
@@ -74,6 +80,8 @@ def _guard_name(channel, a):
     m = store.channels().get(channel, {}).get("meta", {})
     if not m.get("require_name"):
         return
+    if m.get("page_id") and a.get("page_id") != m["page_id"]:
+        return   # token borrowed via meta.fb_account: that channel's own config guards its Page
     live = _check(requests.get(f"{GRAPH}/{a['page_id']}", params={"access_token": a["page_token"], "fields": "name"}))["name"]
     if live.strip().lower() != m["page_name"].strip().lower():
         raise RuntimeError(f"Page name is still '{live}', expected '{m['page_name']}': not posting (rename not confirmed)")
@@ -97,7 +105,7 @@ def _norm(text):
 def find_recent(channel, platform, caption, hours=36):
     """Duplicate guard (2026-12-07): a post that 'failed' can still go live (Sveti Sava ended up twice on FB).
     Before posting or retrying, look for a recent post on the page/account with the same caption start."""
-    a = _acct(channel)
+    a = _acct(channel, platform)
     tok, want = a["page_token"], _norm(caption)
     if not want:
         return None
@@ -206,7 +214,7 @@ def post_instagram(channel, video_path, caption, dry_run=False):
 # ---------- Facebook Page ----------
 
 def post_facebook(channel, video_path, caption, publish_at=None, dry_run=False):
-    a = _acct(channel)
+    a = _acct(channel, "facebook")
     if dry_run:
         return {"status": "dry-run", "account": a.get("page_name"),
                 "scheduled_for": publish_at.isoformat() if publish_at else None}
@@ -241,7 +249,7 @@ def post_facebook_photo(channel, image_path, message, publish_at=None, dry_run=F
 
 
 def _post_facebook_photo_disabled(channel, image_path, message, publish_at=None, dry_run=False):
-    a = _acct(channel)
+    a = _acct(channel, "facebook")
     if dry_run:
         return {"status": "dry-run", "account": a.get("page_name"),
                 "scheduled_for": publish_at.isoformat() if publish_at else None}
