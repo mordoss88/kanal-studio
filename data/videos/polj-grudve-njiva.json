@@ -25,15 +25,21 @@
     }
   },
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-polj-grudve-njiva",
     "files": {
       "polj-grudve-njiva.mp4": {
+        "asset_id": 875889054,
+        "name": "polj-grudve-njiva.mp4",
+        "size": 7713349,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/875889054",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-polj-grudve-njiva/polj-grudve-njiva.mp4",
         "sha256": "2558484f24a4ce5dbe664487747cd87d34f3e25a4defe2a56f8b24b7aa8e00c8",
-        "size": 7713349
+        "role": "video"
       }
     },
-    "handed_over": "2026-12-13 19:41"
+    "handed_over": "2026-12-13 19:41",
+    "ingested": "2026-12-13 19:42"
   },
   "runner": "actions",
   "note_pace": "re-rendered 25% faster 2026-12-13 (Milos: advice videos too slow); FB posts live at slot"
