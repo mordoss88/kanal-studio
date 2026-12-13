@@ -1,0 +1,28 @@
+{
+  "profile": "poljo-fb",
+  "status": "scheduled",
+  "autopilot": true,
+  "autopilot_platforms": [
+    "facebook"
+  ],
+  "platforms": "FB new page (Zanimljiva poljoprivreda Srbija), backfill via Actions",
+  "id": "pfb-gliste-zemlja",
+  "source_video": "polj-gliste-zemlja",
+  "title": "Glista je tvoj prijatelj",
+  "file": "ready/zanimljiva-poljoprivreda/fast/09-gliste-zemlja.mp4",
+  "scheduled": "2026-12-23 15:30 CET",
+  "caption": "Glista nije štetočina, ona je radnik u vašoj bašti. 🪱\nPravi tunele za vodu i vazduh, a njen izmet hrani biljke. Pokrijte zemlju slamom ili lišćem.\nImate li baštu? Šta sadite? 👇\n#bašta #zemlja #gliste #srbija #zanimljivapoljoprivreda",
+  "runner": "actions",
+  "note": "Backfill onto new FB page, 2/day (Milos 2026-12-13). Needs handoff + meta:poljo-fb in TOKENS_JSON.",
+  "media": {
+    "status": "pending",
+    "release": "media-pfb-gliste-zemlja",
+    "files": {
+      "pfb-gliste-zemlja.mp4": {
+        "sha256": "9e09b2bd01ee9ceea4d33ed7c0d34d6f17be80b563f65bced478c14dee14805d",
+        "size": 7422675
+      }
+    },
+    "handed_over": "2026-12-13 23:30"
+  }
+}
