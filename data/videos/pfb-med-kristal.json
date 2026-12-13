@@ -1,0 +1,28 @@
+{
+  "profile": "poljo-fb",
+  "status": "scheduled",
+  "autopilot": true,
+  "autopilot_platforms": [
+    "facebook"
+  ],
+  "platforms": "FB new page (Zanimljiva poljoprivreda Srbija), backfill via Actions",
+  "id": "pfb-med-kristal",
+  "source_video": "polj-med-kristal",
+  "title": "Med se zacementirao? Nije pokvaren",
+  "file": "ready/zanimljiva-poljoprivreda/fast/06-med-kristal.mp4",
+  "scheduled": "2026-12-15 15:30 CET",
+  "caption": "Med se zacementirao? Nije pokvaren. 🍯\nKristalizacija je prirodna i često znak da je med pravi. Ako ga želite tečnog, zagrejte teglu u toploj vodi, ispod 40 stepeni.\nKoji med kod vas prvi kristališe? 👇\n#med #pčelarstvo #domaćinstvo #srbija #zanimljivapoljoprivreda",
+  "runner": "actions",
+  "note": "Backfill onto new FB page, 2/day (Milos 2026-12-13). Needs handoff + meta:poljo-fb in TOKENS_JSON.",
+  "media": {
+    "status": "pending",
+    "release": "media-pfb-med-kristal",
+    "files": {
+      "pfb-med-kristal.mp4": {
+        "sha256": "e4f60b703cf3332454d0a4cca37e51b0a787a8511fa35488dd278e04ef7191cf",
+        "size": 5211504
+      }
+    },
+    "handed_over": "2026-12-13 23:29"
+  }
+}
