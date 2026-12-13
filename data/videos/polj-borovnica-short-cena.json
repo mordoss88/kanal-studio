@@ -1,0 +1,40 @@
+{
+  "profile": "poljoprivreda",
+  "status": "scheduled",
+  "made": "2026-12-13",
+  "id": "polj-borovnica-short-cena",
+  "title": "Borovnica: 21.600 € ulaganja, a cena pala na 200 din?",
+  "file": "ready/zanimljiva-poljoprivreda/borovnica-short-teaser-cena.mp4",
+  "length_s": 40.2,
+  "caption": "Borovnica na 40 ari: 21.600 € ulaganja, a cena pala sa 760 na 200 dinara?! Cela računica u videu na kanalu: https://youtu.be/KTVbc7AECGM Da li bi ti sadio borovnicu ili malinu?\n\n#borovnica #poljoprivreda #voćarstvo #malina #isplativost",
+  "scheduled": "2026-12-14 13:00 CET",
+  "autopilot": true,
+  "autopilot_platforms": [
+    "instagram",
+    "facebook"
+  ],
+  "ai_label_meta": true,
+  "runner": "actions",
+  "platforms": "IG+FB via Actions 13:00; YouTube Short natively scheduled; TikTok by Milos. Promo for long video KTVbc7AECGM",
+  "publish": {
+    "youtube": {
+      "status": "scheduled",
+      "id": "3qA_VOSdQXw",
+      "url": "https://youtube.com/shorts/3qA_VOSdQXw",
+      "account": "Zanimljiva Poljoprivreda",
+      "at": "2026-12-13 22:47",
+      "publish_at": "2026-12-14 13:00"
+    }
+  },
+  "media": {
+    "status": "pending",
+    "release": "media-polj-borovnica-short-cena",
+    "files": {
+      "polj-borovnica-short-cena.mp4": {
+        "sha256": "561c6be20a600df1ae5e8cd91cd57002975bb31caec7095fe82d32cdbc1a048e",
+        "size": 4124077
+      }
+    },
+    "handed_over": "2026-12-13 22:29"
+  }
+}
