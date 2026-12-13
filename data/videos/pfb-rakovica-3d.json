@@ -1,0 +1,28 @@
+{
+  "profile": "poljo-fb",
+  "status": "scheduled",
+  "autopilot": true,
+  "autopilot_platforms": [
+    "facebook"
+  ],
+  "platforms": "FB new page (Zanimljiva poljoprivreda Srbija), backfill via Actions",
+  "id": "pfb-rakovica-3d",
+  "source_video": "polj-rakovica-3d",
+  "title": "Rakovica 65 do poslednjeg šrafa (3D)",
+  "file": "shorts/rakovica-3d/archive/rakovica-65-3d-krem.mp4",
+  "scheduled": "2026-12-22 11:00 CET",
+  "caption": "Rakovica 65 rastavljena do poslednjeg šrafa 🚜🔧 Motor DM 34 rađen po licenci Perkinsa: 4 cilindra, 3,3 litra i 63 KS. Menjač 6 napred + 2 nazad, hidraulika u tri tačke, teška preko 2 tone. Fabrika je stala 2015, a od 2025. Rakovica se ponovo pravi u Trsteniku. Polovna danas: od 4.600 do 10.000 € (tražene cene iz oglasa).\nDa li bi ti dao 10.000 € za Rakovicu? 👇\n\nIzvori: tractordata.com, Traktorenlexikon, oglasi na polovniautomobili.com. 3D model: FS17 mod Rakovica 65 (Milos_98).\n#rakovica65 #traktor #imr #poljoprivreda #kakoradi",
+  "runner": "actions",
+  "note": "Backfill onto new FB page, 2/day (Milos 2026-12-13). Needs handoff + meta:poljo-fb in TOKENS_JSON.",
+  "media": {
+    "status": "pending",
+    "release": "media-pfb-rakovica-3d",
+    "files": {
+      "pfb-rakovica-3d.mp4": {
+        "sha256": "717d9e013850b07d08c0d0137a4901f403db5734f956ef4a7bd4ce32c9d52fbf",
+        "size": 7451064
+      }
+    },
+    "handed_over": "2026-12-13 23:30"
+  }
+}
