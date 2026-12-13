@@ -15,7 +15,7 @@
   "file_tiktok": "ready/istorija-bez-filtera/13-udaja-za-kineza-tiktok.mp4",
   "length_s": 63.6,
   "length_tiktok_s": 44.2,
-  "scheduled": "2026-12-14 20:00 CET",
+  "scheduled": "2026-12-22 20:00 CET",
   "caption": "Zaljubila se u Kineza. Porodica ju je zbog toga odvela psihijatru. ❤️\nBeograd, tridesete: Čo Čeng Po, Gabrijela Levi, kum koji nikako da stigne i natpis „mala bašta velikog Kineza“ u Pančevu.\nDa li bi se vaši roditelji danas bunili? 👇\n#istorija #beograd #pancevo #istorijabezfiltera #zanimljivosti",
   "publish": {
     "youtube": {
@@ -67,5 +67,6 @@
     "ingested": "2026-12-10 14:02"
   },
   "runner": "actions",
-  "notes_fb": "2026-12-13: API-scheduled FB reel 1928952204755418 deleted (scheduled reels get <70 plays); runner posts FB live at the slot."
+  "notes_fb": "2026-12-13: API-scheduled FB reel 1928952204755418 deleted (scheduled reels get <70 plays); runner posts FB live at the slot.",
+  "note_cadence": "2026-12-13: moved from 2026-12-14 20:00 CET (Milos: Istorija 4 posts a week, Tue/Wed/Fri/Sat 20:00, two-part stories on back-to-back days)."
 }
