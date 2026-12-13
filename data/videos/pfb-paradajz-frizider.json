@@ -1,0 +1,28 @@
+{
+  "profile": "poljo-fb",
+  "status": "scheduled",
+  "autopilot": true,
+  "autopilot_platforms": [
+    "facebook"
+  ],
+  "platforms": "FB new page (Zanimljiva poljoprivreda Srbija), backfill via Actions",
+  "id": "pfb-paradajz-frizider",
+  "source_video": "polj-paradajz-frizider",
+  "title": "Paradajz u frižider? Ne!",
+  "file": "ready/zanimljiva-poljoprivreda/fast/08-paradajz-frizider.mp4",
+  "scheduled": "2026-12-22 15:30 CET",
+  "caption": "Paradajz ne ide u frižider. 🍅\nIspod oko 12 stepeni gubi aromu. Držite ga na sobnoj temperaturi i ostaće sladak.\nGde vi držite paradajz? 👇\n#paradajz #baština #domaćinstvo #srbija #zanimljivapoljoprivreda",
+  "runner": "actions",
+  "note": "Backfill onto new FB page, 2/day (Milos 2026-12-13). Needs handoff + meta:poljo-fb in TOKENS_JSON.",
+  "media": {
+    "status": "pending",
+    "release": "media-pfb-paradajz-frizider",
+    "files": {
+      "pfb-paradajz-frizider.mp4": {
+        "sha256": "ceeba4478970311472d5843f13bff14cc22a56ebbfb63349607c620d3bd80ff2",
+        "size": 3924145
+      }
+    },
+    "handed_over": "2026-12-13 23:30"
+  }
+}
