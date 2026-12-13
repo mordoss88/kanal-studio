@@ -11,26 +11,30 @@
   "id": "polj-jaja-ne-peri",
   "title": "Ne peri jaja pre čuvanja",
   "file": "ready/zanimljiva-poljoprivreda/14-jaja-ne-peri.mp4",
-  "length_s": 37.5,
+  "length_s": 30.0,
   "scheduled": "2026-12-18 19:30 CET",
   "caption": "Svako sveže jaje ima prirodni zaštitni sloj koji ne treba skidati. 🥚\nOperite ih tek pred upotrebu, a do tada ih držite na hladnom i suvom.\nKoliko vi držite jaja iz domaćeg kokošinjca? 👇\n#jaja #kokoške #domaćinstvo #srbija #zanimljivapoljoprivreda",
-  "publish": {},
+  "publish": {
+    "youtube": {
+      "status": "scheduled",
+      "id": "Ku06q6CRmi8",
+      "url": "https://youtube.com/shorts/Ku06q6CRmi8",
+      "account": "Zanimljiva Poljoprivreda",
+      "at": "2026-12-13 19:41",
+      "publish_at": "2026-12-18 19:30"
+    }
+  },
   "media": {
-    "status": "ready",
+    "status": "pending",
     "release": "media-polj-jaja-ne-peri",
     "files": {
       "polj-jaja-ne-peri.mp4": {
-        "asset_id": 860406682,
-        "name": "polj-jaja-ne-peri.mp4",
-        "size": 23400027,
-        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/860406682",
-        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-polj-jaja-ne-peri/polj-jaja-ne-peri.mp4",
-        "sha256": "e676c9e3e23436c38c8688884243c205067e9f06a00981e77a9e2a7627cb665d",
-        "role": "video"
+        "sha256": "38522dacbfc2394d162ac433139ea3df948602e61390328e2d09fd0b64b82a84",
+        "size": 3398726
       }
     },
-    "handed_over": "2026-12-10 13:58",
-    "ingested": "2026-12-10 14:02"
+    "handed_over": "2026-12-13 19:41"
   },
-  "runner": "actions"
+  "runner": "actions",
+  "note_pace": "re-rendered 25% faster 2026-12-13 (Milos: advice videos too slow); FB posts live at slot"
 }
