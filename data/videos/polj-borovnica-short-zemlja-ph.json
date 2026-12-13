@@ -1,0 +1,30 @@
+{
+  "profile": "poljoprivreda",
+  "status": "scheduled",
+  "made": "2026-12-13",
+  "id": "polj-borovnica-short-zemlja-ph",
+  "title": "Zašto borovnica žuti u običnoj njivi? (pH zemlje)",
+  "file": "ready/zanimljiva-poljoprivreda/borovnica-short-zemlja-ph.mp4",
+  "length_s": 33.3,
+  "caption": "Zašto borovnica žuti i propada u običnoj njivi? pH zemlje je sve. Koliko košta i da li se isplati, pogledaj ceo video na kanalu: https://youtu.be/KTVbc7AECGM Kakvu zemlju imate vi?\n\n#borovnica #pHzemljišta #voćarstvo #poljoprivreda #sadnjaborovnice",
+  "scheduled": "2026-12-15 13:00 CET",
+  "autopilot": true,
+  "autopilot_platforms": [
+    "instagram",
+    "facebook"
+  ],
+  "ai_label_meta": true,
+  "runner": "actions",
+  "platforms": "IG+FB via Actions 13:00; YouTube Short natively scheduled; TikTok by Milos. Promo for long video KTVbc7AECGM (YT upload pending: daily upload limit hit 2026-12-13, retry 2026-12-14)",
+  "media": {
+    "status": "pending",
+    "release": "media-polj-borovnica-short-zemlja-ph",
+    "files": {
+      "polj-borovnica-short-zemlja-ph.mp4": {
+        "sha256": "5b0ee628713eca60941a749a1d3bc6b97d578375718644e28d7a0a0012967507",
+        "size": 3704541
+      }
+    },
+    "handed_over": "2026-12-13 22:29"
+  }
+}
