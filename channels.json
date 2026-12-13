@@ -28,12 +28,19 @@
         "handle": "@istorijabezfiltera"
       },
       "slots": {
+        "days": [
+          "tue",
+          "wed",
+          "fri",
+          "sat"
+        ],
         "weekdays": [
-          "19:00"
+          "20:00"
         ],
         "weekend": [
-          "11:00"
-        ]
+          "20:00"
+        ],
+        "note": "Milos 2026-12-13: 4 posts a week, live, fewer but better. Two-part stories on back-to-back days (Tue+Wed, Fri+Sat)."
       }
     },
     "kombend": {

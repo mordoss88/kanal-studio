@@ -186,6 +186,9 @@ PLANNABLE = {"ready", "approved"}
 
 def _slots(ch, day):
     conf = ch.get("slots", {})
+    days = conf.get("days")  # optional: only these weekdays get a slot, e.g. ["tue", "wed", "fri", "sat"]
+    if days and ("mon", "tue", "wed", "thu", "fri", "sat", "sun")[day.weekday()] not in days:
+        return []
     times = conf.get("weekend" if day.weekday() >= 5 else "weekdays", [])
     out = []
     for t in times:
