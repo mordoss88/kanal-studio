@@ -15,14 +15,20 @@
   "runner": "actions",
   "note": "Backfill onto new FB page, 2/day (Milos 2026-12-13). Needs handoff + meta:poljo-fb in TOKENS_JSON.",
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-pfb-traktor-do-5000",
     "files": {
       "pfb-traktor-do-5000.mp4": {
+        "asset_id": 876703867,
+        "name": "pfb-traktor-do-5000.mp4",
+        "size": 11815734,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/876703867",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-pfb-traktor-do-5000/pfb-traktor-do-5000.mp4",
         "sha256": "4dfb7c0affdd085a5e052ff96cad2516f42147cc5da20cb1f87e83bffcae22d6",
-        "size": 11815734
+        "role": "video"
       }
     },
-    "handed_over": "2026-12-13 23:29"
+    "handed_over": "2026-12-13 23:29",
+    "ingested": "2026-12-13 23:31"
   }
 }
