@@ -177,20 +177,6 @@
   },
   {
    "key": "poljoprivreda:facebook",
-   "sha256": "4189baceb9ded712cbfa8b4392e7ff73152c6ed100e1eecadb4fbccfdfdd8860",
-   "video": "polj-grudve-njiva",
-   "url": "https://www.facebook.com/reel/1698837241638927",
-   "status": "scheduled"
-  },
-  {
-   "key": "poljoprivreda:facebook",
-   "sha256": "e676c9e3e23436c38c8688884243c205067e9f06a00981e77a9e2a7627cb665d",
-   "video": "polj-jaja-ne-peri",
-   "url": "https://www.facebook.com/reel/29712161351733746",
-   "status": "scheduled"
-  },
-  {
-   "key": "poljoprivreda:facebook",
    "sha256": "79ad38dfd039d3b823531ee9680b3b3f3dcd2ddf6915de93f17d8ccc66aa31bc",
    "video": "polj-krompir-sladak",
    "url": "https://www.facebook.com/reel/1705506197884986",
@@ -201,13 +187,6 @@
    "sha256": "79ad38dfd039d3b823531ee9680b3b3f3dcd2ddf6915de93f17d8ccc66aa31bc",
    "video": "polj-krompir-sladak",
    "url": "https://youtube.com/shorts/tBCzOptcaLY",
-   "status": "scheduled"
-  },
-  {
-   "key": "poljoprivreda:facebook",
-   "sha256": "d4cfabd24b386a481f24dcd02c25685a8f170474dfff6002faae258824764837",
-   "video": "polj-kupus-rasol",
-   "url": "https://www.facebook.com/reel/30014343651588932",
    "status": "scheduled"
   },
   {
@@ -236,20 +215,6 @@
    "sha256": "1572d70aa66f374c7bfb11da7d49477cd0721a843dcbd9ec62917d42c385b654",
    "video": "polj-psenica-sneg",
    "url": "https://youtube.com/shorts/ESmjd_UxM4I",
-   "status": "scheduled"
-  },
-  {
-   "key": "poljoprivreda:facebook",
-   "sha256": "3d02ba9d893edf4e25d4ef7a39eaff1a0f351373c003135f333452fb2e229369",
-   "video": "polj-sargarepa-pesak",
-   "url": "https://www.facebook.com/reel/2329070114332443",
-   "status": "scheduled"
-  },
-  {
-   "key": "poljoprivreda:facebook",
-   "sha256": "7ff74c02867cab4b2955bf7bf469205308eb970eed414e12af501c662c66005e",
-   "video": "polj-sinica-vocnjak",
-   "url": "https://www.facebook.com/reel/4440304002949670",
    "status": "scheduled"
   },
   {
