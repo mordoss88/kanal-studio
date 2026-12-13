@@ -433,6 +433,13 @@
    "video": "polj-gliste-zemlja",
    "url": "https://www.instagram.com/reel/Dg5gSRiuwjD/",
    "status": "published"
+  },
+  {
+   "key": "istorija:facebook",
+   "sha256": "3ae609699edecca1907f9c8b2eeb0b1c2639be2a88ba59d52ae89e86d84638be",
+   "video": "ist-pijavice",
+   "url": "https://www.facebook.com/reel/1475465371399741",
+   "status": "published"
   }
  ]
 }
