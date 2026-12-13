@@ -1,0 +1,28 @@
+{
+  "profile": "poljo-fb",
+  "status": "scheduled",
+  "autopilot": true,
+  "autopilot_platforms": [
+    "facebook"
+  ],
+  "platforms": "FB new page (Zanimljiva poljoprivreda Srbija), backfill via Actions",
+  "id": "pfb-traktor-do-20000",
+  "source_video": "polj-traktor-do-20000",
+  "title": "Najbolji traktor do 20.000 evra",
+  "file": "ready/other/traktor-do-20000.mp4",
+  "scheduled": "2026-12-17 11:00 CET",
+  "caption": "Imaš 20.000 € za traktor? 🚜 Top 5 koji su prava stvar. Cene su okvirne, sa oglasa.\n\nAli pazi: broj 3, \"Sremac 680 DT\", ne postoji. Izmislili smo ga, a izgleda sasvim stvarno. Slika, cena, opis, sve. Ako je to prošlo kod tebe, zapitaj se šta još na internetu gutaš bez provere. Ne veruj ničemu samo zato što izgleda stvarno. 🧠\n\nJesi li ga prepoznao pre nego što smo rekli? 👇\n\nFoto: Wikimedia Commons (CC BY-SA / CC0): Fraxinus Croat, Raf24, Benoît Prieur, Jwh i drugi.\n#traktor #johndeere #poljoprivreda #zetor #zanimljivapoljoprivreda",
+  "runner": "actions",
+  "note": "Backfill onto new FB page, 2/day (Milos 2026-12-13). Needs handoff + meta:poljo-fb in TOKENS_JSON.",
+  "media": {
+    "status": "pending",
+    "release": "media-pfb-traktor-do-20000",
+    "files": {
+      "pfb-traktor-do-20000.mp4": {
+        "sha256": "cd3bed8ce6cb34a4ca806d1ae67176e39a6c306257a8d07ec53694b57734aabf",
+        "size": 13591026
+      }
+    },
+    "handed_over": "2026-12-13 23:29"
+  }
+}
