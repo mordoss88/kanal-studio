@@ -1,0 +1,53 @@
+name: trends
+# Daily trend scan (autopilot/trends.py, config trends.json). No Claude.
+# Finds breakout videos in our niches on YouTube, watches competitor channels and lists the
+# regional most-popular chart. New breakouts go to the GitHub issue labelled "trends".
+# Costs about 1,000 of the Google project's 10,000 daily YouTube quota units.
+on:
+  workflow_dispatch:
+    inputs:
+      all:
+        description: "List every current breakout, not only new ones"
+        type: boolean
+        default: false
+  # 07:10 Belgrade in winter (cron is UTC; Belgrade is UTC+1 until 2027-03-28).
+  schedule:
+    - cron: "10 6 * * *"
+permissions:
+  contents: write   # saves data/state/trends_seen.json and data/trends.json
+  issues: write
+concurrency:
+  group: trends
+  cancel-in-progress: false
+jobs:
+  trends:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with: { ref: main }
+      - uses: actions/setup-python@v6
+        with: { python-version: "3.12" }
+      - run: pip install requests
+      - name: Write tokens
+        env:
+          TOKENS_JSON: ${{ secrets.TOKENS_JSON }}
+        run: |
+          mkdir -p secrets
+          printf '%s' "$TOKENS_JSON" > secrets/tokens.json
+      - name: Scan and report
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -m autopilot.trends --report ${{ inputs.all && '--all' || '' }}
+      - name: Save state
+        run: |
+          git config user.name kanal-studio
+          git config user.email kanal-studio@users.noreply.github.com
+          git add -f data/state/trends_seen.json data/trends.json
+          git diff --cached --quiet && exit 0
+          git commit -m "trends: scan $(date -u +%FT%H:%MZ)"
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            sleep 5
+          done
+          exit 1
