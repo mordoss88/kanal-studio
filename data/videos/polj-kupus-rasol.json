@@ -11,26 +11,30 @@
   "id": "polj-kupus-rasol",
   "title": "Kiseli kupus mora pod rasol",
   "file": "ready/zanimljiva-poljoprivreda/13-kupus-rasol.mp4",
-  "length_s": 38.5,
+  "length_s": 30.8,
   "scheduled": "2026-12-17 19:30 CET",
   "caption": "Kiseli kupus mora ostati potpuno pod rasolom. 🥬\nMlečna kiselina nastaje bez vazduha, a što viri iz rasola, to buđa.\nDa li vi kiselite kupus sami? 👇\n#kiselikupus #zimnica #domaćinstvo #srbija #zanimljivapoljoprivreda",
-  "publish": {},
+  "publish": {
+    "youtube": {
+      "status": "scheduled",
+      "id": "PQ78O5IMd2U",
+      "url": "https://youtube.com/shorts/PQ78O5IMd2U",
+      "account": "Zanimljiva Poljoprivreda",
+      "at": "2026-12-13 19:41",
+      "publish_at": "2026-12-17 19:30"
+    }
+  },
   "media": {
-    "status": "ready",
+    "status": "pending",
     "release": "media-polj-kupus-rasol",
     "files": {
       "polj-kupus-rasol.mp4": {
-        "asset_id": 860406899,
-        "name": "polj-kupus-rasol.mp4",
-        "size": 22930398,
-        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/860406899",
-        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-polj-kupus-rasol/polj-kupus-rasol.mp4",
-        "sha256": "d4cfabd24b386a481f24dcd02c25685a8f170474dfff6002faae258824764837",
-        "role": "video"
+        "sha256": "ab1fd36b8a695a9ab820e395efdb4ff3b08d7bd34544f90d95d2474ff36dff8a",
+        "size": 5075011
       }
     },
-    "handed_over": "2026-12-10 13:58",
-    "ingested": "2026-12-10 14:02"
+    "handed_over": "2026-12-13 19:41"
   },
-  "runner": "actions"
+  "runner": "actions",
+  "note_pace": "re-rendered 25% faster 2026-12-13 (Milos: advice videos too slow); FB posts live at slot"
 }
