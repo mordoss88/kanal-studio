@@ -25,15 +25,21 @@
     }
   },
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-polj-sinica-vocnjak",
     "files": {
       "polj-sinica-vocnjak.mp4": {
+        "asset_id": 875889290,
+        "name": "polj-sinica-vocnjak.mp4",
+        "size": 4208159,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/875889290",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-polj-sinica-vocnjak/polj-sinica-vocnjak.mp4",
         "sha256": "2cc7f65734dbe1e16f083042ee0f936f38b22a03fbbf54b1d853fb48d929d29d",
-        "size": 4208159
+        "role": "video"
       }
     },
-    "handed_over": "2026-12-13 19:41"
+    "handed_over": "2026-12-13 19:41",
+    "ingested": "2026-12-13 19:42"
   },
   "runner": "actions",
   "note_pace": "re-rendered 25% faster 2026-12-13 (Milos: advice videos too slow); FB posts live at slot"
