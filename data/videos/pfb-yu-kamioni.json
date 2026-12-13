@@ -1,0 +1,28 @@
+{
+  "profile": "poljo-fb",
+  "status": "scheduled",
+  "autopilot": true,
+  "autopilot_platforms": [
+    "facebook"
+  ],
+  "platforms": "FB new page (Zanimljiva poljoprivreda Srbija), backfill via Actions",
+  "id": "pfb-yu-kamioni",
+  "source_video": "polj-yu-kamioni",
+  "title": "Top 5 jugoslovenskih kamiona",
+  "file": "ready/other/yu-kamioni-top5.mp4",
+  "scheduled": "2026-12-18 11:00 CET",
+  "caption": "Top 5 jugoslovenskih kamiona 🚛 Pola Jugoslavije se vozilo na ovome. Koji je tvoj najbolji? Piši u komentarima 👇\n\nFoto: Wikimedia Commons (CC BY-SA / CC0): Srđan Popović, Andrej Danković, ArhistefoBL i drugi.\n#kamion #tam #fap #jugoslavija #zastava",
+  "runner": "actions",
+  "note": "Backfill onto new FB page, 2/day (Milos 2026-12-13). Needs handoff + meta:poljo-fb in TOKENS_JSON.",
+  "media": {
+    "status": "pending",
+    "release": "media-pfb-yu-kamioni",
+    "files": {
+      "pfb-yu-kamioni.mp4": {
+        "sha256": "56681c6986b629b11cc504932dddd3cf02177e4dcc64003969577f89ae587f28",
+        "size": 13430814
+      }
+    },
+    "handed_over": "2026-12-13 23:29"
+  }
+}
