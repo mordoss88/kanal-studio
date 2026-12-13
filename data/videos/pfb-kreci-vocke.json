@@ -1,0 +1,28 @@
+{
+  "profile": "poljo-fb",
+  "status": "scheduled",
+  "autopilot": true,
+  "autopilot_platforms": [
+    "facebook"
+  ],
+  "platforms": "FB new page (Zanimljiva poljoprivreda Srbija), backfill via Actions",
+  "id": "pfb-kreci-vocke",
+  "source_video": "polj-kreci-vocke",
+  "title": "Zašto deda kreči voćke?",
+  "file": "ready/zanimljiva-poljoprivreda/fast/01-kreci-vocke.mp4",
+  "scheduled": "2026-12-17 15:30 CET",
+  "caption": "Deda nije krečio voćke zbog lepote. 🌳\nBela boja štiti koru od zimskog pucanja, a pukotine su ulaz za bolesti i štetočine. Najviše treba mladim voćkama.\nKrečite li vi voćke, i kada? 👇\n#poljoprivreda #voćnjak #savetizabaštu #srbija #zanimljivapoljoprivreda",
+  "runner": "actions",
+  "note": "Backfill onto new FB page, 2/day (Milos 2026-12-13). Needs handoff + meta:poljo-fb in TOKENS_JSON.",
+  "media": {
+    "status": "pending",
+    "release": "media-pfb-kreci-vocke",
+    "files": {
+      "pfb-kreci-vocke.mp4": {
+        "sha256": "07bc4a45044cf24714a522f4a959a6f5436c7fe753500585a8c95ff3149d8eaf",
+        "size": 13504830
+      }
+    },
+    "handed_over": "2026-12-13 23:29"
+  }
+}
