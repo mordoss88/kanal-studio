@@ -2,7 +2,7 @@
   "id": "kh-s2e04",
   "profile": "lovelies",
   "title": "Kampala Hearts S2 Part 4: Baby Danny",
-  "status": "scheduled",
+  "status": "posted",
   "file": "ready/lovelies-kampala-hearts/s2/s2e04-baby-danny.mp4",
   "length_s": 54.9,
   "made": "2026-12-06",
@@ -44,9 +44,10 @@
       "at": "2026-12-13 14:16"
     },
     "instagram": {
-      "status": "error",
-      "error": "RuntimeError: Instagram upload failed after 5 attempts: Meta API error 400: {'debug_info': {'retriable': False, 'type': 'ProcessingFailedError', 'message': 'Request processing failed'}}",
-      "at": "2026-12-13 15:55"
+      "status": "published",
+      "id": "18136683055770519",
+      "url": "https://www.instagram.com/reel/Dg5YPc2wqbg/",
+      "at": "2026-12-13 18:08"
     }
   },
   "replaced": [
@@ -86,5 +87,6 @@
     "handed_over": "2026-12-10 13:58",
     "ingested": "2026-12-10 14:02"
   },
-  "runner": "actions"
+  "runner": "actions",
+  "posted": "2026-12-13 18:08 CET"
 }
