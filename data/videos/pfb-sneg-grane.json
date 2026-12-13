@@ -1,0 +1,28 @@
+{
+  "profile": "poljo-fb",
+  "status": "scheduled",
+  "autopilot": true,
+  "autopilot_platforms": [
+    "facebook"
+  ],
+  "platforms": "FB new page (Zanimljiva poljoprivreda Srbija), backfill via Actions",
+  "id": "pfb-sneg-grane",
+  "source_video": "polj-sneg-grane",
+  "title": "Sneg lomi voćke?",
+  "file": "ready/zanimljiva-poljoprivreda/fast/07-sneg-grane.mp4",
+  "scheduled": "2026-12-16 15:30 CET",
+  "caption": "Mokar sneg savija grane voćaka i mogu da puknu. ❄️🌳\nSkidajte ga nežno odozdo naviše, a ledene grane ostavite, jer su krte.\nImate li voćnjak? Šta gajite? 👇\n#voćnjak #zima #sneg #srbija #zanimljivapoljoprivreda",
+  "runner": "actions",
+  "note": "Backfill onto new FB page, 2/day (Milos 2026-12-13). Needs handoff + meta:poljo-fb in TOKENS_JSON.",
+  "media": {
+    "status": "pending",
+    "release": "media-pfb-sneg-grane",
+    "files": {
+      "pfb-sneg-grane.mp4": {
+        "sha256": "4da489c809108f6100ffb1dcc9815708902145dd250c51f7e5252f8831d22d47",
+        "size": 7350059
+      }
+    },
+    "handed_over": "2026-12-13 23:29"
+  }
+}
