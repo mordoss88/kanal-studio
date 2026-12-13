@@ -1,0 +1,28 @@
+{
+  "profile": "poljo-fb",
+  "status": "scheduled",
+  "autopilot": true,
+  "autopilot_platforms": [
+    "facebook"
+  ],
+  "platforms": "FB new page (Zanimljiva poljoprivreda Srbija), backfill via Actions",
+  "id": "pfb-imt539-3d",
+  "source_video": "polj-imt539-3d",
+  "title": "IMT 539 – kako radi (3D)",
+  "file": "ready/other/imt539-3d.mp4",
+  "scheduled": "2026-12-21 11:00 CET",
+  "caption": "IMT 539 rastavljen do poslednjeg šrafa 🚜 Samo 39 konja, a vozi se od Vardara do Triglava već 40 godina.\n\n🔧 Motor IMR M33: 3 cilindra, 2,5 L, 39 KS\n⛽ Rezervoar 35 L, mehanička pumpa, nula elektronike\n⚙️ Menjač sa 6 brzina\n🏗️ Hidraulika u tri tačke diže 1.100 kg\n⚖️ Težina 1.630 kg\n💶 Polovan od 1.650 do 9.800 €, nov IMT 539.2 oko 14.800 €\n\nKoliko bi ti dao za 539, i ima li ga još kod vas u selu? Piši u komentar odakle si 👇\n\nPodaci: tractordata.com, oglasi polovniautomobili.com (decembar 2026). 3D model: FS22 mod \"IMT 539\" (STEVA; Baltich, Emrah, Xtveki, Rankelja99, Jovan89), korišćen uz dozvolu autora.\n#imt539 #imt #traktor #poljoprivreda #exyu",
+  "runner": "actions",
+  "note": "Backfill onto new FB page, 2/day (Milos 2026-12-13). Needs handoff + meta:poljo-fb in TOKENS_JSON.",
+  "media": {
+    "status": "pending",
+    "release": "media-pfb-imt539-3d",
+    "files": {
+      "pfb-imt539-3d.mp4": {
+        "sha256": "605cdca2656cc7cd3554129e1acc8a49752ebb485d3fb8b151decc13ff79da16",
+        "size": 12017942
+      }
+    },
+    "handed_over": "2026-12-13 23:30"
+  }
+}
