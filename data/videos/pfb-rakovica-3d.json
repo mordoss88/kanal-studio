@@ -15,14 +15,20 @@
   "runner": "actions",
   "note": "Backfill onto new FB page, 2/day (Milos 2026-12-13). Needs handoff + meta:poljo-fb in TOKENS_JSON.",
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-pfb-rakovica-3d",
     "files": {
       "pfb-rakovica-3d.mp4": {
+        "asset_id": 876703588,
+        "name": "pfb-rakovica-3d.mp4",
+        "size": 7451064,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/876703588",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-pfb-rakovica-3d/pfb-rakovica-3d.mp4",
         "sha256": "717d9e013850b07d08c0d0137a4901f403db5734f956ef4a7bd4ce32c9d52fbf",
-        "size": 7451064
+        "role": "video"
       }
     },
-    "handed_over": "2026-12-13 23:30"
+    "handed_over": "2026-12-13 23:30",
+    "ingested": "2026-12-13 23:31"
   }
 }
