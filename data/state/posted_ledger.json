@@ -29,25 +29,11 @@
    "status": "scheduled"
   },
   {
-   "key": "istorija:facebook",
-   "sha256": "3ae609699edecca1907f9c8b2eeb0b1c2639be2a88ba59d52ae89e86d84638be",
-   "video": "ist-pijavice",
-   "url": "https://www.facebook.com/reel/1754324953086469",
-   "status": "scheduled"
-  },
-  {
    "key": "istorija:youtube",
    "sha256": "3ae609699edecca1907f9c8b2eeb0b1c2639be2a88ba59d52ae89e86d84638be",
    "video": "ist-pijavice",
    "url": "https://youtube.com/shorts/iX7pGe1krLk",
    "status": "private-needs-tap"
-  },
-  {
-   "key": "istorija:facebook",
-   "sha256": "43dae14cd56aa98c6f7999cc3723696e5f562e82092976b7bb7a99314bdf1050",
-   "video": "ist-udaja-za-kineza",
-   "url": "https://www.facebook.com/reel/1928952204755418",
-   "status": "scheduled"
   },
   {
    "key": "istorija:youtube",
