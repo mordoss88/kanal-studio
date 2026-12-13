@@ -17,14 +17,20 @@
   "runner": "actions",
   "platforms": "IG+FB via Actions 13:00; YouTube Short natively scheduled; TikTok by Milos. Promo for long video KTVbc7AECGM (YT upload pending: daily upload limit hit 2026-12-13, retry 2026-12-14)",
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-polj-borovnica-short-saksije",
     "files": {
       "polj-borovnica-short-saksije.mp4": {
+        "asset_id": 876487171,
+        "name": "polj-borovnica-short-saksije.mp4",
+        "size": 2997456,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/876487171",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-polj-borovnica-short-saksije/polj-borovnica-short-saksije.mp4",
         "sha256": "e80758e54e2a1368a51552906ce537cb14e51485efbcb67aa0de4f3deb81da9a",
-        "size": 2997456
+        "role": "video"
       }
     },
-    "handed_over": "2026-12-13 22:29"
+    "handed_over": "2026-12-13 22:29",
+    "ingested": "2026-12-13 22:30"
   }
 }
