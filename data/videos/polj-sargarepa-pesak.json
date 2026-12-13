@@ -11,26 +11,30 @@
   "id": "polj-sargarepa-pesak",
   "title": "Šargarepa u pesku do proleća",
   "file": "ready/zanimljiva-poljoprivreda/11-sargarepa-pesak.mp4",
-  "length_s": 37.9,
+  "length_s": 30.3,
   "scheduled": "2026-12-15 19:30 CET",
   "caption": "Šargarepa u pesku ostaje hrskava do proleća. 🥕\nPesak drži vlagu, a podrum hladnoću. Slažite redom i pazite da se ne dodiruju.\nGde vi čuvate šargarepu preko zime? 👇\n#šargarepa #podrum #zima #srbija #zanimljivapoljoprivreda",
-  "publish": {},
+  "publish": {
+    "youtube": {
+      "status": "scheduled",
+      "id": "-chu6qu4MrI",
+      "url": "https://youtube.com/shorts/-chu6qu4MrI",
+      "account": "Zanimljiva Poljoprivreda",
+      "at": "2026-12-13 19:41",
+      "publish_at": "2026-12-15 19:30"
+    }
+  },
   "media": {
-    "status": "ready",
+    "status": "pending",
     "release": "media-polj-sargarepa-pesak",
     "files": {
       "polj-sargarepa-pesak.mp4": {
-        "asset_id": 851223820,
-        "name": "polj-sargarepa-pesak.mp4",
-        "size": 22590139,
-        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/851223820",
-        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-polj-sargarepa-pesak/polj-sargarepa-pesak.mp4",
-        "sha256": "3d02ba9d893edf4e25d4ef7a39eaff1a0f351373c003135f333452fb2e229369",
-        "role": "video"
+        "sha256": "6d48b1b8d5a95072f7e9b48e39ef1239aab475e42e9a0271151c1f3841438669",
+        "size": 4566316
       }
     },
-    "handed_over": "2026-12-08 17:13",
-    "ingested": "2026-12-08 17:14"
+    "handed_over": "2026-12-13 19:41"
   },
-  "runner": "actions"
+  "runner": "actions",
+  "note_pace": "re-rendered 25% faster 2026-12-13 (Milos: advice videos too slow); FB posts live at slot"
 }
