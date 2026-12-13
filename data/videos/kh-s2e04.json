@@ -42,6 +42,11 @@
       "caption_to_paste": "Kampala Hearts • S2 Part 4: Baby Danny 💔\nA christening, a godfather… and Grace reads Daniel's LONDON letter out loud in church ✈️\nNakato walks out and gets into the rich man's car 🚗\nShould she forgive Daniel? YES or NO? 👇\n#kampalahearts #ugandandrama #kampala #uganda #lovestory",
       "chat_message": "TikTok inbox: Kampala Hearts S2 Part 4: Baby Danny\nOpen TikTok, tap the inbox notification, paste this caption, add a sound, turn the AI label ON (mandatory, never skip it), check Stitch/Duet/Comments are ON, Post.\n\nKampala Hearts • S2 Part 4: Baby Danny 💔\nA christening, a godfather… and Grace reads Daniel's LONDON letter out loud in church ✈️\nNakato walks out and gets into the rich man's car 🚗\nShould she forgive Daniel? YES or NO? 👇\n#kampalahearts #ugandandrama #kampala #uganda #lovestory",
       "at": "2026-12-13 14:16"
+    },
+    "instagram": {
+      "status": "error",
+      "error": "RuntimeError: Instagram upload failed after 5 attempts: Meta API error 400: {'debug_info': {'retriable': False, 'type': 'ProcessingFailedError', 'message': 'Request processing failed'}}",
+      "at": "2026-12-13 15:24"
     }
   },
   "replaced": [
