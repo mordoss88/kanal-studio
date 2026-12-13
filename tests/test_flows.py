@@ -141,9 +141,9 @@ class Flows(unittest.TestCase):
     def test_schedule_future(self):
         out = self.run_post(schedule=True)["results"]
         self.assertEqual(out["instagram"]["status"], "waiting")
-        self.assertEqual(out["facebook"]["status"], "scheduled")
-        fin = [c for c in calls if c[0] == "POST" and c[1].endswith("/video_reels") and c[2]["upload_phase"] == "finish"][0][2]
-        self.assertEqual(fin["video_state"], "SCHEDULED")
+        # FB is never scheduled natively (scheduled reels got no reach, 2026-12-13): it waits for the slot
+        self.assertEqual(out["facebook"]["status"], "waiting")
+        self.assertFalse([c for c in calls if c[0] == "POST" and c[1].endswith("/video_reels")])
 
 
     def test_plan_and_run(self):

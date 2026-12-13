@@ -18,14 +18,6 @@
   "ai_label_meta": true,
   "note": "format test: faceless 3D mannequin style, shorts/srpska-istorija/pijavice-3d",
   "publish": {
-    "facebook": {
-      "status": "scheduled",
-      "id": "1754324953086469",
-      "url": "https://www.facebook.com/reel/1754324953086469",
-      "scheduled_for": "2026-12-13T20:00:00+01:00",
-      "ai_label": true,
-      "at": "2026-12-08 23:39"
-    },
     "youtube": {
       "status": "private-needs-tap",
       "id": "iX7pGe1krLk",
@@ -63,5 +55,6 @@
     "handed_over": "2026-12-10 14:00",
     "ingested": "2026-12-10 14:02"
   },
-  "runner": "actions"
+  "runner": "actions",
+  "notes_fb": "2026-12-13: API-scheduled FB reel 1754324953086469 deleted (scheduled reels get <70 plays); runner posts FB live at the slot."
 }

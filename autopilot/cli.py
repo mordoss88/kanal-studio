@@ -121,7 +121,12 @@ def post(video_id, only=None, dry_run=False, force=False, schedule=False):
                 else:
                     r = meta.post_instagram(name, path, caption, dry_run)
             elif p == "facebook":
-                r = meta.post_facebook(name, path, caption, future, dry_run)
+                # Never schedule FB natively: API-scheduled reels got <70 plays vs 2K-34K live
+                # (Istorija, Dec 5-13 2026, reports/istorija-motion-hooks-2026-12-13.md).
+                if future:
+                    r = {"status": "waiting", "reason": "Facebook posts live at the slot (scheduled reels get no reach)"}
+                else:
+                    r = meta.post_facebook(name, path, caption, None, dry_run)
             elif p == "youtube":
                 title = youtube.title_from_caption(caption, v.get("title", video_id))
                 r = youtube.post(name, ch, path, caption, title, future, dry_run)
