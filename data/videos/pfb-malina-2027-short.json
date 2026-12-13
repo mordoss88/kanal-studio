@@ -15,14 +15,20 @@
   "runner": "actions",
   "note": "Backfill onto new FB page, 2/day (Milos 2026-12-13). Needs handoff + meta:poljo-fb in TOKENS_JSON.",
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-pfb-malina-2027-short",
     "files": {
       "pfb-malina-2027-short.mp4": {
+        "asset_id": 876703041,
+        "name": "pfb-malina-2027-short.mp4",
+        "size": 3997621,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/876703041",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-pfb-malina-2027-short/pfb-malina-2027-short.mp4",
         "sha256": "b9efdd8cd326c6420f0f2225f274693410a8982f20b0200ec9fa3002343b4f34",
-        "size": 3997621
+        "role": "video"
       }
     },
-    "handed_over": "2026-12-13 23:30"
+    "handed_over": "2026-12-13 23:30",
+    "ingested": "2026-12-13 23:31"
   }
 }
