@@ -78,6 +78,37 @@ class Flows(unittest.TestCase):
         self.assertEqual(set(v["publish"]), {"instagram", "facebook", "youtube", "tiktok"})
         self.assertEqual(store.account("tiktok:istorija")["refresh_token"], "TR2")
 
+    def run_ig_flaky(self, failures):
+        """Instagram rupload answers ProcessingFailedError `failures` times, then works."""
+        left = [failures]
+        def post(url, *a, **kw):
+            if "rupload.facebook.com/ig-api-upload" in url and left[0] > 0:
+                left[0] -= 1
+                calls.append(("POST", url, "<file>", None, None))
+                return R({"debug_info": {"retriable": False, "type": "ProcessingFailedError",
+                                         "message": "Request processing failed"}}, status=400)
+            return fake("POST")(url, *a, **kw)
+        with mock.patch("requests.get", fake("GET")), mock.patch("requests.post", post), \
+             mock.patch("requests.put", fake("PUT")), mock.patch("time.sleep") as slept:
+            from autopilot.publishers import meta
+            meta.auth("SHORT")
+            out = meta.post_instagram("istorija", str(TMP / "ready" / "v.mp4"), "Naslov\nopis #istorija")
+        return out, slept, sum(1 for c in calls if "ig-api-upload" in c[1])
+
+    def test_instagram_retries_up_to_8_uploads(self):
+        """2026-12-13: three post runs failed after 5 uploads; the next run published the same reels."""
+        from autopilot.publishers import meta
+        out, _, uploads = self.run_ig_flaky(meta.IG_UPLOAD_TRIES - 1)
+        self.assertEqual(out["status"], "published")
+        self.assertEqual(uploads, meta.IG_UPLOAD_TRIES)
+
+    def test_instagram_gives_up_after_last_try_without_waiting(self):
+        from autopilot.publishers import meta
+        with self.assertRaises(RuntimeError) as e:
+            self.run_ig_flaky(99)
+        self.assertIn(f"after {meta.IG_UPLOAD_TRIES} attempts", str(e.exception))
+        self.assertEqual(sum(1 for c in calls if "ig-api-upload" in c[1]), meta.IG_UPLOAD_TRIES)
+
     def test_second_run_skips(self):
         self.run_post(); calls.clear()
         out = self.run_post()["results"]
