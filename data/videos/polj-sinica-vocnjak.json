@@ -11,26 +11,30 @@
   "id": "polj-sinica-vocnjak",
   "title": "Sinica čuva voćnjak",
   "file": "ready/zanimljiva-poljoprivreda/12-sinica-vocnjak.mp4",
-  "length_s": 37.2,
+  "length_s": 29.8,
   "scheduled": "2026-12-16 19:30 CET",
   "caption": "Sinica preko zime pojede hiljade jaja i larvi štetočina sa voćaka. 🐦\nOkačite hranilicu sa semenkama suncokreta, nesoljenim, a u proleće im stavite kućicu.\nImate li ptice u dvorištu? 👇\n#ptice #voćnjak #zima #srbija #zanimljivapoljoprivreda",
-  "publish": {},
+  "publish": {
+    "youtube": {
+      "status": "scheduled",
+      "id": "UpdvY8QAUe0",
+      "url": "https://youtube.com/shorts/UpdvY8QAUe0",
+      "account": "Zanimljiva Poljoprivreda",
+      "at": "2026-12-13 19:41",
+      "publish_at": "2026-12-16 19:30"
+    }
+  },
   "media": {
-    "status": "ready",
+    "status": "pending",
     "release": "media-polj-sinica-vocnjak",
     "files": {
       "polj-sinica-vocnjak.mp4": {
-        "asset_id": 860403158,
-        "name": "polj-sinica-vocnjak.mp4",
-        "size": 23185548,
-        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/860403158",
-        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-polj-sinica-vocnjak/polj-sinica-vocnjak.mp4",
-        "sha256": "7ff74c02867cab4b2955bf7bf469205308eb970eed414e12af501c662c66005e",
-        "role": "video"
+        "sha256": "2cc7f65734dbe1e16f083042ee0f936f38b22a03fbbf54b1d853fb48d929d29d",
+        "size": 4208159
       }
     },
-    "handed_over": "2026-12-10 13:58",
-    "ingested": "2026-12-10 14:02"
+    "handed_over": "2026-12-13 19:41"
   },
-  "runner": "actions"
+  "runner": "actions",
+  "note_pace": "re-rendered 25% faster 2026-12-13 (Milos: advice videos too slow); FB posts live at slot"
 }
