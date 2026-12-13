@@ -11,26 +11,30 @@
   "id": "polj-grudve-njiva",
   "title": "Zašto se njiva ne ravna pre zime",
   "file": "ready/zanimljiva-poljoprivreda/10-grudve-njiva.mp4",
-  "length_s": 39.0,
+  "length_s": 31.2,
   "scheduled": "2026-12-14 19:30 CET",
   "caption": "Njiva preorana u grube grudve nije neuredna. ❄️🚜\nMraz ih preko zime razbije i zemlja ostane rastresita, a poravnata pre zime se slepi u koru.\nKada vi orete njivu, u jesen ili u proleće? 👇\n#njiva #zima #oranje #srbija #zanimljivapoljoprivreda",
-  "publish": {},
+  "publish": {
+    "youtube": {
+      "status": "scheduled",
+      "id": "Y0tdo9-Q0PM",
+      "url": "https://youtube.com/shorts/Y0tdo9-Q0PM",
+      "account": "Zanimljiva Poljoprivreda",
+      "at": "2026-12-13 19:40",
+      "publish_at": "2026-12-14 19:30"
+    }
+  },
   "media": {
-    "status": "ready",
+    "status": "pending",
     "release": "media-polj-grudve-njiva",
     "files": {
       "polj-grudve-njiva.mp4": {
-        "asset_id": 860402904,
-        "name": "polj-grudve-njiva.mp4",
-        "size": 23423021,
-        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/860402904",
-        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-polj-grudve-njiva/polj-grudve-njiva.mp4",
-        "sha256": "4189baceb9ded712cbfa8b4392e7ff73152c6ed100e1eecadb4fbccfdfdd8860",
-        "role": "video"
+        "sha256": "2558484f24a4ce5dbe664487747cd87d34f3e25a4defe2a56f8b24b7aa8e00c8",
+        "size": 7713349
       }
     },
-    "handed_over": "2026-12-10 13:57",
-    "ingested": "2026-12-10 14:02"
+    "handed_over": "2026-12-13 19:41"
   },
-  "runner": "actions"
+  "runner": "actions",
+  "note_pace": "re-rendered 25% faster 2026-12-13 (Milos: advice videos too slow); FB posts live at slot"
 }
