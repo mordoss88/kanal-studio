@@ -1,0 +1,28 @@
+{
+  "profile": "poljo-fb",
+  "status": "scheduled",
+  "autopilot": true,
+  "autopilot_platforms": [
+    "facebook"
+  ],
+  "platforms": "FB new page (Zanimljiva poljoprivreda Srbija), backfill via Actions",
+  "id": "pfb-imt-top6",
+  "source_video": "polj-imt-top6",
+  "title": "Top 5 IMT traktora",
+  "file": "ready/other/imt-top-5.mp4",
+  "scheduled": "2026-12-15 11:00 CET",
+  "caption": "Traktor koji je vukao Jugoslaviju 🚜 Top 5 IMT traktora: od 560 do legendarnog 533.\nKoji IMT je bio u vašem dvorištu? 👇\n\nFoto: Wikimedia Commons (CC BY-SA / CC0): Делфина, Petar Milošević, Mihailo Jovanović, Srđan Popović, Andy Mabbett, Fallaner\n#imt #traktor #imt539 #poljoprivreda #zanimljivapoljoprivreda",
+  "runner": "actions",
+  "note": "Backfill onto new FB page, 2/day (Milos 2026-12-13). Needs handoff + meta:poljo-fb in TOKENS_JSON.",
+  "media": {
+    "status": "pending",
+    "release": "media-pfb-imt-top6",
+    "files": {
+      "pfb-imt-top6.mp4": {
+        "sha256": "1b41d7eef4f78722fde57ab3bb726df60ffbb18ff79d7cf33caa670349554c72",
+        "size": 10945250
+      }
+    },
+    "handed_over": "2026-12-13 23:29"
+  }
+}
