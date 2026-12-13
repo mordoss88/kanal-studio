@@ -15,14 +15,20 @@
   "runner": "actions",
   "note": "Backfill onto new FB page, 2/day (Milos 2026-12-13). Needs handoff + meta:poljo-fb in TOKENS_JSON.",
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-pfb-gliste-zemlja",
     "files": {
       "pfb-gliste-zemlja.mp4": {
+        "asset_id": 876702241,
+        "name": "pfb-gliste-zemlja.mp4",
+        "size": 7422675,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/876702241",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-pfb-gliste-zemlja/pfb-gliste-zemlja.mp4",
         "sha256": "9e09b2bd01ee9ceea4d33ed7c0d34d6f17be80b563f65bced478c14dee14805d",
-        "size": 7422675
+        "role": "video"
       }
     },
-    "handed_over": "2026-12-13 23:30"
+    "handed_over": "2026-12-13 23:30",
+    "ingested": "2026-12-13 23:31"
   }
 }
