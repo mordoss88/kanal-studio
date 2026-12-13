@@ -15,14 +15,20 @@
   "runner": "actions",
   "note": "Backfill onto new FB page, 2/day (Milos 2026-12-13). Needs handoff + meta:poljo-fb in TOKENS_JSON.",
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-pfb-med-kristal",
     "files": {
       "pfb-med-kristal.mp4": {
+        "asset_id": 876695952,
+        "name": "pfb-med-kristal.mp4",
+        "size": 5211504,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/876695952",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-pfb-med-kristal/pfb-med-kristal.mp4",
         "sha256": "e4f60b703cf3332454d0a4cca37e51b0a787a8511fa35488dd278e04ef7191cf",
-        "size": 5211504
+        "role": "video"
       }
     },
-    "handed_over": "2026-12-13 23:29"
+    "handed_over": "2026-12-13 23:29",
+    "ingested": "2026-12-13 23:31"
   }
 }
