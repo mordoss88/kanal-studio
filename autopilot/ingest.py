@@ -93,8 +93,11 @@ def ingest(dry_run=False, remote="origin", branch="main"):
             out["done"].append({"video": vid, "release": tag, "files": sorted(files)})
     if dry_run or not done_paths:
         return out
-    for item in out["done"]:
-        push_main(repo, store.video_file(item["video"]), f"ingest {item['video']}: media in release", remote, branch)
+    # One commit and one push for all videos (2026-12-13): fewer pushes, fewer races with a batch handoff.
+    vids = [item["video"] for item in out["done"]]
+    msg = f"ingest {vids[0]}: media in release" if len(vids) == 1 else \
+        f"ingest {len(vids)} videos: media in release\n\n" + "\n".join(vids)
+    push_main(repo, [store.video_file(v) for v in vids], msg, remote, branch)
     # Reset the inbox: a parentless commit with only the files not handled yet.
     tree = build_tree(repo, tip, remove=done_paths)
     c = commit_tree(repo, tree, "media-inbox (emptied by ingest)")

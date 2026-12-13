@@ -83,19 +83,26 @@ def push_inbox(repo, vid, files, remote="origin", tries=4):
     raise SystemExit("Could not push to media-inbox (kept changing); try again")
 
 
-def push_main(repo, path, message, remote="origin", branch="main", tries=4):
-    rel = path.relative_to(repo)
-    git(repo, "add", "--", str(rel))
-    if git(repo, "diff", "--cached", "--quiet", "--", str(rel), check=False) is not None:
+def push_main(repo, paths, message, remote="origin", branch="main", tries=8):
+    """Commit paths (one path or a list) in one commit and push it to branch.
+    2026-12-13: a batch handoff pushes main every ~5 s, so the push can lose the race again and again.
+    Each try rebases onto the newest main; the waits grow (2, 4 ... 14 s, ~1 min in all).
+    A failed rebase is aborted, so the next try starts clean."""
+    paths = [paths] if not isinstance(paths, (list, tuple)) else list(paths)
+    rels = [str(p.relative_to(repo)) for p in paths]
+    git(repo, "add", "--", *rels)
+    if git(repo, "diff", "--cached", "--quiet", "--", *rels, check=False) is not None:
         return False   # nothing changed
     git(repo, "-c", "user.name=kanal-studio", "-c", "user.email=kanal-studio@users.noreply.github.com",
-        "commit", "-m", message, "--", str(rel))
+        "commit", "-m", message, "--", *rels)
     for i in range(tries):
-        git(repo, "pull", "--rebase", remote, branch, check=False)
-        if git(repo, "-c", "push.negotiate=true", "push", remote, f"HEAD:{branch}", check=False) is not None:
+        if git(repo, "pull", "--rebase", remote, branch, check=False) is None:
+            git(repo, "rebase", "--abort", check=False)
+        elif git(repo, "-c", "push.negotiate=true", "push", remote, f"HEAD:{branch}", check=False) is not None:
             return True
-        time.sleep(2 * (i + 1))
-    raise SystemExit(f"Could not push {rel} to {branch}")
+        if i + 1 < tries:
+            time.sleep(2 * (i + 1))
+    raise SystemExit(f"Could not push {', '.join(rels)} to {branch} after {tries} tries")
 
 
 def source_entry(video_id, old):
