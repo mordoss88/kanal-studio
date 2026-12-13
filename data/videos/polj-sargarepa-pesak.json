@@ -25,15 +25,21 @@
     }
   },
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-polj-sargarepa-pesak",
     "files": {
       "polj-sargarepa-pesak.mp4": {
+        "asset_id": 875889176,
+        "name": "polj-sargarepa-pesak.mp4",
+        "size": 4566316,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/875889176",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-polj-sargarepa-pesak/polj-sargarepa-pesak.mp4",
         "sha256": "6d48b1b8d5a95072f7e9b48e39ef1239aab475e42e9a0271151c1f3841438669",
-        "size": 4566316
+        "role": "video"
       }
     },
-    "handed_over": "2026-12-13 19:41"
+    "handed_over": "2026-12-13 19:41",
+    "ingested": "2026-12-13 19:42"
   },
   "runner": "actions",
   "note_pace": "re-rendered 25% faster 2026-12-13 (Milos: advice videos too slow); FB posts live at slot"
