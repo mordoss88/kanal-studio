@@ -1,0 +1,39 @@
+{
+  "id": "kfb-kh-s2e03",
+  "profile": "lovelies",
+  "status": "scheduled",
+  "autopilot": true,
+  "autopilot_platforms": [
+    "facebook"
+  ],
+  "runner": "actions",
+  "source_video": "kh-s2e03",
+  "title": "Kampala Hearts S2 Part 3: The Offer",
+  "file": "ready/lovelies-kampala-hearts/s2/s2e03-the-offer.mp4",
+  "scheduled": "2026-12-18 18:30 CET",
+  "caption": "Kampala Hearts • S2 Part 3: The Offer 💔\nHe's hiding a job letter for LONDON ✈️ She's hiding a business card from the rich man 💼\nTwo secrets in one bed… and Grace just found one of them in the rubbish 😈\nShould Daniel tell her tonight? YES or NO? 👇\n#kampalahearts #ugandandrama #kampala #uganda #lovestory #minidrama #aidrama",
+  "ai_label_meta": true,
+  "platforms": "FB repost via Actions (first FB post was made while the Meta app was unpublished and reached nobody)",
+  "note": "FB repost, Milos 2026-12-14. Old reel deleted by the runner right before posting.",
+  "replaces_fb": {
+    "video": "kh-s2e03",
+    "id": "1168210932269412"
+  },
+  "media": {
+    "status": "ready",
+    "release": "media-kh-s2e03",
+    "files": {
+      "kh-s2e03.mp4": {
+        "asset_id": 857309676,
+        "name": "kh-s2e03.mp4",
+        "size": 20166210,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/857309676",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-kh-s2e03/kh-s2e03.mp4",
+        "sha256": "6d9f2a4c3791ca0375e47b033d19856d5ee418ffedc99fe1412f2978c1f7c5b2",
+        "role": "video"
+      }
+    },
+    "handed_over": "2026-12-09 22:20",
+    "ingested": "2026-12-09 22:21"
+  }
+}

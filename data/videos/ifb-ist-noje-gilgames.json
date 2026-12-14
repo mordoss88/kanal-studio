@@ -1,0 +1,39 @@
+{
+  "id": "ifb-ist-noje-gilgames",
+  "profile": "istorija",
+  "status": "scheduled",
+  "autopilot": true,
+  "autopilot_platforms": [
+    "facebook"
+  ],
+  "runner": "actions",
+  "source_video": "ist-noje-gilgames",
+  "title": "Da li je Noje upoznao Gilgameša? (dosije, v2)",
+  "file": "ready/istorija-bez-filtera/22-noje-i-gilgames-dosije.mp4",
+  "scheduled": "2026-12-21 18:00 CET",
+  "caption": "Gilgameš je lično upoznao čoveka koji je preživeo potop. Da li je to bio Noje? 🕵️\nTri dokaza: Ep o Gilgamešu, pločica o kovčegu starija od 3.700 godina i Kumranski svici.\nŠta mislite: jedan potop i dve priče, ili ista priča ispričana dva puta? 👇\nFoto: Wikimedia Commons (Peter van der Sluijs CC BY-SA 4.0; akhodadadi CC BY 3.0). Ilustracije: AI.\n#istorija #noje #gilgameš #potop #istorijabezfiltera",
+  "ai_label_meta": true,
+  "platforms": "FB repost via Actions (first FB post was made while the Meta app was unpublished and reached nobody)",
+  "note": "FB repost, Milos 2026-12-14. Old reel deleted by the runner right before posting.",
+  "replaces_fb": {
+    "video": "ist-noje-gilgames",
+    "id": "1683476983560362"
+  },
+  "media": {
+    "status": "ready",
+    "release": "media-ist-noje-gilgames",
+    "files": {
+      "ist-noje-gilgames.mp4": {
+        "asset_id": 862380663,
+        "name": "ist-noje-gilgames.mp4",
+        "size": 32591457,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/862380663",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-ist-noje-gilgames/ist-noje-gilgames.mp4",
+        "sha256": "46ea46fbc0ceb65a947eedda90b9b0dc49cfa2549c73a81438e49143634b39f4",
+        "role": "video"
+      }
+    },
+    "handed_over": "2026-12-10 22:19",
+    "ingested": "2026-12-10 22:20"
+  }
+}

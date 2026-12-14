@@ -1,0 +1,39 @@
+{
+  "id": "ifb-ist-cer-short-revolver",
+  "profile": "istorija",
+  "status": "scheduled",
+  "autopilot": true,
+  "autopilot_platforms": [
+    "facebook"
+  ],
+  "runner": "actions",
+  "source_video": "ist-cer-short-revolver",
+  "title": "Cer: revolver u oblacima (teaser Short)",
+  "file": "ready/istorija-bez-filtera/31-cer-short-revolver.mp4",
+  "scheduled": "2026-12-24 18:00 CET",
+  "caption": "Prva vazdušna borba u ratu – revolverom, iznad Srbije\n\nAvgust 1914. Srpski pilot Miodrag Tomić izviđa iznad Cera, a austrougarski pilot na njega puca – iz revolvera. Prva zabeležena vazdušna borba u Prvom svetskom ratu.\nCelu Cersku bitku, potez po potez, odigrali smo na stolu: https://youtu.be/JWmZJPQD_oA\nDa li ste znali za ovu priču?\n#istorija #cerskabitka #prvisvetskirat #srbija #istorijabezfiltera",
+  "ai_label_meta": true,
+  "platforms": "FB repost via Actions (first FB post was made while the Meta app was unpublished and reached nobody)",
+  "note": "FB repost, Milos 2026-12-14. Old reel deleted by the runner right before posting.",
+  "replaces_fb": {
+    "video": "ist-cer-short-revolver",
+    "id": "1886764785793952"
+  },
+  "media": {
+    "status": "ready",
+    "release": "media-ist-cer-short-revolver",
+    "files": {
+      "ist-cer-short-revolver.mp4": {
+        "asset_id": 879979910,
+        "name": "ist-cer-short-revolver.mp4",
+        "size": 7807540,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/879979910",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-ist-cer-short-revolver/ist-cer-short-revolver.mp4",
+        "sha256": "2b471decd9c6972d3b499242201006d1704f39282356f845d2a3a182badbad76",
+        "role": "video"
+      }
+    },
+    "handed_over": "2026-12-14 15:05",
+    "ingested": "2026-12-14 15:05"
+  }
+}

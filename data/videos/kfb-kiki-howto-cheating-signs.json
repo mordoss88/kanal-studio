@@ -1,0 +1,39 @@
+{
+  "id": "kfb-kiki-howto-cheating-signs",
+  "profile": "kiki",
+  "status": "scheduled",
+  "autopilot": true,
+  "autopilot_platforms": [
+    "facebook"
+  ],
+  "runner": "actions",
+  "source_video": "kiki-howto-cheating-signs",
+  "title": "How to know he's cheating: 3 signs",
+  "file": "ready/kiki/kiki-howto-3-signs-cheating.mp4",
+  "scheduled": "2026-12-21 18:30 CET",
+  "caption": "How to know he's cheating: 3 signs he's cheating 💔\n1️⃣ His phone is always hidden, even in the bathroom.\n2️⃣ A new \"friend\" he never mentions.\n3️⃣ He makes YOU feel crazy for asking. (This is the one that gets us.)\nTrust your gut. It already knows.\n\nHas this happened to you? Tell us in the comments 👇\nSend this to a friend who needs it.\n\nAI-generated scenes from our Kampala Hearts cast.\n#signsofcheating #cheatingsigns #relationshipadvice #kampala #uganda #kikitells",
+  "ai_label_meta": true,
+  "platforms": "FB repost via Actions (first FB post was made while the Meta app was unpublished and reached nobody)",
+  "note": "FB repost, Milos 2026-12-14. Old reel deleted by the runner right before posting.",
+  "replaces_fb": {
+    "video": "kiki-howto-cheating-signs",
+    "id": "1698293765300087"
+  },
+  "media": {
+    "status": "ready",
+    "release": "media-kiki-howto-cheating-signs",
+    "files": {
+      "kiki-howto-cheating-signs.mp4": {
+        "asset_id": 861632915,
+        "name": "kiki-howto-cheating-signs.mp4",
+        "size": 14920340,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/861632915",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-kiki-howto-cheating-signs/kiki-howto-cheating-signs.mp4",
+        "sha256": "05d916c0caefadd4afa6a8645326d99d2289575a8a37f442ff801994ca9d4345",
+        "role": "video"
+      }
+    },
+    "handed_over": "2026-12-10 19:08",
+    "ingested": "2026-12-10 19:09"
+  }
+}
