@@ -145,6 +145,35 @@ def update_history(hist, out, now):
     return hist
 
 
+DAILY_KEEP = 800   # days of channel totals kept for the Growth charts
+
+
+def update_daily(hist, out, now, prev_daily=None):
+    """One point per Belgrade day per channel+platform: [followers, views, likes, comments] summed over
+    live posts, overwritten each run so the day ends on its last numbers. Feeds the Growth charts.
+    prev_daily (last stats.json's copy) restores the series if history.json couldn't be read."""
+    from zoneinfo import ZoneInfo
+    daily = hist.setdefault("daily", {})
+    for d, v in (prev_daily or {}).items():
+        daily.setdefault(d, v)
+    today = now.astimezone(ZoneInfo("Europe/Belgrade")).strftime("%Y-%m-%d")
+    fol = out.get("followers") or {}
+    snap = {}
+    for c in set(out["channels"]) | set(fol):
+        for p in set((out["channels"].get(c) or {})) | set(fol.get(c) or {}):
+            rows = [r for r in (out["channels"].get(c) or {}).get(p) or [] if _live(r, now)]
+            f = (fol.get(c) or {}).get(p)
+            if not rows and f is None:
+                continue
+            snap.setdefault(c, {})[p] = [f] + [sum(r.get(k) or 0 for r in rows) for k in ("views", "likes", "comments")]
+    if snap:
+        daily[today] = snap
+    for d in sorted(daily)[:-DAILY_KEEP]:
+        del daily[d]
+    out["daily"] = daily
+    return daily
+
+
 def views_at(pts, age):
     """Views at `age` hours, linearly between two history points; None when history doesn't span it."""
     if not pts:

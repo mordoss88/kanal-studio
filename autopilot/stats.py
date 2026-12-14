@@ -99,11 +99,14 @@ def _fb(a):
     return rows
 
 
-def _yt(channel):
+def _yt(channel, out=None):
     from .publishers import youtube
     tok, _ = youtube._access_token(channel)
     h = {"Authorization": f"Bearer {tok}"}
-    ch = requests.get(YT + "channels", params={"part": "contentDetails", "mine": "true"}, headers=h).json()
+    ch = requests.get(YT + "channels", params={"part": "contentDetails,statistics", "mine": "true"}, headers=h).json()
+    st = ch["items"][0].get("statistics", {})
+    if out is not None and not st.get("hiddenSubscriberCount") and st.get("subscriberCount") is not None:
+        out.setdefault("followers", {}).setdefault(channel, {})["youtube"] = int(st["subscriberCount"])
     uploads = ch["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
     ids = [i["contentDetails"]["videoId"] for i in requests.get(
         YT + "playlistItems", params={"part": "contentDetails", "playlistId": uploads, "maxResults": 50},
@@ -216,7 +219,7 @@ def pull(write_tracker=True):
                     notes.append(f"{name} {p}: {e}")
         if store.account(f"youtube:{name}"):
             try:
-                res["youtube"] = _yt(name)
+                res["youtube"] = _yt(name, out)
             except Exception as e:
                 notes.append(f"{name} youtube: {e}")
         if store.account(f"tiktok:{name}"):

@@ -153,6 +153,20 @@ input,select{background:var(--sf);border:0;color:var(--tx);border-radius:12px;pa
 .seg button.on{color:#101010;background:linear-gradient(135deg,var(--lime),var(--grn))}
 [data-theme=light] .seg,[data-theme=light] .seg button{border-radius:0}[data-theme=light] .seg button.on{color:#fff;background:linear-gradient(90deg,#6d6875,#b5838d)}
 .list.one .pcard .pt{-webkit-line-clamp:2}
+:root{--v-facebook:#338ced;--v-youtube:#eb6263;--v-instagram:#9887ef;--v-tiktok:#00a888;--grid:rgba(255,255,255,.09)}
+[data-theme=light]{--v-facebook:#1f6fd0;--v-youtube:#d63a3b;--v-instagram:#6a4ce2;--v-tiktok:#00866a;--grid:rgba(0,0,0,.12)}
+.list.gr{display:block;columns:auto}.charts{display:grid;gap:14px}@media(min-width:1200px){.charts{grid-template-columns:1fr 1fr}}
+.cc{background:var(--sf);border-radius:18px;padding:14px 16px 10px;box-shadow:var(--neo);min-width:0;position:relative}
+.cc h3{margin:0;font-size:16px}.cc .sub{color:var(--mu);font-size:12.5px;margin:2px 0 8px}
+.cc svg.ch{display:block;width:100%;overflow:visible}.cc svg text{fill:var(--mu);font-size:11px}.cc svg text.el{fill:var(--tx);font-weight:700}
+.lg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--tx);margin:0 0 6px}.lg span{display:inline-flex;align-items:center;gap:6px}.lg i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.cc details{margin-top:6px;font-size:12.5px;color:var(--mu)}.cc summary{cursor:pointer}
+.cc table{border-collapse:collapse;width:100%;margin-top:6px;font-variant-numeric:tabular-nums}.cc td,.cc th{padding:3px 6px;text-align:right;border-bottom:1px solid var(--grid)}.cc td:first-child,.cc th:first-child{text-align:left}
+.cc .tw{max-height:220px;overflow:auto}
+.cnote{color:var(--mu);font-size:13px;padding:26px 8px;text-align:center}
+#tip{position:fixed;z-index:9;pointer-events:none;background:var(--sf);color:var(--tx);border-radius:10px;padding:8px 10px;font-size:12.5px;box-shadow:0 6px 24px rgba(0,0,0,.45),inset 0 0 0 1px var(--grid);display:none;min-width:140px}
+#tip b{display:block;margin-bottom:4px}#tip div{display:flex;align-items:center;gap:6px;justify-content:space-between}#tip i{width:8px;height:8px;border-radius:50%;background:var(--c);display:inline-block;margin-right:6px}
+[data-theme=light] .cc,[data-theme=light] #tip{border-radius:0}
 </style>
 <div class=app>
 <aside class=side>
@@ -172,6 +186,8 @@ input,select{background:var(--sf);border:0;color:var(--tx);border-radius:12px;pa
 <div class=seg id=seg><button type=button data-sort=new>Latest</button><button type=button data-sort=views>Top views</button></div>
 <select id=sort><option value="" hidden>More sorts…</option><option value=likes>Most likes</option><option value=comments>Most comments</option><option value=hot>Doing better than usual</option><option value=old>Oldest first</option></select>
 <select id=live><option value=live>Live videos</option><option value=all>Live + scheduled</option></select>
+<select id=grange><option value=30>Last 30 days</option><option value=90 selected>Last 90 days</option><option value=365>Last year</option><option value=0>All time</option></select>
+<div class=seg id=gmode><button type=button data-gm=gain>Gained</button><button type=button data-gm=total>Totals</button></div>
 <select id=range><option value=0>All time</option><option value=1>Last 24 h</option><option value=7>Last 7 days</option><option value=30>Last 30 days</option></select>
 </div>
 <div class=list id=list></div>
@@ -226,10 +242,87 @@ function renderPlanned(){
   ${x.note?`<div class=pn>${esc(x.note)}</div>`:""}
   <div class=pls>${(x.platforms||[]).map(p=>{const q=(x.ps||{})[p],m={done:"\u2713 ",inbox:"\u23f3 ",error:"\u2717 ",wait:""}[q]||"";return `<span class="tag ${PL[p]}" title="${q||""}">${m}${PL[p]||p}</span>`}).join("")}</div></div>`).join(""):'<div class=empty>Nothing here</div>';
 }
+// ---- Growth charts: followers & totals per day (D.daily, grows run by run) + views/likes by week posted (from posts)
+const GP=["facebook","youtube","instagram","tiktok"],VC=p=>`var(--v-${p})`;let gc="all",gmode=localStorage.gmode||"gain";
+const tip=document.createElement("div");tip.id="tip";document.body.appendChild(tip);
+const tipShow=(e,h)=>{tip.innerHTML=h;tip.style.display="block";const w=tip.offsetWidth,x=e.clientX+14+w>innerWidth?e.clientX-w-14:e.clientX+14;tip.style.left=x+"px";tip.style.top=Math.max(8,e.clientY-tip.offsetHeight/2)+"px"};
+const tipHide=()=>tip.style.display="none";
+const cnum=v=>{const a=Math.abs(v);return a>=1e6?(v/1e6).toFixed(a>=1e7?0:1)+"M":a>=1e4?Math.round(v/1e3)+"K":Number(v).toLocaleString("en")};
+function ticks(lo,hi){if(hi==lo){hi=lo+1}const raw=(hi-lo)/4,m=10**Math.floor(Math.log10(raw)),st=[1,2,2.5,5,10].map(k=>k*m).find(k=>k>=raw);const a=Math.floor(lo/st)*st,b=Math.ceil(hi/st)*st,t=[];for(let v=a;v<=b+st/2;v+=st)t.push(+v.toFixed(6));return t}
+const dlab=d=>new Date(d+"T12:00:00Z").toLocaleDateString("en-GB",{day:"numeric",month:"short",timeZone:"UTC"});
+const legend=ps=>`<div class=lg>${ps.map(p=>`<span style="--c:${VC(p)}"><i></i>${PL[p]}</span>`).join("")}</div>`;
+const table=(head,rows)=>`<details><summary>Show numbers</summary><div class=tw><table><tr>${head.map(h=>`<th>${h}</th>`).join("")}</tr>${rows.map(r=>`<tr>${r.map((c,i)=>`<td>${i&&c!=null?n(c):c==null?"–":c}</td>`).join("")}</tr>`).join("")}</table></div></details>`;
+function lineChart(id,xs,S){const el=$(id);const W=Math.max(300,el.clientWidth),H=220,L=46,R=104,T=10,B=24,pw=W-L-R,ph=H-T-B;
+ const all=S.flatMap(s=>s.v).filter(v=>v!=null);let lo=Math.min(...all),hi=Math.max(...all);if(gmode=="gain"||lo>=0&&lo<hi*.25)lo=Math.min(0,lo);const tk=ticks(lo,hi);lo=tk[0];hi=tk[tk.length-1];
+ const X=i=>L+(xs.length<2?pw/2:i*pw/(xs.length-1)),Y=v=>T+ph-(v-lo)/(hi-lo||1)*ph;
+ let g=tk.map(t=>`<line x1=${L} x2=${L+pw} y1=${Y(t)} y2=${Y(t)} stroke="var(--grid)"/><text x=${L-6} y=${Y(t)+4} text-anchor=end>${cnum(t)}</text>`).join("");
+ const every=Math.max(1,Math.ceil(xs.length/Math.floor(pw/64)));g+=xs.map((d,i)=>(xs.length-1-i)%every?"":`<text x=${X(i)} y=${H-6} text-anchor=middle>${dlab(d)}</text>`).join("");
+ const ends=[];for(const s of S){let path="",pen=false;s.v.forEach((v,i)=>{if(v==null){pen=false;return}path+=(pen?"L":"M")+X(i).toFixed(1)+" "+Y(v).toFixed(1);pen=true});
+  g+=`<path d="${path}" fill=none stroke="${VC(s.p)}" stroke-width=2 stroke-linejoin=round stroke-linecap=round />`;
+  const li=s.v.map((v,i)=>v==null?-1:i).filter(i=>i>=0).pop();if(li!=null){g+=`<circle cx=${X(li)} cy=${Y(s.v[li])} r=4.5 fill="${VC(s.p)}" stroke="var(--sf)" stroke-width=2 />`;ends.push({p:s.p,x:X(li),y:Y(s.v[li]),v:s.v[li]})}}
+ ends.sort((a,b)=>a.y-b.y);for(let i=1;i<ends.length;i++)if(ends[i].y-ends[i-1].y<14)ends[i].y=ends[i-1].y+14;
+ g+=ends.map(e=>`<text class=el x=${L+pw+10} y=${e.y+4}>${(gmode=="gain"&&e.v>0?"+":"")+cnum(e.v)} ${PL[e.p]}</text>`).join("");
+ el.innerHTML=`<svg class=ch width=${W} height=${H} viewBox="0 0 ${W} ${H}">${g}<line id=${id}x y1=${T} y2=${T+ph} stroke="var(--mu)" stroke-width=1 visibility=hidden /><rect x=${L} y=0 width=${pw} height=${H} fill=transparent /></svg>`;
+ const sv=el.firstChild,cx=sv.querySelector("line[id]");
+ sv.onmousemove=e=>{const r=sv.getBoundingClientRect(),i=Math.max(0,Math.min(xs.length-1,Math.round((e.clientX-r.left-L)/(pw/Math.max(1,xs.length-1)))));cx.setAttribute("x1",X(i));cx.setAttribute("x2",X(i));cx.setAttribute("visibility","visible");
+  tipShow(e,`<b>${day(new Date(xs[i]+"T12:00:00Z"))}</b>`+S.filter(s=>s.v[i]!=null).map(s=>`<div><span><i style="--c:${VC(s.p)}"></i>${PL[s.p]}</span><span>${(gmode=="gain"&&s.v[i]>0?"+":"")+n(s.v[i])}</span></div>`).join(""))};
+ sv.onmouseleave=()=>{cx.setAttribute("visibility","hidden");tipHide()}}
+function barChart(id,xs,lab,S){const el=$(id);const W=Math.max(300,el.clientWidth),H=220,L=46,R=10,T=18,B=24,pw=W-L-R,ph=H-T-B;
+ const tot=xs.map((_,i)=>S.reduce((t,s)=>t+(s.v[i]||0),0)),tk=ticks(0,Math.max(1,...tot)),hi=tk[tk.length-1],Y=v=>T+ph-v/hi*ph,band=pw/xs.length,bw=Math.min(24,band*.62);
+ let g=tk.map(t=>`<line x1=${L} x2=${L+pw} y1=${Y(t)} y2=${Y(t)} stroke="var(--grid)"/><text x=${L-6} y=${Y(t)+4} text-anchor=end>${cnum(t)}</text>`).join("");
+ const every=Math.max(1,Math.ceil(xs.length/Math.floor(pw/56))),mx=tot.indexOf(Math.max(...tot));
+ xs.forEach((x,i)=>{const cx=L+band*(i+.5);if((xs.length-1-i)%every==0)g+=`<text x=${cx} y=${H-6} text-anchor=middle>${lab(x)}</text>`;
+  let y0=Y(0);const segs=S.filter(s=>s.v[i]>0);segs.forEach((s,k)=>{const h=s.v[i]/hi*ph,top=k==segs.length-1,gap=k?2:0,hh=Math.max(0,h-gap),y=y0-gap-hh;
+   const r=top?Math.min(4,hh,bw/2):0;g+=`<path d="M${cx-bw/2} ${y0-gap}V${y+r}${r?`Q${cx-bw/2} ${y} ${cx-bw/2+r} ${y}`:""}H${cx+bw/2-r}${r?`Q${cx+bw/2} ${y} ${cx+bw/2} ${y+r}`:""}V${y0-gap}Z" fill="${VC(s.p)}"/>`;y0=y});
+  if((i==mx||i==xs.length-1)&&tot[i])g+=`<text class=el x=${cx} y=${Y(tot[i])-5} text-anchor=middle>${cnum(tot[i])}</text>`;
+  g+=`<rect data-i=${i} x=${cx-band/2} y=${T} width=${band} height=${ph} fill=transparent />`});
+ el.innerHTML=`<svg class=ch width=${W} height=${H} viewBox="0 0 ${W} ${H}">${g}</svg>`;
+ el.firstChild.onmousemove=e=>{const i=e.target.dataset&&e.target.dataset.i;if(i==null)return tipHide();
+  tipShow(e,`<b>${lab(xs[i],1)}</b>`+S.filter(s=>s.v[i]).map(s=>`<div><span><i style="--c:${VC(s.p)}"></i>${PL[s.p]}</span><span>${n(s.v[i])}</span></div>`).join("")+`<div><span>Total</span><span>${n(tot[i])}</span></div>`)};
+ el.firstChild.onmouseleave=tipHide}
+const bgDay=t=>new Date(t).toLocaleDateString("sv-SE",{timeZone:TZ});
+const monday=d=>{const t=new Date(d+"T12:00:00Z");t.setUTCDate(t.getUTCDate()-(t.getUTCDay()+6)%7);return t.toISOString().slice(0,10)};
+function renderGrowth(){
+ const CH=chans.filter(c=>gc=="all"||gc==c),days=+$("grange").value,from=days?bgDay(Date.now()-days*864e5):"";
+ $("chips").innerHTML=["all",...chans].map(c=>`<button class="chip ${c==gc?"on":""}" data-gc="${c}">${c=="all"?"All channels":AV(c)+(NAMES[c]||c)}</button>`).join(" ");
+ const present=GP.filter(p=>CH.some(c=>(D.channels[c]||{})[p]||((D.followers||{})[c]||{})[p]!=null));
+ $("chips2").innerHTML=["all",...present].map(p=>pchip(p,p==pl,"p")).join(" ");
+ const PS=present.filter(p=>pl=="all"||pl==p);document.querySelectorAll("#gmode button").forEach(b=>b.classList.toggle("on",b.dataset.gm==gmode));
+ // daily series
+ const DY=D.daily||{},xs=Object.keys(DY).sort().filter(d=>d>=from);
+ const ser=k=>PS.map(p=>{let v=xs.map(d=>{let t=null;for(const c of CH){const a=((DY[d]||{})[c]||{})[p];if(a&&a[k]!=null)t=(t||0)+a[k]}return t});
+  if(gmode=="gain"){const b=v.find(x=>x!=null);v=v.map(x=>x==null?null:x-b)}return{p,v}}).filter(s=>s.v.some(x=>x!=null));
+ // weekly (or monthly over half a year) totals by the date each video was posted
+ const posts=[];for(const c of CH)for(const p of PS)for(const r of(D.channels[c]||{})[p]||[])if(r.at&&!isS(r)&&r.views!=null){const d=bgDay(asDate(r.at));if(d>=from)posts.push({...r,p,d})}
+ const first=posts.reduce((m,r)=>r.d<m?r.d:m,"9999"),span=(Date.now()-new Date(first))/864e5,monthly=span>200;
+ const bucket=d=>monthly?d.slice(0,7)+"-01":monday(d),bx=[];if(posts.length){let t=new Date(bucket(first)+"T12:00:00Z");const end=bucket(bgDay(Date.now()));while(true){const k=t.toISOString().slice(0,10);bx.push(k);if(k>=end)break;monthly?t.setUTCMonth(t.getUTCMonth()+1):t.setUTCDate(t.getUTCDate()+7)}}
+ const wk=k=>PS.map(p=>({p,v:bx.map(b=>posts.filter(r=>r.p==p&&bucket(r.d)==b).reduce((t,r)=>t+(r[k]||0),0))})).filter(s=>s.v.some(x=>x));
+ const blab=(b,long)=>monthly?new Date(b+"T12:00:00Z").toLocaleDateString("en-GB",{month:long?"long":"short",year:long?"numeric":undefined,timeZone:"UTC"}):(long?"Week of ":"")+dlab(b);
+ const since=Object.keys(DY).sort()[0];
+ const noteD=`<div class=cnote>Daily totals started on ${since?dlab(since):"the next update"}. This line fills in a little more every day${xs.length==1?" (1 day so far)":""}.</div>`;
+ const C=[["gf","Followers","fol",0,"Followers on each platform, per day"],["gl","Likes","lik",2,"All likes on all videos, per day"],["gv","Views","viw",1,"All views on all videos, per day"]];
+ const lines=C.map(([id,t,,k,sub])=>{const S=ser(k);return{id,t,S,sub:sub+(gmode=="gain"?" · gained since "+(xs[0]?dlab(xs[0]):"start"):"")}});
+ const bars=[["bv","Views by "+(monthly?"month":"week")+" posted","views"],["bl","Likes by "+(monthly?"month":"week")+" posted","likes"]].map(([id,t,k])=>({id,t,k,S:wk(k)}));
+ const card=(id,t,sub,ps,body,tb)=>`<div class=cc><h3>${t}</h3><div class=sub>${sub}</div>${ps.length>1?legend(ps):""}<div id=${id}>${body||""}</div>${tb||""}</div>`;
+ $("list").innerHTML=`<div class=charts>${lines.slice(0,2).map(l=>card(l.id,l.t,l.sub,l.S.map(s=>s.p),xs.length<2?noteD:"",xs.length<2?"":table(["Day",...l.S.map(s=>PL[s.p])],xs.map((d,i)=>[d,...l.S.map(s=>s.v[i])]).reverse()))).join("")}
+ ${bars.map(b=>card(b.id,b.t,`Total ${b.k} so far on videos posted in each ${monthly?"month":"week"} · ${posts.length} videos`,b.S.map(s=>s.p),bx.length?"":'<div class=cnote>No posted videos in this range</div>',bx.length?table([monthly?"Month":"Week of",...b.S.map(s=>PL[s.p]),"Total"],bx.map((x,i)=>[x,...b.S.map(s=>s.v[i]),b.S.reduce((t,s)=>t+s.v[i],0)]).reverse()):"")).join("")}
+ ${card(lines[2].id,lines[2].t,lines[2].sub,lines[2].S.map(s=>s.p),xs.length<2?noteD:"",xs.length<2?"":table(["Day",...lines[2].S.map(s=>PL[s.p])],xs.map((d,i)=>[d,...lines[2].S.map(s=>s.v[i])]).reverse()))}</div>`;
+ if(xs.length>=2)lines.forEach(l=>l.S.length?lineChart(l.id,xs,l.S):$(l.id).innerHTML='<div class=cnote>No numbers for this selection yet</div>');
+ if(bx.length)bars.forEach(b=>b.S.length?barChart(b.id,bx,blab,b.S):$(b.id).innerHTML='<div class=cnote>No numbers for this selection</div>');
+ // sidebar: now + last 7 days
+ const tot=(d,k)=>{let t=0;for(const c of CH)for(const p of PS){const a=(((DY[d]||{})[c]||{})[p]);if(a&&a[k]!=null)t+=a[k]}return t};
+ let fol=0;for(const c of CH)for(const p of PS)fol+=((D.followers||{})[c]||{})[p]||0;
+ const all=Object.keys(DY).sort(),last=all[all.length-1],wkAgo=all.filter(d=>d<=bgDay(Date.now()-7*864e5)).pop()||all[0];
+ const g=k=>all.length>1&&last!=wkAgo?tot(last,k)-tot(wkAgo,k):null,sg=v=>v==null?"–":(v>0?"+":"")+n(v);
+ $("kpi").innerHTML=[["Followers",n(fol)],["Followers, "+(last&&wkAgo&&last!=wkAgo?Math.round((new Date(last)-new Date(wkAgo))/864e5)+" days":"7 days"),sg(g(0))],["Likes, same days",sg(g(2))],["Views, same days",sg(g(1))],["Videos posted",n(posts.length)],["Days recorded",n(all.length)]].map(([a,b])=>`<div class=k><b>${b}</b><span>${a}</span></div>`).join("");
+}
+let rz;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{if(ch=="growth")renderGrowth()},150)});
 function render(){
- $("tabs").innerHTML=["all",...chans,"planned"].map(c=>`<button class="tab ${c==ch?"on":""}" data-c="${c}">${c=="all"||c=="planned"?"":AV(c)}${c=="all"?"All channels":c=="planned"?"Planned videos ("+P.length+")":NAMES[c]||c}</button>`).join("");
- $("live").style.display=$("range").style.display=$("sort").style.display=$("seg").style.display=ch=="planned"?"none":"";$("psort").style.display=ch=="planned"?"":"none";
+ $("tabs").innerHTML=["all",...chans,"growth","planned"].map(c=>`<button class="tab ${c==ch?"on":""}" data-c="${c}">${c=="all"||c=="planned"||c=="growth"?"":AV(c)}${c=="all"?"All channels":c=="growth"?"📈 Growth charts":c=="planned"?"Planned videos ("+P.length+")":NAMES[c]||c}</button>`).join("");
+ const G=ch=="growth";$("live").style.display=$("range").style.display=$("sort").style.display=$("seg").style.display=ch=="planned"||G?"none":"";$("psort").style.display=ch=="planned"?"":"none";
+ $("q").style.display=$("view").style.display=G?"none":"";$("grange").style.display=$("gmode").style.display=G?"":"none";$("list").classList.toggle("gr",G);
  if(ch=="planned"){return renderPlanned()}
+ if(G){return renderGrowth()}
  $("chips2").innerHTML="";
  const all=rows();
  const plats=[...new Set(all.map(r=>r.p))];
@@ -250,8 +343,8 @@ function render(){
   <div class=meta>${NAMES[r.c]||r.c} · ${fdt(r.at)} · ${n(r.likes)} likes · ${n(r.comments)} comments${r.shares!=null?" · "+n(r.shares)+" shares":""}</div></div>
   <div class=num>${isS(r)?'<span class="st s-Scheduled">Scheduled</span><small>'+nice(r.publish_at)+'</small>':n(r.views)+'<small>views</small>'}</div></div>`}).join(""):'<div class=empty>No videos match</div>';
 }
-document.addEventListener("click",e=>{const t=e.target.closest("button")||e.target;if(t.dataset.c){ch=t.dataset.c;pl="all";render()}if(t.dataset.p){pl=t.dataset.p;render()}if(t.dataset.s){ps=t.dataset.s;render()}if(t.dataset.pp){pp=t.dataset.pp;render()}if(t.dataset.pc){pc=t.dataset.pc;render()}if(t.dataset.sort){sortv=t.dataset.sort;render()}});
-["q","range","live","psort"].forEach(i=>$(i).addEventListener("input",render));$("sort").addEventListener("input",e=>{sortv=e.target.value||"new";render()});
+document.addEventListener("click",e=>{const t=e.target.closest("button")||e.target;if(t.dataset.c){ch=t.dataset.c;pl="all";render()}if(t.dataset.p){pl=t.dataset.p;render()}if(t.dataset.s){ps=t.dataset.s;render()}if(t.dataset.pp){pp=t.dataset.pp;render()}if(t.dataset.pc){pc=t.dataset.pc;render()}if(t.dataset.sort){sortv=t.dataset.sort;render()}if(t.dataset.gc){gc=t.dataset.gc;render()}if(t.dataset.gm){gmode=localStorage.gmode=t.dataset.gm;render()}});
+["q","range","live","psort","grange"].forEach(i=>$(i).addEventListener("input",render));$("sort").addEventListener("input",e=>{sortv=e.target.value||"new";render()});
 const FN="/.netlify/functions/refresh";
 let busy=false;const say=t=>$("rmsg").textContent=t;
 async function newer(){try{const n=await(await fetch("stats.json?"+Date.now(),{cache:"no-store"})).json();if(n.at!==D.at){say("New data found, loading…");location.reload();return true}}catch(e){}return false}
@@ -480,6 +573,8 @@ def breakouts(out):
         hist, err = breakout.fetch_history(PATH)
         now = datetime.now(timezone.utc)
         breakout.update_history(hist, out, now)
+        prev = breakout.fetch_stats(PATH) if err or not hist.get("daily") else None
+        breakout.update_daily(hist, out, now, (prev or {}).get("daily"))
         found = breakout.check(out, hist, now)
         if err:  # history lost: remember today's hot posts without re-alerting old ones
             out["notes"].append(err + " (no alerts this run)")
