@@ -482,6 +482,20 @@
    "video": "ist-cer-short-revolver",
    "url": null,
    "status": "in-inbox-needs-tap"
+  },
+  {
+   "key": "poljoprivreda:instagram",
+   "sha256": "2558484f24a4ce5dbe664487747cd87d34f3e25a4defe2a56f8b24b7aa8e00c8",
+   "video": "polj-grudve-njiva",
+   "url": "https://www.instagram.com/reel/Dg8FBukzAKS/",
+   "status": "published"
+  },
+  {
+   "key": "poljoprivreda:facebook",
+   "sha256": "2558484f24a4ce5dbe664487747cd87d34f3e25a4defe2a56f8b24b7aa8e00c8",
+   "video": "polj-grudve-njiva",
+   "url": "https://www.facebook.com/reel/1731556708589388",
+   "status": "published"
   }
  ]
 }
