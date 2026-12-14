@@ -34,5 +34,15 @@
     },
     "handed_over": "2026-12-14 15:05",
     "ingested": "2026-12-14 15:05"
+  },
+  "publish": {
+    "tiktok": {
+      "status": "in-inbox-needs-tap",
+      "publish_id": "v_inbox_file~v2.7719217261848741894",
+      "note": "Open TikTok, tap the inbox notification, paste caption, turn ON the AI label (mandatory, never skip), check Stitch + Duet + Comments are ON, post.",
+      "caption_to_paste": "Prva vazdušna borba u ratu – revolverom, iznad Srbije\n\nAvgust 1914. Srpski pilot Miodrag Tomić izviđa iznad Cera, a austrougarski pilot na njega puca – iz revolvera. Prva zabeležena vazdušna borba u Prvom svetskom ratu.\nCelu Cersku bitku, potez po potez, odigrali smo na stolu: https://youtu.be/JWmZJPQD_oA\nDa li ste znali za ovu priču?\n#istorija #cerskabitka #prvisvetskirat #srbija #istorijabezfiltera",
+      "chat_message": "TikTok inbox: Cer: revolver u oblacima (teaser Short)\nOpen TikTok, tap the inbox notification, paste this caption, add a sound, turn the AI label ON (mandatory, never skip it), check Stitch/Duet/Comments are ON, Post.\n\nPrva vazdušna borba u ratu – revolverom, iznad Srbije\n\nAvgust 1914. Srpski pilot Miodrag Tomić izviđa iznad Cera, a austrougarski pilot na njega puca – iz revolvera. Prva zabeležena vazdušna borba u Prvom svetskom ratu.\nCelu Cersku bitku, potez po potez, odigrali smo na stolu: https://youtu.be/JWmZJPQD_oA\nDa li ste znali za ovu priču?\n#istorija #cerskabitka #prvisvetskirat #srbija #istorijabezfiltera",
+      "at": "2026-12-14 18:46"
+    }
   }
 }
