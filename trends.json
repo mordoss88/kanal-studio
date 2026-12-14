@@ -1,0 +1,115 @@
+{
+  "about": "Config for `python3 -m autopilot.trends` (daily trend scan, see autopilot/trends.py). queries: each costs 100 YouTube quota units per run, so keep the list short (10 = 1,000 of 10,000/day; one upload costs 1,600). group = heading in the report. Optional per query: regionCode, relevanceLanguage, videoDuration (short|medium|long). rules decide what counts as a breakout. watch = competitor channels by id. charts = country codes for YouTube's most-popular list. skip_channels = our own channels. lang: \"exyu\" keeps only Serbian/Croatian/Bosnian-looking videos, \"en\" only English-looking ones (YouTube language hints are soft).",
+  "token_channel": "istorija",
+  "days": 7,
+  "rules": {
+    "min_views": 50000,
+    "small_subs": 20000,
+    "ratio": 3,
+    "new_channel_days": 90
+  },
+  "queries": [
+    {
+      "q": "traktor",
+      "group": "ex-YU machines",
+      "regionCode": "RS",
+      "relevanceLanguage": "sr",
+      "lang": "exyu"
+    },
+    {
+      "q": "imt traktor",
+      "group": "ex-YU machines",
+      "regionCode": "RS",
+      "relevanceLanguage": "sr",
+      "lang": "exyu"
+    },
+    {
+      "q": "polovni traktori",
+      "group": "ex-YU machines",
+      "regionCode": "RS",
+      "relevanceLanguage": "sr",
+      "lang": "exyu"
+    },
+    {
+      "q": "tractor 3D animation",
+      "group": "worldwide machines",
+      "lang": "en"
+    },
+    {
+      "q": "how it works 3D animation",
+      "group": "worldwide machines",
+      "relevanceLanguage": "en",
+      "lang": "en"
+    },
+    {
+      "q": "old tractor",
+      "group": "worldwide machines",
+      "relevanceLanguage": "en",
+      "lang": "en"
+    },
+    {
+      "q": "tractor vs",
+      "group": "worldwide machines",
+      "relevanceLanguage": "en",
+      "lang": "en"
+    },
+    {
+      "q": "farm machinery explained",
+      "group": "worldwide machines",
+      "relevanceLanguage": "en",
+      "lang": "en"
+    },
+    {
+      "q": "istorija srbije",
+      "group": "Serbian history",
+      "regionCode": "RS",
+      "relevanceLanguage": "sr",
+      "lang": "exyu"
+    },
+    {
+      "q": "poljoprivreda saveti",
+      "group": "ex-YU farming",
+      "regionCode": "RS",
+      "relevanceLanguage": "sr",
+      "lang": "exyu"
+    }
+  ],
+  "watch": [
+    {
+      "id": "UCXcirrMRCfwpNP2DpPztq9w",
+      "name": "Old Iron Explained"
+    },
+    {
+      "id": "UCbtcMFuRIpCfgLI9rHwRCXw",
+      "name": "Exploded Works"
+    },
+    {
+      "id": "UCfxkpHuEBXX9MoEarlrvK_Q",
+      "name": "Bureau of Odd Things"
+    },
+    {
+      "id": "UC20iajoI-IZ9uHvFLq85fuw",
+      "name": "CarGala"
+    }
+  ],
+  "charts": [
+    "RS"
+  ],
+  "chart_size": 8,
+  "skip_channels": [
+    "Zanimljiva Poljoprivreda",
+    "Istorija bez filtera TV",
+    "Kiki Tells"
+  ],
+  "rules_by_group": {
+    "ex-YU machines": {
+      "min_views": 10000
+    },
+    "Serbian history": {
+      "min_views": 10000
+    },
+    "ex-YU farming": {
+      "min_views": 10000
+    }
+  }
+}
