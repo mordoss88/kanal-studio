@@ -1,11 +1,11 @@
 {
-  "profile": "poljo-fb",
+  "profile": "poljoprivreda",
   "status": "scheduled",
   "autopilot": true,
   "autopilot_platforms": [
     "facebook"
   ],
-  "platforms": "FB new page (Zanimljiva poljoprivreda Srbija), backfill via Actions",
+  "platforms": "FB only (new page Zanimljiva poljoprivreda TV), backfill via Actions",
   "id": "pfb-sneg-grane",
   "source_video": "polj-sneg-grane",
   "title": "Sneg lomi voćke?",

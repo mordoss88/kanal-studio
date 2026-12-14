@@ -1,11 +1,11 @@
 {
-  "profile": "poljo-fb",
+  "profile": "poljoprivreda",
   "status": "scheduled",
   "autopilot": true,
   "autopilot_platforms": [
     "facebook"
   ],
-  "platforms": "FB new page, backfill via Actions",
+  "platforms": "FB only (new page Zanimljiva poljoprivreda TV), backfill via Actions",
   "id": "pfb-borovnica-short-cena",
   "source_video": "polj-borovnica-short-cena",
   "title": "Borovnica: 21.600 € ulaganja, a cena pala na 200 din?",

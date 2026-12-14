@@ -64,13 +64,7 @@ def auth(user_token):
 
 
 def _acct(channel, platform=None):
-    """Facebook can post to another channel's Page via channels.json meta.fb_account
-    (2026-12-13: poljoprivreda FB -> new page 'poljo-fb'); falls back to the channel's own token if that one is missing."""
-    if platform == "facebook":
-        alt = store.channels().get(channel, {}).get("meta", {}).get("fb_account")
-        if alt and store.account(f"meta:{alt}"):
-            return store.account(f"meta:{alt}")
-    a = store.account(f"meta:{channel}")
+    a = store.meta_account(channel, platform)
     if not a:
         raise SystemExit(f"No Meta token for '{channel}'. Run: autopilot auth meta --user-token ...")
     return a

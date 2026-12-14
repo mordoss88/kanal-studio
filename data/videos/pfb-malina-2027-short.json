@@ -1,11 +1,11 @@
 {
-  "profile": "poljo-fb",
+  "profile": "poljoprivreda",
   "status": "scheduled",
   "autopilot": true,
   "autopilot_platforms": [
     "facebook"
   ],
-  "platforms": "FB new page (Zanimljiva poljoprivreda Srbija), backfill via Actions",
+  "platforms": "FB only (new page Zanimljiva poljoprivreda TV), backfill via Actions",
   "id": "pfb-malina-2027-short",
   "source_video": "polj-malina-2027-short",
   "title": "Da li se malina isplati u 2027? (Short)",
