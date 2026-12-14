@@ -447,6 +447,20 @@
    "video": "ist-pijavice",
    "url": "https://www.instagram.com/reel/Dg5l2Y6OMbt/",
    "status": "published"
+  },
+  {
+   "key": "poljoprivreda:instagram",
+   "sha256": "561c6be20a600df1ae5e8cd91cd57002975bb31caec7095fe82d32cdbc1a048e",
+   "video": "polj-borovnica-short-cena",
+   "url": "https://www.instagram.com/reel/Dg7aG3bR5u9/",
+   "status": "published"
+  },
+  {
+   "key": "poljoprivreda:facebook",
+   "sha256": "561c6be20a600df1ae5e8cd91cd57002975bb31caec7095fe82d32cdbc1a048e",
+   "video": "polj-borovnica-short-cena",
+   "url": "https://www.facebook.com/reel/1841098167166835",
+   "status": "published"
   }
  ]
 }

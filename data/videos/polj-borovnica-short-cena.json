@@ -1,6 +1,6 @@
 {
   "profile": "poljoprivreda",
-  "status": "scheduled",
+  "status": "posted",
   "made": "2026-12-13",
   "id": "polj-borovnica-short-cena",
   "title": "Borovnica: 21.600 € ulaganja, a cena pala na 200 din?",
@@ -24,6 +24,19 @@
       "account": "Zanimljiva Poljoprivreda",
       "at": "2026-12-13 22:47",
       "publish_at": "2026-12-14 13:00"
+    },
+    "instagram": {
+      "status": "published",
+      "id": "18046393067699563",
+      "url": "https://www.instagram.com/reel/Dg7aG3bR5u9/",
+      "at": "2026-12-14 13:03"
+    },
+    "facebook": {
+      "status": "published",
+      "id": "1841098167166835",
+      "url": "https://www.facebook.com/reel/1841098167166835",
+      "scheduled_for": null,
+      "at": "2026-12-14 13:03"
     }
   },
   "media": {
@@ -42,5 +55,6 @@
     },
     "handed_over": "2026-12-13 22:29",
     "ingested": "2026-12-13 22:30"
-  }
+  },
+  "posted": "2026-12-14 13:03 CET"
 }
