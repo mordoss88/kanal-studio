@@ -458,6 +458,20 @@ def deploy(draft=False):
     return dep.get("deploy_ssl_url" if draft else "ssl_url") or dep.get("url")
 
 
+def hold_last_good(out):
+    """Keep the last good numbers when a platform answers lower ones (see breakout.hold_last_good)."""
+    from . import breakout
+    try:
+        hist, _ = breakout.fetch_history(PATH)
+        n = breakout.hold_last_good(out, hist, breakout.fetch_stats(PATH))
+        if n:
+            out["notes"].append(f"{n} posts got lower numbers than before from the platform API "
+                                "(usually a Meta glitch); showing the last good numbers for them")
+            print(f"Held last good numbers for {n} posts")
+    except Exception as e:  # noqa: BLE001
+        out["notes"].append(f"hold last good: {e}")
+
+
 def breakouts(out):
     """Mark hot posts for the dashboard and alert new ones (breakout.py). Never stops the deploy."""
     from datetime import datetime, timezone
@@ -482,6 +496,7 @@ def breakouts(out):
 if __name__ == "__main__":
     out = stats.pull(write_tracker=os.path.exists(store.TRACKER))
     out["planned"] = build_planned()
+    hold_last_good(out)
     history = breakouts(out)
     build(out, history)
     print(stats.summary(out)[-600:])

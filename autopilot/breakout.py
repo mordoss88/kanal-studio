@@ -65,6 +65,51 @@ def fetch_history(path):
         return {}, f"breakout history: {e}"
 
 
+def fetch_stats(path):
+    """Last run's stats.json from the live site; None on any error."""
+    try:
+        r = requests.get(f"{SITE}/{path}/stats.json", timeout=20, headers={"Cache-Control": "no-cache"})
+        r.raise_for_status()
+        return r.json()
+    except Exception:  # noqa: BLE001 - never break the dashboard for this
+        return None
+
+
+HELD = ("views", "likes", "comments", "shares", "reach")
+
+
+def hold_last_good(out, hist, prev):
+    """Counts never go down, so a lower number means the API glitched (Meta's insights
+    sometimes answer 0 or an error for hours). Keep the best number seen before for that post,
+    from the last stats.json and from history.json, and mark the row stale. Returns how many rows."""
+    vids = (hist or {}).get("videos", {})
+    old = {}
+    for c, plats in ((prev or {}).get("channels") or {}).items():
+        for p, rows in plats.items():
+            for r in rows:
+                old[f"{c}|{p}|{r.get('id')}"] = r
+    held = 0
+    for c, plats in out["channels"].items():
+        for p, rows in plats.items():
+            for r in rows:
+                key = f"{c}|{p}|{r.get('id')}"
+                best = dict(old.get(key) or {})
+                pts = vids.get(key)
+                if pts:
+                    best["views"] = max(best.get("views") or 0, max(v for _, v in pts))
+                hit = False
+                for k in HELD:
+                    b = best.get(k)
+                    if isinstance(b, (int, float)) and (r.get(k) is None or r[k] < b):
+                        if r.get(k) is not None or k == "views":
+                            r[k] = b
+                            hit = True
+                if hit:
+                    r["stale"] = True
+                    held += 1
+    return held
+
+
 def _live(r, now):
     if r.get("publish_at") and (_t(r["publish_at"]) or now) > now:
         return False

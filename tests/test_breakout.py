@@ -73,5 +73,22 @@ class Breakout(unittest.TestCase):
         self.assertIsNone(breakout.views_at([[10, 100]], 2))
 
 
+
+class HoldLastGood(unittest.TestCase):
+    def test_meta_zeros_keep_last_good(self):
+        out = stats(facebook=[post(1, 50, 0, likes=254), post(2, 10, 3000), post(3, 5, None, likes=0)])
+        prev = stats(facebook=[post(1, 49, 34000, likes=250), post(2, 9, 2000)])
+        hist = {"videos": {"istorija|facebook|3": [[1, 40], [2, 90]]}}
+        n = breakout.hold_last_good(out, hist, prev)
+        rows = {r["id"]: r for r in out["channels"]["istorija"]["facebook"]}
+        self.assertEqual(n, 2)
+        self.assertEqual((rows["1"]["views"], rows["1"]["likes"], rows["1"].get("stale")), (34000, 254, True))
+        self.assertEqual((rows["2"]["views"], rows["2"].get("stale")), (3000, None))   # real growth untouched
+        self.assertEqual(rows["3"]["views"], 90)                                      # None -> history
+
+    def test_no_previous_data(self):
+        out = stats(instagram=[post(1, 5, 10)])
+        self.assertEqual(breakout.hold_last_good(out, {}, None), 0)
+
 if __name__ == "__main__":
     unittest.main()
