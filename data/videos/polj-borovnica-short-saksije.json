@@ -15,7 +15,7 @@
   ],
   "ai_label_meta": true,
   "runner": "actions",
-  "platforms": "IG+FB via Actions 13:00; YouTube Short natively scheduled; TikTok by Milos. Promo for long video KTVbc7AECGM (YT upload pending: daily upload limit hit 2026-12-13, retry 2026-12-14)",
+  "platforms": "IG+FB via Actions 13:00; YouTube Short natively scheduled; TikTok by Milos. Promo for long video KTVbc7AECGM",
   "media": {
     "status": "ready",
     "release": "media-polj-borovnica-short-saksije",
@@ -32,5 +32,15 @@
     },
     "handed_over": "2026-12-13 22:29",
     "ingested": "2026-12-13 22:30"
+  },
+  "publish": {
+    "youtube": {
+      "status": "scheduled",
+      "id": "sY5TP2CQFmQ",
+      "url": "https://youtube.com/shorts/sY5TP2CQFmQ",
+      "account": "Zanimljiva Poljoprivreda",
+      "at": "2026-12-14 19:51",
+      "publish_at": "2026-12-16 13:00"
+    }
   }
 }
