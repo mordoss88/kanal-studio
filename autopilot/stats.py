@@ -206,15 +206,24 @@ def pull(write_tracker=True):
     for name in store.channels():
         res = {}
         meta = store.account(f"meta:{name}")
+        fbmeta = store.meta_account(name, "facebook")   # FB may live on another Page (meta.fb_account)
         out.setdefault("avatars", {})[name] = _avatars(name, meta)
+        if meta and fbmeta and fbmeta is not meta:
+            try:
+                out["avatars"][name]["facebook"] = _img(G + fbmeta["page_id"] + f"/picture?width=96&height=96&access_token={fbmeta['page_token']}")
+            except Exception:
+                pass
         if meta:
             try:
                 out.setdefault("followers", {})[name] = _followers(meta)
+                if fbmeta is not meta:
+                    out["followers"][name]["facebook"] = requests.get(G + fbmeta["page_id"], params={
+                        "fields": "followers_count", "access_token": fbmeta["page_token"]}).json().get("followers_count")
             except Exception as e:
                 notes.append(f"{name} followers: {e}")
-            for p, fn in (("instagram", _ig), ("facebook", _fb)):
+            for p, fn, acct in (("instagram", _ig, meta), ("facebook", _fb, fbmeta)):
                 try:
-                    res[p] = fn(meta)
+                    res[p] = fn(acct)
                 except Exception as e:
                     notes.append(f"{name} {p}: {e}")
         if store.account(f"youtube:{name}"):

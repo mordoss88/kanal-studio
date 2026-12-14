@@ -114,7 +114,7 @@ def _youtube_dates(channel, today):
 
 
 def _facebook_dates(channel, today):
-    a = store.account(f"meta:{channel}")
+    a = store.meta_account(channel, "facebook")
     if not a:
         return []
     r = requests.get(G + a["page_id"] + "/scheduled_posts",

@@ -214,6 +214,17 @@ def account(key):
     return secrets().get("accounts", {}).get(key)
 
 
+def meta_account(channel, platform=None):
+    """Meta login for a channel. Facebook uses channels.json meta.fb_account when that login exists
+    (2026-12-14: poljoprivreda FB = new page 'Zanimljiva poljoprivreda TV', token meta:poljo-fb;
+    its Instagram is still linked to the old page, so IG keeps meta:poljoprivreda)."""
+    if platform == "facebook":
+        alt = channels().get(channel, {}).get("meta", {}).get("fb_account")
+        if alt and account(f"meta:{alt}"):
+            return account(f"meta:{alt}")
+    return account(f"meta:{channel}")
+
+
 def save_account(key, data):
     s = secrets()
     s.setdefault("accounts", {})[key] = {**data, "saved_at": int(time.time())}

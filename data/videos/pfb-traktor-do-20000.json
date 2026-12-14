@@ -1,11 +1,11 @@
 {
-  "profile": "poljo-fb",
+  "profile": "poljoprivreda",
   "status": "scheduled",
   "autopilot": true,
   "autopilot_platforms": [
     "facebook"
   ],
-  "platforms": "FB new page (Zanimljiva poljoprivreda Srbija), backfill via Actions",
+  "platforms": "FB only (new page Zanimljiva poljoprivreda TV), backfill via Actions",
   "id": "pfb-traktor-do-20000",
   "source_video": "polj-traktor-do-20000",
   "title": "Najbolji traktor do 20.000 evra",

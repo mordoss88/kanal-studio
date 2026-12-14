@@ -105,13 +105,15 @@
         "facebook"
       ],
       "meta": {
-        "page_name": "Zanimljiva poljoprivreda",
+        "page_name": "Zanimljiva poljoprivreda TV",
         "page_aliases": [
-          "Besplatne aplikacije za poljoprivrednike"
+          "Zanimljiva poljoprivreda Srbija",
+          "Zanimljiva poljoprivreda"
         ],
-        "page_id": "1211224129031170",
+        "page_id": "1480478261825840",
         "require_name": true,
-        "fb_account": "poljo-fb"
+        "fb_account": "poljo-fb",
+        "note": "FB = new page 'Zanimljiva poljoprivreda TV' (token meta:poljo-fb, since 2026-12-14). IG @zanimljivapoljoprivreda is still linked to the OLD page 1211224129031170 (token meta:poljoprivreda), which no longer posts to FB."
       },
       "slots": {
         "weekdays": [
@@ -121,35 +123,6 @@
           "08:00"
         ]
       }
-    },
-    "poljo-fb": {
-      "tracker_profiles": [
-        "poljo-fb"
-      ],
-      "language": "sr",
-      "ai_label": true,
-      "platforms": [
-        "facebook"
-      ],
-      "meta": {
-        "page_name": "Zanimljiva poljoprivreda TV",
-        "page_id": "1480478261825840",
-        "require_name": true,
-        "page_aliases": [
-          "Zanimljiva poljoprivreda Srbija"
-        ]
-      },
-      "slots": {
-        "weekdays": [
-          "11:00",
-          "15:30"
-        ],
-        "weekend": [
-          "11:00",
-          "15:30"
-        ]
-      },
-      "note": "New FB page made 2026-12-13 (old page dead for Reels). Backfill of old poljo videos, 2/day, FB only. Channel poljoprivreda posts its FB to this page via meta.fb_account (falls back to the old page if the token is missing)."
     }
   }
 }
