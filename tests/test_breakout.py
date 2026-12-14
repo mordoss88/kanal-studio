@@ -90,5 +90,17 @@ class HoldLastGood(unittest.TestCase):
         out = stats(instagram=[post(1, 5, 10)])
         self.assertEqual(breakout.hold_last_good(out, {}, None), 0)
 
+    def test_daily_totals(self):
+        out = stats(instagram=[post(1, 30, 1000, likes=40), post(2, 5, 500, likes=10),
+                               post(3, -5, 0, publish_at="2026-12-09T17:00:00+00:00")])
+        out["followers"] = {"istorija": {"instagram": 2100, "tiktok": 76}}
+        hist = {}
+        breakout.update_daily(hist, out, NOW)
+        self.assertEqual(hist["daily"]["2026-12-09"]["istorija"], {"instagram": [2100, 1500, 50, 0], "tiktok": [76, 0, 0, 0]})
+        self.assertIs(out["daily"], hist["daily"])
+        # history.json lost: last stats.json's copy brings the old days back
+        breakout.update_daily({}, out, NOW + timedelta(days=1), prev_daily={"2026-12-01": {"x": {}}})
+        self.assertEqual(sorted(out["daily"]), ["2026-12-01", "2026-12-10"])
+
 if __name__ == "__main__":
     unittest.main()
