@@ -145,5 +145,19 @@
       }
     },
     "videos": {}
+  },
+  "poljoprivreda": {
+    "playlists": {
+      "imt-vs-rakovica": {
+        "title": "IMT vs Rakovica 🚜 3D duel",
+        "description": "IMT 539 protiv Rakovice 65 u 3D simulaciji po fabričkim podacima. Svaka epizoda je jedna disciplina: vuča, potrošnja, hidraulika... Gledaj redom od Epizode 1 i piši u komentar koju disciplinu da testiramo sledeću!",
+        "order": "date",
+        "keywords": [
+          "imt vs rakovica"
+        ],
+        "youtube_id": "PLKwmrgUniEb8"
+      }
+    },
+    "videos": {}
   }
 }
