@@ -1,0 +1,33 @@
+{
+  "id": "ifb-ist-ajnstajn",
+  "profile": "istorija",
+  "status": "scheduled",
+  "autopilot": true,
+  "autopilot_platforms": [
+    "facebook"
+  ],
+  "runner": "actions",
+  "source_video": "ist-ajnstajn",
+  "title": "Ajnštajn, šašavi Marićev zet",
+  "file": "ready/istorija-bez-filtera/16-ajnstajn-sasavi-zet.mp4",
+  "scheduled": "2026-12-22 18:00 CET",
+  "caption": "Ajnštajna su u Novom Sadu zvali „onaj šašavi Marićev zet“. 🧠\nNosio je sina na ramenu po ulicama, pričao viceve i, kažu, hvalio Srbe. A Milevi je obećao ceo novac od Nobelove nagrade.\nKo je najšašaviji genije koga znate? 👇\n#istorija #ajnstajn #novisad #milevamaric #istorijabezfiltera",
+  "ai_label_meta": true,
+  "platforms": "FB repost via Actions (first FB post was made while the Meta app was unpublished and reached nobody)",
+  "note": "FB repost, Milos 2026-12-14. Old reel deleted by the runner right before posting.",
+  "replaces_fb": {
+    "video": "ist-ajnstajn",
+    "id": "1592383982575991"
+  },
+  "media": {
+    "status": "pending",
+    "release": "media-ifb-ist-ajnstajn",
+    "files": {
+      "ifb-ist-ajnstajn.mp4": {
+        "sha256": "cf53c5b9943f3bd94169004475ad4be05f379ad06f3c8be761877aa69deba3fa",
+        "size": 32677672
+      }
+    },
+    "handed_over": "2026-12-14 23:16"
+  }
+}
