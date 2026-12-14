@@ -1,0 +1,32 @@
+{
+  "autopilot": true,
+  "autopilot_platforms": [
+    "instagram",
+    "facebook",
+    "youtube",
+    "tiktok"
+  ],
+  "ai_label_meta": true,
+  "runner": "actions",
+  "profile": "istorija",
+  "made": "2026-12-14",
+  "note": "Teaser Short for the Cer long video (JWmZJPQD_oA). Work files shorts/srpska-istorija/cer-long/ (assemble_shorts.py)",
+  "id": "ist-cer-short-noc",
+  "title": "Cer: noć na Ceru (teaser Short)",
+  "file": "ready/istorija-bez-filtera/33-cer-short-noc-na-ceru.mp4",
+  "scheduled": "2026-12-16 13:00 CET",
+  "status": "scheduled",
+  "caption": "Noć na Ceru 1914 – bitka koju niko nije planirao\n\n15. avgust 1914, 23 h. Kiša, munje, i srpska divizija koja u mraku naleće pravo na austrougarske straže. Do jutra Srbi drže Cer.\nCelu bitku, potez po potez, odigrali smo na stolu: https://youtu.be/JWmZJPQD_oA\nDa li ste ikad bili na Ceru?\n#istorija #cerskabitka #prvisvetskirat #srbija #istorijabezfiltera",
+  "platforms": "IG+FB+YouTube via Actions at the slot; same file to TikTok inbox",
+  "media": {
+    "status": "pending",
+    "release": "media-ist-cer-short-noc",
+    "files": {
+      "ist-cer-short-noc.mp4": {
+        "sha256": "198eac16153f4b898fb52caf92f79f1b33590376cde7c9bfa711f214416db50c",
+        "size": 7673827
+      }
+    },
+    "handed_over": "2026-12-14 15:58"
+  }
+}
