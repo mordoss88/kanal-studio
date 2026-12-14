@@ -1,0 +1,28 @@
+{
+  "profile": "poljo-fb",
+  "status": "scheduled",
+  "autopilot": true,
+  "autopilot_platforms": [
+    "facebook"
+  ],
+  "platforms": "FB new page, backfill via Actions",
+  "id": "pfb-borovnica-short-cena",
+  "source_video": "polj-borovnica-short-cena",
+  "title": "Borovnica: 21.600 € ulaganja, a cena pala na 200 din?",
+  "file": "ready/zanimljiva-poljoprivreda/borovnica-short-teaser-cena.mp4",
+  "scheduled": "2026-12-24 11:00 CET",
+  "caption": "Borovnica na 40 ari: 21.600 € ulaganja, a cena pala sa 760 na 200 dinara?! Cela računica u videu na kanalu: https://youtu.be/KTVbc7AECGM Da li bi ti sadio borovnicu ili malinu?\n\n#borovnica #poljoprivreda #voćarstvo #malina #isplativost",
+  "runner": "actions",
+  "note": "Backfill onto new FB page (went to old page Dec 14 before the token switch).",
+  "media": {
+    "status": "pending",
+    "release": "media-pfb-borovnica-short-cena",
+    "files": {
+      "pfb-borovnica-short-cena.mp4": {
+        "sha256": "561c6be20a600df1ae5e8cd91cd57002975bb31caec7095fe82d32cdbc1a048e",
+        "size": 4124077
+      }
+    },
+    "handed_over": "2026-12-14 14:51"
+  }
+}
