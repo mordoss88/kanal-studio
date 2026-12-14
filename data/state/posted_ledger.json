@@ -496,6 +496,27 @@
    "video": "polj-grudve-njiva",
    "url": "https://www.facebook.com/reel/1731556708589388",
    "status": "published"
+  },
+  {
+   "key": "istorija:instagram",
+   "sha256": "2b471decd9c6972d3b499242201006d1704f39282356f845d2a3a182badbad76",
+   "video": "ist-cer-short-revolver",
+   "url": "https://www.instagram.com/reel/Dg8JkXYBGXx/",
+   "status": "published"
+  },
+  {
+   "key": "istorija:facebook",
+   "sha256": "2b471decd9c6972d3b499242201006d1704f39282356f845d2a3a182badbad76",
+   "video": "ist-cer-short-revolver",
+   "url": "https://www.facebook.com/reel/1886764785793952",
+   "status": "published"
+  },
+  {
+   "key": "istorija:youtube",
+   "sha256": "2b471decd9c6972d3b499242201006d1704f39282356f845d2a3a182badbad76",
+   "video": "ist-cer-short-revolver",
+   "url": "https://youtube.com/shorts/pbdGoe_P_tg",
+   "status": "private-needs-tap"
   }
  ]
 }
