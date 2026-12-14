@@ -19,14 +19,20 @@
   "caption": "Mala Srbija protiv carstva od 50 miliona – Cer 1914\n\nPrvu savezničku pobedu u Prvom svetskom ratu nisu izvojevali ni Englezi ni Francuzi. Izvojevala ju je Srbija, za 12 dana.\nCelu bitku, potez po potez, odigrali smo na stolu: https://youtu.be/JWmZJPQD_oA\nKoja bitka iz srpske istorije je po vama najvažnija?\n#istorija #cerskabitka #prvisvetskirat #srbija #istorijabezfiltera",
   "platforms": "IG+FB+YouTube via Actions at the slot; same file to TikTok inbox",
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-ist-cer-short-mala-srbija",
     "files": {
       "ist-cer-short-mala-srbija.mp4": {
+        "asset_id": 880304689,
+        "name": "ist-cer-short-mala-srbija.mp4",
+        "size": 8142394,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/880304689",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-ist-cer-short-mala-srbija/ist-cer-short-mala-srbija.mp4",
         "sha256": "223432e31d1f5e092e80c06ce607a6f75b9618eeb38eb18cecb0915c339dc77f",
-        "size": 8142394
+        "role": "video"
       }
     },
-    "handed_over": "2026-12-14 16:19"
+    "handed_over": "2026-12-14 16:19",
+    "ingested": "2026-12-14 16:20"
   }
 }
