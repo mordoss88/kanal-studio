@@ -83,7 +83,8 @@ def _guard_name(channel, a):
     if m.get("page_id") and a.get("page_id") != m["page_id"]:
         return   # token borrowed via meta.fb_account: that channel's own config guards its Page
     live = _check(requests.get(f"{GRAPH}/{a['page_id']}", params={"access_token": a["page_token"], "fields": "name"}))["name"]
-    if live.strip().lower() != m["page_name"].strip().lower():
+    ok = [n.strip().lower() for n in [m["page_name"]] + m.get("page_aliases", []) if n]
+    if live.strip().lower() not in ok:
         raise RuntimeError(f"Page name is still '{live}', expected '{m['page_name']}': not posting (rename not confirmed)")
 
 

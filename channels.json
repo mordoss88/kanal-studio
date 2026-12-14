@@ -132,9 +132,12 @@
         "facebook"
       ],
       "meta": {
-        "page_name": "Zanimljiva poljoprivreda Srbija",
+        "page_name": "Zanimljiva poljoprivreda TV",
         "page_id": "1480478261825840",
-        "require_name": true
+        "require_name": true,
+        "page_aliases": [
+          "Zanimljiva poljoprivreda Srbija"
+        ]
       },
       "slots": {
         "weekdays": [
