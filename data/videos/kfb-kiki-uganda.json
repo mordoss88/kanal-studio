@@ -1,0 +1,33 @@
+{
+  "id": "kfb-kiki-uganda",
+  "profile": "kiki",
+  "status": "scheduled",
+  "autopilot": true,
+  "autopilot_platforms": [
+    "facebook"
+  ],
+  "runner": "actions",
+  "source_video": "kiki-uganda",
+  "title": "Uganda in 50 seconds",
+  "file": "ready/kiki/uganda-in-50-seconds.mp4",
+  "scheduled": "2026-12-24 18:30 CET",
+  "caption": "Uganda's whole story in under a minute 🇺🇬\nKings in thatched palaces, bark cloth, giant-horned Ankole cattle and 9 October 1962, the day Uganda raised its own flag.\nThat's why they call it the Pearl of Africa.\n\nUgandans, what did I miss? Tell me in the comments 👇\nSend this to a friend who still hasn't visited Uganda ✈️\n\nAI-generated images, real history.\n#Uganda #UgandaHistory #PearlOfAfrica #Kampala #AfricanHistory",
+  "ai_label_meta": true,
+  "platforms": "FB repost via Actions (first FB post was made while the Meta app was unpublished and reached nobody)",
+  "note": "FB repost, Milos 2026-12-14. Old reel deleted by the runner right before posting.",
+  "replaces_fb": {
+    "video": "kiki-uganda",
+    "id": "1224551603334632"
+  },
+  "media": {
+    "status": "pending",
+    "release": "media-kfb-kiki-uganda",
+    "files": {
+      "kfb-kiki-uganda.mp4": {
+        "sha256": "89dca63b38723f5ae8bcabb89ca851f0d32734005e0e31175f5bc5f0f8fcad04",
+        "size": 10139122
+      }
+    },
+    "handed_over": "2026-12-14 23:16"
+  }
+}
