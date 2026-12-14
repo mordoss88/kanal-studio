@@ -1,0 +1,33 @@
+{
+  "id": "kfb-kh-filler-grace",
+  "profile": "lovelies",
+  "status": "scheduled",
+  "autopilot": true,
+  "autopilot_platforms": [
+    "facebook"
+  ],
+  "runner": "actions",
+  "source_video": "kh-filler-grace",
+  "title": "Kampala Hearts: Grace's Top 5 Crimes",
+  "file": "ready/lovelies-kampala-hearts/filler-grace-top5-crimes.mp4",
+  "scheduled": "2026-12-23 18:30 CET",
+  "caption": "Kampala Hearts: Grace's top 5 crimes 😈\nFake fiancée, blackmail, arson, a baby lie and a kidnapping… and she's out of prison on Thursday 🔥\nWhich crime was the worst? 👇\n#kampalahearts #ugandandrama #kampala #uganda #lovestory #minidrama #aidrama",
+  "ai_label_meta": true,
+  "platforms": "FB repost via Actions (first FB post was made while the Meta app was unpublished and reached nobody)",
+  "note": "FB repost, Milos 2026-12-14. Old reel deleted by the runner right before posting.",
+  "replaces_fb": {
+    "video": "kh-filler-grace",
+    "id": "29391097950551338"
+  },
+  "media": {
+    "status": "pending",
+    "release": "media-kfb-kh-filler-grace",
+    "files": {
+      "kfb-kh-filler-grace.mp4": {
+        "sha256": "580b82fe4b4f8f1b151ed7f6edbf15141616cbcfcd35db816e0b304c99af7828",
+        "size": 25831470
+      }
+    },
+    "handed_over": "2026-12-14 23:16"
+  }
+}
