@@ -15,14 +15,20 @@
   "runner": "actions",
   "note": "Backfill onto new FB page (went to old page Dec 14 before the token switch).",
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-pfb-borovnica-short-cena",
     "files": {
       "pfb-borovnica-short-cena.mp4": {
+        "asset_id": 879921081,
+        "name": "pfb-borovnica-short-cena.mp4",
+        "size": 4124077,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/879921081",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-pfb-borovnica-short-cena/pfb-borovnica-short-cena.mp4",
         "sha256": "561c6be20a600df1ae5e8cd91cd57002975bb31caec7095fe82d32cdbc1a048e",
-        "size": 4124077
+        "role": "video"
       }
     },
-    "handed_over": "2026-12-14 14:51"
+    "handed_over": "2026-12-14 14:51",
+    "ingested": "2026-12-14 14:52"
   }
 }
