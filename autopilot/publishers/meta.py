@@ -12,6 +12,7 @@ Works with a Meta app in development mode for accounts whose owner is an
 admin/developer of the app, so no app review is needed for our own channels.
 """
 import os
+import re
 import time
 from datetime import datetime, timezone
 
@@ -214,12 +215,28 @@ def post_instagram(channel, video_path, caption, dry_run=False):
 
 # ---------- Facebook Page ----------
 
+_URL = re.compile(r"https?://\S+|\b(?:youtu\.be|youtube\.com|tiktok\.com|instagram\.com)/\S*", re.I)
+
+
+def fb_clean_caption(caption):
+    """Drop external links from Facebook captions (2026-12-14): Meta cuts reach for reels that link off-platform.
+    A line that is only a lead-in to a link ("...: https://...") keeps its text without the colon."""
+    out = []
+    for line in (caption or "").splitlines():
+        if _URL.search(line):
+            line = _URL.sub("", line).rstrip(" :-–—").rstrip()
+            if not line:
+                continue
+        out.append(line)
+    return "\n".join(out).strip()
+
 def post_facebook(channel, video_path, caption, publish_at=None, dry_run=False):
     a = _acct(channel, "facebook")
     if dry_run:
         return {"status": "dry-run", "account": a.get("page_name"),
                 "scheduled_for": publish_at.isoformat() if publish_at else None}
     _guard_name(channel, a)
+    caption = fb_clean_caption(caption)
     tok, page = a["page_token"], a["page_id"]
     if not publish_at:
         found = find_recent(channel, "facebook", caption)
