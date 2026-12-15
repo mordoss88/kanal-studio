@@ -20,14 +20,20 @@
     "id": "1672626564516452"
   },
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-kfb-kh-s2e05",
     "files": {
       "kfb-kh-s2e05.mp4": {
+        "asset_id": 887487540,
+        "name": "kfb-kh-s2e05.mp4",
+        "size": 21746808,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/887487540",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-kfb-kh-s2e05/kfb-kh-s2e05.mp4",
         "sha256": "a8ebfbd5d0d3558daaf71845350283ae5bcefb33e62a84cc4bd5bf2433f0e016",
-        "size": 21746808
+        "role": "video"
       }
     },
-    "handed_over": "2026-12-15 23:38"
+    "handed_over": "2026-12-15 23:38",
+    "ingested": "2026-12-15 23:38"
   }
 }
