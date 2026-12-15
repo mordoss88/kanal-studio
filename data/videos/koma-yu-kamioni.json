@@ -15,14 +15,20 @@
   "platforms": "Koma Trans FB via Actions; TikTok by Milos",
   "note": "Koma Trans launch (Milos 2026-12-15). autopilot flips to true once meta:kombend / youtube:kombend tokens exist.",
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-koma-yu-kamioni",
     "files": {
       "koma-yu-kamioni.mp4": {
+        "asset_id": 884392427,
+        "name": "koma-yu-kamioni.mp4",
+        "size": 13430814,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/884392427",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-koma-yu-kamioni/koma-yu-kamioni.mp4",
         "sha256": "56681c6986b629b11cc504932dddd3cf02177e4dcc64003969577f89ae587f28",
-        "size": 13430814
+        "role": "video"
       }
     },
-    "handed_over": "2026-12-15 10:43"
+    "handed_over": "2026-12-15 10:43",
+    "ingested": "2026-12-15 10:44"
   }
 }
