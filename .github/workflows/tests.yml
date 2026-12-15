@@ -19,4 +19,7 @@ jobs:
       - run: pip install requests pytest
       - run: python -m pytest -q tests
       - name: JSON files parse
-        run: for f in channels.json playlists.json material.json data/videos/*.json; do python -m json.tool "$f" >/dev/null || { echo "bad JSON: $f"; exit 1; }; done
+        run: |
+          for f in channels.json playlists.json material.json data/videos/*.json; do
+            python -m json.tool "$f" >/dev/null || { echo "bad JSON in $f"; exit 1; }
+          done
