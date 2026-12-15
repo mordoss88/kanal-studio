@@ -594,6 +594,20 @@
    "video": "ist-orgije-1",
    "url": null,
    "status": "in-inbox-needs-tap"
+  },
+  {
+   "key": "poljoprivreda:instagram",
+   "sha256": "6d48b1b8d5a95072f7e9b48e39ef1239aab475e42e9a0271151c1f3841438669",
+   "video": "polj-sargarepa-pesak",
+   "url": "https://www.instagram.com/reel/Dg-p2ewJC8s/",
+   "status": "published"
+  },
+  {
+   "key": "poljoprivreda:facebook",
+   "sha256": "6d48b1b8d5a95072f7e9b48e39ef1239aab475e42e9a0271151c1f3841438669",
+   "video": "polj-sargarepa-pesak",
+   "url": "https://www.facebook.com/reel/1015597417807396",
+   "status": "published"
   }
  ]
 }

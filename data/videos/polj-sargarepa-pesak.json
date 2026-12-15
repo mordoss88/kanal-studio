@@ -1,6 +1,6 @@
 {
   "profile": "poljoprivreda",
-  "status": "scheduled",
+  "status": "posted",
   "made": "2026-12-06",
   "autopilot": true,
   "autopilot_platforms": [
@@ -22,6 +22,19 @@
       "account": "Zanimljiva Poljoprivreda",
       "at": "2026-12-13 19:41",
       "publish_at": "2026-12-15 19:30"
+    },
+    "instagram": {
+      "status": "published",
+      "id": "18151383310584784",
+      "url": "https://www.instagram.com/reel/Dg-p2ewJC8s/",
+      "at": "2026-12-15 19:18"
+    },
+    "facebook": {
+      "status": "published",
+      "id": "1015597417807396",
+      "url": "https://www.facebook.com/reel/1015597417807396",
+      "scheduled_for": null,
+      "at": "2026-12-15 19:18"
     }
   },
   "media": {
@@ -42,5 +55,6 @@
     "ingested": "2026-12-13 19:42"
   },
   "runner": "actions",
-  "note_pace": "re-rendered 25% faster 2026-12-13 (Milos: advice videos too slow); FB posts live at slot"
+  "note_pace": "re-rendered 25% faster 2026-12-13 (Milos: advice videos too slow); FB posts live at slot",
+  "posted": "2026-12-15 19:18 CET"
 }
