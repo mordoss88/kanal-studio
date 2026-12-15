@@ -1,0 +1,22 @@
+name: tests
+# Runs the unit tests on every pull request and push to main, so a broken change shows a red check
+# before it is merged. Free (GitHub-hosted runner), no secrets, posts nothing.
+on:
+  pull_request:
+  push:
+    branches: [main]
+    paths: ["autopilot/**", "tests/**", "*.py", "*.json", ".github/workflows/tests.yml"]
+permissions:
+  contents: read
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: { python-version: "3.12" }
+      - run: pip install requests pytest
+      - run: python -m pytest -q tests
+      - name: JSON files parse
+        run: for f in channels.json playlists.json material.json data/videos/*.json; do python -m json.tool "$f" >/dev/null || { echo "bad JSON: $f"; exit 1; }; done
