@@ -15,14 +15,20 @@
   "platforms": "Koma Trans FB via Actions; TikTok by Milos",
   "note": "Koma Trans launch (Milos 2026-12-15). autopilot flips to true once meta:kombend / youtube:kombend tokens exist.",
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-koma-traktor-do-5000",
     "files": {
       "koma-traktor-do-5000.mp4": {
+        "asset_id": 884392210,
+        "name": "koma-traktor-do-5000.mp4",
+        "size": 11815734,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/884392210",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-koma-traktor-do-5000/koma-traktor-do-5000.mp4",
         "sha256": "4dfb7c0affdd085a5e052ff96cad2516f42147cc5da20cb1f87e83bffcae22d6",
-        "size": 11815734
+        "role": "video"
       }
     },
-    "handed_over": "2026-12-15 10:42"
+    "handed_over": "2026-12-15 10:42",
+    "ingested": "2026-12-15 10:44"
   }
 }
