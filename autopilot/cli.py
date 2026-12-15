@@ -189,6 +189,55 @@ def post(video_id, only=None, dry_run=False, force=False, schedule=False):
     return out
 
 
+STORY_KEYS = {"instagram": "ig_story", "facebook": "fb_story"}
+
+
+def stories(video_id, platforms, dry_run=False):
+    """Share a just-posted reel to the same account's Story (Milos OK 2026-12-15).
+    platforms = where the reel went live in this pass. Only channels with "stories": [...] in
+    channels.json; AUTOPILOT_NO_STORIES=1 turns it off. The short TikTok cut is preferred (hook
+    first, under 60 s); longer files are cut to 59.5 s. Results live in v["stories"], not
+    v["publish"], so stats and the dashboard never mistake a story for the reel.
+    Returns {"ig_story": status, "fb_story": status} for the run summary."""
+    if os.environ.get("AUTOPILOT_NO_STORIES"):
+        return {}
+    v = store.find_video(video_id)
+    name, ch = store.channel_for_profile(v["profile"])
+    wanted = [p for p in platforms if p in ch.get("stories", []) and p in STORY_KEYS]
+    todo = [p for p in wanted if (v.get("stories") or {}).get(p, {}).get("status") not in DONE]
+    if not todo:
+        return {}
+    out = {}
+    src = (store.media_path(v, "file_tiktok") if v.get("file_tiktok") else None) or store.media_path(v)
+    clip, cut = None, False
+    for p in todo:
+        try:
+            if src is None:
+                raise SystemExit("no video file for the story")
+            if dry_run:
+                r = (meta.post_instagram_story if p == "instagram" else meta.post_facebook_story)(name, src, True)
+            else:
+                if clip is None:
+                    clip, cut = meta.story_copy(src)
+                r = (meta.post_instagram_story if p == "instagram" else meta.post_facebook_story)(name, clip)
+                if cut:
+                    r["note"] = "cut to 59.5 s (stories max 60 s)"
+        except SystemExit as e:
+            r = {"status": "not-set-up", "error": str(e)}
+        except Exception as e:  # a story must never break the reel results
+            r = {"status": "error", "error": f"{type(e).__name__}: {e}"}
+            traceback.print_exc(file=sys.stderr)
+        r["at"] = store.now_local().strftime("%Y-%m-%d %H:%M")
+        out[STORY_KEYS[p]] = r["status"]
+        if not dry_run:
+            data = store.tracker()
+            for x in data["videos"]:
+                if x["id"] == video_id:
+                    x.setdefault("stories", {})[p] = r
+            store.save_tracker(data)
+    return out
+
+
 def due(window_min=15):
     now = store.now_local()
     out = []
@@ -292,6 +341,8 @@ def run(dry_run=False):
         if tk.get("chat_message") and tk.get("status") == "in-inbox-needs-tap":
             entry["POST_THIS_TO_MILOS_IN_CHAT"] = tk["chat_message"]
         done.append(entry)
+        live = [p for p, r in res["results"].items() if r.get("status") in ("published", "dry-run")]
+        story = stories(item["video"], live, dry_run)
         if not dry_run:
             store.RUNLOG.parent.mkdir(parents=True, exist_ok=True)
             with open(store.RUNLOG, "a", encoding="utf-8") as f:
@@ -304,6 +355,7 @@ def run(dry_run=False):
                         v["status"] = "posted"
                         v["posted"] = store.now_local().strftime("%Y-%m-%d %H:%M CET")
                 store.save_tracker(data)
+        entry["results"].update(story)   # after the "posted" check: a failed story doesn't re-post the reel
     if not dry_run:  # catch videos uploaded by hand or by other scripts
         try:
             from . import playlists

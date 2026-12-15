@@ -1,5 +1,5 @@
 {
-  "about": "One entry per channel. tracker_profiles = tracker.json profile ids that belong to it. platforms = where 'post' publishes. meta.page_name must match the Facebook Page name exactly (used by 'auth meta'). youtube.audited flips uploads from private to public once Google approves the API audit. slots: posting times (Belgrade) used by 'plan'; weekdays/weekend lists of HH:MM. meta.page_aliases: other names the page may have (e.g. before a rename); meta.page_id is filled after the first auth so later renames still match. meta.require_name: when true, posting is refused unless the live Facebook Page name equals meta.page_name (guard added 2026-12-04 for the poljoprivreda rename).",
+  "about": "One entry per channel. tracker_profiles = tracker.json profile ids that belong to it. platforms = where 'post' publishes. meta.page_name must match the Facebook Page name exactly (used by 'auth meta'). youtube.audited flips uploads from private to public once Google approves the API audit. slots: posting times (Belgrade) used by 'plan'; weekdays/weekend lists of HH:MM. meta.page_aliases: other names the page may have (e.g. before a rename); meta.page_id is filled after the first auth so later renames still match. meta.require_name: when true, posting is refused unless the live Facebook Page name equals meta.page_name (guard added 2026-12-04 for the poljoprivreda rename). stories: platforms where every reel posted by the scheduler is also posted as a Story (Milos OK 2026-12-15; empty list or AUTOPILOT_NO_STORIES=1 turns it off).",
   "channels": {
     "istorija": {
       "tracker_profiles": [
@@ -41,7 +41,11 @@
           "20:00"
         ],
         "note": "Milos 2026-12-13: 4 posts a week, live, fewer but better. Two-part stories on back-to-back days (Tue+Wed, Fri+Sat). Milos 2026-12-13: prioritize better / more controversial stories; quiet ones go last or are dropped."
-      }
+      },
+      "stories": [
+        "instagram",
+        "facebook"
+      ]
     },
     "kombend": {
       "tracker_profiles": [
@@ -103,7 +107,11 @@
         "weekend": [
           "18:00"
         ]
-      }
+      },
+      "stories": [
+        "instagram",
+        "facebook"
+      ]
     },
     "poljoprivreda": {
       "tracker_profiles": [
@@ -134,6 +142,10 @@
           "08:00"
         ]
       },
+      "stories": [
+        "instagram",
+        "facebook"
+      ],
       "youtube": {
         "category_id": 27,
         "audited": false,
