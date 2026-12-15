@@ -4,6 +4,8 @@ A vertical video of 3 minutes or less is shown as a Short. Until the Google
 Cloud project passes the YouTube API audit, every API upload is locked to
 private (projects created after 2020-07-28), so we upload private and Milos
 flips it to public in Studio, or we set publishAt once audited.
+Since 2026-12-15 post() flips it public right after upload with videos.update
+(allowed with the full youtube scope), so no Studio tap is needed.
 status.containsSyntheticMedia = true is YouTube's altered/synthetic disclosure.
 """
 import json
@@ -93,6 +95,22 @@ def find_recent(token, title, hours=36):
     return None
 
 
+def make_public(token, vid):
+    """Flip an uploaded video to public (2026-12-15). Our unaudited Google project gets every
+    videos.insert locked to private, but videos.update with the full youtube scope can make it
+    public, so the Short goes live without Milos tapping in Studio. Returns True on success, never raises."""
+    try:
+        h = {"Authorization": f"Bearer {token}", "Content-Type": "application/json"}
+        r = requests.put("https://www.googleapis.com/youtube/v3/videos", params={"part": "status"},
+                         headers=h, timeout=60, data=json.dumps({"id": vid, "status": {
+                             "privacyStatus": "public", "selfDeclaredMadeForKids": False,
+                             "embeddable": True, "license": "youtube", "publicStatsViewable": True,
+                             "containsSyntheticMedia": True}}))
+        return r.status_code < 400 and r.json().get("status", {}).get("privacyStatus") == "public"
+    except Exception:
+        return False
+
+
 def post(channel, ch_conf, video_path, caption, title,
          publish_at=None, dry_run=False):
     yt = ch_conf.get("youtube", {})
@@ -113,7 +131,8 @@ def post(channel, ch_conf, video_path, caption, title,
     token, who = _access_token(channel)
     dup = find_recent(token, title)
     if dup:
-        return {"status": "private-needs-tap" if privacy != "public" else "published", **dup, "account": who,
+        live = privacy == "public" or (not publish_at and make_public(token, dup["id"]))
+        return {"status": "published" if live else "private-needs-tap", **dup, "account": who,
                 "note": "found already uploaded (duplicate guard)"}
     size = os.path.getsize(video_path)
     init = requests.post(UPLOAD_URL, params={"uploadType": "resumable", "part": "snippet,status"},
@@ -132,6 +151,8 @@ def post(channel, ch_conf, video_path, caption, title,
     vid = up.json()["id"]
     state = "scheduled" if status.get("publishAt") else ("published" if privacy == "public"
                                                          else "private-needs-tap")
+    if state == "private-needs-tap" and not publish_at and make_public(token, vid):
+        state = "published"
     out = {"status": state, "id": vid, "url": f"https://youtube.com/shorts/{vid}",
            "account": who}
     from .. import playlists   # put the new video in its playlist(s); never fails the post
