@@ -1,11 +1,11 @@
 {
   "file": "ready/other/imt-vs-rakovica-3-hidraulika.mp4",
-  "caption": "IMT vs Rakovica · Epizoda 3\nIMT ili Rakovica: ko će podići više rakije? 🛢️🚜\n\nNa hidrauliku kačimo platformu, a na nju burad domaće rakije (100 L ≈ 120 kg po buretu).\n🔴 IMT 539: oko 1.100 kg podizne moći. Kod desetog bureta diže mu se prednji kraj, vozač spušta teret → 9 buradi\n🔵 Rakovica 65: oko 2.040 kg → 17 buradi\n🏆 Disciplina 3, hidraulika: Rakovica. Rezultat 2:1 za Rakovicu!\n\nŠta testiramo sledeće? I koliko bi ti buradi stavio na svoj traktor? 👇\n\n\nSimulacija po fabričkim podacima o podiznoj moći (tractordata.com). Ne pokušavajte: preopterećen traktor može da se prevrne. 3D modeli: FS22 mod \"IMT 539\" (STEVA; Baltich, Emrah, Xtveki, Rankelja99, Jovan89) i FS17 mod \"Rakovica65\" (Milos_98; Nik445, Dorcolac94, Evandor el Maestro), uz dozvolu autora. Model vozača: jungle_jim (Sketchfab, CC BY). Pozadina: Poly Haven (CC0).\n#imt539 #rakovica #traktor #zanimljivapoljoprivreda #exyu",
+  "caption": "IMT vs Rakovica · Epizoda 3\nIMT ili Rakovica: ko će podići više rakije? 🛢️🚜\n\nIMT 560 protiv Rakovice 65: isto srce, dizel od 3,3 L (58 KS vs 63 KS). Jedno puno bure od 100 L rakije ≈ 125 kg.\n🔴 IMT 560: 1.500 kg na krajevima poluga (fabrički priručnik), 2.395 kg, 8 x 30 kg tegova\n🔵 Rakovica 65: 2.039 kg na krajevima poluga, 2.255 kg, lakša napred\n\nRunda 1, bez tegova: da bi još mogao da skrene, IMT nosi 4 bureta, Rakovica 3. Na 9. buretu Rakovici se diže prednji kraj, a IMT-ova hidraulika ne može da podigne 9.\nRunda 2, sa tegovima: Rakovica podiže 11 buradi (skoro 1,4 t), IMT 8. Ali sa teretom IMT odlazi sa svih 8, a Rakovica mora da spusti na 6.\n🏆 Disciplina 3, hidraulika: nerešeno. Rezultat 2:2!\n\nRakovica ima jače ruke, IMT stabilnije noge. Šta testiramo sledeće? 👇\n\nKako smo računali: na platformi ~75% fabričke sile na krajevima poluga (kao OECD test na 610 mm), platforma 125 kg, na prednjoj osovini mora da ostane bar 20% težine traktora. Ovo je procena, ne merenje. Ne pokušavajte: preopterećen traktor može da se prevrne.\nIzvori: IMT 558/560 radionički priručnik, tractordata.com, de.wikibooks Traktorenlexikon, Koneviesti.\n3D modeli: FS22 mod \"IMT 560 DeLuxe\" (DiamondModding, objavio Nikolic) i FS17 mod \"Rakovica65\" (Milos_98; Nik445, Dorcolac94, Evandor el Maestro), uz dozvolu autora. Model vozača: jungle_jim (Sketchfab, CC BY). Bure: Poly Haven (CC0).\n#imt560 #rakovica #traktor #zanimljivapoljoprivreda #exyu",
   "title": "IMT vs Rakovica · Epizoda 3: hidraulika",
   "id": "koma-imt-vs-rak-3",
   "profile": "poljoprivreda",
-  "status": "hold",
-  "autopilot": false,
+  "status": "scheduled",
+  "autopilot": true,
   "autopilot_platforms": [
     "instagram",
     "facebook"
@@ -13,23 +13,32 @@
   "runner": "actions",
   "scheduled": "2026-12-18 18:00 CET",
   "platforms": "Poljo IG+FB via Actions; YouTube Short natively scheduled; Koma TikTok by Milos",
-  "note": "Milos 2026-12-15 evening: no Koma FB/YouTube, tractor videos stay on Poljo. Was a Koma Trans launch entry; id kept so the media release still matches.",
+  "note": "v3 (IMT 560, 2:2, 76 s) approved by Milos 2026-12-15 22:03 (\"looks good enough\", next slot). Was a Koma Trans launch entry; id kept so the media release still matches.",
   "media": {
-    "status": "ready",
+    "status": "pending",
     "release": "media-koma-imt-vs-rak-3",
     "files": {
       "koma-imt-vs-rak-3.mp4": {
-        "asset_id": 884391143,
-        "name": "koma-imt-vs-rak-3.mp4",
-        "size": 12684413,
-        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/884391143",
-        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-koma-imt-vs-rak-3/koma-imt-vs-rak-3.mp4",
-        "sha256": "e5066bb6d03975ee0aa7e327145239a57a003e94e1406fc4b0d19729661d0492",
-        "role": "video"
+        "sha256": "6a256e1b345e2cc6998fc03bc289e7e4c20b92b0f39e7762644e73b3b2a4cf75",
+        "size": 18086714
       }
     },
-    "handed_over": "2026-12-15 10:42",
-    "ingested": "2026-12-15 10:44"
+    "handed_over": "2026-12-15 22:31"
   },
-  "hold_reason": "Queued file and caption are v2 (IMT 539, 2:1); Milos rejected it as unrealistic and v3 (IMT 560, 2:2, ready/other/imt-vs-rakovica-3-hidraulika.mp4) is not handed off or approved yet. Was slot 2026-12-18 18:00 CET"
+  "hold_reason": "Queued file and caption are v2 (IMT 539, 2:1); Milos rejected it as unrealistic and v3 (IMT 560, 2:2, ready/other/imt-vs-rakovica-3-hidraulika.mp4) is not handed off or approved yet. Was slot 2026-12-18 18:00 CET",
+  "length_s": 76,
+  "youtube_playlist": "PLKwmrgUniEb8",
+  "publish": {
+    "youtube": {
+      "status": "scheduled",
+      "id": "9I0la8NzzgM",
+      "url": "https://youtube.com/shorts/9I0la8NzzgM",
+      "account": "Zanimljiva Poljoprivreda",
+      "playlists": [
+        "nothing to do"
+      ],
+      "at": "2026-12-15 22:04",
+      "publish_at": "2026-12-18 18:00"
+    }
+  }
 }
