@@ -1,0 +1,28 @@
+{
+  "file": "ready/other/traktor-do-5000.mp4",
+  "caption": "Ne kupuj polovni traktor dok ne vidiš ovo! 🚜 Traktor do 5000 evra: top 5 polovnih traktora, od Univerzala do IMT 539. Cene su okvirne, sa oglasa u Srbiji. Koji bi ti uzeo za 5.000 €? 👇\n\nFoto: Wikimedia Commons (CC BY-SA / CC0), razni autori.\n#traktor #polovnitraktori #imt539 #komatrans #srbija",
+  "title": "Najbolji traktor do 5.000 evra",
+  "source_video": "polj-traktor-do-5000",
+  "id": "koma-traktor-do-5000",
+  "profile": "kombend",
+  "status": "scheduled",
+  "autopilot": false,
+  "autopilot_platforms": [
+    "facebook"
+  ],
+  "runner": "actions",
+  "scheduled": "2026-12-19 13:00 CET",
+  "platforms": "Koma Trans FB via Actions; TikTok by Milos",
+  "note": "Koma Trans launch (Milos 2026-12-15). autopilot flips to true once meta:kombend / youtube:kombend tokens exist.",
+  "media": {
+    "status": "pending",
+    "release": "media-koma-traktor-do-5000",
+    "files": {
+      "koma-traktor-do-5000.mp4": {
+        "sha256": "4dfb7c0affdd085a5e052ff96cad2516f42147cc5da20cb1f87e83bffcae22d6",
+        "size": 11815734
+      }
+    },
+    "handed_over": "2026-12-15 10:42"
+  }
+}
