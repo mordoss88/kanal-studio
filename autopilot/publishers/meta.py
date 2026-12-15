@@ -308,6 +308,51 @@ def _post_facebook_photo_disabled(channel, image_path, message, publish_at=None,
             "scheduled_for": publish_at.isoformat() if publish_at else None}
 
 
+# ---------- first comment (growth plan 2026-12-15) ----------
+
+def first_comment_text(v, ch):
+    """The question to put under a fresh reel, or None. v["first_comment"] (text, or False to skip)
+    wins; otherwise one of channels.json first_comment questions, picked by video id so a retry
+    picks the same one."""
+    own = v.get("first_comment")
+    if own is False:
+        return None
+    if isinstance(own, str) and own.strip():
+        return own.strip()
+    pool = ch.get("first_comment") or []
+    if isinstance(pool, dict):   # {"keyword|keyword": [...], "*": [...]}: first keyword found in title/caption wins
+        hay = (str(v.get("title", "")) + " " + str(v.get("caption", ""))).lower()
+        pool = next((q for k, q in pool.items() if k != "*" and any(w in hay for w in k.lower().split("|"))),
+                    pool.get("*") or [])
+    if not pool:
+        return None
+    import hashlib
+    return pool[int(hashlib.sha1(v["id"].encode()).hexdigest(), 16) % len(pool)]
+
+
+def first_comment(channel, platform, media_id, text):
+    """Comment `text` as the page/account under a reel we just published. Skips when the account
+    already commented there (a retried run). Never raises: returns a small result dict."""
+    try:
+        a = _acct(channel, platform)
+        tok = a["page_token"]
+        if platform == "instagram":
+            have = _check(requests.get(f"{GRAPH}/{media_id}/comments", params={
+                "access_token": tok, "fields": "username", "limit": 50})).get("data", [])
+            if any(c.get("username") == a.get("ig_username") for c in have):
+                return {"status": "skipped", "reason": "already commented"}
+            r = _check(requests.post(f"{GRAPH}/{media_id}/comments", data={"access_token": tok, "message": text}))
+        else:
+            have = _check(requests.get(f"{GRAPH}/{media_id}/comments", params={
+                "access_token": tok, "fields": "from", "limit": 50})).get("data", [])
+            if any((c.get("from") or {}).get("id") == a["page_id"] for c in have):
+                return {"status": "skipped", "reason": "already commented"}
+            r = _check(requests.post(f"{GRAPH}/{media_id}/comments", data={"access_token": tok, "message": text}))
+        return {"status": "posted", "id": r.get("id"), "text": text}
+    except (Exception, SystemExit) as e:  # noqa: BLE001  a comment must never fail the post
+        return {"status": "error", "error": f"{type(e).__name__}: {e}"[:300]}
+
+
 # ---------- Stories (added 2026-12-15, Milos OK) ----------
 # Every new reel also goes to the IG and FB Story of the same account, so followers who missed it
 # in the feed still see it. The API can't "share a reel to story" like the app does, so the video

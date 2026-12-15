@@ -30,16 +30,21 @@ def _ig(a):
     t = a["page_token"]
     rows = []
     r = requests.get(G + a["ig_user_id"] + "/media", params={
-        "fields": "id,caption,timestamp,permalink,like_count,comments_count",
+        "fields": "id,caption,timestamp,permalink,like_count,comments_count,media_product_type",
         "limit": 50, "access_token": t}).json()
     for m in r.get("data", []):
         row = {"id": m["id"], "caption": m.get("caption", ""), "at": m.get("timestamp"),
                "url": m.get("permalink"), "likes": m.get("like_count"),
                "comments": m.get("comments_count")}
-        ins = requests.get(G + m["id"] + "/insights", params={
-            "metric": "views,reach,shares,saved", "access_token": t}).json()
+        metrics = "views,reach,shares,saved"
+        if m.get("media_product_type") == "REELS":   # watch time exists for reels only (asking it of a photo fails the call)
+            metrics += ",ig_reels_avg_watch_time"
+        ins = requests.get(G + m["id"] + "/insights", params={"metric": metrics, "access_token": t}).json()
         for x in ins.get("data", []):
-            row[x["name"]] = x["values"][0]["value"]
+            if x["name"] == "ig_reels_avg_watch_time":
+                row["avg_watch_s"] = round(x["values"][0]["value"] / 1000, 1)
+            else:
+                row[x["name"]] = x["values"][0]["value"]
         rows.append(row)
     return rows
 
@@ -69,12 +74,51 @@ def _fb_slots():
     return out
 
 
+def fb_watch(ins, length):
+    """Watch time from a reel's video_insights (2026-12-15: judge hooks by retention, not views).
+    avg_watch_s = average seconds watched; watched_pct = that share of the video's length;
+    hold_3s = share of viewers still watching at about 3 s, read off the retention graph, whose
+    points are spread evenly over the video's length (one per ~second on a short reel)."""
+    out = {}
+    vals = {x["name"]: (x.get("values") or [{}])[0].get("value") for x in (ins or {}).get("data", [])}
+    avg = vals.get("post_video_avg_time_watched")
+    if isinstance(avg, (int, float)) and avg > 0:
+        out["avg_watch_s"] = round(avg / 1000, 1)
+        if length:
+            out["length_s"] = round(float(length), 1)
+            out["watched_pct"] = round(min(100.0, avg / 10 / float(length)), 1)
+    graph = vals.get("post_video_retention_graph")
+    if isinstance(graph, dict) and graph and length:
+        pts = sorted((int(k), float(v)) for k, v in graph.items() if str(k).isdigit())
+        if len(pts) > 1:
+            i = min(len(pts) - 1, round(3 / float(length) * (len(pts) - 1)))
+            out["hold_3s"] = round(pts[i][1] * 100)
+    return out
+
+
+def yt_watch(token, start="2026-11-01"):
+    """{video id: {avg_watch_s, watched_pct}} from the YouTube Analytics API, lifetime of the channel.
+    Needs the YouTube Analytics API switched on in the Google Cloud project; until then it raises and
+    pull() writes a note (the rest of the stats are unaffected)."""
+    import datetime as _dt
+    r = requests.get("https://youtubeanalytics.googleapis.com/v2/reports", params={
+        "ids": "channel==MINE", "startDate": start, "endDate": _dt.date.today().isoformat(),
+        "metrics": "averageViewDuration,averageViewPercentage", "dimensions": "video",
+        "sort": "-averageViewDuration", "maxResults": 200}, headers={"Authorization": f"Bearer {token}"})
+    data = r.json()
+    if r.status_code >= 400:
+        msg = (data.get("error") or {}).get("message", r.text)[:160]
+        raise RuntimeError(f"YouTube Analytics {r.status_code}: {msg}")
+    return {row[0]: {"avg_watch_s": round(float(row[1]), 1), "watched_pct": round(float(row[2]), 1)}
+            for row in data.get("rows") or []}
+
+
 def _fb(a):
     t = a["page_token"]
     rows = []
     slots = _fb_slots()
     r = requests.get(G + a["page_id"] + "/video_reels", params={
-        "fields": "id,description,created_time,published,scheduled_publish_time,permalink_url,views,"
+        "fields": "id,description,created_time,published,scheduled_publish_time,permalink_url,views,length,"
                   "likes.summary(true).limit(0),comments.summary(true).limit(0)",
         "limit": 50, "access_token": t}).json()
     for v in r.get("data", []):
@@ -95,6 +139,7 @@ def _fb(a):
         for x in ins.get("data", []):
             if x["name"] in ("blue_reels_play_count", "fb_reels_total_plays"):
                 row["views"] = x["values"][0]["value"]
+        row.update(fb_watch(ins, v.get("length")))
         rows.append(row)
     return rows
 
@@ -122,6 +167,13 @@ def _yt(channel, out=None):
                          "url": f"https://youtube.com/shorts/{v['id']}",
                          "views": int(s.get("viewCount", 0)), "likes": int(s.get("likeCount", 0)),
                          "comments": int(s.get("commentCount", 0))})
+    try:
+        watch = yt_watch(tok)
+        for row in rows:
+            row.update(watch.get(row["id"], {}))
+    except Exception as e:  # noqa: BLE001  views still count without watch time
+        if out is not None:
+            out.setdefault("_yt_watch_errors", []).append(f"{channel}: {e}")
     return rows
 
 
@@ -239,6 +291,10 @@ def pull(write_tracker=True):
                 notes.append(f"{name} tiktok: {e}")
         if res:
             out["channels"][name] = res
+    errs = out.pop("_yt_watch_errors", [])
+    if errs:
+        notes.append("YouTube watch time unavailable (" + errs[0] + (f", +{len(errs) - 1} more" if len(errs) > 1 else "")
+                     + "). Switch on the YouTube Analytics API in the Google Cloud project to get it.")
     out["notes"] = notes
     store.save_json(OUT, out)
     if write_tracker:

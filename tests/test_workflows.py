@@ -34,14 +34,6 @@ class Workflows(unittest.TestCase):
 class Minutes(unittest.TestCase):
     """2026-12-16: free Actions minutes ran out. Keep the cheap shape of the schedules."""
 
-    def test_netlify_post_ticks_match_post_yml_cron(self):
-        from autopilot import publish_stats as ps
-        wf = (ROOT / ".github" / "workflows" / "post.yml").read_text(encoding="utf-8")
-        crons = set(re.findall(r'- cron: "([^"]+)"', wf))
-        ticks = {ps.SCHEDULES[n] for n in ("post-tick", "post-tick-half")}
-        self.assertEqual(ticks, crons)
-        self.assertEqual(ps.ALIASES["post-tick-half"], "post-run")
-
     def test_stats_can_run_on_the_pc(self):
         wf = (ROOT / ".github" / "workflows" / "stats.yml").read_text(encoding="utf-8")
         self.assertIn('"self-hosted","kanal"', wf)

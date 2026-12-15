@@ -340,7 +340,7 @@ function render(){
  $("list").innerHTML=L.length?L.map(r=>{const t=(r.title||r.caption||"(no caption)").split("\n")[0].slice(0,90).replace(/</g,"&lt;");
   const tag=PL[r.p]||r.p;
   return `<div class="row ${tag}"><div>${AV(r.c,r.p)}<span class="tag ${tag}">${tag}</span>${r.hot?`<span class="st s-hot" title="${r.hot.level}: vs this account's usual on ${tag}">${{viral:"🚀",breakout:"🔥",loved:"💜"}[r.hot.level]} ${r.hot.level=="loved"?"loved":r.hot.x+"×"}</span>`:""}${r.url?`<a href="${r.url}" target=_blank rel=noopener>${t}</a>`:t}
-  <div class=meta>${NAMES[r.c]||r.c} · ${fdt(r.at)} · ${n(r.likes)} likes · ${n(r.comments)} comments${r.shares!=null?" · "+n(r.shares)+" shares":""}</div></div>
+  <div class=meta>${NAMES[r.c]||r.c} · ${fdt(r.at)} · ${n(r.likes)} likes · ${n(r.comments)} comments${r.shares!=null?" · "+n(r.shares)+" shares":""}${r.avg_watch_s!=null?` · <span title="average watched${r.hold_3s!=null?"; "+r.hold_3s+"% still watching at ~3 s":""}">⏱ ${r.avg_watch_s.toFixed(1)} s${r.watched_pct!=null?" ("+Math.round(r.watched_pct)+"%)":""}</span>`:""}</div></div>
   <div class=num>${isS(r)?'<span class="st s-Scheduled">Scheduled</span><small>'+nice(r.publish_at)+'</small>':n(r.views)+'<small>views</small>'}</div></div>`}).join(""):'<div class=empty>No videos match</div>';
 }
 document.addEventListener("click",e=>{const t=e.target.closest("button")||e.target;if(t.dataset.c){ch=t.dataset.c;pl="all";render()}if(t.dataset.p){pl=t.dataset.p;render()}if(t.dataset.s){ps=t.dataset.s;render()}if(t.dataset.pp){pp=t.dataset.pp;render()}if(t.dataset.pc){pc=t.dataset.pc;render()}if(t.dataset.sort){sortv=t.dataset.sort;render()}if(t.dataset.gc){gc=t.dataset.gc;render()}if(t.dataset.gm){gmode=localStorage.gmode=t.dataset.gm;render()}});
@@ -507,28 +507,40 @@ def build(out, history=None):
     (d / "index.html").write_text(render(out), encoding="utf-8")
     store.save_json(d / "stats.json", out)
     store.save_json(d / "glance.json", glance(out))  # the Android widget's source
+    try:  # slots for the Netlify post/early ticks (autopilot/due.py); they fall back to fixed slots without it
+        from . import due
+        store.save_json(d / "due.json", due.build())
+    except Exception as e:  # noqa: BLE001
+        out.setdefault("notes", []).append(f"due.json: {e}")
+    try:  # sponsor media kit at /kit/ (autopilot/kit.py, kit.json)
+        from . import kit
+        page = kit.render(out)
+        if page:
+            (BUILD / "kit").mkdir(exist_ok=True)
+            (BUILD / "kit" / "index.html").write_text(page, encoding="utf-8")
+    except Exception as e:  # noqa: BLE001  the dashboard deploys anyway
+        out.setdefault("notes", []).append(f"media kit: {e}")
     if history is not None:  # breakout.py reads it back from the live site next run
         store.save_json(d / "history.json", history)
     # Let the Channel Tracker artifact (claude.ai) read stats.json live; the data is already public by URL.
     (BUILD / "_headers").write_text(
         f"/{PATH}/stats.json\n  Access-Control-Allow-Origin: *\n  Cache-Control: no-store\n"
         f"/{PATH}/glance.json\n  Cache-Control: no-store\n"
-        f"/{PATH}/history.json\n  Cache-Control: no-store\n", encoding="utf-8")
+        f"/{PATH}/history.json\n  Cache-Control: no-store\n"
+        f"/{PATH}/due.json\n  Cache-Control: no-store\n", encoding="utf-8")
 
 
 FUNCTIONS = store.TOOL_DIR / "netlify" / "functions"
 API = "https://api.netlify.com/api/v1"
 # Netlify blocks URL calls to a scheduled function in production, so the same code ships twice:
 # "refresh" for the Update button, "tick" on Netlify's scheduler.
-ALIASES = {"tick": "refresh", "post-tick": "post-run", "post-tick-half": "post-run", "early-tick": "post-early"}
+ALIASES = {"tick": "refresh", "post-tick": "post-run", "early-tick": "post-early"}
 SCHEDULES = {"tick": "7 5-23 * * *",  # hourly 06:07-00:07 Belgrade in winter (was twice an hour; Actions minutes)
-             # post.yml at the slot times (08:00 11:00 13:00 15:30 18:00 19:00 19:30 20:00 Belgrade) +1 min, with 15-min catch-ups
-             # Only the minutes a slot needs (2026-12-16, Actions minutes): :01/:16 for the whole-hour slots,
-             # :31/:46 for 15:30 and 19:30. Was every 15 min in all those hours (12 wasted runs a day).
-             "post-tick": "1,16 7,10,12,17,18,19 * * *",
-             "post-tick-half": "31,46 14,18 * * *",
-             # TikTok early inbox send: Kiki Tells 14:15 and Istorija 18:45 Belgrade (+30 min retry; idempotent)
-             "early-tick": "15,45 13,17 * * *"}
+             # Every 15 min all day; post-run.js starts post.yml only when due.json shows a queued slot
+             # in the last 40 min (or an overdue one, hourly). Without due.json: fixed Belgrade slots (DST-safe).
+             "post-tick": "1,16,31,46 * * * *",
+             # TikTok inbox send ~60-90 min before a slot that still needs TikTok (post-early.js, same rules)
+             "early-tick": "8,23,38,53 * * * *"}
 
 
 def _zip_one(name, code):
