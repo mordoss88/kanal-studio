@@ -9,7 +9,7 @@
   "ai_label_meta": true,
   "runner": "actions",
   "profile": "istorija",
-  "status": "scheduled",
+  "status": "posted",
   "made": "2026-12-11",
   "platforms": "IG+FB+YouTube via Actions at the slot; same file to TikTok inbox",
   "id": "ist-orgije-1",
@@ -44,6 +44,30 @@
       "caption_to_paste": "General Petar Živković bio je na orgijama sa vojnicima dok je srpska vojska 1913. opsedala Jedrene. 🍷\nPa je otključao vrata zaverenicima u Majskom prevratu i osnovao Belu ruku. Drugi deo sutra u 20h.\nDa li ste znali za njega? 👇\n#istorija #petarzivkovic #majskiprevrat #srbija #istorijabezfiltera",
       "chat_message": "TikTok inbox: Petar Živković: vojska u bici, on na orgijama (1. deo)\nOpen TikTok, tap the inbox notification, paste this caption, add a sound, turn the AI label ON (mandatory, never skip it), check Stitch/Duet/Comments are ON, Post.\n\nGeneral Petar Živković bio je na orgijama sa vojnicima dok je srpska vojska 1913. opsedala Jedrene. 🍷\nPa je otključao vrata zaverenicima u Majskom prevratu i osnovao Belu ruku. Drugi deo sutra u 20h.\nDa li ste znali za njega? 👇\n#istorija #petarzivkovic #majskiprevrat #srbija #istorijabezfiltera",
       "at": "2026-12-15 18:46"
+    },
+    "instagram": {
+      "status": "published",
+      "id": "18128625769973183",
+      "url": "https://www.instagram.com/reel/Dg-tau4gcBF/",
+      "at": "2026-12-15 19:49"
+    },
+    "facebook": {
+      "status": "published",
+      "id": "2351348502264800",
+      "url": "https://www.facebook.com/reel/2351348502264800",
+      "scheduled_for": null,
+      "at": "2026-12-15 19:49"
+    },
+    "youtube": {
+      "status": "private-needs-tap",
+      "id": "Y5EQFQgsmvY",
+      "url": "https://youtube.com/shorts/Y5EQFQgsmvY",
+      "account": "Istorija bez filtera TV",
+      "playlists": [
+        "nothing to do"
+      ],
+      "at": "2026-12-15 19:49"
     }
-  }
+  },
+  "posted": "2026-12-15 19:49 CET"
 }
