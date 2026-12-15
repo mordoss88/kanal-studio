@@ -38,9 +38,11 @@ def _check(r):
 
 # ---------- auth ----------
 
-def auth(user_token):
+def auth(user_token, only=None):
     """Exchange a short-lived user token (Graph API Explorer) for never-expiring
-    Page tokens, and store page id, page token and IG user id per channel."""
+    Page tokens, and store page id, page token and IG user id per channel.
+    only = a channel name: link just that channel and leave every other saved token alone
+    (2026-12-15: a full run would overwrite meta:poljoprivreda, whose IG still sits on the old page)."""
     app_id, secret = store.app_cred("META_APP_ID"), store.app_cred("META_APP_SECRET")
     long = _check(requests.get(f"{GRAPH}/oauth/access_token", params={
         "grant_type": "fb_exchange_token", "client_id": app_id,
@@ -50,6 +52,8 @@ def auth(user_token):
         "limit": 100}))["data"]
     found = []
     for name, ch in store.channels().items():
+        if only and name != only:
+            continue
         m = ch.get("meta", {})
         wants = [n.strip().lower() for n in [m.get("page_name")] + m.get("page_aliases", []) if n]
         for p in pages:

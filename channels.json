@@ -44,23 +44,37 @@
       }
     },
     "kombend": {
-      "manual": true,
       "tracker_profiles": [
         "kombend"
       ],
       "language": "sr",
       "platforms": [
-        "tiktok"
+        "facebook",
+        "youtube"
       ],
+      "note": "Koma Trans = ex-YU tractors/trucks/machines brand (Milos 2026-12-15: tractor content no longer goes on Poljo). TikTok @koma.trans.bend stays MANUAL (Milos posts from the phone with a sound); autopilot posts FB + YouTube only. Bikini-driver 3D versions are TikTok only; FB/YT get the clothed versions.",
+      "meta": {
+        "page_name": "Koma Trans",
+        "require_name": true
+      },
       "youtube": {
-        "category_id": 10,
-        "audited": false
+        "category_id": 2,
+        "audited": false,
+        "tags": [
+          "traktor",
+          "imt",
+          "rakovica",
+          "exyu",
+          "komatrans"
+        ]
       },
       "slots": {
         "weekdays": [
+          "13:00",
           "18:00"
         ],
         "weekend": [
+          "13:00",
           "18:00"
         ]
       }
