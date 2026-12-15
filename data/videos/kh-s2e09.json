@@ -10,12 +10,11 @@
   "autopilot": true,
   "autopilot_platforms": [
     "instagram",
-    "facebook",
     "youtube"
   ],
   "series": "kampala-hearts-s2",
   "caption": "Kampala Hearts • S2 Part 9: Fashion Week 💔\nKampala Fashion Week. Brian's big night… until the screen shows WHO really drew his collection 💥\nThen the doctor finds two heartbeats 👶👶\nBoy, girl or both? Guess? 👇\n#kampalahearts #ugandandrama #kampala #uganda #lovestory #minidrama #aidrama",
-  "note": "YouTube publishAt; Facebook + Instagram posted LIVE by autopilot run at the slot (IG task). TikTok by hand.",
+  "note": "YouTube publishAt; Facebook + Instagram posted LIVE by autopilot run at the slot (IG task). TikTok by hand. Facebook moved to kfb-kh-s2e09 (2026-12-19 15:30 CET). FB catch-up in story order (Milos 2026-12-16): S2 Parts 2-5 were missing on Kiki Tells FB.",
   "publish": {
     "youtube": {
       "status": "scheduled",

@@ -1,0 +1,35 @@
+{
+  "id": "kfb-kh-s2e07",
+  "profile": "lovelies",
+  "status": "scheduled",
+  "autopilot": true,
+  "autopilot_platforms": [
+    "facebook"
+  ],
+  "runner": "actions",
+  "source_video": "kh-s2e07",
+  "title": "Kampala Hearts S2 Part 7: Mama Did It Again",
+  "file": "ready/lovelies-kampala-hearts/s2/s2e07-mama-did-it-again.mp4",
+  "scheduled": "2026-12-18 15:30 CET",
+  "caption": "Kampala Hearts • S2 Part 7: Mama Did It Again 💔\nMama PAID Brian 10 million shillings 💸 \"Reverse psychology, part two.\"\nDaniel stays for Nakato… then her sketchbook goes missing 📒\nMama: genius or crazy? Which? 👇\n#kampalahearts #ugandandrama #kampala #uganda #lovestory #minidrama #aidrama",
+  "ai_label_meta": true,
+  "platforms": "FB only, live at the slot (catch-up order)",
+  "note": "FB catch-up in story order (Milos 2026-12-16): S2 Parts 2-5 were missing on Kiki Tells FB.",
+  "media": {
+    "status": "ready",
+    "release": "media-kh-s2e07",
+    "files": {
+      "kh-s2e07.mp4": {
+        "asset_id": 887479365,
+        "name": "kh-s2e07.mp4",
+        "size": 19091741,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/887479365",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-kh-s2e07/kh-s2e07.mp4",
+        "sha256": "ccd0ced70ea61332fb4750d8cad2c3ec2d3b71a14d328c9453e32c980f46fd39",
+        "role": "video"
+      }
+    },
+    "handed_over": "2026-12-15 23:35",
+    "ingested": "2026-12-15 23:36"
+  }
+}

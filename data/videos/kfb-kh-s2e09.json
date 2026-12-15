@@ -1,0 +1,35 @@
+{
+  "id": "kfb-kh-s2e09",
+  "profile": "lovelies",
+  "status": "scheduled",
+  "autopilot": true,
+  "autopilot_platforms": [
+    "facebook"
+  ],
+  "runner": "actions",
+  "source_video": "kh-s2e09",
+  "title": "Kampala Hearts S2 Part 9: Fashion Week",
+  "file": "ready/lovelies-kampala-hearts/s2/s2e09-fashion-week.mp4",
+  "scheduled": "2026-12-19 15:30 CET",
+  "caption": "Kampala Hearts • S2 Part 9: Fashion Week 💔\nKampala Fashion Week. Brian's big night… until the screen shows WHO really drew his collection 💥\nThen the doctor finds two heartbeats 👶👶\nBoy, girl or both? Guess? 👇\n#kampalahearts #ugandandrama #kampala #uganda #lovestory #minidrama #aidrama",
+  "ai_label_meta": true,
+  "platforms": "FB only, live at the slot (catch-up order)",
+  "note": "FB catch-up in story order (Milos 2026-12-16): S2 Parts 2-5 were missing on Kiki Tells FB.",
+  "media": {
+    "status": "ready",
+    "release": "media-kh-s2e09",
+    "files": {
+      "kh-s2e09.mp4": {
+        "asset_id": 887482654,
+        "name": "kh-s2e09.mp4",
+        "size": 18000181,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/887482654",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-kh-s2e09/kh-s2e09.mp4",
+        "sha256": "22f5a98ffa537c33b44d5381b4b0c3f6e9628a57dbf5de1832df47f226630608",
+        "role": "video"
+      }
+    },
+    "handed_over": "2026-12-15 23:36",
+    "ingested": "2026-12-15 23:37"
+  }
+}
