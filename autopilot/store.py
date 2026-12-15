@@ -220,7 +220,9 @@ def meta_account(channel, platform=None):
     its Instagram is still linked to the old page, so IG keeps meta:poljoprivreda)."""
     if platform == "facebook":
         alt = channels().get(channel, {}).get("meta", {}).get("fb_account")
-        if alt and account(f"meta:{alt}"):
+        if alt:
+            # 2026-12-16 (Milos: stop posting on the old Poljo page): no fallback to meta:{channel}.
+            # A missing fb_account token must fail loudly, never post to the old page instead.
             return account(f"meta:{alt}")
     return account(f"meta:{channel}")
 

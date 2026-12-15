@@ -1,5 +1,5 @@
 {
-  "about": "One entry per channel. tracker_profiles = tracker.json profile ids that belong to it. platforms = where 'post' publishes. meta.page_name must match the Facebook Page name exactly (used by 'auth meta'). youtube.audited flips uploads from private to public once Google approves the API audit. slots: posting times (Belgrade) used by 'plan'; weekdays/weekend lists of HH:MM. meta.page_aliases: other names the page may have (e.g. before a rename); meta.page_id is filled after the first auth so later renames still match. meta.require_name: when true, posting is refused unless the live Facebook Page name equals meta.page_name (guard added 2026-12-04 for the poljoprivreda rename).",
+  "about": "One entry per channel. tracker_profiles = tracker.json profile ids that belong to it. platforms = where 'post' publishes. meta.page_name must match the Facebook Page name exactly (used by 'auth meta'). youtube.audited flips uploads from private to public once Google approves the API audit. slots: posting times (Belgrade) used by 'plan'; weekdays/weekend lists of HH:MM. meta.page_aliases: other names the page may have (e.g. before a rename); meta.page_id is filled after the first auth so later renames still match. meta.require_name: when true, posting is refused unless the live Facebook Page name equals meta.page_name (guard added 2026-12-04 for the poljoprivreda rename). stories: platforms where every reel posted by the scheduler is also posted as a Story (Milos OK 2026-12-15; empty list or AUTOPILOT_NO_STORIES=1 turns it off).",
   "channels": {
     "istorija": {
       "tracker_profiles": [
@@ -45,6 +45,10 @@
       "first_comment": [
         "Da li ste znali za ovu priču? Koju priču da ispričamo sledeću? 👇",
         "Koju zanimljivu priču iz istorije biste voleli da vidite? Pišite u komentarima 👇"
+      ],
+      "stories": [
+        "instagram",
+        "facebook"
       ]
     },
     "kombend": {
@@ -107,7 +111,11 @@
         "weekend": [
           "18:00"
         ]
-      }
+      },
+      "stories": [
+        "instagram",
+        "facebook"
+      ]
     },
     "poljoprivreda": {
       "tracker_profiles": [
@@ -128,7 +136,7 @@
         "page_id": "1480478261825840",
         "require_name": true,
         "fb_account": "poljo-fb",
-        "note": "FB = new page 'Zanimljiva poljoprivreda TV' (token meta:poljo-fb, since 2026-12-14). IG @zanimljivapoljoprivreda is still linked to the OLD page 1211224129031170 (token meta:poljoprivreda), which no longer posts to FB."
+        "note": "FB = new page 'Zanimljiva poljoprivreda TV' (token meta:poljo-fb, since 2026-12-14). IG @zanimljivapoljoprivreda is still linked to the OLD page 1211224129031170 (token meta:poljoprivreda), which is RETIRED for Facebook (2026-12-16, kept for a later rename; a pinned \"we moved\" post points to the new page). Never post FB there."
       },
       "slots": {
         "weekdays": [
@@ -138,6 +146,10 @@
           "08:00"
         ]
       },
+      "stories": [
+        "instagram",
+        "facebook"
+      ],
       "youtube": {
         "category_id": 27,
         "audited": false,
