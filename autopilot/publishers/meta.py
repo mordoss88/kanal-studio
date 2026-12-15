@@ -71,6 +71,11 @@ def _acct(channel, platform=None):
     a = store.meta_account(channel, platform)
     if not a:
         raise SystemExit(f"No Meta token for '{channel}'. Run: autopilot auth meta --user-token ...")
+    want = store.channels().get(channel, {}).get("meta", {}).get("page_id")
+    if platform == "facebook" and want and a.get("page_id") != want:
+        # 2026-12-16: Facebook only ever goes to the Page in channels.json meta.page_id
+        # (old Poljo page 1211224129031170 is retired; IG still uses its token, FB must not).
+        raise RuntimeError(f"Facebook token for '{channel}' is Page {a.get('page_id')}, expected {want}: not posting")
     return a
 
 
