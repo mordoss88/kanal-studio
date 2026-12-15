@@ -1,0 +1,28 @@
+{
+  "file": "ready/other/imt-top-5.mp4",
+  "caption": "Traktor koji je vukao Jugoslaviju 🚜 Top 5 IMT traktora: od 560 do legendarnog 533.\nKoji IMT je bio u vašem dvorištu? 👇\n\nFoto: Wikimedia Commons (CC BY-SA / CC0): Делфина, Petar Milošević, Mihailo Jovanović, Srđan Popović, Andy Mabbett, Fallaner\n#imt #traktor #imt539 #komatrans",
+  "title": "Top 5 IMT traktora",
+  "source_video": "polj-imt-top6",
+  "id": "koma-imt-top5",
+  "profile": "kombend",
+  "status": "scheduled",
+  "autopilot": false,
+  "autopilot_platforms": [
+    "facebook"
+  ],
+  "runner": "actions",
+  "scheduled": "2026-12-16 13:00 CET",
+  "platforms": "Koma Trans FB via Actions; TikTok by Milos",
+  "note": "Koma Trans launch (Milos 2026-12-15). autopilot flips to true once meta:kombend / youtube:kombend tokens exist.",
+  "media": {
+    "status": "pending",
+    "release": "media-koma-imt-top5",
+    "files": {
+      "koma-imt-top5.mp4": {
+        "sha256": "1b41d7eef4f78722fde57ab3bb726df60ffbb18ff79d7cf33caa670349554c72",
+        "size": 10945250
+      }
+    },
+    "handed_over": "2026-12-15 10:42"
+  }
+}
