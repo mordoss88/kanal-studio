@@ -580,6 +580,13 @@
    "video": "pfb-med-kristal",
    "url": "https://www.facebook.com/reel/1829111514866776",
    "status": "published"
+  },
+  {
+   "key": "lovelies:instagram",
+   "sha256": "b1b12a48690384ca8bb19996c7245e7c2ff152bb88d3f25c8fd2507c35343c5c",
+   "video": "kh-s2e06",
+   "url": "https://www.instagram.com/reel/Dg-kvMuBzgE/",
+   "status": "published"
   }
  ]
 }

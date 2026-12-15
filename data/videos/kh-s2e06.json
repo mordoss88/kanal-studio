@@ -2,7 +2,7 @@
   "id": "kh-s2e06",
   "profile": "lovelies",
   "title": "Kampala Hearts S2 Part 6: Kato Investigates",
-  "status": "scheduled",
+  "status": "posted",
   "file": "ready/lovelies-kampala-hearts/s2/s2e06-kato-investigates.mp4",
   "length_s": 49.2,
   "made": "2026-12-07",
@@ -37,9 +37,10 @@
       "at": "2026-12-15 14:16"
     },
     "instagram": {
-      "status": "error",
-      "error": "RuntimeError: Instagram upload failed after 5 attempts: Meta API error 400: {'debug_info': {'retriable': False, 'type': 'ProcessingFailedError', 'message': 'Request processing failed'}}",
-      "at": "2026-12-15 18:09"
+      "status": "published",
+      "id": "17926295544461724",
+      "url": "https://www.instagram.com/reel/Dg-kvMuBzgE/",
+      "at": "2026-12-15 18:33"
     },
     "facebook": {
       "status": "published",
@@ -87,5 +88,6 @@
     "handed_over": "2026-12-10 13:58",
     "ingested": "2026-12-10 14:02"
   },
-  "runner": "actions"
+  "runner": "actions",
+  "posted": "2026-12-15 18:33 CET"
 }
