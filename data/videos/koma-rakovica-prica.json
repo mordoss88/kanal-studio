@@ -15,14 +15,20 @@
   "platforms": "Koma Trans FB via Actions; TikTok by Milos",
   "note": "Koma Trans launch (Milos 2026-12-15). autopilot flips to true once meta:kombend / youtube:kombend tokens exist.",
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-koma-rakovica-prica",
     "files": {
       "koma-rakovica-prica.mp4": {
+        "asset_id": 884395486,
+        "name": "koma-rakovica-prica.mp4",
+        "size": 13341455,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/884395486",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-koma-rakovica-prica/koma-rakovica-prica.mp4",
         "sha256": "4384edeb2f26a6a081a1e9b41ff274168f79e96a6ff76c97718c3c504620914d",
-        "size": 13341455
+        "role": "video"
       }
     },
-    "handed_over": "2026-12-15 10:43"
+    "handed_over": "2026-12-15 10:43",
+    "ingested": "2026-12-15 10:44"
   }
 }
