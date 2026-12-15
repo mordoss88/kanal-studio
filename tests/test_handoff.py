@@ -188,7 +188,8 @@ class Backend(unittest.TestCase):
         store.save_json(self.work / "data/videos/a2.json", {**base, "id": "a2", "file": "ready/v1.mp4"})
         with mock.patch.dict(os.environ, {"AUTOPILOT_RUNNER": "actions", "AUTOPILOT_SKIP": "tiktok"}):
             self.assertEqual([(d["video"], d["missing"]) for d in cli.due()], [("a1", ["instagram"])])
-        self.assertEqual({d["video"] for d in cli.due()} >= {"a1", "a2"}, True)   # running copy: no gate
+        due = {d["video"] for d in cli.due()}   # running copy (no runner set): only videos without a runner
+        self.assertIn("a2", due); self.assertNotIn("a1", due)
 
         class Resp:
             def __enter__(s): return s

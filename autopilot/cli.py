@@ -38,8 +38,12 @@ DONE = {"published", "scheduled", "private-needs-tap", "in-inbox-needs-tap", "ma
 
 
 def _runner_ok(v):
+    """Each video has one runner. With AUTOPILOT_RUNNER set (post.yml: actions) only that runner's videos;
+    without it (the copy in project files) only videos that have NO runner. Before 2026-12-15 an unset
+    runner took every video, so `autopilot run` in project files listed Actions videos as due again
+    (their results live in the repo, not in tracker.json) and could post them twice."""
     want = os.environ.get("AUTOPILOT_RUNNER")
-    return not want or v.get("runner") == want
+    return v.get("runner") == want if want else not v.get("runner")
 
 
 def _skipped():
