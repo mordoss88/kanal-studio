@@ -26,7 +26,7 @@ jobs:
     timeout-minutes: 10
     env:
       GH_TOKEN: ${{ github.token }}
-      AUTOPILOT_PROJECT_ROOT: ${{ runner.temp }}/project
+      AUTOPILOT_PROJECT_ROOT: /tmp/project   # runner context is not allowed in job-level env
     steps:
       - uses: actions/checkout@v5
         with: { ref: main }
