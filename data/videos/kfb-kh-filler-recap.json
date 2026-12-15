@@ -20,14 +20,20 @@
     "id": "990978877427977"
   },
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-kfb-kh-filler-recap",
     "files": {
       "kfb-kh-filler-recap.mp4": {
+        "asset_id": 884031775,
+        "name": "kfb-kh-filler-recap.mp4",
+        "size": 33989517,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/884031775",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-kfb-kh-filler-recap/kfb-kh-filler-recap.mp4",
         "sha256": "74c69095823c4974a1c5855faffef388f6ece21d953521b9ff652b0a0ce74869",
-        "size": 33989517
+        "role": "video"
       }
     },
-    "handed_over": "2026-12-14 23:16"
+    "handed_over": "2026-12-14 23:16",
+    "ingested": "2026-12-15 09:07"
   }
 }
