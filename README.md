@@ -28,7 +28,7 @@ Only `requests` is needed. Results (status, id, link) are written into the video
 | --- | --- | --- |
 | Instagram | Graph API, Reels container, resumable upload, `is_ai_generated` | Public right away. No API scheduling, the scheduler posts at the slot |
 | Facebook Page | `video_reels` start / rupload / finish, `is_ai_generated` | Public, or natively scheduled with `--schedule` |
-| YouTube | Data API `videos.insert` resumable, `containsSyntheticMedia` | Private until the Google API audit; Milos flips to public in Studio. Set `youtube.audited: true` in channels.json after approval |
+| YouTube | Data API `videos.insert` resumable, `containsSyntheticMedia` | Insert is locked private until the Google API audit; post() then flips it public via videos.update (no Studio tap). Set `youtube.audited: true` in channels.json after approval |
 | TikTok | Content Posting API, Upload (inbox) mode | Lands in the TikTok app inbox; Milos taps it, pastes the caption (printed as `caption_to_paste`), AI label on, Post. Max 5 pending per 24 h. Direct Post after TikTok's audit |
 
 ## Configuration
