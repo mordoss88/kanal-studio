@@ -35,5 +35,15 @@
     },
     "handed_over": "2026-12-11 22:38",
     "ingested": "2026-12-11 22:39"
+  },
+  "publish": {
+    "tiktok": {
+      "status": "in-inbox-needs-tap",
+      "publish_id": "v_inbox_file~v2.7719588296325842950",
+      "note": "Open TikTok, tap the inbox notification, paste caption, turn ON the AI label (mandatory, never skip), check Stitch + Duet + Comments are ON, post.",
+      "caption_to_paste": "General Petar Živković bio je na orgijama sa vojnicima dok je srpska vojska 1913. opsedala Jedrene. 🍷\nPa je otključao vrata zaverenicima u Majskom prevratu i osnovao Belu ruku. Drugi deo sutra u 20h.\nDa li ste znali za njega? 👇\n#istorija #petarzivkovic #majskiprevrat #srbija #istorijabezfiltera",
+      "chat_message": "TikTok inbox: Petar Živković: vojska u bici, on na orgijama (1. deo)\nOpen TikTok, tap the inbox notification, paste this caption, add a sound, turn the AI label ON (mandatory, never skip it), check Stitch/Duet/Comments are ON, Post.\n\nGeneral Petar Živković bio je na orgijama sa vojnicima dok je srpska vojska 1913. opsedala Jedrene. 🍷\nPa je otključao vrata zaverenicima u Majskom prevratu i osnovao Belu ruku. Drugi deo sutra u 20h.\nDa li ste znali za njega? 👇\n#istorija #petarzivkovic #majskiprevrat #srbija #istorijabezfiltera",
+      "at": "2026-12-15 18:46"
+    }
   }
 }
