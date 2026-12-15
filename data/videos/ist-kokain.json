@@ -2,7 +2,7 @@
   "id": "ist-kokain",
   "profile": "istorija",
   "title": "Ko je doneo kokain u Beograd?",
-  "status": "scheduled",
+  "status": "posted",
   "file": "ready/istorija-bez-filtera/07-kokain-u-beogradu.mp4",
   "length_s": 137.1,
   "made": "2026-11-29",
@@ -41,5 +41,6 @@
       "comments": 20,
       "url": "https://facebook.com/reel/1639772903776259/"
     }
-  }
+  },
+  "posted": "2026-12-03 19:00 CET"
 }

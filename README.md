@@ -47,7 +47,7 @@ Only `requests` is needed. Results (status, id, link) are written into the video
 
 `run` is the whole scheduler: it posts queued videos whose slot (tracker `scheduled`, Belgrade time) has come, only on platforms still missing, logs to `runs.log`, and marks the video posted. Only videos with `"autopilot": true` (set by `queue` or `plan --apply`) are touched, so hand-scheduled posts are never doubled.
 
-To stay cheap on tokens it runs as a cloud trigger at the slot times only (Istorija 19:00 weekdays / 11:00 weekends, Koma + LoveLies 18:00), on the smallest model, with the prompt: "cd /mnt/project-files/tools/autopilot && python3 -m autopilot run; report only errors." The trigger is created once the logins below exist.
+Since 2026-12-09 the scheduler is GitHub Actions (`post.yml`), started every 15 minutes around the slot times by the Netlify function `post-tick` (GitHub's own cron drops most runs). It posts videos marked `"runner": "actions"` from their Release media. Guards around it: `python3 -m autopilot.handoff --verify` (queued copy still equals the file in project files; run it after any re-render), `watchdog.yml` (issue when a post is 45+ minutes overdue, weekly login check), and `python3 -m autopilot.reconcile` (marks long-past scheduled videos posted). The copy in `/mnt/project-files/tools/autopilot` is refreshed from main with `python3 tools/sync_running_copy.py --apply`; never edit code there.
 
 Slot times per channel are in `channels.json` `slots`.
 

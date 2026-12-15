@@ -2,6 +2,8 @@
 
   python3 -m autopilot.alerts runway     # runway.yml: low schedule / low material
   python3 -m autopilot.alerts comments   # comments.yml: new Meta comments to look at
+  python3 -m autopilot.alerts overdue    # watchdog.yml: a queued post is 45+ min past its slot
+  python3 -m autopilot.alerts tokens     # watchdog.yml (weekly): Meta/YouTube logins still work?
 
 Each check keeps one open issue per label (alert-runway, alert-comments). A problem
 opens the issue or adds a comment to it, which notifies Milos through the GitHub app;
@@ -96,6 +98,88 @@ def post_failed():
     return report("alert-post", "Posting problem: a post run failed", body, True)
 
 
+def post_ok():
+    """A live post run finished clean: close the posting-problem issue so an open one means something."""
+    return report("alert-post", "Posting problem: a post run failed", "", False)
+
+
+OVERDUE_MIN = 45
+
+
+def overdue_rows(now=None):
+    """Queued Actions videos whose slot passed more than OVERDUE_MIN minutes ago and that still miss
+    Instagram, Facebook or YouTube. TikTok is left out: inbox uploads have their own issue."""
+    from datetime import timedelta
+    from . import cli
+    now = now or store.now_local()
+    rows = []
+    for v in store.tracker()["videos"]:
+        slot = store.parse_slot(v.get("scheduled"))
+        if not v.get("autopilot") or v.get("runner") != "actions" or not slot:
+            continue
+        if v.get("status") in ("posted", "dropped", "hold", "on-hold"):
+            continue
+        if not (now - timedelta(days=3) < slot < now - timedelta(minutes=OVERDUE_MIN)):
+            continue
+        try:
+            _, ch = store.channel_for_profile(v["profile"])
+        except SystemExit:
+            rows.append({"video": v["id"], "slot": v["scheduled"], "missing": ["no channel for profile " + str(v.get("profile"))]})
+            continue
+        if ch.get("manual"):
+            continue
+        pub = v.get("publish", {})
+        allowed = v.get("autopilot_platforms") or ch.get("platforms", [])
+        missing = [p for p in allowed if p != "tiktok" and pub.get(p, {}).get("status") not in cli.DONE]
+        if missing:
+            rows.append({"video": v["id"], "slot": v["scheduled"], "missing": missing})
+    return rows
+
+
+def overdue():
+    """Watchdog (2026-12-15 audit): the failure alert only fires when a run fails. If no run starts at
+    all (Netlify tick or its GitHub token dead, Actions minutes used up), nothing said so."""
+    rows = overdue_rows()
+    lines = [f"- **{r['video']}** slot {r['slot']}: still missing {', '.join(r['missing'])}" for r in rows]
+    body = (f"Overdue posts ({store.now_local():%Y-%m-%d %H:%M} Belgrade): the slot passed more than {OVERDUE_MIN} "
+            "minutes ago.\n\n" + "\n".join(lines) + "\n\nCheck that post runs are starting (Actions tab), the Netlify "
+            "function post-tick and its GITHUB_DISPATCH_TOKEN, and the Actions minutes under Billing.") if rows else ""
+    return report("alert-overdue", f"Overdue posts ({len(rows)})", body, bool(rows))
+
+
+def token_rows():
+    """One row per saved login: does the platform still accept it? TikTok is not called (a refresh can
+    rotate its token, and Actions keeps those in their own secret)."""
+    import requests
+    from .publishers import meta, youtube
+    rows = []
+    for key, a in sorted(store.secrets().get("accounts", {}).items()):
+        kind, _, name = key.partition(":")
+        try:
+            if kind == "meta":
+                r = requests.get(f"{meta.GRAPH}/{a['page_id']}", params={"access_token": a["page_token"], "fields": "name"},
+                                 timeout=60).json()
+                ok, note = "name" in r, r.get("name") or str(r.get("error", {}).get("message", r))[:120]
+            elif kind == "youtube":
+                tok, who = youtube._access_token(name)
+                ok, note = bool(tok), who or ""
+            else:
+                continue
+        except BaseException as e:  # noqa: BLE001  one dead login must not hide the others
+            ok, note = False, f"{type(e).__name__}: {e}"[:160]
+        rows.append({"login": key, "ok": ok, "note": note})
+    return rows
+
+
+def tokens():
+    rows = token_rows()
+    bad = [r for r in rows if not r["ok"]]
+    body = ("Login check " + f"{store.now_local():%Y-%m-%d %H:%M}" + ": these logins no longer work. Log in again "
+            "(README, Logins) and update the TOKENS_JSON secret.\n\n"
+            + "\n".join(f"- **{r['login']}**: {r['note']}" for r in bad)) if bad else ""
+    return {**report("alert-tokens", f"Logins not working ({len(bad)})", body, bool(bad)), "checked": len(rows)}
+
+
 def main(argv=None):
     which = (argv or sys.argv[1:] or [""])[0]
     if which == "runway":
@@ -104,8 +188,14 @@ def main(argv=None):
         out, _ = comments()
     elif which == "post-failed":
         out = post_failed()
+    elif which == "post-ok":
+        out = post_ok()
+    elif which == "overdue":
+        out = overdue()
+    elif which == "tokens":
+        out = tokens()
     else:
-        raise SystemExit("usage: python3 -m autopilot.alerts runway|comments|post-failed")
+        raise SystemExit("usage: python3 -m autopilot.alerts runway|comments|post-failed|post-ok|overdue|tokens")
     print(json.dumps(out, ensure_ascii=False))
 
 

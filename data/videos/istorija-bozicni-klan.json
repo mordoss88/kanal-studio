@@ -2,7 +2,7 @@
   "id": "istorija-bozicni-klan",
   "profile": "istorija",
   "title": "Božićni klan (Christmas gangster edit)",
-  "status": "scheduled",
+  "status": "posted",
   "file": "ready/istorija-bez-filtera/05-bozicni-klan.mp4",
   "length_s": 99.2,
   "note": "Also 05-bozicni-klan-bez-muzike.mp4 to add Mariah's 'All I Want for Christmas Is You' in TikTok. Caption in shorts/srpska-istorija/srpski-klan-bozic/caption.md. Text-free photo-only cut (28.8 s, silent, for a viral Christmas sound): 05-bozicni-klan-samo-slike.mp4 (tools/render_clean.py). 2026-11-29: Milos posting the samo-slike cut on Istorija from the phone app with Mariah's song (Studio web can't add library songs).",
@@ -50,5 +50,6 @@
       "comments": 0,
       "url": "https://facebook.com/reel/29502691469362930/"
     }
-  }
+  },
+  "posted": "2026-12-05 11:00 CET"
 }
