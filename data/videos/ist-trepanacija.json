@@ -2,7 +2,7 @@
   "id": "ist-trepanacija",
   "profile": "istorija",
   "title": "Operacija na mozgu, bez anestezije (šaronjanje)",
-  "status": "scheduled",
+  "status": "posted",
   "file": "ready/istorija-bez-filtera/02-trepanacija.mp4",
   "length_s": 117.7,
   "made": "2026-11-28",
@@ -44,5 +44,6 @@
       "comments": 0,
       "url": "https://youtube.com/shorts/fYnMmAoja4Q"
     }
-  }
+  },
+  "posted": "2026-11-29 11:00 CET"
 }

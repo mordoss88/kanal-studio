@@ -2,7 +2,7 @@
   "id": "ist-sveti-sava",
   "profile": "istorija",
   "title": "Sveti Sava to nije rekao (Istok na Zapadu)",
-  "status": "scheduled",
+  "status": "posted",
   "file": "ready/istorija-bez-filtera/11-sveti-sava-nije-rekao.mp4",
   "file_tiktok": "ready/istorija-bez-filtera/11-sveti-sava-nije-rekao-tiktok.mp4",
   "length_s": 65.5,
@@ -44,5 +44,6 @@
       "url": "https://youtube.com/shorts/U2DWsIaCobQ"
     },
     "updated": "2026-12-05T18:50+01:00"
-  }
+  },
+  "posted": "2026-12-07 20:00 CET"
 }

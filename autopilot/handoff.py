@@ -3,6 +3,7 @@
 Run from a clone of the repo, in the Video generation project:
 
   python3 -m autopilot.handoff <video-id> [--dry-run] [--no-push]
+  python3 -m autopilot.handoff --verify     # queued copies still equal to the files in project files?
 
 1. Pushes the mp4 (and the optional TikTok cut, tracker "file_tiktok") to the
    orphan branch media-inbox as inbox/<id>/<id>.mp4 and inbox/<id>/<id>-tiktok.mp4.
@@ -83,19 +84,26 @@ def push_inbox(repo, vid, files, remote="origin", tries=4):
     raise SystemExit("Could not push to media-inbox (kept changing); try again")
 
 
-def push_main(repo, path, message, remote="origin", branch="main", tries=4):
-    rel = path.relative_to(repo)
-    git(repo, "add", "--", str(rel))
-    if git(repo, "diff", "--cached", "--quiet", "--", str(rel), check=False) is not None:
+def push_main(repo, paths, message, remote="origin", branch="main", tries=8):
+    """Commit paths (one path or a list) in one commit and push it to branch.
+    2026-12-13: a batch handoff pushes main every ~5 s, so the push can lose the race again and again.
+    Each try rebases onto the newest main; the waits grow (2, 4 ... 14 s, ~1 min in all).
+    A failed rebase is aborted, so the next try starts clean."""
+    paths = [paths] if not isinstance(paths, (list, tuple)) else list(paths)
+    rels = [str(p.relative_to(repo)) for p in paths]
+    git(repo, "add", "--", *rels)
+    if git(repo, "diff", "--cached", "--quiet", "--", *rels, check=False) is not None:
         return False   # nothing changed
     git(repo, "-c", "user.name=kanal-studio", "-c", "user.email=kanal-studio@users.noreply.github.com",
-        "commit", "-m", message, "--", str(rel))
+        "commit", "-m", message, "--", *rels)
     for i in range(tries):
-        git(repo, "pull", "--rebase", remote, branch, check=False)
-        if git(repo, "-c", "push.negotiate=true", "push", remote, f"HEAD:{branch}", check=False) is not None:
+        if git(repo, "pull", "--rebase", remote, branch, check=False) is None:
+            git(repo, "rebase", "--abort", check=False)
+        elif git(repo, "-c", "push.negotiate=true", "push", remote, f"HEAD:{branch}", check=False) is not None:
             return True
-        time.sleep(2 * (i + 1))
-    raise SystemExit(f"Could not push {rel} to {branch}")
+        if i + 1 < tries:
+            time.sleep(2 * (i + 1))
+    raise SystemExit(f"Could not push {', '.join(rels)} to {branch} after {tries} tries")
 
 
 def source_entry(video_id, old):
@@ -155,9 +163,42 @@ def upcoming_ids():
     return ids
 
 
+def verify(all_videos=False):
+    """Queued videos whose handed-over copy is not the file now in project files (2026-12-15: ten
+    Kiki Tells posts were queued with the old voice after the files in ready/ were replaced).
+    Compares size first and sha256 only when the sizes match. Run it where project files are
+    visible, after any re-render and in the daily runway check."""
+    out = {"checked": 0, "stale": [], "no_local_file": []}
+    for vid, v in sorted(store.repo_videos().items()):
+        media = v.get("media") or {}
+        if not media.get("files") or (not all_videos and v.get("status") in ("posted", "dropped")):
+            continue
+        for key, role in (("file", "video"), ("file_tiktok", "tiktok")):
+            if not v.get(key):
+                continue
+            rel = next((f for f in media["files"].values() if f.get("role", "video") == role), None)
+            if key == "file" and rel is None:   # pending handoffs have no role yet: one file = the video
+                rel = next(iter(media["files"].values()))
+            if rel is None:
+                continue
+            local = store.ROOT / v[key]
+            if not local.is_file():
+                out["no_local_file"].append({"video": vid, "file": v[key]})
+                continue
+            out["checked"] += 1
+            size = local.stat().st_size
+            if size != rel.get("size") or (rel.get("sha256") and sha256(local) != rel["sha256"]):
+                out["stale"].append({"video": vid, "slot": v.get("scheduled"), "status": v.get("status"),
+                                     "file": v[key], "local_size": size, "queued_size": rel.get("size"),
+                                     "fix": f"python3 -m autopilot.handoff {vid}"})
+    return out
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("video", nargs="?")
+    ap.add_argument("--verify", action="store_true",
+                    help="list queued videos whose handed-over copy differs from the file in project files")
     ap.add_argument("--upcoming", action="store_true",
                     help="every queued tracker.json video not yet posted on all its platforms (batch cutover)")
     ap.add_argument("--dry-run", action="store_true", help="check files and show what would happen")
@@ -166,6 +207,12 @@ def main(argv=None):
     ap.add_argument("--branch", default="main")
     ap.add_argument("--runner", help="'actions': let GitHub Actions post.yml post this video")
     a = ap.parse_args(argv)
+    if a.verify:
+        out = verify()
+        print(json.dumps(out, ensure_ascii=False, indent=2))
+        if out["stale"]:
+            raise SystemExit(f"{len(out['stale'])} queued video(s) hold an outdated file: hand them over again")
+        return
     if a.upcoming:
         out = []
         for vid in upcoming_ids():

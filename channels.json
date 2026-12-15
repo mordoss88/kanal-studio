@@ -112,7 +112,8 @@
       "language": "sr",
       "platforms": [
         "instagram",
-        "facebook"
+        "facebook",
+        "youtube"
       ],
       "meta": {
         "page_name": "Zanimljiva poljoprivreda TV",
@@ -132,6 +133,17 @@
         "weekend": [
           "08:00"
         ]
+      },
+      "youtube": {
+        "category_id": 27,
+        "audited": false,
+        "tags": [
+          "poljoprivreda",
+          "traktor",
+          "selo",
+          "zanimljivapoljoprivreda"
+        ],
+        "note": "In the queue since 2026-12-15 (token youtube:poljoprivreda). Videos that list autopilot_platforms without youtube are not uploaded; older ones were scheduled by hand with yt_one.py."
       }
     },
     "tractoranatomy": {

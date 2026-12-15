@@ -6,12 +6,12 @@ on:
         description: "Draft deploy only (for testing; live site unchanged)"
         type: boolean
         default: false
-  # Twice an hour (:07 and :37), 06:07-00:37 Belgrade (cron is UTC; Belgrade is UTC+1 in winter).
-  # GitHub delays or drops scheduled runs under load (Dec 5-6 only 1 of 12 hourly runs fired),
-  # so two slots an hour keep the dashboard under ~1 h old even when some are dropped.
-  # The Netlify team is on the legacy Free plan: API deploys use no build minutes and have no per-deploy cost.
+  # Once an hour (:07), 06:07-00:07 Belgrade (cron is UTC; Belgrade is UTC+1 in winter). Was twice an hour
+  # until 2026-12-15: stats used about half of all Actions minutes (~100 of ~200 a day, against ~2,000 free
+  # a month for a private repo). Netlify's scheduler starts the same job hourly (publish_stats.SCHEDULES),
+  # and the dashboard's Update button starts one on demand.
   schedule:
-    - cron: "7,37 5-23 * * *"
+    - cron: "7 5-23 * * *"
 permissions:
   contents: read
   issues: write   # breakout alerts (autopilot/breakout.py) go to the issue labelled alert-breakout
