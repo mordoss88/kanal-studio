@@ -17,15 +17,21 @@
   "caption": "Kampala Hearts • S2 Special: Nakato & Daniel: The Love Story 💔\nMerry Christmas, Kampala 🎄❤️\nLondon letters, separate beds, a stolen collection… and two heartbeats.\nTag your Daniel. Who? 👇\n#kampalahearts #ugandandrama #kampala #uganda #lovestory #minidrama #aidrama",
   "note": "Facebook, Instagram and YouTube all posted LIVE by autopilot run at the slot (task 15:31; YouTube daily upload cap was hit on 2026-12-07 so no publishAt). TikTok by hand.",
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-kh-s2-x08-love-story",
     "files": {
       "kh-s2-x08-love-story.mp4": {
+        "asset_id": 887491261,
+        "name": "kh-s2-x08-love-story.mp4",
+        "size": 23081986,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/887491261",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-kh-s2-x08-love-story/kh-s2-x08-love-story.mp4",
         "sha256": "36956aadf3b0a75c2b4d2f021bae3fb797f56fe488b463cc2fabb42493c269e4",
-        "size": 23081986
+        "role": "video"
       }
     },
-    "handed_over": "2026-12-15 23:39"
+    "handed_over": "2026-12-15 23:39",
+    "ingested": "2026-12-15 23:39"
   },
   "runner": "actions"
 }
