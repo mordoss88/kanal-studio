@@ -42,6 +42,10 @@
         ],
         "note": "Milos 2026-12-13: 4 posts a week, live, fewer but better. Two-part stories on back-to-back days (Tue+Wed, Fri+Sat). Milos 2026-12-13: prioritize better / more controversial stories; quiet ones go last or are dropped."
       },
+      "first_comment": [
+        "Da li ste znali za ovu priču? Koju priču da ispričamo sledeću? 👇",
+        "Koju zanimljivu priču iz istorije biste voleli da vidite? Pišite u komentarima 👇"
+      ],
       "stories": [
         "instagram",
         "facebook"
@@ -156,6 +160,17 @@
           "zanimljivapoljoprivreda"
         ],
         "note": "In the queue since 2026-12-15 (token youtube:poljoprivreda). Videos that list autopilot_platforms without youtube are not uploaded; older ones were scheduled by hand with yt_one.py."
+      },
+      "first_comment": {
+        "traktor|imt|rakovica|zetor|kombajn|tomo|ferguson|fendt|deutz|ursus": [
+          "Koji traktor da rastavimo sledeći? Napišite model u komentaru 👇",
+          "Da li ste vozili ovaj traktor? Šta mu je najveća mana? 👇",
+          "Koliko danas košta ovakav traktor kod vas? Napišite cenu i mesto 👇"
+        ],
+        "*": [
+          "Kakva su vaša iskustva? Pišite u komentarima 👇",
+          "Koju temu da obradimo sledeću? Pišite u komentarima 👇"
+        ]
       }
     },
     "tractoranatomy": {

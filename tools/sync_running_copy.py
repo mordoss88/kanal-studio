@@ -20,7 +20,7 @@ REPO = Path(__file__).resolve().parent.parent
 DEST = Path("/mnt/project-files/tools/autopilot")
 DIRS = ["autopilot", "docs", "netlify", "site", "tests", "tools", ".github"]
 FILES = ["README.md", "channels.json", "playlists.json", "material.json", "handoff.py", "yt_one.py",
-         "yt_drama.py", "fb_photo.py", "photo_posts.json", ".gitignore"]
+         "yt_drama.py", "fb_photo.py", "photo_posts.json", "kit.json", ".gitignore"]
 SKIP_PARTS = {"__pycache__", ".pytest_cache"}
 
 
