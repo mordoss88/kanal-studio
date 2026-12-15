@@ -1,0 +1,28 @@
+{
+  "file": "shorts/rakovica-3d/archive/rakovica-65-3d-krem.mp4",
+  "caption": "Rakovica 65 rastavljena do poslednjeg šrafa 🚜🔧 Motor DM 34 rađen po licenci Perkinsa: 4 cilindra, 3,3 litra i 63 KS. Menjač 6 napred + 2 nazad, hidraulika u tri tačke, teška preko 2 tone. Fabrika je stala 2015, a od 2025. Rakovica se ponovo pravi u Trsteniku. Polovna danas: od 4.600 do 10.000 € (tražene cene iz oglasa).\nDa li bi ti dao 10.000 € za Rakovicu? 👇\n\nIzvori: tractordata.com, Traktorenlexikon, oglasi na polovniautomobili.com. 3D model: FS17 mod Rakovica 65 (Milos_98).\n#rakovica65 #traktor #imr #komatrans #kakoradi",
+  "title": "Rakovica 65 do poslednjeg šrafa (3D)",
+  "source_video": "polj-rakovica-3d",
+  "id": "koma-rakovica-3d",
+  "profile": "kombend",
+  "status": "scheduled",
+  "autopilot": false,
+  "autopilot_platforms": [
+    "facebook"
+  ],
+  "runner": "actions",
+  "scheduled": "2026-12-21 18:00 CET",
+  "platforms": "Koma Trans FB via Actions; TikTok by Milos",
+  "note": "Koma Trans launch (Milos 2026-12-15). autopilot flips to true once meta:kombend / youtube:kombend tokens exist.",
+  "media": {
+    "status": "pending",
+    "release": "media-koma-rakovica-3d",
+    "files": {
+      "koma-rakovica-3d.mp4": {
+        "sha256": "717d9e013850b07d08c0d0137a4901f403db5734f956ef4a7bd4ce32c9d52fbf",
+        "size": 7451064
+      }
+    },
+    "handed_over": "2026-12-15 10:43"
+  }
+}
