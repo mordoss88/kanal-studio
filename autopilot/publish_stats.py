@@ -478,6 +478,26 @@ def build_planned():
     return items
 
 
+def glance(out):
+    """The small part of stats.json that the Android widget reads. The phone takes at most 512 KB in one
+    reply, and stats.json is larger (all posts, 800 days of daily totals). Same keys as stats.json, so the
+    widget reads it the same way: the last 2 days of `daily`, the planned rows, the YouTube rows that
+    are still scheduled, and `views` (all-time views per channel) in place of the other post rows."""
+    daily = out.get("daily") or {}
+    chans = out.get("channels") or {}
+    keep = ("id", "title", "publish_at", "url")
+    return {
+        "at": out.get("at"),
+        "daily": {day: daily[day] for day in sorted(daily)[-2:]},
+        "views": {c: sum(r.get("views") or 0 for rows in (ps or {}).values() for r in rows or [])
+                  for c, ps in chans.items()},
+        "channels": {c: {"youtube": [{k: r.get(k) for k in keep} for r in (ps or {}).get("youtube") or []
+                                     if r.get("publish_at")]} for c, ps in chans.items()},
+        "planned": [{k: p.get(k) for k in ("title", "channel", "status", "when", "yt")}
+                    for p in out.get("planned") or [] if p.get("yt") or p.get("status") == "Scheduled"],
+    }
+
+
 def build(out, history=None):
     if BUILD.exists():
         shutil.rmtree(BUILD)
@@ -486,11 +506,13 @@ def build(out, history=None):
     d.mkdir()
     (d / "index.html").write_text(render(out), encoding="utf-8")
     store.save_json(d / "stats.json", out)
+    store.save_json(d / "glance.json", glance(out))  # the Android widget's source
     if history is not None:  # breakout.py reads it back from the live site next run
         store.save_json(d / "history.json", history)
     # Let the Channel Tracker artifact (claude.ai) read stats.json live; the data is already public by URL.
     (BUILD / "_headers").write_text(
         f"/{PATH}/stats.json\n  Access-Control-Allow-Origin: *\n  Cache-Control: no-store\n"
+        f"/{PATH}/glance.json\n  Cache-Control: no-store\n"
         f"/{PATH}/history.json\n  Cache-Control: no-store\n", encoding="utf-8")
 
 
