@@ -20,14 +20,20 @@
     "id": "29391097950551338"
   },
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-kfb-kh-filler-grace",
     "files": {
       "kfb-kh-filler-grace.mp4": {
+        "asset_id": 884031533,
+        "name": "kfb-kh-filler-grace.mp4",
+        "size": 25831470,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/884031533",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-kfb-kh-filler-grace/kfb-kh-filler-grace.mp4",
         "sha256": "580b82fe4b4f8f1b151ed7f6edbf15141616cbcfcd35db816e0b304c99af7828",
-        "size": 25831470
+        "role": "video"
       }
     },
-    "handed_over": "2026-12-14 23:16"
+    "handed_over": "2026-12-14 23:16",
+    "ingested": "2026-12-15 09:07"
   }
 }
