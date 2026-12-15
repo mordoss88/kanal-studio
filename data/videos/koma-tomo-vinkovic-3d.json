@@ -15,14 +15,20 @@
   "platforms": "Koma Trans FB+YO via Actions; TikTok by Milos",
   "note": "Koma Trans launch (Milos 2026-12-15). autopilot flips to true once meta:kombend / youtube:kombend tokens exist.",
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-koma-tomo-vinkovic-3d",
     "files": {
       "koma-tomo-vinkovic-3d.mp4": {
+        "asset_id": 884391707,
+        "name": "koma-tomo-vinkovic-3d.mp4",
+        "size": 12568081,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/884391707",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-koma-tomo-vinkovic-3d/koma-tomo-vinkovic-3d.mp4",
         "sha256": "8389fe44995543e6c0270fb6a71a9ab52b99f3a034f32bae028358a7a25274e6",
-        "size": 12568081
+        "role": "video"
       }
     },
-    "handed_over": "2026-12-15 10:42"
+    "handed_over": "2026-12-15 10:42",
+    "ingested": "2026-12-15 10:44"
   }
 }
