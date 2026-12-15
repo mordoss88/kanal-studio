@@ -1,6 +1,6 @@
 {
   "profile": "poljoprivreda",
-  "status": "scheduled",
+  "status": "posted",
   "made": "2026-12-13",
   "id": "polj-borovnica-short-zemlja-ph",
   "title": "Zašto borovnica žuti u običnoj njivi? (pH zemlje)",
@@ -41,6 +41,20 @@
       "account": "Zanimljiva Poljoprivreda",
       "at": "2026-12-14 19:51",
       "publish_at": "2026-12-15 13:00"
+    },
+    "instagram": {
+      "status": "published",
+      "id": "18577867225077334",
+      "url": "https://www.instagram.com/reel/Dg9_HmmIkeK/",
+      "at": "2026-12-15 13:05"
+    },
+    "facebook": {
+      "status": "published",
+      "id": "1180821348011225",
+      "url": "https://www.facebook.com/reel/1180821348011225",
+      "scheduled_for": null,
+      "at": "2026-12-15 13:05"
     }
-  }
+  },
+  "posted": "2026-12-15 13:05 CET"
 }

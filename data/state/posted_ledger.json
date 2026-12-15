@@ -517,6 +517,48 @@
    "video": "ist-cer-short-revolver",
    "url": "https://youtube.com/shorts/pbdGoe_P_tg",
    "status": "private-needs-tap"
+  },
+  {
+   "key": "istorija:instagram",
+   "sha256": "223432e31d1f5e092e80c06ce607a6f75b9618eeb38eb18cecb0915c339dc77f",
+   "video": "ist-cer-short-mala-srbija",
+   "url": "https://www.instagram.com/reel/Dg9-9blIAii/",
+   "status": "published"
+  },
+  {
+   "key": "istorija:facebook",
+   "sha256": "223432e31d1f5e092e80c06ce607a6f75b9618eeb38eb18cecb0915c339dc77f",
+   "video": "ist-cer-short-mala-srbija",
+   "url": "https://www.facebook.com/reel/1497318952540334",
+   "status": "published"
+  },
+  {
+   "key": "istorija:youtube",
+   "sha256": "223432e31d1f5e092e80c06ce607a6f75b9618eeb38eb18cecb0915c339dc77f",
+   "video": "ist-cer-short-mala-srbija",
+   "url": "https://youtube.com/shorts/m0wf767Aa0o",
+   "status": "private-needs-tap"
+  },
+  {
+   "key": "istorija:tiktok",
+   "sha256": "223432e31d1f5e092e80c06ce607a6f75b9618eeb38eb18cecb0915c339dc77f",
+   "video": "ist-cer-short-mala-srbija",
+   "url": null,
+   "status": "in-inbox-needs-tap"
+  },
+  {
+   "key": "poljoprivreda:instagram",
+   "sha256": "5b0ee628713eca60941a749a1d3bc6b97d578375718644e28d7a0a0012967507",
+   "video": "polj-borovnica-short-zemlja-ph",
+   "url": "https://www.instagram.com/reel/Dg9_HmmIkeK/",
+   "status": "published"
+  },
+  {
+   "key": "poljoprivreda:facebook",
+   "sha256": "5b0ee628713eca60941a749a1d3bc6b97d578375718644e28d7a0a0012967507",
+   "video": "polj-borovnica-short-zemlja-ph",
+   "url": "https://www.facebook.com/reel/1180821348011225",
+   "status": "published"
   }
  ]
 }

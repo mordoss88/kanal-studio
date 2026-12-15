@@ -15,7 +15,7 @@
   "title": "Cer: mala Srbija protiv carstva (teaser Short)",
   "file": "ready/istorija-bez-filtera/32-cer-short-mala-srbija.mp4",
   "scheduled": "2026-12-15 13:00 CET",
-  "status": "scheduled",
+  "status": "posted",
   "caption": "Mala Srbija protiv carstva od 50 miliona – Cer 1914\n\nPrvu savezničku pobedu u Prvom svetskom ratu nisu izvojevali ni Englezi ni Francuzi. Izvojevala ju je Srbija, za 12 dana.\nCelu bitku, potez po potez, odigrali smo na stolu: https://youtu.be/JWmZJPQD_oA\nKoja bitka iz srpske istorije je po vama najvažnija?\n#istorija #cerskabitka #prvisvetskirat #srbija #istorijabezfiltera",
   "platforms": "IG+FB+YouTube via Actions at the slot; same file to TikTok inbox",
   "media": {
@@ -34,5 +34,39 @@
     },
     "handed_over": "2026-12-14 16:19",
     "ingested": "2026-12-14 16:20"
-  }
+  },
+  "publish": {
+    "instagram": {
+      "status": "published",
+      "id": "18084913112427129",
+      "url": "https://www.instagram.com/reel/Dg9-9blIAii/",
+      "at": "2026-12-15 13:03"
+    },
+    "facebook": {
+      "status": "published",
+      "id": "1497318952540334",
+      "url": "https://www.facebook.com/reel/1497318952540334",
+      "scheduled_for": null,
+      "at": "2026-12-15 13:03"
+    },
+    "youtube": {
+      "status": "private-needs-tap",
+      "id": "m0wf767Aa0o",
+      "url": "https://youtube.com/shorts/m0wf767Aa0o",
+      "account": "Istorija bez filtera TV",
+      "playlists": [
+        "nothing to do"
+      ],
+      "at": "2026-12-15 13:03"
+    },
+    "tiktok": {
+      "status": "in-inbox-needs-tap",
+      "publish_id": "v_inbox_file~v2.7719500261433198644",
+      "note": "Open TikTok, tap the inbox notification, paste caption, turn ON the AI label (mandatory, never skip), check Stitch + Duet + Comments are ON, post.",
+      "caption_to_paste": "Mala Srbija protiv carstva od 50 miliona – Cer 1914\n\nPrvu savezničku pobedu u Prvom svetskom ratu nisu izvojevali ni Englezi ni Francuzi. Izvojevala ju je Srbija, za 12 dana.\nCelu bitku, potez po potez, odigrali smo na stolu: https://youtu.be/JWmZJPQD_oA\nKoja bitka iz srpske istorije je po vama najvažnija?\n#istorija #cerskabitka #prvisvetskirat #srbija #istorijabezfiltera",
+      "chat_message": "TikTok inbox: Cer: mala Srbija protiv carstva (teaser Short)\nOpen TikTok, tap the inbox notification, paste this caption, add a sound, turn the AI label ON (mandatory, never skip it), check Stitch/Duet/Comments are ON, Post.\n\nMala Srbija protiv carstva od 50 miliona – Cer 1914\n\nPrvu savezničku pobedu u Prvom svetskom ratu nisu izvojevali ni Englezi ni Francuzi. Izvojevala ju je Srbija, za 12 dana.\nCelu bitku, potez po potez, odigrali smo na stolu: https://youtu.be/JWmZJPQD_oA\nKoja bitka iz srpske istorije je po vama najvažnija?\n#istorija #cerskabitka #prvisvetskirat #srbija #istorijabezfiltera",
+      "at": "2026-12-15 13:03"
+    }
+  },
+  "posted": "2026-12-15 13:03 CET"
 }
