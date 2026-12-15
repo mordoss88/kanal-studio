@@ -1,0 +1,28 @@
+{
+  "file": "ready/other/traktor-do-10000.mp4",
+  "caption": "Imaš 10.000 € i treba ti traktor? 🚜 Top 5 polovnjaka koji vrede svaki evro. Cene su okvirne, sa oglasa u Srbiji. Šta bi ti kupio? 👇\n\nFoto: Wikimedia Commons (CC BY-SA): PaComa, Raf24, Harold, Jiří Erben i drugi.\n#traktor #imt #komatrans #zetor",
+  "title": "Najbolji traktor do 10.000 evra",
+  "source_video": "polj-traktor-do-10000",
+  "id": "koma-traktor-do-10000",
+  "profile": "kombend",
+  "status": "scheduled",
+  "autopilot": false,
+  "autopilot_platforms": [
+    "facebook"
+  ],
+  "runner": "actions",
+  "scheduled": "2026-12-17 13:00 CET",
+  "platforms": "Koma Trans FB via Actions; TikTok by Milos",
+  "note": "Koma Trans launch (Milos 2026-12-15). autopilot flips to true once meta:kombend / youtube:kombend tokens exist.",
+  "media": {
+    "status": "pending",
+    "release": "media-koma-traktor-do-10000",
+    "files": {
+      "koma-traktor-do-10000.mp4": {
+        "sha256": "9c41db8436ca047ea006fa5b891f629f6b3eb45718b50ab69353d05b5112d55d",
+        "size": 13777773
+      }
+    },
+    "handed_over": "2026-12-15 10:42"
+  }
+}
