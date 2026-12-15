@@ -174,7 +174,7 @@ input,select{background:var(--sf);border:0;color:var(--tx);border-radius:12px;pa
 <button class=theme id=theme></button>
 <div class=upd><i></i><div><small>Last updated</small><b id=upd></b></div>
 <button class=refresh id=refresh title="Pull the newest numbers now" aria-label="Update now"><svg class=ri viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2.4 stroke-linecap=round stroke-linejoin=round><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/></svg><span class=ld></span></button><div class=prog><b id=prog></b></div></div>
-<div class=runnow><span id=rmsg>Tap ↻ to pull the newest numbers (about 1 min). Also updates itself twice an hour.</span> <a href="https://github.com/mordoss88/kanal-studio/actions/workflows/stats.yml" target=_blank rel=noopener>GitHub</a></div>
+<div class=runnow><span id=rmsg>Tap ↻ to pull the newest numbers (about 1 min). Also updates itself every hour.</span> <a href="https://github.com/mordoss88/kanal-studio/actions/workflows/stats.yml" target=_blank rel=noopener>GitHub</a></div>
 <nav class=tabs id=tabs></nav>
 <div class=kpi id=kpi></div>
 </aside>
@@ -520,10 +520,13 @@ FUNCTIONS = store.TOOL_DIR / "netlify" / "functions"
 API = "https://api.netlify.com/api/v1"
 # Netlify blocks URL calls to a scheduled function in production, so the same code ships twice:
 # "refresh" for the Update button, "tick" on Netlify's scheduler.
-ALIASES = {"tick": "refresh", "post-tick": "post-run", "early-tick": "post-early"}
+ALIASES = {"tick": "refresh", "post-tick": "post-run", "post-tick-half": "post-run", "early-tick": "post-early"}
 SCHEDULES = {"tick": "7 5-23 * * *",  # hourly 06:07-00:07 Belgrade in winter (was twice an hour; Actions minutes)
              # post.yml at the slot times (08:00 11:00 13:00 15:30 18:00 19:00 19:30 20:00 Belgrade) +1 min, with 15-min catch-ups
-             "post-tick": "1,16,31,46 7,10,12,14,17,18,19 * * *",
+             # Only the minutes a slot needs (2026-12-16, Actions minutes): :01/:16 for the whole-hour slots,
+             # :31/:46 for 15:30 and 19:30. Was every 15 min in all those hours (12 wasted runs a day).
+             "post-tick": "1,16 7,10,12,17,18,19 * * *",
+             "post-tick-half": "31,46 14,18 * * *",
              # TikTok early inbox send: Kiki Tells 14:15 and Istorija 18:45 Belgrade (+30 min retry; idempotent)
              "early-tick": "15,45 13,17 * * *"}
 

@@ -1,31 +1,46 @@
 name: stats
+run-name: stats (${{ inputs.runner || 'github' }})
 on:
   workflow_dispatch:
     inputs:
+      runner:
+        description: "pc = Milos's PC (self-hosted runner, free, only while the PC is on); github = GitHub's runners (uses Actions minutes)"
+        type: choice
+        options: [github, pc]
+        default: github
       draft:
         description: "Draft deploy only (for testing; live site unchanged)"
         type: boolean
         default: false
-  # Once an hour (:07), 06:07-00:07 Belgrade (cron is UTC; Belgrade is UTC+1 in winter). Was twice an hour
-  # until 2026-12-15: stats used about half of all Actions minutes (~100 of ~200 a day, against ~2,000 free
-  # a month for a private repo). Netlify's scheduler starts the same job hourly (publish_stats.SCHEDULES),
-  # and the dashboard's Update button starts one on demand.
+  # Netlify's scheduler starts this every hour (publish_stats.SCHEDULES "tick" -> netlify/functions/refresh.js),
+  # on Milos's PC when it is on and on GitHub's runners only when the dashboard is ~2.5 h old (2026-12-16:
+  # the free Actions minutes ran out; stats used over half of them). GitHub's own cron is just a once-a-day
+  # backstop now (it drops most runs anyway). Cron is UTC.
   schedule:
-    - cron: "7 5-23 * * *"
+    - cron: "7 11 * * *"
 permissions:
   contents: read
   issues: write   # breakout alerts (autopilot/breakout.py) go to the issue labelled alert-breakout
 concurrency:
-  group: stats
-  cancel-in-progress: false
+  # PC runs wait in the queue while the PC is off: keep only the newest one. GitHub runs never wait on them.
+  group: stats-${{ inputs.runner || 'github' }}
+  cancel-in-progress: ${{ inputs.runner == 'pc' }}
 jobs:
   stats:
-    runs-on: ubuntu-latest
+    runs-on: ${{ inputs.runner == 'pc' && fromJSON('["self-hosted","kanal"]') || 'ubuntu-latest' }}
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
+        if: runner.environment == 'github-hosted'
         with: { python-version: "3.12" }
-      - run: pip install requests
+      - name: Python venv (PC runner)
+        if: runner.environment != 'github-hosted'
+        run: |
+          V="$RUNNER_TOOL_CACHE/kanal-venv"
+          [ -x "$V/bin/python" ] || python3 -m venv "$V"
+          echo "$V/bin" >> "$GITHUB_PATH"
+      - run: python -m pip install -q requests
       - name: Write tokens
         env:
           TOKENS_JSON: ${{ secrets.TOKENS_JSON }}
@@ -49,3 +64,6 @@ jobs:
           HAS_PAT: ${{ secrets.TIKTOK_SECRETS_PAT != '' }}
           GH_TOKEN: ${{ secrets.TIKTOK_SECRETS_PAT }}
         run: python -m autopilot.tiktok_tokens save
+      - name: Remove tokens from the PC
+        if: always() && runner.environment != 'github-hosted'
+        run: rm -rf secrets
