@@ -132,7 +132,7 @@
         "page_id": "1480478261825840",
         "require_name": true,
         "fb_account": "poljo-fb",
-        "note": "FB = new page 'Zanimljiva poljoprivreda TV' (token meta:poljo-fb, since 2026-12-14). IG @zanimljivapoljoprivreda is still linked to the OLD page 1211224129031170 (token meta:poljoprivreda), which no longer posts to FB."
+        "note": "FB = new page 'Zanimljiva poljoprivreda TV' (token meta:poljo-fb, since 2026-12-14). IG @zanimljivapoljoprivreda is still linked to the OLD page 1211224129031170 (token meta:poljoprivreda), which is RETIRED for Facebook (2026-12-16, kept for a later rename; a pinned \"we moved\" post points to the new page). Never post FB there."
       },
       "slots": {
         "weekdays": [
