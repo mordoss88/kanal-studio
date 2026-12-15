@@ -1,0 +1,28 @@
+{
+  "file": "ready/other/tomo-vinkovic-420-3d.mp4",
+  "caption": "Mali je, savija se na sredini i ima jedan cilindar. Zašto ljudi i danas kupuju Tomu Vinkovića 420? 🚜\n\n🔧 Motor: Lombardini dizel, 1 cilindar, 817 cm³, oko 18 KS, hlađen vazduhom\n🔄 Zglobni 4x4: savija se na sredini, sva četiri točka vuku\n⚙️ Pozadi priključno vratilo i hidraulika (freza, kosačica, prskalica)\n⚖️ Masa: 851 kg (bez tegova i vozača)\n🏭 Tomo Vinković, Bjelovar, 1953 – 2003\n💶 Polovan: oko 2.500 – 4.650 € (oglasi, decembar 2026)\n\nOd Vardara do Triglava, ko je vozio Tomu? Koliko bi ti dao za njega? 👇\n\nIzvori: uputstvo TV-420 M / TV-523 M, oglasi (polovniautomobili, landwirt.com, bazos.sk), Wikipedia (Tomo Vinković).\n3D model: FS22 mod \"Tomo Vinković 419\" (AcaDorcol312, Djordjevich, Bof), korišćen uz dozvolu autora. Pozadina: Poly Haven (CC0). 3D animacija.\n#tomovinkovic #traktor #zglobnitraktor #komatrans #exyu #vinograd #vocnjak #oldtimer",
+  "title": "Tomo Vinković 420 – kako radi (3D)",
+  "id": "koma-tomo-vinkovic-3d",
+  "profile": "kombend",
+  "status": "scheduled",
+  "autopilot": false,
+  "autopilot_platforms": [
+    "facebook",
+    "youtube"
+  ],
+  "runner": "actions",
+  "scheduled": "2026-12-19 18:00 CET",
+  "platforms": "Koma Trans FB+YO via Actions; TikTok by Milos",
+  "note": "Koma Trans launch (Milos 2026-12-15). autopilot flips to true once meta:kombend / youtube:kombend tokens exist.",
+  "media": {
+    "status": "pending",
+    "release": "media-koma-tomo-vinkovic-3d",
+    "files": {
+      "koma-tomo-vinkovic-3d.mp4": {
+        "sha256": "8389fe44995543e6c0270fb6a71a9ab52b99f3a034f32bae028358a7a25274e6",
+        "size": 12568081
+      }
+    },
+    "handed_over": "2026-12-15 10:42"
+  }
+}
