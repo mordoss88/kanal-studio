@@ -14,6 +14,7 @@
   python3 -m autopilot playlists [--channel X] [--dry-run]   create/fill YouTube playlists
   python3 -m autopilot stats                       pull views/likes/comments
   python3 -m autopilot due                         queued videos whose slot has come and aren't posted
+  python3 -m autopilot channel handles|new|status|go-live ...   new channel setup (docs/NEW_CHANNEL.md)
   python3 -m autopilot auth meta [kombend] --user-token EAAB...   (naming a channel links only that one)
   python3 -m autopilot auth youtube istorija [--url 'http://localhost/?code=...']
   python3 -m autopilot auth tiktok istorija  [--url 'https://.../?code=...']
@@ -438,6 +439,16 @@ def main(argv=None):
     cm.add_argument("action", choices=["new", "seen", "like", "reply", "hide"])
     cm.add_argument("args", nargs="*")
     cm.add_argument("--ig", action="store_true")
+    cs = sub.add_parser("channel", help="new channel setup: handles | new | status | go-live (docs/NEW_CHANNEL.md)")
+    cs.add_argument("action", choices=["handles", "new", "status", "go-live"])
+    cs.add_argument("args", nargs="+", help="channel id (handles: one or more handles)")
+    cs.add_argument("--name")
+    cs.add_argument("--handle")
+    cs.add_argument("--platforms", default="facebook,youtube")
+    cs.add_argument("--slots", default="13:00,18:00")
+    cs.add_argument("--language", default="sr")
+    cs.add_argument("--only-linked", action="store_true", help="go-live: post on the linked platforms, skip the rest")
+    cs.add_argument("--dry-run", action="store_true")
     a = sub.add_parser("auth")
     a.add_argument("platform", choices=["meta", "youtube", "tiktok"])
     a.add_argument("channel", nargs="?")
@@ -490,6 +501,19 @@ def main(argv=None):
             out = C.hide(args.args[0], args.ig)
     elif args.cmd == "check":
         out = check()
+    elif args.cmd == "channel":
+        from . import channel_setup as CS
+        cid = args.args[0]
+        if args.action == "handles":
+            out = {h: CS.handle_free(h) for h in args.args}
+        elif args.action == "new":
+            if not args.name:
+                raise SystemExit("--name is required (exact FB page / channel name)")
+            out = CS.new(cid, args.name, args.platforms.split(","), args.slots.split(","), args.language, args.handle)
+        elif args.action == "status":
+            out = CS.status(cid)
+        else:
+            out = CS.go_live(cid, args.dry_run, args.only_linked)
     else:
         if args.platform == "meta":
             if not args.user_token:
