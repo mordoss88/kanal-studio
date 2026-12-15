@@ -1,0 +1,65 @@
+{
+  "about": "FB question posts for Istorija + Poljo (2-3 a week each). See autopilot/fb_posts.py. Only status 'approved' is posted, live, by post.yml at the first run at/after 'at' (Belgrade). Images must be real photos or own renders (image_kind), never AI. Polls are not available in the API.",
+  "posts": [
+    {
+      "id": "ist-q-zozefina",
+      "channel": "istorija",
+      "at": "2026-12-17 13:00",
+      "status": "draft",
+      "message": "Beograd, 1929. U grad stiže Žozefina Bejker, najveća zvezda Pariza. Pikaso i Hemingvej su je obožavali, a Beograd joj je ponudio pečeno prase. 🐷💃\n\nDa danas u vaš grad dođe svetska zvezda, čime biste je dočekali: pečenje i rakija, ili šampanjac i kavijar? 👇\n\nCela priča večeras u 18h.",
+      "image": null,
+      "image_kind": "real-photo",
+      "image_plan": "Public-domain 1920s photo of Josephine Baker from Wikimedia Commons (to fetch after OK)"
+    },
+    {
+      "id": "ist-q-beograd-1900",
+      "channel": "istorija",
+      "at": "2026-12-20 13:00",
+      "status": "draft",
+      "message": "Terazije, početkom 20. veka: fijakeri, tramvaj na konjsku vuču, gospoda u šeširima i ni jedan semafor. 🎩🐎\n\nDa možete da birate: godinu dana u Beogradu 1910. ili godinu dana u Beogradu danas? Šta biste izabrali i zašto? 👇",
+      "image": null,
+      "image_kind": "real-photo",
+      "image_plan": "Public-domain postcard/photo of Terazije around 1900-1910 from Wikimedia Commons"
+    },
+    {
+      "id": "ist-q-kralj-milan",
+      "channel": "istorija",
+      "at": "2026-12-21 13:00",
+      "status": "draft",
+      "message": "Kralj Milan Obrenović se 1889. odrekao prestola. Imao je 34 godine. Otišao je u Pariz i tamo živeo kao kockar i bonvivan. 👑🎲\n\nDa ste vi na njegovom mestu: presto i Srbija, ili sloboda i Pariz? 👇\n\nOd sutra u 20h dvodelna priča o kralju Milanu i kraljici Nataliji.",
+      "image": null,
+      "image_kind": "real-photo",
+      "image_plan": "Public-domain portrait 'Kralj Milan I Obrenović 01.jpg' (Wikimedia Commons)"
+    },
+    {
+      "id": "polj-q-krecenje",
+      "channel": "poljoprivreda",
+      "at": "2026-12-17 08:00",
+      "status": "draft",
+      "message": "Krečenje voćki: jedni kažu da bela boja čuva koru od zimskog pucanja, drugi da je to samo navika od dede. 🌳\n\nKrečite li vi voćke? Ako da, krečite u jesen ili kasno zimi? 👇",
+      "image": null,
+      "image_kind": "real-photo",
+      "image_plan": "Real photo of whitewashed fruit-tree trunks (Wikimedia Commons, credited)"
+    },
+    {
+      "id": "polj-q-kokoske",
+      "channel": "poljoprivreda",
+      "at": "2026-12-19 08:00",
+      "status": "draft",
+      "message": "Sijalica u kokošinjcu zimi: jedni pale svetlo da kokoške nose i u decembru, drugi kažu da kokoška zimi treba da se odmori. 🐔💡\n\nKako je kod vas: palite svetlo ili pustite prirodu? 👇",
+      "image": null,
+      "image_kind": "real-photo",
+      "image_plan": "Real photo of hens in a henhouse (Wikimedia Commons, credited)"
+    },
+    {
+      "id": "polj-q-rakovica-imt",
+      "channel": "poljoprivreda",
+      "at": "2026-12-21 08:00",
+      "status": "draft",
+      "message": "Isti novac, isto stanje, i jedan traktor za vašu njivu: IMT 539 ili Rakovica 65? 🚜\n\nNapišite koji biste uzeli i zašto. 👇",
+      "image": null,
+      "image_kind": "real-photo",
+      "image_plan": "Two real photos of well-kept IMT 539 and Rakovica 65 side by side (credited), or Milos's own photo"
+    }
+  ]
+}

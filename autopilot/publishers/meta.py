@@ -294,3 +294,169 @@ def _post_facebook_photo_disabled(channel, image_path, message, publish_at=None,
     return {"status": "scheduled" if publish_at else "published", "id": r["id"], "post_id": pid,
             "url": f"https://www.facebook.com/{pid}",
             "scheduled_for": publish_at.isoformat() if publish_at else None}
+
+
+# ---------- Stories (added 2026-12-15, Milos OK) ----------
+# Every new reel also goes to the IG and FB Story of the same account, so followers who missed it
+# in the feed still see it. The API can't "share a reel to story" like the app does, so the video
+# itself is posted as a story (max 60 s on both, 9:16).
+# - FB: /{page}/video_stories start -> rupload -> finish with is_ai_generated=true
+#   (developers.facebook.com/documentation/video-api/page-stories-api, checked 2026-12-15).
+# - IG: container media_type=STORIES + is_ai_generated=true -> rupload -> media_publish. Meta documents
+#   is_ai_generated on /{ig-user-id}/media (changelog 2026-06-22) but not per media type, so after
+#   publishing we read the flag back and DELETE the story if the label did not stick (AI label rule).
+
+STORY_MAX_S = 59.5
+
+
+def _duration(path):
+    import subprocess
+    try:
+        out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0",
+                              str(path)], capture_output=True, text=True, timeout=60).stdout.strip()
+        return float(out)
+    except Exception:
+        return None
+
+
+def story_copy(video_path):
+    """Story spec copy: 1080x1920 30 fps H.264 (2 s closed GOP), AAC 128k 48 kHz stereo, at most 59.5 s
+    (longer videos are cut with a short fade at the end). Returns (path, was_cut)."""
+    import shutil, subprocess, tempfile
+    from pathlib import Path
+    if not shutil.which("ffmpeg"):
+        raise RuntimeError("ffmpeg missing: can't make the story copy")
+    dur = _duration(video_path) or STORY_MAX_S
+    cut = dur > 60
+    end = STORY_MAX_S if cut else dur
+    vf = "scale=1080:1920:force_original_aspect_ratio=decrease,pad=1080:1920:(ow-iw)/2:(oh-ih)/2,fps=30"
+    af = "aresample=48000"
+    if cut:
+        vf += f",fade=t=out:st={end - 0.6:.2f}:d=0.6"
+        af += f",afade=t=out:st={end - 0.6:.2f}:d=0.6"
+    out = Path(tempfile.gettempdir()) / f"story-{Path(video_path).stem}.mp4"
+    cmd = ["ffmpeg", "-y", "-v", "error", "-i", str(video_path), "-t", f"{end:.2f}",
+           "-map", "0:v:0", "-map", "0:a:0?", "-vf", vf, "-af", af,
+           "-c:v", "libx264", "-profile:v", "high", "-pix_fmt", "yuv420p", "-preset", "medium", "-crf", "20",
+           "-x264-params", "keyint=60:min-keyint=60:scenecut=0",
+           "-c:a", "aac", "-b:a", "128k", "-ac", "2", "-movflags", "+faststart", str(out)]
+    subprocess.run(cmd, check=True, timeout=600)
+    return out, cut
+
+
+def post_facebook_story(channel, video_path, dry_run=False):
+    a = _acct(channel, "facebook")
+    if dry_run:
+        return {"status": "dry-run", "account": a.get("page_name")}
+    _guard_name(channel, a)
+    tok, page = a["page_token"], a["page_id"]
+    start = _check(requests.post(f"{GRAPH}/{page}/video_stories", data={
+        "access_token": tok, "upload_phase": "start"}))
+    vid = start["video_id"]
+    _rupload(start.get("upload_url") or f"{RUPLOAD}/video-upload/{API}/{vid}", tok, video_path)
+    fin = _check(requests.post(f"{GRAPH}/{page}/video_stories", data={
+        "access_token": tok, "upload_phase": "finish", "video_id": vid, "is_ai_generated": "true"}))
+    return {"status": "published", "id": vid, "post_id": fin.get("post_id"),
+            "url": f"https://www.facebook.com/stories/{page}"}
+
+
+def delete_instagram(channel, media_id):
+    a = _acct(channel)
+    r = requests.delete(f"{GRAPH}/{media_id}", params={"access_token": a["page_token"]}, timeout=60)
+    return "deleted" if r.ok else f"delete failed: {r.status_code} {r.text[:150]}"
+
+
+def post_instagram_story(channel, video_path, dry_run=False):
+    a = _acct(channel)
+    if not a.get("ig_user_id"):
+        raise SystemExit(f"Page of '{channel}' has no linked Instagram professional account")
+    if dry_run:
+        return {"status": "dry-run", "account": a.get("ig_username")}
+    _guard_name(channel, a)
+    tok, ig = a["page_token"], a["ig_user_id"]
+    cid, last = None, None
+    for attempt in range(4):   # same flaky rupload as reels (see post_instagram)
+        c = _check(requests.post(f"{GRAPH}/{ig}/media", data={
+            "access_token": tok, "media_type": "STORIES", "upload_type": "resumable",
+            "is_ai_generated": "true"}))
+        try:
+            _rupload(c.get("uri") or f"{RUPLOAD}/ig-api-upload/{API}/{c['id']}", tok, video_path)
+            cid = c["id"]
+            break
+        except RuntimeError as e:
+            last = e
+            time.sleep(15 * (attempt + 1))
+    if not cid:
+        raise RuntimeError(f"Instagram story upload failed: {last}")
+    for _ in range(80):
+        try:
+            st = _check(requests.get(f"{GRAPH}/{cid}", params={"access_token": tok, "fields": "status_code"}))
+        except RuntimeError as e:
+            if "(#4)" not in str(e):
+                raise
+            time.sleep(30)
+            continue
+        if st.get("status_code") == "FINISHED":
+            break
+        if st.get("status_code") in ("ERROR", "EXPIRED"):
+            raise RuntimeError(f"Instagram story processing failed: {st}")
+        time.sleep(15)
+    else:
+        raise RuntimeError("Instagram story processing timed out")
+    mid = _check(requests.post(f"{GRAPH}/{ig}/media_publish", data={
+        "access_token": tok, "creation_id": cid}))["id"]
+    info = _check(requests.get(f"{GRAPH}/{mid}", params={
+        "access_token": tok, "fields": "is_ai_generated,permalink"}))
+    if info.get("is_ai_generated") is not True:
+        gone = delete_instagram(channel, mid)
+        raise RuntimeError(f"Instagram story {mid} came out WITHOUT the AI label "
+                           f"(is_ai_generated={info.get('is_ai_generated')!r}); {gone}. Turn IG stories off.")
+    return {"status": "published", "id": mid, "url": info.get("permalink")}
+
+
+# ---------- Facebook engagement posts (question posts, added 2026-12-15) ----------
+# 2-3 a week on Istorija and Poljo: one picture + a two-sided question, answers in the comments.
+# The Graph API can't put an AI label on photos (2026-12-07 violations), so only images that are NOT
+# AI-made go up this way: real photos (archive, Wikimedia Commons, Milos's own) or our own Blender
+# renders of non-AI models. AI images stay banned (post_facebook_photo). No API polls: Meta dropped them.
+NON_AI_IMAGES = {"real-photo", "own-render"}
+
+
+def find_recent_feed(channel, message, hours=36):
+    a = _acct(channel, "facebook")
+    want = _norm(message)
+    rows = _check(requests.get(f"{GRAPH}/{a['page_id']}/posts", params={
+        "access_token": a["page_token"], "fields": "id,message,created_time,permalink_url", "limit": 15})).get("data", [])
+    cutoff = time.time() - hours * 3600
+    for r in rows:
+        try:
+            t = datetime.strptime(r["created_time"][:19], "%Y-%m-%dT%H:%M:%S").replace(tzinfo=timezone.utc).timestamp()
+        except (KeyError, ValueError):
+            continue
+        if t >= cutoff and _norm(r.get("message")) == want:
+            return {"status": "published", "id": r["id"], "url": r.get("permalink_url"),
+                    "note": "found already live (duplicate guard)"}
+    return None
+
+
+def post_facebook_feed(channel, message, image_path=None, image_kind=None, dry_run=False):
+    """Live page post (never API-scheduled: scheduled posts got no reach, 2026-12-13)."""
+    if image_path and image_kind not in NON_AI_IMAGES:
+        raise SystemExit(f"image_kind must be one of {sorted(NON_AI_IMAGES)}: AI images can't be labeled via the API")
+    message = fb_clean_caption(message)
+    a = _acct(channel, "facebook")
+    if dry_run:
+        return {"status": "dry-run", "account": a.get("page_name"), "image": str(image_path or "")}
+    _guard_name(channel, a)
+    found = find_recent_feed(channel, message)
+    if found:
+        return found
+    tok, page = a["page_token"], a["page_id"]
+    if image_path:
+        with open(image_path, "rb") as f:
+            r = _check(requests.post(f"{GRAPH}/{page}/photos", data={"access_token": tok, "message": message},
+                                     files={"source": (os.path.basename(image_path), f, "image/jpeg")}, timeout=300))
+        pid = r.get("post_id") or f"{page}_{r['id']}"
+    else:
+        pid = _check(requests.post(f"{GRAPH}/{page}/feed", data={"access_token": tok, "message": message}))["id"]
+    return {"status": "published", "id": pid, "url": f"https://www.facebook.com/{pid}"}

@@ -93,6 +93,10 @@ jobs:
           else
             python -m autopilot.actions_post
           fi
+      - name: FB question posts (data/fb_posts, approved entries only, live at their time)
+        if: always() && !inputs.early && !inputs.tiktok_video
+        run: |
+          if [ "$LIVE" = "true" ]; then python -m autopilot.fb_posts --live; else python -m autopilot.fb_posts; fi
       - name: Save rotated TikTok token
         if: always() && env.AUTOPILOT_SKIP != 'tiktok'
         env:
@@ -104,7 +108,7 @@ jobs:
           git config user.name kanal-studio
           git config user.email kanal-studio@users.noreply.github.com
           mkdir -p data/state
-          git add data/videos
+          git add data/videos data/fb_posts
           git add -f data/state
           git diff --cached --quiet && exit 0
           git commit -m "post: results $(date -u +%FT%H:%MZ)"
