@@ -1,0 +1,28 @@
+{
+  "file": "ready/other/imt-vs-rakovica-1-vuca-poljo.mp4",
+  "caption": "IMT vs Rakovica · Epizoda 1\nIMT 539 ili Rakovica 65? Vezali smo ih lancem da vidimo ko je jači ⛓️🚜\n\n🔴 IMT 539: 39 KS, 1.630 kg\n🔵 Rakovica 65: 63 KS, preko 2 tone\n🏆 Disciplina 1, vuča: Rakovica vodi 1:0\n\nU vuči odlučuju snaga i težina, a Rakovica ima 24 konja više i preko pola tone više. Simulacija po fabričkim podacima.\n\nKoju disciplinu testiramo sledeću: hidrauliku, brzinu ili potrošnju? I za koga navijaš, piši odakle si 👇\n\n\nPodaci: tractordata.com, de.wikibooks Traktorenlexikon. 3D modeli: FS22 mod \"IMT 539\" (STEVA; Baltich, Emrah, Xtveki, Rankelja99, Jovan89) i FS17 mod \"Rakovica65\" (Milos_98; Nik445, Dorcolac94, Evandor el Maestro), uz dozvolu autora. Model vozačica: \"Bouncy Beach babe\", jungle_jim (Sketchfab, CC BY).\n#imt539 #rakovica #traktor #komatrans #exyu",
+  "title": "IMT vs Rakovica · Epizoda 1: vuča",
+  "id": "koma-imt-vs-rak-1",
+  "profile": "kombend",
+  "status": "scheduled",
+  "autopilot": false,
+  "autopilot_platforms": [
+    "facebook",
+    "youtube"
+  ],
+  "runner": "actions",
+  "scheduled": "2026-12-16 18:00 CET",
+  "platforms": "Koma Trans FB+YO via Actions; TikTok by Milos",
+  "note": "Koma Trans launch (Milos 2026-12-15). autopilot flips to true once meta:kombend / youtube:kombend tokens exist.",
+  "media": {
+    "status": "pending",
+    "release": "media-koma-imt-vs-rak-1",
+    "files": {
+      "koma-imt-vs-rak-1.mp4": {
+        "sha256": "bdb783f76bc8a512e9ce9b85dad777831197e3ac85042ff6a8574f3a4d294539",
+        "size": 14016284
+      }
+    },
+    "handed_over": "2026-12-15 10:42"
+  }
+}
