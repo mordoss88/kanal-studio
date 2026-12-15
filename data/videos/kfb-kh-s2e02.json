@@ -1,0 +1,39 @@
+{
+  "id": "kfb-kh-s2e02",
+  "profile": "lovelies",
+  "status": "scheduled",
+  "autopilot": true,
+  "autopilot_platforms": [
+    "facebook"
+  ],
+  "runner": "actions",
+  "source_video": "kh-s2e02",
+  "title": "Kampala Hearts S2 Part 2: Two Mamas",
+  "file": "ready/lovelies-kampala-hearts/s2/s2e02-two-mamas.mp4",
+  "scheduled": "2026-12-17 18:30 CET",
+  "caption": "Kampala Hearts • S2 Part 2: Two Mamas 💔\nTwo mothers. One kitchen. Matooke vs full English 🍳🍌 And poor Daniel has to eat BOTH 😭\nThen a rich stranger walks into Nakato's stall… and kisses her hand.\nIs Brian trouble? YES or NO? 👇\n#kampalahearts #ugandandrama #kampala #uganda #lovestory #minidrama #aidrama",
+  "ai_label_meta": true,
+  "platforms": "FB repost via Actions (first FB post was made while the Meta app was unpublished and reached nobody)",
+  "note": "FB repost, Milos 2026-12-14. Old reel deleted by the runner right before posting.",
+  "replaces_fb": {
+    "video": "kh-s2e02",
+    "id": "3299782683539176"
+  },
+  "media": {
+    "status": "ready",
+    "release": "media-kh-s2e02",
+    "files": {
+      "kh-s2e02.mp4": {
+        "asset_id": 857309383,
+        "name": "kh-s2e02.mp4",
+        "size": 27506075,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/857309383",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-kh-s2e02/kh-s2e02.mp4",
+        "sha256": "26446ad8159dcbad691e9d1ad0695340971d9d63a554975803821ed31029695b",
+        "role": "video"
+      }
+    },
+    "handed_over": "2026-12-09 22:19",
+    "ingested": "2026-12-09 22:21"
+  }
+}

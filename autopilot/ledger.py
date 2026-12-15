@@ -109,3 +109,12 @@ def record(channel, platform, v, result):
         data["entries"].append({"key": key, "sha256": sha, "video": v["id"],
                                 "url": result.get("url"), "status": result.get("status")})
         _save(data)
+
+
+def forget(channel, platform, video_id):
+    """Drop a video's entry for channel+platform (its post was deleted, e.g. before a repost)."""
+    data, key = _load(), f"{channel}:{platform}"
+    keep = [e for e in data["entries"] if not (e["key"] == key and e["video"] == video_id)]
+    if len(keep) != len(data["entries"]):
+        data["entries"] = keep
+        _save(data)

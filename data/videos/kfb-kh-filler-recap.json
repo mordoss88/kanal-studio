@@ -1,0 +1,33 @@
+{
+  "id": "kfb-kh-filler-recap",
+  "profile": "lovelies",
+  "status": "scheduled",
+  "autopilot": true,
+  "autopilot_platforms": [
+    "facebook"
+  ],
+  "runner": "actions",
+  "source_video": "kh-filler-recap",
+  "title": "Kampala Hearts: Season 1 in 60 Seconds",
+  "file": "ready/lovelies-kampala-hearts/filler-season1-recap.mp4",
+  "scheduled": "2026-12-22 18:30 CET",
+  "caption": "Kampala Hearts: the whole Season 1 in 60 seconds 💛\nA boda crash, a mama who said NEVER, a burned stall, a fake baby… and a wedding nobody will forget 😳\nSeason 2 starts Thursday 🇺🇬\nTeam Nakato or Team Grace? 👇\n#kampalahearts #ugandandrama #kampala #uganda #lovestory #minidrama #aidrama",
+  "ai_label_meta": true,
+  "platforms": "FB repost via Actions (first FB post was made while the Meta app was unpublished and reached nobody)",
+  "note": "FB repost, Milos 2026-12-14. Old reel deleted by the runner right before posting.",
+  "replaces_fb": {
+    "video": "kh-filler-recap",
+    "id": "990978877427977"
+  },
+  "media": {
+    "status": "pending",
+    "release": "media-kfb-kh-filler-recap",
+    "files": {
+      "kfb-kh-filler-recap.mp4": {
+        "sha256": "74c69095823c4974a1c5855faffef388f6ece21d953521b9ff652b0a0ce74869",
+        "size": 33989517
+      }
+    },
+    "handed_over": "2026-12-14 23:16"
+  }
+}

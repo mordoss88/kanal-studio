@@ -1,0 +1,39 @@
+{
+  "id": "kfb-kh-s2e05",
+  "profile": "lovelies",
+  "status": "scheduled",
+  "autopilot": true,
+  "autopilot_platforms": [
+    "facebook"
+  ],
+  "runner": "actions",
+  "source_video": "kh-s2e05",
+  "title": "Kampala Hearts S2 Part 5: Separate Beds",
+  "file": "ready/lovelies-kampala-hearts/s2/s2e05-separate-beds.mp4",
+  "scheduled": "2026-12-20 18:30 CET",
+  "caption": "Kampala Hearts • S2 Part 5: Separate Beds 💔\nOne dinner with Brian. Two million views 📱 Nakato moved back to Mama's.\nDaniel turned down London for her… but she's walking into Brian's office at MIDNIGHT 🌙\nIs Nakato wrong? YES or NO? 👇\n#kampalahearts #ugandandrama #kampala #uganda #lovestory #minidrama #aidrama",
+  "ai_label_meta": true,
+  "platforms": "FB repost via Actions (first FB post was made while the Meta app was unpublished and reached nobody)",
+  "note": "FB repost, Milos 2026-12-14. Old reel deleted by the runner right before posting.",
+  "replaces_fb": {
+    "video": "kh-s2e05",
+    "id": "1672626564516452"
+  },
+  "media": {
+    "status": "ready",
+    "release": "media-kh-s2e05",
+    "files": {
+      "kh-s2e05.mp4": {
+        "asset_id": 860406417,
+        "name": "kh-s2e05.mp4",
+        "size": 21705587,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/860406417",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-kh-s2e05/kh-s2e05.mp4",
+        "sha256": "8694de5413e75b8e5ce174087c850becbb597519afaae59b286a22a59fd1d35a",
+        "role": "video"
+      }
+    },
+    "handed_over": "2026-12-10 13:58",
+    "ingested": "2026-12-10 14:02"
+  }
+}

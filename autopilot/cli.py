@@ -95,6 +95,30 @@ def tiktok_wanted(v, ch, name):
             and bool(store.account(f"tiktok:{name}")))
 
 
+def _replace_fb(name, v):
+    """Repost entries (2026-12-14): v["replaces_fb"] = {"video": source id, "id": old FB reel id}.
+    Reels posted while the Meta app was unpublished reached nobody; delete the old reel right
+    before the new post and forget it in the ledger so the same file may go up again."""
+    rep = v["replaces_fb"]
+    if rep.get("deleted"):
+        return
+    state = meta.delete_facebook(name, rep["id"])
+    ledger.forget(name, "facebook", rep["video"])
+    try:
+        src = store.find_video(rep["video"])
+        old = dict((src.get("publish") or {}).get("facebook") or {})
+        old.update(status="deleted", note=f"deleted {store.now_local():%Y-%m-%d %H:%M}, reposted as {v['id']}")
+        store.record_publish(rep["video"], "facebook", old)
+    except SystemExit:
+        pass
+    data = store.tracker()
+    for x in data["videos"]:
+        if x["id"] == v["id"]:
+            x["replaces_fb"]["deleted"] = state
+    store.save_tracker(data)
+    rep["deleted"] = state
+
+
 def post(video_id, only=None, dry_run=False, force=False, schedule=False):
     v, name, ch, path, caption = _video_ctx(video_id, dry_run)
     slot = store.parse_slot(v.get("scheduled"))
@@ -109,6 +133,8 @@ def post(video_id, only=None, dry_run=False, force=False, schedule=False):
         if prev.get("status") in DONE and not force:
             results[p] = {"status": "skipped", "reason": f"already {prev['status']}", "url": prev.get("url")}
             continue
+        if p == "facebook" and v.get("replaces_fb") and not dry_run and not future:
+            _replace_fb(name, v)
         dup = None if force else ledger.check(name, p, v)
         if dup:   # same video file already live on this account under another id (2026-12-08)
             results[p] = {"status": "skipped-duplicate", "url": dup.get("url"),

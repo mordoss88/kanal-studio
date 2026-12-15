@@ -252,6 +252,18 @@ def post_facebook(channel, video_path, caption, publish_at=None, dry_run=False):
             "scheduled_for": publish_at.isoformat() if publish_at else None}
 
 
+def delete_facebook(channel, video_id):
+    """Delete a Page reel/video (2026-12-14: repost flopped reels made while the app was unpublished).
+    Returns "deleted", or "gone" when Facebook says it no longer exists."""
+    a = _acct(channel, "facebook")
+    r = requests.delete(f"{GRAPH}/{video_id}", params={"access_token": a["page_token"]}, timeout=60)
+    if r.ok:
+        return "deleted"
+    if "does not exist" in r.text or '"code":100' in r.text.replace(" ", ""):
+        return "gone"
+    raise RuntimeError(f"Facebook delete {video_id} failed: {r.status_code} {r.text[:200]}")
+
+
 # ---------- Facebook photo posts (reminders, stills; added 2026-12-04) ----------
 
 def post_facebook_photo(channel, image_path, message, publish_at=None, dry_run=False):

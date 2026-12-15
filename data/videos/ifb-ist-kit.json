@@ -1,0 +1,48 @@
+{
+  "id": "ifb-ist-kit",
+  "profile": "istorija",
+  "status": "scheduled",
+  "autopilot": true,
+  "autopilot_platforms": [
+    "facebook"
+  ],
+  "runner": "actions",
+  "source_video": "ist-kit",
+  "title": "Kit na turneji po Jugoslaviji",
+  "file": "ready/istorija-bez-filtera/18-kit-na-turneji.mp4",
+  "scheduled": "2026-12-20 18:00 CET",
+  "caption": "Najveća zvezda Jugoslavije 1953. putovala je kamionom. Bio je to kit. 🐋\nZalutao je u luku na Pagu, a Pažani su ga preparirali i poslali na turneju od Ljubljane do Skoplja. Slikanje u kitovim ustima, naravno, samo preko veze.\nDa li su vaši stari videli kita? 👇\n#istorija #jugoslavija #kit #pag #istorijabezfiltera",
+  "ai_label_meta": true,
+  "platforms": "FB repost via Actions (first FB post was made while the Meta app was unpublished and reached nobody)",
+  "note": "FB repost, Milos 2026-12-14. Old reel deleted by the runner right before posting.",
+  "replaces_fb": {
+    "video": "ist-kit",
+    "id": "1855269455508417"
+  },
+  "media": {
+    "status": "ready",
+    "release": "media-ist-kit",
+    "files": {
+      "ist-kit-tiktok.mp4": {
+        "asset_id": 857308322,
+        "name": "ist-kit-tiktok.mp4",
+        "size": 23201133,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/857308322",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-ist-kit/ist-kit-tiktok.mp4",
+        "sha256": "d82a166ffb9c8cc8147d5d0c8f01e7e6b5ba3a5ef5072b9f6722b54ef7b6d1c4",
+        "role": "tiktok"
+      },
+      "ist-kit.mp4": {
+        "asset_id": 857308443,
+        "name": "ist-kit.mp4",
+        "size": 36343107,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/857308443",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-ist-kit/ist-kit.mp4",
+        "sha256": "a1cf1a77e3db0824fb9b8573d7293840b4cd5b1b15f089973930674c0c212ce4",
+        "role": "video"
+      }
+    },
+    "handed_over": "2026-12-09 22:19",
+    "ingested": "2026-12-09 22:21"
+  }
+}
