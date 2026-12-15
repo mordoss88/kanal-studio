@@ -15,14 +15,20 @@
   "platforms": "Koma Trans FB+YO via Actions; TikTok by Milos",
   "note": "Koma Trans launch (Milos 2026-12-15). autopilot flips to true once meta:kombend / youtube:kombend tokens exist.",
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-koma-imt-vs-mina",
     "files": {
       "koma-imt-vs-mina.mp4": {
+        "asset_id": 884394795,
+        "name": "koma-imt-vs-mina.mp4",
+        "size": 12777189,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/884394795",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-koma-imt-vs-mina/koma-imt-vs-mina.mp4",
         "sha256": "2b299763915662acf111f3503caa95fcba88d816b240653afa217bd192f6fcd5",
-        "size": 12777189
+        "role": "video"
       }
     },
-    "handed_over": "2026-12-15 10:43"
+    "handed_over": "2026-12-15 10:43",
+    "ingested": "2026-12-15 10:44"
   }
 }
