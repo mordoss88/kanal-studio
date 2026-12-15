@@ -1,37 +1,31 @@
 {
   "profile": "poljoprivreda",
-  "status": "dropped",
+  "status": "scheduled",
   "made": "2026-12-13",
   "id": "polj-borovnica-short-cekanje",
   "title": "Koliko se čeka pun rod borovnice?",
   "file": "ready/zanimljiva-poljoprivreda/borovnica-short-cekanje.mp4",
-  "length_s": 44.3,
+  "length_s": 44.4,
   "caption": "Koliko se čeka pun rod borovnice? Godina po godina, kilogram po kilogram. Da li se na kraju isplati, pogledaj u celom videu na kanalu: https://youtu.be/KTVbc7AECGM Koliko vaša borovnica rađa?\n\n#borovnica #voćarstvo #prinos #poljoprivreda #malina",
   "scheduled": "2026-12-17 13:00 CET",
-  "autopilot": false,
+  "autopilot": true,
   "autopilot_platforms": [
     "instagram",
     "facebook"
   ],
   "ai_label_meta": true,
   "runner": "actions",
-  "platforms": "DROPPED 2026-12-15 (Milos: Shorts start mid-story, unclear) - removed from all platforms",
+  "platforms": "IG+FB via Actions 13:00; YouTube Short natively scheduled; TikTok by Milos. Promo for long video KTVbc7AECGM",
   "media": {
-    "status": "ready",
+    "status": "pending",
     "release": "media-polj-borovnica-short-cekanje",
     "files": {
       "polj-borovnica-short-cekanje.mp4": {
-        "asset_id": 876487022,
-        "name": "polj-borovnica-short-cekanje.mp4",
-        "size": 5230505,
-        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/876487022",
-        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-polj-borovnica-short-cekanje/polj-borovnica-short-cekanje.mp4",
-        "sha256": "3d1139ab56c2f2a61202583429139e2df19f2318e86fb6e2cc2a13c32967598a",
-        "role": "video"
+        "sha256": "d12d8b89d1f147a25a8bc1b98ce39e4d20455cd28035d1bc853de5e718e962de",
+        "size": 5246163
       }
     },
-    "handed_over": "2026-12-13 22:29",
-    "ingested": "2026-12-13 22:30"
+    "handed_over": "2026-12-15 13:45"
   },
   "publish": {
     "youtube": {
@@ -42,5 +36,6 @@
       "at": "2026-12-14 19:51",
       "publish_at": "2026-12-17 13:00"
     }
-  }
+  },
+  "note": "re-cut 2026-12-15: new clear opening (sh_cek2) instead of 'A sad, strpljenje'"
 }
