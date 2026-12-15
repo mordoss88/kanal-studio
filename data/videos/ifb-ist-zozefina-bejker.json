@@ -20,14 +20,20 @@
     "id": "1508896974494765"
   },
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-ifb-ist-zozefina-bejker",
     "files": {
       "ifb-ist-zozefina-bejker.mp4": {
+        "asset_id": 884031282,
+        "name": "ifb-ist-zozefina-bejker.mp4",
+        "size": 36662593,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/884031282",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-ifb-ist-zozefina-bejker/ifb-ist-zozefina-bejker.mp4",
         "sha256": "7fed737aa6ca27f4894f87a5fd896460922a4ed4e2da6e8a854b965603c46bb2",
-        "size": 36662593
+        "role": "video"
       }
     },
-    "handed_over": "2026-12-14 23:16"
+    "handed_over": "2026-12-14 23:16",
+    "ingested": "2026-12-15 09:07"
   }
 }
