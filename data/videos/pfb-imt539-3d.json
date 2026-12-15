@@ -1,7 +1,7 @@
 {
   "profile": "poljoprivreda",
-  "status": "scheduled",
-  "autopilot": true,
+  "status": "hold",
+  "autopilot": false,
   "autopilot_platforms": [
     "facebook"
   ],
@@ -30,5 +30,6 @@
     },
     "handed_over": "2026-12-13 23:30",
     "ingested": "2026-12-13 23:31"
-  }
+  },
+  "hold_reason": "Tractor/machine content moves off Poljo to its own Koma Trans channels (Milos 2026-12-15). Was slot 2026-12-21 11:00 CET"
 }
