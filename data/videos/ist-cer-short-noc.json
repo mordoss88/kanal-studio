@@ -19,14 +19,20 @@
   "caption": "Noć na Ceru 1914 – bitka koju niko nije planirao\n\n15. avgust 1914, 23 h. Kiša, munje, i srpska divizija koja u mraku naleće pravo na austrougarske straže. Do jutra Srbi drže Cer.\nCelu bitku, potez po potez, odigrali smo na stolu: https://youtu.be/JWmZJPQD_oA\nDa li ste ikad bili na Ceru?\n#istorija #cerskabitka #prvisvetskirat #srbija #istorijabezfiltera",
   "platforms": "IG+FB+YouTube via Actions at the slot; same file to TikTok inbox",
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-ist-cer-short-noc",
     "files": {
       "ist-cer-short-noc.mp4": {
+        "asset_id": 887477744,
+        "name": "ist-cer-short-noc.mp4",
+        "size": 7679702,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/887477744",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-ist-cer-short-noc/ist-cer-short-noc.mp4",
         "sha256": "c4ed8592305bcdfe5b1a2cb946f3af9c609e8a086781983292f4900e34d39778",
-        "size": 7679702
+        "role": "video"
       }
     },
-    "handed_over": "2026-12-15 23:35"
+    "handed_over": "2026-12-15 23:35",
+    "ingested": "2026-12-15 23:35"
   }
 }
