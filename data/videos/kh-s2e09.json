@@ -19,13 +19,13 @@
   "publish": {
     "youtube": {
       "status": "scheduled",
-      "id": "kG0aDCgsiqw",
-      "url": "https://youtube.com/shorts/kG0aDCgsiqw",
+      "id": "OeH3LVGnXuE",
+      "url": "https://youtube.com/shorts/OeH3LVGnXuE",
       "account": "Kiki Tells",
       "playlists": [
         "nothing to do"
       ],
-      "at": "2026-12-07 09:30",
+      "at": "2026-12-13 08:57",
       "publish_at": "2026-12-18 15:30"
     }
   },
@@ -39,6 +39,10 @@
         "ai_label": true,
         "at": "2026-12-07 09:30"
       }
+    },
+    {
+      "youtube": "kG0aDCgsiqw",
+      "why": "2026-12-13 deeper Daniel voice"
     }
   ],
   "stats": {
@@ -46,26 +50,26 @@
       "views": 0,
       "likes": 0,
       "comments": 0,
-      "url": "https://youtube.com/shorts/kG0aDCgsiqw"
+      "url": "https://youtube.com/shorts/OeH3LVGnXuE"
     },
-    "updated": "2026-12-08T09:31+01:00"
+    "updated": "2026-12-14T10:07+01:00"
   },
   "media": {
     "status": "ready",
     "release": "media-kh-s2e09",
     "files": {
       "kh-s2e09.mp4": {
-        "asset_id": 860412873,
+        "asset_id": 887482654,
         "name": "kh-s2e09.mp4",
-        "size": 17990865,
-        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/860412873",
+        "size": 18000181,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/887482654",
         "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-kh-s2e09/kh-s2e09.mp4",
-        "sha256": "505e1cd76e7927fcc1032b028290c5022b963a89b49f67c69eca207b23b153e9",
+        "sha256": "22f5a98ffa537c33b44d5381b4b0c3f6e9628a57dbf5de1832df47f226630608",
         "role": "video"
       }
     },
-    "handed_over": "2026-12-10 13:59",
-    "ingested": "2026-12-10 14:02"
+    "handed_over": "2026-12-15 23:36",
+    "ingested": "2026-12-15 23:37"
   },
   "runner": "actions"
 }

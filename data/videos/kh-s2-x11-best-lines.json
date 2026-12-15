@@ -21,17 +21,17 @@
     "release": "media-kh-s2-x11-best-lines",
     "files": {
       "kh-s2-x11-best-lines.mp4": {
-        "asset_id": 860418584,
+        "asset_id": 887494387,
         "name": "kh-s2-x11-best-lines.mp4",
-        "size": 18637703,
-        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/860418584",
+        "size": 18658749,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/887494387",
         "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-kh-s2-x11-best-lines/kh-s2-x11-best-lines.mp4",
-        "sha256": "0390f29684c41652e0a6a3365468a51108e4617d4d355f15ec9baa4b50bacf70",
+        "sha256": "cb616731322fdea348c3a7363be028a14116907fffa89ace67118e13eddf8d88",
         "role": "video"
       }
     },
-    "handed_over": "2026-12-10 14:00",
-    "ingested": "2026-12-10 14:02"
+    "handed_over": "2026-12-15 23:39",
+    "ingested": "2026-12-15 23:40"
   },
   "runner": "actions"
 }

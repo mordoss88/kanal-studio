@@ -21,17 +21,17 @@
     "release": "media-kh-s2-x08-love-story",
     "files": {
       "kh-s2-x08-love-story.mp4": {
-        "asset_id": 860417683,
+        "asset_id": 887491261,
         "name": "kh-s2-x08-love-story.mp4",
-        "size": 23030960,
-        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/860417683",
+        "size": 23081986,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/887491261",
         "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-kh-s2-x08-love-story/kh-s2-x08-love-story.mp4",
-        "sha256": "0a48a9dae4539d7a5ec985b8270d55c5ab1bcd95cd2dece3f243f4c5d60cf948",
+        "sha256": "36956aadf3b0a75c2b4d2f021bae3fb797f56fe488b463cc2fabb42493c269e4",
         "role": "video"
       }
     },
-    "handed_over": "2026-12-10 14:00",
-    "ingested": "2026-12-10 14:02"
+    "handed_over": "2026-12-15 23:39",
+    "ingested": "2026-12-15 23:39"
   },
   "runner": "actions"
 }

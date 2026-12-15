@@ -1,0 +1,35 @@
+"""Static checks of .github/workflows (2026-12-13: comments.yml failed every day because
+`git add data/state` exits 1 when the path is in .gitignore)."""
+import re
+import subprocess
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+WORKFLOWS = sorted((ROOT / ".github" / "workflows").glob("*.yml"))
+
+
+def ignored(path):
+    """True if git ignores path (git check-ignore exits 0)."""
+    return subprocess.run(["git", "-C", str(ROOT), "check-ignore", "-q", "--no-index", path],
+                          capture_output=True).returncode == 0
+
+
+class Workflows(unittest.TestCase):
+    def test_git_add_of_ignored_path_uses_force(self):
+        self.assertTrue(WORKFLOWS)
+        for wf in WORKFLOWS:
+            for n, line in enumerate(wf.read_text(encoding="utf-8").splitlines(), 1):
+                m = re.match(r"\s*git add (.+?)\s*(#.*)?$", line)
+                if not m:
+                    continue
+                args = m.group(1).split()
+                if "-f" in args or "--force" in args:
+                    continue
+                for path in (a for a in args if not a.startswith("-")):
+                    with self.subTest(workflow=wf.name, line=n):
+                        self.assertFalse(ignored(path + "/x"), f"{wf.name}:{n} adds ignored path {path} without -f")
+
+
+if __name__ == "__main__":
+    unittest.main()

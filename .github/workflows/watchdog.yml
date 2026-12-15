@@ -1,0 +1,46 @@
+name: watchdog
+# Catches what the failure alert cannot (2026-12-15 audit): posting that silently stopped.
+# - overdue: a queued video is 45+ minutes past its slot and still missing a platform -> issue alert-overdue
+#   (closed again when nothing is overdue). Runs on GitHub's own cron on purpose: it must not depend on the
+#   Netlify tick or its token, which are the things it watches. GitHub delays these runs; that is fine here.
+# - tokens: weekly, asks Meta and YouTube whether each saved login still works -> issue alert-tokens.
+# Costs about 1 minute per run (8 runs a day).
+on:
+  schedule:
+    - cron: "23 */3 * * *"
+    - cron: "40 6 * * 1"
+  workflow_dispatch:
+    inputs:
+      tokens:
+        description: "Also check the logins"
+        type: boolean
+        default: true
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: watchdog
+jobs:
+  watchdog:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      AUTOPILOT_PROJECT_ROOT: /tmp/project   # runner context is not allowed in job-level env
+    steps:
+      - uses: actions/checkout@v5
+        with: { ref: main }
+      - uses: actions/setup-python@v6
+        with: { python-version: "3.12" }
+      - run: pip install requests
+      - name: Write tokens
+        env:
+          TOKENS_JSON: ${{ secrets.TOKENS_JSON }}
+        run: |
+          mkdir -p secrets
+          printf '%s' "$TOKENS_JSON" > secrets/tokens.json
+      - name: Overdue posts
+        run: python -m autopilot.alerts overdue
+      - name: Logins still work
+        if: github.event.schedule == '40 6 * * 1' || inputs.tokens
+        run: python -m autopilot.alerts tokens

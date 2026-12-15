@@ -143,6 +143,38 @@ class Backend(unittest.TestCase):
         with mock.patch.object(handoff, "MAX_BYTES", 10), self.assertRaises(SystemExit):
             handoff.handoff("v1", dry_run=True)
 
+    def test_push_main_wins_race_with_batch_handoff(self):
+        """2026-12-13: ingest failed with "Could not push" while a batch handoff pushed main every ~5 s.
+        Here another clone pushes main right before each of our first 5 pushes."""
+        other = self.clone("other")
+        real_git, moves = handoff.git, []
+        def racing_git(repo, *args, **kw):
+            if args[:1] == ("-c",) and "push" in args and len(moves) < 5:
+                n = len(moves); moves.append(n)
+                (other / "data/videos" / f"o{n}.json").write_text("{}")
+                sh(other, "git", "add", "."); sh(other, "git", "commit", "-qm", f"other {n}")
+                sh(other, "git", "pull", "-q", "--rebase", "origin", "main"); sh(other, "git", "push", "-q", "origin", "main")
+            return real_git(repo, *args, **kw)
+        a, b = self.work / "data/videos/a.json", self.work / "data/videos/b.json"
+        a.write_text('{"id": "a"}'); b.write_text('{"id": "b"}')
+        with mock.patch.object(handoff, "git", racing_git), mock.patch("time.sleep"):
+            self.assertTrue(handoff.push_main(self.work, [a, b], "ingest 2 videos"))
+        self.assertEqual(len(moves), 5)
+        names = sh(self.origin, "git", "ls-tree", "--name-only", "main", "data/videos/").splitlines()
+        self.assertTrue({"data/videos/a.json", "data/videos/b.json", "data/videos/o4.json"} <= set(names))
+        self.assertEqual(sh(self.origin, "git", "log", "-1", "--format=%s", "main"), "ingest 2 videos")  # one commit
+
+    def test_push_main_aborts_failed_rebase_and_gives_up(self):
+        other = self.clone("other")
+        (other / "data/videos/c.json").write_text('{"x": 1}')
+        sh(other, "git", "add", "."); sh(other, "git", "commit", "-qm", "c"); sh(other, "git", "push", "-q", "origin", "main")
+        c = self.work / "data/videos/c.json"; c.write_text('{"x": 2}')   # conflicts with origin
+        with mock.patch("time.sleep") as slept, self.assertRaises(SystemExit) as e:
+            handoff.push_main(self.work, c, "conflict", tries=3)
+        self.assertIn("after 3 tries", str(e.exception))
+        self.assertEqual(slept.call_count, 2)   # no wait after the last try
+        self.assertFalse((self.work / ".git" / "rebase-merge").exists())   # rebase aborted, clone usable
+
 
     # ---------- step 3 ----------
     def test_runner_gate_skip_and_release_media(self):
@@ -156,7 +188,8 @@ class Backend(unittest.TestCase):
         store.save_json(self.work / "data/videos/a2.json", {**base, "id": "a2", "file": "ready/v1.mp4"})
         with mock.patch.dict(os.environ, {"AUTOPILOT_RUNNER": "actions", "AUTOPILOT_SKIP": "tiktok"}):
             self.assertEqual([(d["video"], d["missing"]) for d in cli.due()], [("a1", ["instagram"])])
-        self.assertEqual({d["video"] for d in cli.due()} >= {"a1", "a2"}, True)   # running copy: no gate
+        due = {d["video"] for d in cli.due()}   # running copy (no runner set): only videos without a runner
+        self.assertIn("a2", due); self.assertNotIn("a1", due)
 
         class Resp:
             def __enter__(s): return s

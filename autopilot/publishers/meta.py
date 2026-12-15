@@ -156,6 +156,12 @@ def ig_spec_copy(video_path):
         return video_path
 
 
+# 2026-12-13: the loop had 5 tries, not the 8 that the comment in post_instagram says. On 13 Dec three post
+# runs failed after 5 tries with ProcessingFailedError, and the next run 15 min later published the same reels.
+# 8 tries with waits of 15, 30 ... 105 s give ~7 min of waits; post.yml allows 60 min.
+IG_UPLOAD_TRIES = 8
+
+
 def post_instagram(channel, video_path, caption, dry_run=False):
     a = _acct(channel)
     if not a.get("ig_user_id"):
@@ -171,7 +177,7 @@ def post_instagram(channel, video_path, caption, dry_run=False):
         return found
     video_path = ig_spec_copy(video_path)
     cid, last = None, None
-    for attempt in range(5):
+    for attempt in range(IG_UPLOAD_TRIES):
         if attempt and (found := find_recent(channel, "instagram", caption)):
             return found
         c = _check(requests.post(f"{GRAPH}/{ig}/media", data={
@@ -184,10 +190,11 @@ def post_instagram(channel, video_path, caption, dry_run=False):
             break
         except RuntimeError as e:
             last = e
-            print(f"[instagram] upload attempt {attempt + 1} failed, retrying")
-            time.sleep(15 * (attempt + 1))
+            if attempt + 1 < IG_UPLOAD_TRIES:
+                print(f"[instagram] upload attempt {attempt + 1} failed, retrying")
+                time.sleep(15 * (attempt + 1))
     if not cid:
-        raise RuntimeError(f"Instagram upload failed after 5 attempts: {last}")
+        raise RuntimeError(f"Instagram upload failed after {IG_UPLOAD_TRIES} attempts: {last}")
     for _ in range(120):  # up to ~10 min of processing
         try:
             st = _check(requests.get(f"{GRAPH}/{cid}", params={

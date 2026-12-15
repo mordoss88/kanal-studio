@@ -1,6 +1,6 @@
 {
   "profile": "istorija",
-  "status": "scheduled",
+  "status": "posted",
   "made": "2026-12-02",
   "autopilot": true,
   "autopilot_platforms": [
@@ -45,5 +45,6 @@
       "url": "https://youtube.com/shorts/-U0KU9GeNhc"
     },
     "updated": "2026-12-05T18:50+01:00"
-  }
+  },
+  "posted": "2026-12-08 20:00 CET"
 }

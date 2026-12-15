@@ -117,6 +117,9 @@ jobs:
             sleep $((i * 3))
           done
           exit 1
+      - name: Close the posting-problem issue after a clean live run
+        if: success() && env.LIVE == 'true'
+        run: python -m autopilot.alerts post-ok || true
       - name: Alert Milos (GitHub issue, phone push) if the run failed
         if: failure() && (github.event_name == 'schedule' || !inputs.dry_run)
         env:

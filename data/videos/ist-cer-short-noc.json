@@ -23,16 +23,16 @@
     "release": "media-ist-cer-short-noc",
     "files": {
       "ist-cer-short-noc.mp4": {
-        "asset_id": 880209999,
+        "asset_id": 887477744,
         "name": "ist-cer-short-noc.mp4",
-        "size": 7673827,
-        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/880209999",
+        "size": 7679702,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/887477744",
         "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-ist-cer-short-noc/ist-cer-short-noc.mp4",
-        "sha256": "198eac16153f4b898fb52caf92f79f1b33590376cde7c9bfa711f214416db50c",
+        "sha256": "c4ed8592305bcdfe5b1a2cb946f3af9c609e8a086781983292f4900e34d39778",
         "role": "video"
       }
     },
-    "handed_over": "2026-12-14 15:58",
-    "ingested": "2026-12-14 15:58"
+    "handed_over": "2026-12-15 23:35",
+    "ingested": "2026-12-15 23:35"
   }
 }

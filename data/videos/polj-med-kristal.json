@@ -1,6 +1,6 @@
 {
   "profile": "poljoprivreda",
-  "status": "scheduled",
+  "status": "posted",
   "made": "2026-12-05",
   "autopilot": true,
   "autopilot_platforms": [
@@ -28,5 +28,6 @@
       "url": "https://www.instagram.com/reel/DglGp2Uzh_x/",
       "at": "2026-12-05 21:10"
     }
-  }
+  },
+  "posted": "2026-12-05 19:30 CET"
 }

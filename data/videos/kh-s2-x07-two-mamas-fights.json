@@ -21,17 +21,17 @@
     "release": "media-kh-s2-x07-two-mamas-fights",
     "files": {
       "kh-s2-x07-two-mamas-fights.mp4": {
-        "asset_id": 860417434,
+        "asset_id": 887489334,
         "name": "kh-s2-x07-two-mamas-fights.mp4",
-        "size": 22534224,
-        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/860417434",
+        "size": 22577762,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/887489334",
         "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-kh-s2-x07-two-mamas-fights/kh-s2-x07-two-mamas-fights.mp4",
-        "sha256": "a335921edf06e0bb66d6eabad6b8e9b362be88113017d2e46613f1760094b323",
+        "sha256": "3c32b8085ec7cd6d848cf5e5e00900276dfb83214972e3c0d4513de26064fff3",
         "role": "video"
       }
     },
-    "handed_over": "2026-12-10 14:00",
-    "ingested": "2026-12-10 14:02"
+    "handed_over": "2026-12-15 23:38",
+    "ingested": "2026-12-15 23:38"
   },
   "runner": "actions"
 }
