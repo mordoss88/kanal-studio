@@ -1,7 +1,7 @@
 {
   "profile": "poljoprivreda",
-  "status": "hold",
-  "autopilot": false,
+  "status": "scheduled",
+  "autopilot": true,
   "autopilot_platforms": [
     "facebook"
   ],
@@ -10,10 +10,10 @@
   "source_video": "polj-rakovica-3d",
   "title": "Rakovica 65 do poslednjeg šrafa (3D)",
   "file": "shorts/rakovica-3d/archive/rakovica-65-3d-krem.mp4",
-  "scheduled": "2026-12-22 11:00 CET",
+  "scheduled": "2026-12-17 11:00 CET",
   "caption": "Rakovica 65 rastavljena do poslednjeg šrafa 🚜🔧 Motor DM 34 rađen po licenci Perkinsa: 4 cilindra, 3,3 litra i 63 KS. Menjač 6 napred + 2 nazad, hidraulika u tri tačke, teška preko 2 tone. Fabrika je stala 2015, a od 2025. Rakovica se ponovo pravi u Trsteniku. Polovna danas: od 4.600 do 10.000 € (tražene cene iz oglasa).\nDa li bi ti dao 10.000 € za Rakovicu? 👇\n\nIzvori: tractordata.com, Traktorenlexikon, oglasi na polovniautomobili.com. 3D model: FS17 mod Rakovica 65 (Milos_98).\n#rakovica65 #traktor #imr #poljoprivreda #kakoradi",
   "runner": "actions",
-  "note": "Backfill onto new FB page, 2/day (Milos 2026-12-13). Needs handoff + meta:poljo-fb in TOKENS_JSON.",
+  "note": "Backfill onto new FB page, 2/day (Milos 2026-12-13). Needs handoff + meta:poljo-fb in TOKENS_JSON. Hold lifted: Milos 2026-12-15 evening: no Koma FB/YouTube, tractor videos stay on Poljo.",
   "media": {
     "status": "ready",
     "release": "media-pfb-rakovica-3d",
@@ -30,6 +30,5 @@
     },
     "handed_over": "2026-12-13 23:30",
     "ingested": "2026-12-13 23:31"
-  },
-  "hold_reason": "Tractor/machine content moves off Poljo to its own Koma Trans channels (Milos 2026-12-15). Was slot 2026-12-22 11:00 CET"
+  }
 }

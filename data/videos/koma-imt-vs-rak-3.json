@@ -1,19 +1,19 @@
 {
   "file": "ready/other/imt-vs-rakovica-3-hidraulika.mp4",
-  "caption": "IMT vs Rakovica · Epizoda 3\nIMT ili Rakovica: ko će podići više rakije? 🛢️🚜\n\nNa hidrauliku kačimo platformu, a na nju burad domaće rakije (100 L ≈ 120 kg po buretu).\n🔴 IMT 539: oko 1.100 kg podizne moći. Kod desetog bureta diže mu se prednji kraj, vozač spušta teret → 9 buradi\n🔵 Rakovica 65: oko 2.040 kg → 17 buradi\n🏆 Disciplina 3, hidraulika: Rakovica. Rezultat 2:1 za Rakovicu!\n\nŠta testiramo sledeće? I koliko bi ti buradi stavio na svoj traktor? 👇\n\n\nSimulacija po fabričkim podacima o podiznoj moći (tractordata.com). Ne pokušavajte: preopterećen traktor može da se prevrne. 3D modeli: FS22 mod \"IMT 539\" (STEVA; Baltich, Emrah, Xtveki, Rankelja99, Jovan89) i FS17 mod \"Rakovica65\" (Milos_98; Nik445, Dorcolac94, Evandor el Maestro), uz dozvolu autora. Model vozača: jungle_jim (Sketchfab, CC BY). Pozadina: Poly Haven (CC0).\n#imt539 #rakovica #traktor #komatrans #exyu",
+  "caption": "IMT vs Rakovica · Epizoda 3\nIMT ili Rakovica: ko će podići više rakije? 🛢️🚜\n\nNa hidrauliku kačimo platformu, a na nju burad domaće rakije (100 L ≈ 120 kg po buretu).\n🔴 IMT 539: oko 1.100 kg podizne moći. Kod desetog bureta diže mu se prednji kraj, vozač spušta teret → 9 buradi\n🔵 Rakovica 65: oko 2.040 kg → 17 buradi\n🏆 Disciplina 3, hidraulika: Rakovica. Rezultat 2:1 za Rakovicu!\n\nŠta testiramo sledeće? I koliko bi ti buradi stavio na svoj traktor? 👇\n\n\nSimulacija po fabričkim podacima o podiznoj moći (tractordata.com). Ne pokušavajte: preopterećen traktor može da se prevrne. 3D modeli: FS22 mod \"IMT 539\" (STEVA; Baltich, Emrah, Xtveki, Rankelja99, Jovan89) i FS17 mod \"Rakovica65\" (Milos_98; Nik445, Dorcolac94, Evandor el Maestro), uz dozvolu autora. Model vozača: jungle_jim (Sketchfab, CC BY). Pozadina: Poly Haven (CC0).\n#imt539 #rakovica #traktor #zanimljivapoljoprivreda #exyu",
   "title": "IMT vs Rakovica · Epizoda 3: hidraulika",
   "id": "koma-imt-vs-rak-3",
-  "profile": "kombend",
+  "profile": "poljoprivreda",
   "status": "scheduled",
-  "autopilot": false,
+  "autopilot": true,
   "autopilot_platforms": [
-    "facebook",
-    "youtube"
+    "instagram",
+    "facebook"
   ],
   "runner": "actions",
   "scheduled": "2026-12-18 18:00 CET",
-  "platforms": "Koma Trans FB+YO via Actions; TikTok by Milos",
-  "note": "Koma Trans launch (Milos 2026-12-15). autopilot flips to true once meta:kombend / youtube:kombend tokens exist.",
+  "platforms": "Poljo IG+FB via Actions; YouTube Short natively scheduled; Koma TikTok by Milos",
+  "note": "Milos 2026-12-15 evening: no Koma FB/YouTube, tractor videos stay on Poljo. Was a Koma Trans launch entry; id kept so the media release still matches.",
   "media": {
     "status": "ready",
     "release": "media-koma-imt-vs-rak-3",

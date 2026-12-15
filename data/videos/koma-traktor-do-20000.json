@@ -5,7 +5,7 @@
   "source_video": "polj-traktor-do-20000",
   "id": "koma-traktor-do-20000",
   "profile": "kombend",
-  "status": "scheduled",
+  "status": "dropped",
   "autopilot": false,
   "autopilot_platforms": [
     "facebook"
@@ -13,7 +13,7 @@
   "runner": "actions",
   "scheduled": "2026-12-21 13:00 CET",
   "platforms": "Koma Trans FB via Actions; TikTok by Milos",
-  "note": "Koma Trans launch (Milos 2026-12-15). autopilot flips to true once meta:kombend / youtube:kombend tokens exist.",
+  "note": "DROPPED: Milos 2026-12-15 evening: no Koma FB/YouTube, tractor videos stay on Poljo. Same video is on, or queued for, the Poljo accounts.",
   "media": {
     "status": "ready",
     "release": "media-koma-traktor-do-20000",
