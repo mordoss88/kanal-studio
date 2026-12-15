@@ -4,8 +4,8 @@
   "title": "IMT vs Rakovica · Epizoda 2: potrošnja",
   "id": "koma-imt-vs-rak-2",
   "profile": "poljoprivreda",
-  "status": "scheduled",
-  "autopilot": true,
+  "status": "hold",
+  "autopilot": false,
   "autopilot_platforms": [
     "instagram",
     "facebook"
@@ -30,5 +30,6 @@
     },
     "handed_over": "2026-12-15 10:42",
     "ingested": "2026-12-15 10:44"
-  }
+  },
+  "hold_reason": "Queued file and caption are the first cut; Milos asked for a clearer hook (TEST POTROŠNJE) on 2026-12-14 and that recut is not finished. Was slot 2026-12-17 18:00 CET"
 }

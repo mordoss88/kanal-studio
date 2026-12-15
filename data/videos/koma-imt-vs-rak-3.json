@@ -4,8 +4,8 @@
   "title": "IMT vs Rakovica · Epizoda 3: hidraulika",
   "id": "koma-imt-vs-rak-3",
   "profile": "poljoprivreda",
-  "status": "scheduled",
-  "autopilot": true,
+  "status": "hold",
+  "autopilot": false,
   "autopilot_platforms": [
     "instagram",
     "facebook"
@@ -30,5 +30,6 @@
     },
     "handed_over": "2026-12-15 10:42",
     "ingested": "2026-12-15 10:44"
-  }
+  },
+  "hold_reason": "Queued file and caption are v2 (IMT 539, 2:1); Milos rejected it as unrealistic and v3 (IMT 560, 2:2, ready/other/imt-vs-rakovica-3-hidraulika.mp4) is not handed off or approved yet. Was slot 2026-12-18 18:00 CET"
 }
