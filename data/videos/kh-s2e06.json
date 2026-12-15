@@ -35,6 +35,18 @@
       "caption_to_paste": "Kampala Hearts • S2 Part 6: Kato Investigates 💔\nKampala's worst detectives: Grace and Kato go undercover on Brian 🕵️\nHis phone has no password… and the 10 million shillings came from someone we ALL know 😱\nWho paid Brian? Guess? 👇\n#kampalahearts #ugandandrama #kampala #uganda #lovestory",
       "chat_message": "TikTok inbox: Kampala Hearts S2 Part 6: Kato Investigates\nOpen TikTok, tap the inbox notification, paste this caption, add a sound, turn the AI label ON (mandatory, never skip it), check Stitch/Duet/Comments are ON, Post.\n\nKampala Hearts • S2 Part 6: Kato Investigates 💔\nKampala's worst detectives: Grace and Kato go undercover on Brian 🕵️\nHis phone has no password… and the 10 million shillings came from someone we ALL know 😱\nWho paid Brian? Guess? 👇\n#kampalahearts #ugandandrama #kampala #uganda #lovestory",
       "at": "2026-12-15 14:16"
+    },
+    "instagram": {
+      "status": "error",
+      "error": "RuntimeError: Instagram upload failed after 5 attempts: Meta API error 400: {'debug_info': {'retriable': False, 'type': 'ProcessingFailedError', 'message': 'Request processing failed'}}",
+      "at": "2026-12-15 15:24"
+    },
+    "facebook": {
+      "status": "published",
+      "id": "1485096242958904",
+      "url": "https://www.facebook.com/reel/1485096242958904",
+      "scheduled_for": null,
+      "at": "2026-12-15 15:24"
     }
   },
   "replaced": [
