@@ -174,7 +174,7 @@ input,select{background:var(--sf);border:0;color:var(--tx);border-radius:12px;pa
 <button class=theme id=theme></button>
 <div class=upd><i></i><div><small>Last updated</small><b id=upd></b></div>
 <button class=refresh id=refresh title="Pull the newest numbers now" aria-label="Update now"><svg class=ri viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2.4 stroke-linecap=round stroke-linejoin=round><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/></svg><span class=ld></span></button><div class=prog><b id=prog></b></div></div>
-<div class=runnow><span id=rmsg>Tap ↻ to pull the newest numbers (about 1 min). Also updates itself twice an hour.</span> <a href="https://github.com/mordoss88/kanal-studio/actions/workflows/stats.yml" target=_blank rel=noopener>GitHub</a></div>
+<div class=runnow><span id=rmsg>Tap ↻ to pull the newest numbers (about 1 min). Also updates itself every hour.</span> <a href="https://github.com/mordoss88/kanal-studio/actions/workflows/stats.yml" target=_blank rel=noopener>GitHub</a></div>
 <nav class=tabs id=tabs></nav>
 <div class=kpi id=kpi></div>
 </aside>

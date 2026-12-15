@@ -31,5 +31,15 @@ class Workflows(unittest.TestCase):
                         self.assertFalse(ignored(path + "/x"), f"{wf.name}:{n} adds ignored path {path} without -f")
 
 
+class Minutes(unittest.TestCase):
+    """2026-12-16: free Actions minutes ran out. Keep the cheap shape of the schedules."""
+
+    def test_stats_can_run_on_the_pc(self):
+        wf = (ROOT / ".github" / "workflows" / "stats.yml").read_text(encoding="utf-8")
+        self.assertIn('"self-hosted","kanal"', wf)
+        self.assertIn("rm -rf secrets", wf)   # tokens never stay on the PC
+        self.assertNotIn("7 5-23", wf)        # GitHub's hourly cron is gone (Netlify ticks it)
+
+
 if __name__ == "__main__":
     unittest.main()
