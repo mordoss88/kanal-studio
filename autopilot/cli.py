@@ -14,7 +14,7 @@
   python3 -m autopilot playlists [--channel X] [--dry-run]   create/fill YouTube playlists
   python3 -m autopilot stats                       pull views/likes/comments
   python3 -m autopilot due                         queued videos whose slot has come and aren't posted
-  python3 -m autopilot auth meta --user-token EAAB...
+  python3 -m autopilot auth meta [kombend] --user-token EAAB...   (naming a channel links only that one)
   python3 -m autopilot auth youtube istorija [--url 'http://localhost/?code=...']
   python3 -m autopilot auth tiktok istorija  [--url 'https://.../?code=...']
 """
@@ -494,7 +494,7 @@ def main(argv=None):
         if args.platform == "meta":
             if not args.user_token:
                 raise SystemExit("Need --user-token from Graph API Explorer")
-            found, pages = meta.auth(args.user_token)
+            found, pages = meta.auth(args.user_token, args.channel)
             out = {"linked": found, "pages_seen": pages}
         elif not args.channel:
             raise SystemExit("Name the channel, e.g. istorija")
