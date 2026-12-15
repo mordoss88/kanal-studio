@@ -1,0 +1,28 @@
+{
+  "file": "ready/other/yu-kamioni-top5.mp4",
+  "caption": "Top 5 jugoslovenskih kamiona 🚛 Pola Jugoslavije se vozilo na ovome. Koji je tvoj najbolji? Piši u komentarima 👇\n\nFoto: Wikimedia Commons (CC BY-SA / CC0): Srđan Popović, Andrej Danković, ArhistefoBL i drugi.\n#kamion #tam #fap #jugoslavija #zastava #komatrans",
+  "title": "Top 5 jugoslovenskih kamiona",
+  "source_video": "polj-yu-kamioni",
+  "id": "koma-yu-kamioni",
+  "profile": "kombend",
+  "status": "scheduled",
+  "autopilot": false,
+  "autopilot_platforms": [
+    "facebook"
+  ],
+  "runner": "actions",
+  "scheduled": "2026-12-20 13:00 CET",
+  "platforms": "Koma Trans FB via Actions; TikTok by Milos",
+  "note": "Koma Trans launch (Milos 2026-12-15). autopilot flips to true once meta:kombend / youtube:kombend tokens exist.",
+  "media": {
+    "status": "pending",
+    "release": "media-koma-yu-kamioni",
+    "files": {
+      "koma-yu-kamioni.mp4": {
+        "sha256": "56681c6986b629b11cc504932dddd3cf02177e4dcc64003969577f89ae587f28",
+        "size": 13430814
+      }
+    },
+    "handed_over": "2026-12-15 10:43"
+  }
+}
