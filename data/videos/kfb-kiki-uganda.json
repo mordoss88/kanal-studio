@@ -20,14 +20,20 @@
     "id": "1224551603334632"
   },
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-kfb-kiki-uganda",
     "files": {
       "kfb-kiki-uganda.mp4": {
+        "asset_id": 884032033,
+        "name": "kfb-kiki-uganda.mp4",
+        "size": 10139122,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/884032033",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-kfb-kiki-uganda/kfb-kiki-uganda.mp4",
         "sha256": "89dca63b38723f5ae8bcabb89ca851f0d32734005e0e31175f5bc5f0f8fcad04",
-        "size": 10139122
+        "role": "video"
       }
     },
-    "handed_over": "2026-12-14 23:16"
+    "handed_over": "2026-12-14 23:16",
+    "ingested": "2026-12-15 09:07"
   }
 }
