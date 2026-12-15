@@ -133,6 +133,37 @@
           "08:00"
         ]
       }
+    },
+    "tractoranatomy": {
+      "ai_label": true,
+      "language": "en",
+      "platforms": [
+        "youtube"
+      ],
+      "slots": {
+        "weekdays": [
+          "15:00"
+        ],
+        "weekend": [
+          "15:00"
+        ]
+      },
+      "tracker_profiles": [
+        "tractoranatomy-yt"
+      ],
+      "youtube": {
+        "audited": false,
+        "category_id": 27,
+        "channel_id": "UC9480xCg5B7DgKotkYfO5BA",
+        "handle": "@tractoranatomy",
+        "tags": [
+          "tractor",
+          "old tractors",
+          "3D animation",
+          "how it works",
+          "farm machinery"
+        ]
+      }
     }
   }
 }
