@@ -15,15 +15,21 @@
   "platforms": "Poljo IG+FB via Actions; YouTube Short natively scheduled; Koma TikTok by Milos",
   "note": "v3 (IMT 560, 2:2, 76 s) approved by Milos 2026-12-15 22:03 (\"looks good enough\", next slot). Was a Koma Trans launch entry; id kept so the media release still matches.",
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-koma-imt-vs-rak-3",
     "files": {
       "koma-imt-vs-rak-3.mp4": {
+        "asset_id": 887240405,
+        "name": "koma-imt-vs-rak-3.mp4",
+        "size": 18086714,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/887240405",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-koma-imt-vs-rak-3/koma-imt-vs-rak-3.mp4",
         "sha256": "6a256e1b345e2cc6998fc03bc289e7e4c20b92b0f39e7762644e73b3b2a4cf75",
-        "size": 18086714
+        "role": "video"
       }
     },
-    "handed_over": "2026-12-15 22:31"
+    "handed_over": "2026-12-15 22:31",
+    "ingested": "2026-12-15 22:31"
   },
   "hold_reason": "Queued file and caption are v2 (IMT 539, 2:1); Milos rejected it as unrealistic and v3 (IMT 560, 2:2, ready/other/imt-vs-rakovica-3-hidraulika.mp4) is not handed off or approved yet. Was slot 2026-12-18 18:00 CET",
   "length_s": 76,
