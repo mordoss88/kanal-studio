@@ -145,5 +145,27 @@
       }
     },
     "videos": {}
+  },
+  "kombend": {
+    "playlists": {
+      "imt-vs-rakovica": {
+        "title": "IMT vs Rakovica 🚜 3D duel",
+        "description": "IMT 539 protiv Rakovice 65 u 3D simulaciji po fabričkim podacima. Svaka epizoda je jedna disciplina: vuča, potrošnja, hidraulika... Gledaj redom od Epizode 1 i piši u komentar koju disciplinu da testiramo sledeću!",
+        "order": "date",
+        "keywords": [
+          "imt vs rakovica"
+        ]
+      },
+      "kako-radi-3d": {
+        "title": "Kako radi: traktori u 3D 🔧",
+        "description": "YU traktori rastavljeni do poslednjeg šrafa u 3D: IMT, Rakovica, Tomo Vinković i drugi. Koji traktor da rastavimo sledeći? Piši u komentar!",
+        "order": "date",
+        "keywords": [
+          "kako radi",
+          "3d"
+        ]
+      }
+    },
+    "videos": {}
   }
 }
