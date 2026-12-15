@@ -1,0 +1,28 @@
+{
+  "file": "ready/other/traktor-do-20000.mp4",
+  "caption": "Imaš 20.000 € za traktor? 🚜 Top 5 koji su prava stvar. Cene su okvirne, sa oglasa.\n\nAli pazi: broj 3, \"Sremac 680 DT\", ne postoji. Izmislili smo ga, a izgleda sasvim stvarno. Slika, cena, opis, sve. Ako je to prošlo kod tebe, zapitaj se šta još na internetu gutaš bez provere. Ne veruj ničemu samo zato što izgleda stvarno. 🧠\n\nJesi li ga prepoznao pre nego što smo rekli? 👇\n\nFoto: Wikimedia Commons (CC BY-SA / CC0): Fraxinus Croat, Raf24, Benoît Prieur, Jwh i drugi.\n#traktor #johndeere #komatrans #zetor",
+  "title": "Najbolji traktor do 20.000 evra",
+  "source_video": "polj-traktor-do-20000",
+  "id": "koma-traktor-do-20000",
+  "profile": "kombend",
+  "status": "scheduled",
+  "autopilot": false,
+  "autopilot_platforms": [
+    "facebook"
+  ],
+  "runner": "actions",
+  "scheduled": "2026-12-21 13:00 CET",
+  "platforms": "Koma Trans FB via Actions; TikTok by Milos",
+  "note": "Koma Trans launch (Milos 2026-12-15). autopilot flips to true once meta:kombend / youtube:kombend tokens exist.",
+  "media": {
+    "status": "pending",
+    "release": "media-koma-traktor-do-20000",
+    "files": {
+      "koma-traktor-do-20000.mp4": {
+        "sha256": "cd3bed8ce6cb34a4ca806d1ae67176e39a6c306257a8d07ec53694b57734aabf",
+        "size": 13591026
+      }
+    },
+    "handed_over": "2026-12-15 10:43"
+  }
+}
