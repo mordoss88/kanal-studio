@@ -4,7 +4,7 @@
   "title": "Tomo Vinković 420 – kako radi (3D)",
   "id": "koma-tomo-vinkovic-3d",
   "profile": "kombend",
-  "status": "scheduled",
+  "status": "dropped",
   "autopilot": false,
   "autopilot_platforms": [
     "facebook"
@@ -12,7 +12,7 @@
   "runner": "actions",
   "scheduled": "2026-12-19 18:00 CET",
   "platforms": "Koma Trans FB+YO via Actions; TikTok by Milos",
-  "note": "Koma Trans launch (Milos 2026-12-15). autopilot flips to true once meta:kombend / youtube:kombend tokens exist. YouTube dropped 2026-12-15: posted on Poljo YT/IG/FB that day for the Tomo requests (Milos).",
+  "note": "DROPPED: Milos 2026-12-15 evening: no Koma FB/YouTube, tractor videos stay on Poljo. Same video is on, or queued for, the Poljo accounts.",
   "media": {
     "status": "ready",
     "release": "media-koma-tomo-vinkovic-3d",

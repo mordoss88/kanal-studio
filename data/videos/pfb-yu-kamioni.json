@@ -1,7 +1,7 @@
 {
   "profile": "poljoprivreda",
-  "status": "hold",
-  "autopilot": false,
+  "status": "scheduled",
+  "autopilot": true,
   "autopilot_platforms": [
     "facebook"
   ],
@@ -13,7 +13,7 @@
   "scheduled": "2026-12-18 11:00 CET",
   "caption": "Top 5 jugoslovenskih kamiona 🚛 Pola Jugoslavije se vozilo na ovome. Koji je tvoj najbolji? Piši u komentarima 👇\n\nFoto: Wikimedia Commons (CC BY-SA / CC0): Srđan Popović, Andrej Danković, ArhistefoBL i drugi.\n#kamion #tam #fap #jugoslavija #zastava",
   "runner": "actions",
-  "note": "Backfill onto new FB page, 2/day (Milos 2026-12-13). Needs handoff + meta:poljo-fb in TOKENS_JSON.",
+  "note": "Backfill onto new FB page, 2/day (Milos 2026-12-13). Needs handoff + meta:poljo-fb in TOKENS_JSON. Hold lifted: Milos 2026-12-15 evening: no Koma FB/YouTube, tractor videos stay on Poljo.",
   "media": {
     "status": "ready",
     "release": "media-pfb-yu-kamioni",
@@ -30,6 +30,5 @@
     },
     "handed_over": "2026-12-13 23:29",
     "ingested": "2026-12-13 23:31"
-  },
-  "hold_reason": "Tractor/machine content moves off Poljo to its own Koma Trans channels (Milos 2026-12-15). Was slot 2026-12-18 11:00 CET"
+  }
 }
