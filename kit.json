@@ -1,0 +1,14 @@
+{
+  "about": "Media kit page (autopilot/kit.py), built with the dashboard at /kit/. Prices stay hidden until Milos confirms them (show_prices). Prices in EUR and RSD (project rule); 1 EUR = rsd_per_eur.",
+  "show_prices": false,
+  "rsd_per_eur": 117,
+  "brand": "Zanimljiva poljoprivreda",
+  "tagline": "Traktori i mašine iz bivše Jugoslavije u 3D: kako rade, koliko koštaju, koji je bolji.",
+  "channels": {"poljoprivreda": ["facebook", "instagram", "youtube"], "kombend": ["tiktok"]},
+  "contact": {"label": "Pišite nam na Facebook stranici", "url": "https://www.facebook.com/1480478261825840"},
+  "packages": [
+    {"name": "Pominjanje u videu", "what": "Vaš proizvod ili radnja pomenuti u govoru i na ekranu (5-8 s), link u opisu.", "eur": 50},
+    {"name": "Video posvećen vama", "what": "Ceo 3D video o vašoj mašini, delu ili ponudi, na Facebook, Instagram i YouTube.", "eur": 150},
+    {"name": "Serija od 3 videa", "what": "Tri videa u mesec dana, npr. poređenje modela ili \"koliko danas košta\".", "eur": 400}
+  ]
+}

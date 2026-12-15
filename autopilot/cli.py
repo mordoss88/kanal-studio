@@ -179,6 +179,10 @@ def post(video_id, only=None, dry_run=False, force=False, schedule=False):
         if dry_run and r.get("status") == "dry-run" and not path.exists():
             r["media"] = "missing: hand the video over with handoff.py before going live"
         r["at"] = store.now_local().strftime("%Y-%m-%d %H:%M")
+        if not dry_run and p in ("instagram", "facebook") and r.get("status") == "published" and r.get("id"):
+            text = meta.first_comment_text(v, ch)   # a question under the reel to start comments (2026-12-15)
+            if text:
+                r["first_comment"] = meta.first_comment(name, p, r["id"], text)
         results[p] = r
         if not dry_run and r["status"] not in ("waiting", "not-set-up"):
             store.record_publish(video_id, p, r)

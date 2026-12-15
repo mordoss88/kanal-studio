@@ -1,0 +1,33 @@
+name: weekly-picks
+# Weekly picks (autopilot/picks.py): buyer-intent comments, viewer questions, machines people name,
+# and the week's trend breakouts -> 3 proposals in the GitHub issue labelled "weekly-picks". No Claude.
+# Friday 09:20 Belgrade in winter (cron is UTC; Belgrade is UTC+1 until 2027-03-28).
+on:
+  schedule:
+    - cron: "20 8 * * 5"
+  workflow_dispatch: {}
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: picks
+jobs:
+  picks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with: { ref: main }
+      - uses: actions/setup-python@v6
+        with: { python-version: "3.12" }
+      - run: pip install requests
+      - name: Write tokens
+        env:
+          TOKENS_JSON: ${{ secrets.TOKENS_JSON }}
+        run: |
+          mkdir -p secrets
+          printf '%s' "$TOKENS_JSON" > secrets/tokens.json
+      - name: Picks
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -m autopilot.picks --report

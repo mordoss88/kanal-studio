@@ -21,12 +21,16 @@ from pathlib import Path
 from . import store
 
 API = "https://graph.facebook.com/v23.0"
-PAGES = {"istorija": "meta:istorija", "lovelies": "meta:lovelies"}
+PAGES = {"istorija": "meta:istorija", "lovelies": "meta:lovelies",
+         # 2026-12-15: Poljo added (weekly picks read its buyer questions). Its FB is the new page
+         # (meta:poljo-fb via channels.json meta.fb_account), its IG still sits on meta:poljoprivreda.
+         "poljoprivreda": "meta:poljoprivreda"}
 STATE = Path(os.environ.get("AUTOPILOT_STATE_DIR", Path(store.TOOL_DIR) / "state")) / "comments_seen.json"
 
 
-def _tok(page):
-    return store.secrets()["accounts"][PAGES[page]]
+def _tok(page, platform=None):
+    """Login for one page: platform "facebook" follows channels.json meta.fb_account (store.meta_account)."""
+    return store.meta_account(page, platform) or store.secrets()["accounts"][PAGES[page]]
 
 
 def _get(token, path, **p):
@@ -57,11 +61,14 @@ def _save(seen):
     STATE.write_text(json.dumps(sorted(seen)))
 
 
-def collect():
-    """All comments on both pages, FB + IG, newest posts first."""
+def collect(pages=None):
+    """All comments on the pages, FB + IG, newest posts first. A page without a login is skipped."""
     rows = []
-    for page in PAGES:
-        a = _tok(page)
+    for page in pages or PAGES:
+        try:
+            a, ig = _tok(page, "facebook"), _tok(page)
+        except KeyError:
+            continue
         T = a["page_token"]
         vids = _get(T, f"{a['page_id']}/videos", fields="id,description,comments.summary(true).limit(0)", limit=100)
         for v in vids.get("data", []):
@@ -75,6 +82,10 @@ def collect():
                              "post": (v.get("description") or "")[:70], "text": c.get("message", ""),
                              "time": c["created_time"], "is_reply": bool(c.get("parent")),
                              "hidden": c.get("is_hidden"), "ours": own})
+        if not ig.get("ig_user_id"):
+            continue
+        a = ig
+        T = a["page_token"]
         media = _get(T, f"{a['ig_user_id']}/media", fields="id,caption,comments_count", limit=100)
         for m in media.get("data", []):
             if not m.get("comments_count"):
@@ -106,12 +117,13 @@ def mark_seen(ids):
 def _page_for(cid, ig):
     # FB comment ids start with the page's post id prefix; try both pages.
     for page in PAGES:
-        a = _tok(page)
-        try:
-            _get(a["page_token"], cid, fields="id")
-            return a
-        except urllib.error.HTTPError:
-            continue
+        for platform in ("instagram" if ig else "facebook",):
+            try:
+                a = _tok(page, platform)
+                _get(a["page_token"], cid, fields="id")
+                return a
+            except (urllib.error.HTTPError, KeyError):
+                continue
     raise SystemExit(f"comment {cid} not found on either page")
 
 
