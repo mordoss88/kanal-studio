@@ -20,14 +20,20 @@
     "id": "1408306714493651"
   },
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-ifb-ist-lazni-kralj",
     "files": {
       "ifb-ist-lazni-kralj.mp4": {
+        "asset_id": 884031014,
+        "name": "ifb-ist-lazni-kralj.mp4",
+        "size": 37080624,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/884031014",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-ifb-ist-lazni-kralj/ifb-ist-lazni-kralj.mp4",
         "sha256": "cf4dcb9d6c2deb875aa697af67589e3b3e8d2321aa2e68da1c6b90ef2dcb3428",
-        "size": 37080624
+        "role": "video"
       }
     },
-    "handed_over": "2026-12-14 23:16"
+    "handed_over": "2026-12-14 23:16",
+    "ingested": "2026-12-15 09:07"
   }
 }
