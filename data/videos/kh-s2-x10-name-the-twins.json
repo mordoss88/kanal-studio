@@ -17,21 +17,15 @@
   "caption": "Kampala Hearts • S2 Special: Name the Twins 💔\nTwo babies. Two grandmas. Zero agreement 👶👶\nMama wants Kato and Florence. Margaret wants Charles and Elizabeth.\nWhat would you name them? Names? 👇\n#kampalahearts #ugandandrama #kampala #uganda #lovestory #minidrama #aidrama",
   "note": "Facebook, Instagram and YouTube all posted LIVE by autopilot run at the slot (task 15:31; YouTube daily upload cap was hit on 2026-12-07 so no publishAt). TikTok by hand.",
   "media": {
-    "status": "ready",
+    "status": "pending",
     "release": "media-kh-s2-x10-name-the-twins",
     "files": {
       "kh-s2-x10-name-the-twins.mp4": {
-        "asset_id": 860418286,
-        "name": "kh-s2-x10-name-the-twins.mp4",
-        "size": 19025172,
-        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/860418286",
-        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-kh-s2-x10-name-the-twins/kh-s2-x10-name-the-twins.mp4",
-        "sha256": "1f2e80e2b5211bf3851c95e32b1e4e482b5b941afd759ac956218c30e1ce10e0",
-        "role": "video"
+        "sha256": "4fd8f15c0a4c0fa6770f9511a17e6b838a819718883cf7f48b7df4153fb45a2f",
+        "size": 19048249
       }
     },
-    "handed_over": "2026-12-10 14:00",
-    "ingested": "2026-12-10 14:02"
+    "handed_over": "2026-12-15 23:39"
   },
   "runner": "actions"
 }
