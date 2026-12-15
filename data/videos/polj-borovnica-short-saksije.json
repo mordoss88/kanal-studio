@@ -1,6 +1,6 @@
 {
   "profile": "poljoprivreda",
-  "status": "scheduled",
+  "status": "dropped",
   "made": "2026-12-13",
   "id": "polj-borovnica-short-saksije",
   "title": "Borovnica u saksijama: bez podsticaja od 2026!",
@@ -8,14 +8,14 @@
   "length_s": 34.7,
   "caption": "Borovnica u saksijama od 2026. nema pravo na podsticaje! Proveri pre nego što uložiš. Cela računica za 40 ari u videu na kanalu: https://youtu.be/KTVbc7AECGM Da li ste vi dobili podsticaj za zasad?\n\n#borovnica #subvencije #podsticaji #voćarstvo #poljoprivreda",
   "scheduled": "2026-12-16 13:00 CET",
-  "autopilot": true,
+  "autopilot": false,
   "autopilot_platforms": [
     "instagram",
     "facebook"
   ],
   "ai_label_meta": true,
   "runner": "actions",
-  "platforms": "IG+FB via Actions 13:00; YouTube Short natively scheduled; TikTok by Milos. Promo for long video KTVbc7AECGM",
+  "platforms": "DROPPED 2026-12-15 (Milos: Shorts start mid-story, unclear) - removed from all platforms",
   "media": {
     "status": "ready",
     "release": "media-polj-borovnica-short-saksije",
