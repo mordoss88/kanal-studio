@@ -34,5 +34,15 @@
     },
     "handed_over": "2026-12-15 23:35",
     "ingested": "2026-12-15 23:35"
+  },
+  "publish": {
+    "tiktok": {
+      "status": "in-inbox-needs-tap",
+      "publish_id": "v_inbox_file~v2.7719848951633102855",
+      "note": "Open TikTok, tap the inbox notification, paste caption, turn ON the AI label (mandatory, never skip), check Stitch + Duet + Comments are ON, post.",
+      "caption_to_paste": "Noć na Ceru 1914 – bitka koju niko nije planirao\n\n15. avgust 1914, 23 h. Kiša, munje, i srpska divizija koja u mraku naleće pravo na austrougarske straže. Do jutra Srbi drže Cer.\nCelu bitku, potez po potez, odigrali smo na stolu: https://youtu.be/JWmZJPQD_oA\nDa li ste ikad bili na Ceru?\n#istorija #cerskabitka #prvisvetskirat #srbija #istorijabezfiltera",
+      "chat_message": "TikTok inbox: Cer: noć na Ceru (teaser Short)\nOpen TikTok, tap the inbox notification, paste this caption, add a sound, turn the AI label ON (mandatory, never skip it), check Stitch/Duet/Comments are ON, Post.\n\nNoć na Ceru 1914 – bitka koju niko nije planirao\n\n15. avgust 1914, 23 h. Kiša, munje, i srpska divizija koja u mraku naleće pravo na austrougarske straže. Do jutra Srbi drže Cer.\nCelu bitku, potez po potez, odigrali smo na stolu: https://youtu.be/JWmZJPQD_oA\nDa li ste ikad bili na Ceru?\n#istorija #cerskabitka #prvisvetskirat #srbija #istorijabezfiltera",
+      "at": "2026-12-16 11:38"
+    }
   }
 }
