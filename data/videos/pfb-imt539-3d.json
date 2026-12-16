@@ -1,6 +1,6 @@
 {
   "profile": "poljoprivreda",
-  "status": "scheduled",
+  "status": "posted",
   "autopilot": true,
   "autopilot_platforms": [
     "facebook"
@@ -30,5 +30,29 @@
     },
     "handed_over": "2026-12-13 23:30",
     "ingested": "2026-12-13 23:31"
-  }
+  },
+  "publish": {
+    "facebook": {
+      "status": "published",
+      "id": "1718851113102991",
+      "url": "https://www.facebook.com/reel/1718851113102991",
+      "scheduled_for": null,
+      "at": "2026-12-16 11:02",
+      "first_comment": {
+        "status": "posted",
+        "id": "1718851113102991_2223491618241679",
+        "text": "Da li ste vozili ovaj traktor? Šta mu je najveća mana? 👇"
+      }
+    }
+  },
+  "stories": {
+    "facebook": {
+      "status": "published",
+      "id": "1851164366194340",
+      "post_id": "4107730872856760",
+      "url": "https://www.facebook.com/stories/1480478261825840",
+      "at": "2026-12-16 11:03"
+    }
+  },
+  "posted": "2026-12-16 11:03 CET"
 }

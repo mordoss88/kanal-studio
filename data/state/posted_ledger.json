@@ -629,6 +629,13 @@
    "video": "ist-orgije-1",
    "url": "https://youtube.com/shorts/Y5EQFQgsmvY",
    "status": "private-needs-tap"
+  },
+  {
+   "key": "poljoprivreda:facebook",
+   "sha256": "605cdca2656cc7cd3554129e1acc8a49752ebb485d3fb8b151decc13ff79da16",
+   "video": "pfb-imt539-3d",
+   "url": "https://www.facebook.com/reel/1718851113102991",
+   "status": "published"
   }
  ]
 }
