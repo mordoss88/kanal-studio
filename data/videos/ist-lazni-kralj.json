@@ -19,11 +19,12 @@
   "platforms": "IG+FB+YouTube via autopilot at the slot; TikTok cut (file_tiktok) posted by Milos by hand at the same time",
   "publish": {
     "facebook": {
-      "status": "published",
+      "status": "deleted",
       "id": "1408306714493651",
       "url": "https://www.facebook.com/reel/1408306714493651",
       "scheduled_for": "2026-12-06T11:00:00+01:00",
-      "at": "2026-12-05 21:19"
+      "at": "2026-12-05 21:19",
+      "note": "deleted 2026-12-16 17:35, reposted as ifb-ist-lazni-kralj"
     },
     "youtube": {
       "status": "published",

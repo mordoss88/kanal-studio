@@ -692,6 +692,13 @@
    "video": "pfb-sneg-grane",
    "url": "https://www.facebook.com/reel/1152687654281622",
    "status": "published"
+  },
+  {
+   "key": "istorija:facebook",
+   "sha256": "cf4dcb9d6c2deb875aa697af67589e3b3e8d2321aa2e68da1c6b90ef2dcb3428",
+   "video": "ifb-ist-lazni-kralj",
+   "url": "https://www.facebook.com/reel/1495941299159865",
+   "status": "published"
   }
  ]
 }

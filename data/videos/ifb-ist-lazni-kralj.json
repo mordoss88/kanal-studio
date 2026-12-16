@@ -1,7 +1,7 @@
 {
   "id": "ifb-ist-lazni-kralj",
   "profile": "istorija",
-  "status": "scheduled",
+  "status": "posted",
   "autopilot": true,
   "autopilot_platforms": [
     "facebook"
@@ -17,7 +17,8 @@
   "note": "FB repost, Milos 2026-12-14. Old reel deleted by the runner right before posting.",
   "replaces_fb": {
     "video": "ist-lazni-kralj",
-    "id": "1408306714493651"
+    "id": "1408306714493651",
+    "deleted": "deleted"
   },
   "media": {
     "status": "ready",
@@ -35,5 +36,31 @@
     },
     "handed_over": "2026-12-14 23:16",
     "ingested": "2026-12-15 09:07"
-  }
+  },
+  "publish": {
+    "facebook": {
+      "status": "published",
+      "id": "1495941299159865",
+      "url": "https://www.facebook.com/reel/1495941299159865",
+      "scheduled_for": null,
+      "at": "2026-12-16 17:36",
+      "first_comment": {
+        "status": "posted",
+        "id": "1495941299159865_1159763263573182",
+        "text": "Koju zanimljivu priču iz istorije biste voleli da vidite? Pišite u komentarima 👇"
+      }
+    }
+  },
+  "stories": {
+    "facebook": {
+      "status": "published",
+      "id": "1790611152020568",
+      "post_id": "29498754613127374",
+      "url": "https://www.facebook.com/stories/1478540475350326",
+      "timeline_unpublish": "200 {\"success\":true}",
+      "note": "cut to 59.5 s (stories max 60 s)",
+      "at": "2026-12-16 17:37"
+    }
+  },
+  "posted": "2026-12-16 17:37 CET"
 }
