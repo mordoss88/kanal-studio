@@ -151,6 +151,7 @@ input,select{background:var(--sf);border:0;color:var(--tx);border-radius:12px;pa
 .dh{grid-column:1/-1;margin:14px 4px 0;font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;color:var(--lime)}.dh:first-child{margin-top:0}
 .pvb{font-size:14px;padding:10px 15px}.pvb b{margin-left:4px;opacity:.8}.pvb .ic{width:15px;height:15px;vertical-align:-2px}
 .cap{white-space:pre-wrap;font-size:14px;line-height:1.45;padding:12px;border-radius:12px;box-shadow:var(--neoin);overflow-wrap:anywhere;user-select:all}
+a.chip{text-decoration:none;display:inline-flex;align-items:center}.chip.warn{background:var(--pink);color:#fff;border-color:var(--pink)}.pcard .bts .chip[disabled]{opacity:.7}
 .snd{font-size:13px;color:var(--mu)}.snd b{color:var(--tx);display:inline;margin:0}.bts{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
 .tt.dn{opacity:.45}.tip2{grid-column:1/-1;font-size:12.5px;color:var(--mu);padding:0 4px}.s-Onhold,.s-Overdue{background:var(--pink)}.s-Idea{background:#aab3c5}
 [data-theme=light] .dh{color:#6d6875}
@@ -248,6 +249,27 @@ const esc=t=>(t||"").replace(/&/g,"&amp;").replace(/</g,"&lt;");
 async function copyText(text,btn){let ok=false;try{await navigator.clipboard.writeText(text);ok=true}catch(e){}
  if(!ok){try{const ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();ok=document.execCommand("copy");ta.remove()}catch(e){}}
  const o=btn.textContent;btn.textContent=ok?"✓ Copied":"Copy failed";setTimeout(()=>{btn.textContent=o},1400)}
+// Post it + Download (2026-12-16). Post it: two taps, then Netlify function post-now starts post.yml for
+// this one video (every platform it still misses, now). Download: function video -> GitHub file link.
+const PNF="/.netlify/functions/post-now",PN={};
+const acts=x=>{if(!x.dl&&!x.can_post)return"";const st=PN[x.id]||{};
+ const post=x.can_post&&isNext(x)?`<button class="chip ${st.arm?"warn":"on"}" data-pn="${esc(x.id)}" ${st.busy?"disabled":""}>${st.busy?"⏳ Posting…":st.arm?"Tap again to post now":"▶ Post it now"}</button>`:"";
+ const dl=x.dl?`<a class=chip href="/.netlify/functions/video?id=${encodeURIComponent(x.id)}" rel=noopener>⬇ Download${x.dl.mb?" ("+x.dl.mb+" MB)":""}</a>`:"";
+ return `<div class=bts>${post}${dl}</div>${st.msg?`<div class=pn>${st.msg}</div>`:""}`};
+function pnSet(id,o){PN[id]={...(PN[id]||{}),...o};if(ch=="planned")render()}
+async function postNow(id){const st=PN[id]||{};if(st.busy)return;
+ if(!st.arm){pnSet(id,{arm:true,msg:"Posts it on every platform still missing, right now instead of at its time."});setTimeout(()=>{if(PN[id]&&PN[id].arm&&!PN[id].busy)pnSet(id,{arm:false,msg:""})},5000);return}
+ pnSet(id,{arm:false,busy:true,msg:"Starting…"});
+ let s;try{s=await(await fetch(PNF,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({id})})).json()}catch(e){s={state:"error"}}
+ if(s.state=="recent")return pnSet(id,{busy:false,msg:`Already posted with Post it at ${hm(new Date(s.started))} (${s.conclusion=="success"?"went fine":"<a href='${s.url}' target=_blank rel=noopener>see what happened</a>"}). Tap ↻ to update the list.`});
+ if(s.state!="started"&&s.state!="running")return pnSet(id,{busy:false,msg:{not_set_up:"Post it isn't switched on yet (Netlify token missing).",not_allowed:"This video isn't queued for the autopilot, so it can't be posted from here."}[s.state]||"Couldn't start posting. Try again in a minute."});
+ const t0=Date.parse(s.started)||Date.now();
+ const tick=async()=>{let r={};try{r=await(await fetch(PNF+"?id="+encodeURIComponent(id),{cache:"no-store"})).json()}catch(e){}
+  const mine=r.state=="found"&&Date.parse(r.started)>t0-120e3,el=Date.now()-t0;
+  if(mine&&r.status=="completed")return pnSet(id,{busy:false,msg:r.conclusion=="success"?"✓ Posted. Tap ↻ to update the list.":`✗ Something went wrong. <a href="${r.url}" target=_blank rel=noopener>Open the run</a> (you also get a GitHub alert).`});
+  if(el>20*60e3)return pnSet(id,{busy:false,msg:mine?`Still going after 20 min. <a href="${r.url}" target=_blank rel=noopener>Open the run</a>.`:"GitHub hasn't started it yet. Check again later."});
+  pnSet(id,{msg:mine&&r.status=="in_progress"?"Posting… usually 2-5 min ("+Math.round(el/60e3)+" min so far)":"Waiting for GitHub to start…"});setTimeout(tick,6000)};
+ setTimeout(tick,4000)}
 function renderPlanned(){
  const now=Date.now(),NX=P.filter(x=>isNext(x)&&(x.status=="Overdue"||asDate(x.when)>now-6*36e5)),ND=P.filter(x=>!isNext(x));
  const open=TT.filter(x=>!ttDone[x.id]);
@@ -282,7 +304,7 @@ function renderPlanned(){
   <b class=pt>${esc(x.title)}</b>
   ${t?`<div class=pw><b>${hm(t)}</b> · ${ago(t)}${due?" · tap ↻ to see if it went out":""}</div>`:""}
   ${x.note?`<div class=pn>${esc(x.note)}</div>`:""}
-  <div class=pls>${(x.platforms||[]).map(p=>{const q=(x.ps||{})[p],m={done:"\u2713 ",inbox:"\u23f3 ",error:"\u2717 ",wait:""}[q]||"";return `<span class="tag ${PL[p]}" title="${q||""}">${m}${PL[p]||p}</span>`}).join("")}</div></div>`};
+  <div class=pls>${(x.platforms||[]).map(p=>{const q=(x.ps||{})[p],m={done:"\u2713 ",inbox:"\u23f3 ",error:"\u2717 ",wait:""}[q]||"";return `<span class="tag ${PL[p]}" title="${q||""}">${m}${PL[p]||p}</span>`}).join("")}</div>${acts(x)}</div>`};
  $("list").innerHTML=L.length?(pv=="next"?byDay(L,card):L.map(card).join("")):'<div class=empty>Nothing here</div>';
 }
 // ---- Top comments (2026-12-16): most liked comments on FB, IG and YouTube (D.top_comments, autopilot/top_comments.py),
@@ -409,7 +431,7 @@ function render(){
   <div class=meta>${NAMES[r.c]||r.c} · ${fdt(r.at)} · ${n(r.likes)} likes · ${n(r.comments)} comments${r.shares!=null?" · "+n(r.shares)+" shares":""}${r.avg_watch_s!=null?` · <span title="average watched${r.hold_3s!=null?"; "+r.hold_3s+"% still watching at ~3 s":""}">⏱ ${r.avg_watch_s.toFixed(1)} s${r.watched_pct!=null?" ("+Math.round(r.watched_pct)+"%)":""}</span>`:""}</div></div>
   <div class=num>${isS(r)?'<span class="st s-Scheduled">Scheduled</span><small>'+nice(r.publish_at)+'</small>':n(r.views)+'<small>views</small>'}</div></div>`}).join(""):'<div class=empty>No videos match</div>';
 }
-document.addEventListener("click",e=>{const t=e.target.closest("button")||e.target;if(t.dataset.c){ch=t.dataset.c;pl="all";render()}if(t.dataset.p){pl=t.dataset.p;render()}if(t.dataset.s){ps=t.dataset.s;render()}if(t.dataset.pp){pp=t.dataset.pp;render()}if(t.dataset.pc){pc=t.dataset.pc;render()}if(t.dataset.cmc){cmc=t.dataset.cmc;render()}if(t.dataset.sort){sortv=t.dataset.sort;render()}if(t.dataset.gc){gc=t.dataset.gc;render()}if(t.dataset.gm){gmode=localStorage.gmode=t.dataset.gm;render()}if(t.dataset.pv){pv=localStorage.pv=t.dataset.pv;pc=pp="all";render()}if(t.dataset.tts){ttShow=!ttShow;render()}if(t.dataset.cc)copyText(TL[+t.dataset.cc].caption,t);if(t.dataset.cs)copyText(TL[+t.dataset.cs].sound.split(/ \(/)[0],t);if(t.dataset.td){const k=t.dataset.td;if(ttDone[k])delete ttDone[k];else ttDone[k]=Date.now();localStorage.tt_done=JSON.stringify(ttDone);render()}});
+document.addEventListener("click",e=>{const t=e.target.closest("button")||e.target;if(t.dataset.c){ch=t.dataset.c;pl="all";render()}if(t.dataset.p){pl=t.dataset.p;render()}if(t.dataset.s){ps=t.dataset.s;render()}if(t.dataset.pp){pp=t.dataset.pp;render()}if(t.dataset.pc){pc=t.dataset.pc;render()}if(t.dataset.cmc){cmc=t.dataset.cmc;render()}if(t.dataset.sort){sortv=t.dataset.sort;render()}if(t.dataset.gc){gc=t.dataset.gc;render()}if(t.dataset.gm){gmode=localStorage.gmode=t.dataset.gm;render()}if(t.dataset.pv){pv=localStorage.pv=t.dataset.pv;pc=pp="all";render()}if(t.dataset.tts){ttShow=!ttShow;render()}if(t.dataset.cc)copyText(TL[+t.dataset.cc].caption,t);if(t.dataset.cs)copyText(TL[+t.dataset.cs].sound.split(/ \(/)[0],t);if(t.dataset.pn)postNow(t.dataset.pn);if(t.dataset.td){const k=t.dataset.td;if(ttDone[k])delete ttDone[k];else ttDone[k]=Date.now();localStorage.tt_done=JSON.stringify(ttDone);render()}});
 ["q","range","live","psort","grange","crange"].forEach(i=>$(i).addEventListener("input",render));$("sort").addEventListener("input",e=>{sortv=e.target.value||"new";render()});
 const FN="/.netlify/functions/refresh";
 let busy=false;const say=t=>$("rmsg").textContent=t;
@@ -505,7 +527,8 @@ def build_planned(now=None, out=None):
                 platforms.append(p)
         if status != "scheduled":
             note = v.get("hold_reason") or v.get("note") or ""
-            items.append({**base, "status": STATUS[status], "when": "", "note": note[:90], "platforms": platforms})
+            items.append({**base, "status": STATUS[status], "when": "", "note": note[:90], "platforms": platforms,
+                          **{k: x for k, x in _buttons(v).items() if k == "dl"}})   # no Post it without a slot
             continue
         slot = store.parse_slot(v.get("scheduled"))
         if not slot:
@@ -522,8 +545,22 @@ def build_planned(now=None, out=None):
                 if late else "")
         items.append({**base, "status": "Overdue" if late else "Scheduled", "when": slot.strftime("%Y-%m-%d %H:%M"),
                       "note": note, "platforms": platforms, "ps": ps,
-                      "yt": yt.get("id") if isinstance(yt, dict) else yt})
+                      "yt": yt.get("id") if isinstance(yt, dict) else yt, **_buttons(v)})
     return items
+
+
+def _buttons(v):
+    """Planned card buttons (2026-12-16): "dl" = the video's Release asset for Download (Netlify function
+    video.js turns it into a short-lived GitHub link), "can_post" = Post it may start post.yml for it
+    (queued for the Actions runner, which is the only one post_now accepts)."""
+    out = {}
+    media = v.get("media") or {}
+    f = next((f for f in (media.get("files") or {}).values() if f.get("role", "video") == "video"), None)
+    if media.get("status") == "ready" and f and f.get("asset_id"):
+        out["dl"] = {"asset": f["asset_id"], "name": f.get("name"), "mb": round((f.get("size") or 0) / 1e6, 1)}
+    if v.get("autopilot") and v.get("runner") == "actions" and out.get("dl"):
+        out["can_post"] = True
+    return out
 
 
 def _flat(text, n=None):

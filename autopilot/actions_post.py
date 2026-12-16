@@ -1,6 +1,6 @@
 """What post.yml runs: the scheduler pass, a job summary, and a red run on errors.
 
-  python3 -m autopilot.actions_post [--live] [--video ID]
+  python3 -m autopilot.actions_post [--live] [--video ID] [--now ID]
 
 Without --live everything is a dry run. --video ID dry-runs that one video
 (any runner), to check logins, caption and media before handing it to Actions.
@@ -41,7 +41,20 @@ def main(argv=None):
     ap.add_argument("--video")
     ap.add_argument("--tiktok", metavar="VIDEO", help="send just this video to the TikTok inbox now (any runner), live")
     ap.add_argument("--early", action="store_true", help="TikTok inbox sends ~75 min before the slot (cli.tiktok_early)")
+    ap.add_argument("--now", metavar="VIDEO", help="dashboard Post it: post this queued video now, not at its slot "
+                                                   "(live only with --live)")
     a = ap.parse_args(argv)
+    if a.now:
+        d = cli.post_now(a.now, dry_run=not a.live)
+        print(json.dumps(d, ensure_ascii=False, indent=2))
+        if a.live and d.get("POST_THIS_TO_MILOS_IN_CHAT"):
+            tiktok_inbox_issue(d)
+        bad = [p for p, s in d["results"].items() if s in BAD]
+        summary([f"## Post it: {a.now} (" + ("LIVE" if a.live else "dry run") + ")", "",
+                 *[f"- {p}: {s}" for p, s in d["results"].items()]])
+        if bad:
+            sys.exit(f"Post it problems: {a.now} " + ", ".join(bad))
+        return
     if a.tiktok:
         res = cli.post(a.tiktok, only={"tiktok"}, dry_run=False)
         tk = res["results"].get("tiktok", {})
