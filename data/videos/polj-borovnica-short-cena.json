@@ -18,12 +18,13 @@
   "platforms": "DROPPED 2026-12-15 (Milos: Shorts start mid-story, unclear) - removed from all platforms",
   "publish": {
     "youtube": {
-      "status": "scheduled",
+      "status": "deleted",
       "id": "3qA_VOSdQXw",
       "url": "https://youtube.com/shorts/3qA_VOSdQXw",
       "account": "Zanimljiva Poljoprivreda",
       "at": "2026-12-13 22:47",
-      "publish_at": "2026-12-14 13:00"
+      "publish_at": "2026-12-14 13:00",
+      "note": "deleted 2026-12-16: cut-down short below account median (Milos)"
     },
     "instagram": {
       "status": "published",
