@@ -41,6 +41,7 @@ on:
 permissions:
   contents: write
   issues: write
+  actions: write   # Post it: rebuild the dashboard after the post (stats.yml)
 concurrency:
   group: post
   cancel-in-progress: false
@@ -130,6 +131,11 @@ jobs:
       - name: Close the posting-problem issue after a clean live run
         if: success() && env.LIVE == 'true'
         run: python -m autopilot.alerts post-ok || true
+      - name: Rebuild the dashboard after Post it, so the video leaves Planned on every device
+        if: success() && env.LIVE == 'true' && inputs.post_now != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run stats.yml --ref main || true
       - name: Alert Milos (GitHub issue, phone push) if the run failed
         if: failure() && (github.event_name == 'schedule' || !inputs.dry_run)
         env:
