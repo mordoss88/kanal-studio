@@ -1,15 +1,25 @@
 name: tests
-# Runs the unit tests on every pull request and push to main, so a broken change shows a red check
-# before it is merged. Free (GitHub-hosted runner), no secrets, posts nothing.
+# Runs the unit tests on pull requests that are ready (not drafts), then merges the PR (squash) if it is
+# green, not a draft and has no "hold" label (Milos 2026-12-16: PRs merge by themselves). Native GitHub
+# auto-merge/branch protection needs GitHub Pro on a private repo, hence this.
+# 2026-12-16 (Actions minutes ran out): one job instead of tests + a separate automerge workflow, no runs
+# on draft pushes or on pushes to main (main only gets tested PRs and bot data commits), and a newer push
+# cancels the older run of the same PR. Mark a draft ready = tests run and it merges.
+# A merge made with GITHUB_TOKEN doesn't start push workflows, so ingest is started here when needed.
 on:
   pull_request:
-  push:
-    branches: [main]
-    paths: ["autopilot/**", "tests/**", "*.py", "*.json", ".github/workflows/tests.yml"]
+    types: [opened, synchronize, reopened, ready_for_review, unlabeled]
+  workflow_dispatch: {}
 permissions:
-  contents: read
+  contents: write
+  pull-requests: write
+  actions: write
+concurrency:
+  group: tests-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 jobs:
   pytest:
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -23,3 +33,22 @@ jobs:
           for f in channels.json playlists.json material.json data/videos/*.json; do
             python -m json.tool "$f" >/dev/null || { echo "bad JSON in $f"; exit 1; }
           done
+      - name: Merge if green (not draft, no "hold" label, still the PR's latest commit)
+        if: success() && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          N: ${{ github.event.pull_request.number }}
+          SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -e
+          pr=$(gh api "repos/$REPO/pulls/$N")
+          [ "$(echo "$pr" | jq -r .state)" = "open" ] || { echo "#$N not open"; exit 0; }
+          [ "$(echo "$pr" | jq -r .head.sha)" = "$SHA" ] || { echo "#$N: newer commit, skip"; exit 0; }
+          [ "$(echo "$pr" | jq -r .draft)" = "true" ] && { echo "#$N: draft, skip"; exit 0; }
+          echo "$pr" | jq -e '[.labels[].name] | index("hold")' >/dev/null && { echo "#$N: hold label, skip"; exit 0; }
+          files=$(gh api "repos/$REPO/pulls/$N/files?per_page=100" --jq '.[].filename')
+          gh api -X PUT "repos/$REPO/pulls/$N/merge" -f merge_method=squash -f sha="$SHA" && echo "#$N merged"
+          if echo "$files" | grep -q '^data/videos/'; then
+            gh workflow run ingest.yml -R "$REPO" && echo "ingest started"
+          fi
