@@ -18,14 +18,20 @@
   "runner": "actions",
   "note_pace": "fast pace (1.25x), 720p, loudnorm; live at slot, no API scheduling",
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-polj-orasi-ljuska",
     "files": {
       "polj-orasi-ljuska.mp4": {
+        "asset_id": 892952212,
+        "name": "polj-orasi-ljuska.mp4",
+        "size": 4164149,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/892952212",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-polj-orasi-ljuska/polj-orasi-ljuska.mp4",
         "sha256": "5cbbbd138a20dc56b21c2b255870737f574cd1f2648037a414b1b32094296f7f",
-        "size": 4164149
+        "role": "video"
       }
     },
-    "handed_over": "2026-12-17 00:21"
+    "handed_over": "2026-12-17 00:21",
+    "ingested": "2026-12-17 00:21"
   }
 }
