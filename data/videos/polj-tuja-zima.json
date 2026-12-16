@@ -18,14 +18,20 @@
   "runner": "actions",
   "note_pace": "fast pace (1.25x), 720p, loudnorm; live at slot, no API scheduling",
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-polj-tuja-zima",
     "files": {
       "polj-tuja-zima.mp4": {
+        "asset_id": 892956266,
+        "name": "polj-tuja-zima.mp4",
+        "size": 8272178,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/892956266",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-polj-tuja-zima/polj-tuja-zima.mp4",
         "sha256": "e7587f93784cc44b1fa5e72c4d25c5b6daa60d3f1be5af748ae4882751271893",
-        "size": 8272178
+        "role": "video"
       }
     },
-    "handed_over": "2026-12-17 00:22"
+    "handed_over": "2026-12-17 00:22",
+    "ingested": "2026-12-17 00:23"
   }
 }
