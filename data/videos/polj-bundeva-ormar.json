@@ -1,0 +1,31 @@
+{
+  "profile": "poljoprivreda",
+  "status": "scheduled",
+  "made": "2026-12-16",
+  "autopilot": true,
+  "autopilot_platforms": [
+    "instagram",
+    "facebook",
+    "youtube"
+  ],
+  "platforms": "IG+FB+YT via autopilot (Actions) live at the slot",
+  "id": "polj-bundeva-ormar",
+  "title": "Bundevi nije mesto u podrumu",
+  "file": "ready/zanimljiva-poljoprivreda/22-bundeva-ormar.mp4",
+  "length_s": 31.5,
+  "scheduled": "2026-12-26 19:30 CET",
+  "caption": "Bundeva se preko zime čuva na suvom i umereno toplom, a ne u hladnom podrumu. 🎃\nNa hladnom i vlažnom kora omekša i krene trulež.\nGde vi čuvate bundeve, u podrumu ili u kući? 👇\n#bundeva #tikva #zimnica #domaćinstvo #zanimljivapoljoprivreda",
+  "runner": "actions",
+  "note_pace": "fast pace (1.25x), 720p, loudnorm; live at slot, no API scheduling",
+  "media": {
+    "status": "pending",
+    "release": "media-polj-bundeva-ormar",
+    "files": {
+      "polj-bundeva-ormar.mp4": {
+        "sha256": "b702f3ff185fac7272d9f8f79be9926d643a498d4ad491f627f2bb31bd3114e8",
+        "size": 4155706
+      }
+    },
+    "handed_over": "2026-12-17 00:22"
+  }
+}
