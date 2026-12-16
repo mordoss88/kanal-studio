@@ -154,6 +154,9 @@ input,select{background:var(--sf);border:0;color:var(--tx);border-radius:12px;pa
 .snd{font-size:13px;color:var(--mu)}.snd b{color:var(--tx);display:inline;margin:0}.bts{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
 .tt.dn{opacity:.45}.tip2{grid-column:1/-1;font-size:12.5px;color:var(--mu);padding:0 4px}.s-Onhold,.s-Overdue{background:var(--pink)}.s-Idea{background:#aab3c5}
 [data-theme=light] .dh{color:#6d6875}
+.cm .ctx{font-size:15px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
+.cm .lk{margin-left:8px;font-weight:800;color:var(--pink);white-space:nowrap}.cm .ph .tag{margin:0 0 0 8px}.cm .pn a{color:var(--mu);display:inline;-webkit-line-clamp:unset;font-weight:600}.cm .pn a:hover{color:var(--lime)}
+[data-theme=light] .cm .lk{color:#b5838d}
 
 .pchip{display:inline-flex;align-items:center;justify-content:center;min-width:40px;height:36px;padding:0 12px}.ic{width:18px;height:18px;display:block}
 .pchip.facebook.on{color:var(--fb)}.pchip.instagram.on{color:var(--ig)}.pchip.youtube.on{color:var(--yt)}.pchip.tiktok.on{color:var(--tx)}
@@ -197,6 +200,7 @@ input,select{background:var(--sf);border:0;color:var(--tx);border-radius:12px;pa
 <select id=live><option value=live>Live videos</option><option value=all>Live + scheduled</option></select>
 <select id=grange><option value=30>Last 30 days</option><option value=90 selected>Last 90 days</option><option value=365>Last year</option><option value=0>All time</option></select>
 <div class=seg id=gmode><button type=button data-gm=gain>Gained</button><button type=button data-gm=total>Totals</button></div>
+<select id=crange><option value=1>Last 24 h</option><option value=7>Last 7 days</option><option value=30 selected>Last 30 days</option><option value=90>Last 90 days</option><option value=0>All time</option></select>
 <select id=range><option value=0>All time</option><option value=1>Last 24 h</option><option value=7>Last 7 days</option><option value=30>Last 30 days</option></select>
 </div>
 <div class=list id=list></div>
@@ -281,6 +285,28 @@ function renderPlanned(){
   <div class=pls>${(x.platforms||[]).map(p=>{const q=(x.ps||{})[p],m={done:"\u2713 ",inbox:"\u23f3 ",error:"\u2717 ",wait:""}[q]||"";return `<span class="tag ${PL[p]}" title="${q||""}">${m}${PL[p]||p}</span>`}).join("")}</div></div>`};
  $("list").innerHTML=L.length?(pv=="next"?byDay(L,card):L.map(card).join("")):'<div class=empty>Nothing here</div>';
 }
+// ---- Top comments (2026-12-16): most liked comments on FB, IG and YouTube (D.top_comments, autopilot/top_comments.py),
+// filtered by when the comment was written. TikTok has no comments API, so it never shows here.
+let cmc="all";const POSTS={};for(const c of chans)for(const[p,items]of Object.entries(D.channels[c]))for(const r of items)POSTS[c+"|"+p+"|"+r.id]=r;
+function renderComments(){
+ const TC=(D.top_comments||{}).items||[],days=+$("crange").value,lim=days?Date.now()-days*864e5:0,q=$("q").value.toLowerCase();
+ const inT=TC.filter(x=>!lim||(asDate(x.at)||0)>lim);
+ const cs=chans.filter(c=>inT.some(x=>x.c==c));if(cmc!="all"&&!cs.includes(cmc))cmc="all";
+ const ps=[...new Set(inT.filter(x=>cmc=="all"||x.c==cmc).map(x=>x.p))];if(pl!="all"&&!ps.includes(pl))pl="all";
+ $("chips").innerHTML=["all",...ps].map(p=>pchip(p,p==pl,"p")).join(" ");
+ $("chips2").innerHTML=cs.length>1?["all",...cs].map(c=>`<button class="chip ${c==cmc?"on":""}" data-cmc="${c}">${c=="all"?"All channels":AV(c)+esc(NAMES[c]||c)}</button>`).join(" "):"";
+ const L=inT.filter(x=>(cmc=="all"||x.c==cmc)&&(pl=="all"||x.p==pl)&&(!q||(x.text+" "+x.by).toLowerCase().includes(q))).sort((a,b)=>b.likes-a.likes||(b.at||"").localeCompare(a.at||""));
+ const top=L.slice(0,100),lk=L.reduce((t,x)=>t+x.likes,0);
+ $("kpi").innerHTML=[["Liked comments",n(L.length)],["Likes on them",n(lk)],["Most on one",n(L.length?L[0].likes:0)]].map(([a,b])=>`<div class=k><b>${b}</b><span>${a}</span></div>`).join("");
+ const span=$("crange").selectedOptions[0].textContent.toLowerCase();
+ $("list").innerHTML=(TC.length?`<div class=tip2>Comments with at least 1 like, written ${days?"in the "+span:"at any time"}. Facebook, Instagram and YouTube only (TikTok has no comments API). Updates with the stats.</div>`:"")
+  +(top.length?top.map((x,i)=>{const r=POSTS[x.c+"|"+x.p+"|"+x.post]||{},tag=PL[x.p]||x.p,pt=esc((r.title||r.caption||"").split("\n")[0].slice(0,80))||"a post",t=asDate(x.at);
+   return `<div class="row pcard cm ${tag}"><div class=ph>${AV(x.c,x.p)}<span class=pch>${esc(NAMES[x.c]||x.c)}</span><span class="tag ${tag}">${tag}</span><span class=lk title="likes on this comment">♥ ${n(x.likes)}</span></div>
+   <div class=ctx>${esc(x.text)||"<i>(no text)</i>"}</div>
+   <div class=pw>${x.by?"<b>"+esc(x.by)+"</b> · ":""}${t?ago(t):""}${x.reply?" · reply":""}${i<3&&pl=="all"&&cmc=="all"?" · #"+(i+1):""}</div>
+   <div class=pn>on ${r.url?`<a href="${r.url}" target=_blank rel=noopener>${pt}</a>`:pt}</div></div>`}).join("")
+   :`<div class=empty>${TC.length?"No liked comments "+(days?"in the "+span:"yet")+". Try a longer time.":"Top comments show up after the next stats update (↻)."}</div>`);
+}
 // ---- Growth charts: followers & totals per day (D.daily, grows run by run) + views/likes by week posted (from posts)
 const GP=["facebook","youtube","instagram","tiktok"],VC=p=>`var(--v-${p})`;let gc="all",gmode=localStorage.gmode||"gain";
 const tip=document.createElement("div");tip.id="tip";document.body.appendChild(tip);
@@ -357,11 +383,12 @@ function renderGrowth(){
 }
 let rz;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{if(ch=="growth")renderGrowth()},150)});
 function render(){
- $("tabs").innerHTML=["all",...chans,"growth","planned"].map(c=>`<button class="tab ${c==ch?"on":""}" data-c="${c}">${c=="all"||c=="planned"||c=="growth"?"":AV(c)}${c=="all"?"All channels":c=="growth"?"📈 Growth charts":c=="planned"?"Planned videos ("+P.filter(isNext).length+")":NAMES[c]||c}</button>`).join("");
- const G=ch=="growth";$("live").style.display=$("range").style.display=$("sort").style.display=$("seg").style.display=ch=="planned"||G?"none":"";$("psort").style.display="none";
+ $("tabs").innerHTML=["all",...chans,"comments","growth","planned"].map(c=>`<button class="tab ${c==ch?"on":""}" data-c="${c}">${c=="all"||c=="planned"||c=="growth"||c=="comments"?"":AV(c)}${c=="all"?"All channels":c=="comments"?"💬 Top comments":c=="growth"?"📈 Growth charts":c=="planned"?"Planned videos ("+P.filter(isNext).length+")":NAMES[c]||c}</button>`).join("");
+ const G=ch=="growth",CM=ch=="comments";$("live").style.display=$("range").style.display=$("sort").style.display=$("seg").style.display=ch=="planned"||G||CM?"none":"";$("psort").style.display="none";$("crange").style.display=CM?"":"none";$("q").placeholder=CM?"Search comments...":"Search videos...";
  $("q").style.display=$("view").style.display=G?"none":"";$("grange").style.display=$("gmode").style.display=G?"":"none";$("list").classList.toggle("gr",G);
  if(ch=="planned"){return renderPlanned()}
  if(G){return renderGrowth()}
+ if(CM){return renderComments()}
  $("chips2").innerHTML="";
  const all=rows();
  const plats=[...new Set(all.map(r=>r.p))];
@@ -382,8 +409,8 @@ function render(){
   <div class=meta>${NAMES[r.c]||r.c} · ${fdt(r.at)} · ${n(r.likes)} likes · ${n(r.comments)} comments${r.shares!=null?" · "+n(r.shares)+" shares":""}${r.avg_watch_s!=null?` · <span title="average watched${r.hold_3s!=null?"; "+r.hold_3s+"% still watching at ~3 s":""}">⏱ ${r.avg_watch_s.toFixed(1)} s${r.watched_pct!=null?" ("+Math.round(r.watched_pct)+"%)":""}</span>`:""}</div></div>
   <div class=num>${isS(r)?'<span class="st s-Scheduled">Scheduled</span><small>'+nice(r.publish_at)+'</small>':n(r.views)+'<small>views</small>'}</div></div>`}).join(""):'<div class=empty>No videos match</div>';
 }
-document.addEventListener("click",e=>{const t=e.target.closest("button")||e.target;if(t.dataset.c){ch=t.dataset.c;pl="all";render()}if(t.dataset.p){pl=t.dataset.p;render()}if(t.dataset.s){ps=t.dataset.s;render()}if(t.dataset.pp){pp=t.dataset.pp;render()}if(t.dataset.pc){pc=t.dataset.pc;render()}if(t.dataset.sort){sortv=t.dataset.sort;render()}if(t.dataset.gc){gc=t.dataset.gc;render()}if(t.dataset.gm){gmode=localStorage.gmode=t.dataset.gm;render()}if(t.dataset.pv){pv=localStorage.pv=t.dataset.pv;pc=pp="all";render()}if(t.dataset.tts){ttShow=!ttShow;render()}if(t.dataset.cc)copyText(TL[+t.dataset.cc].caption,t);if(t.dataset.cs)copyText(TL[+t.dataset.cs].sound.split(/ \(/)[0],t);if(t.dataset.td){const k=t.dataset.td;if(ttDone[k])delete ttDone[k];else ttDone[k]=Date.now();localStorage.tt_done=JSON.stringify(ttDone);render()}});
-["q","range","live","psort","grange"].forEach(i=>$(i).addEventListener("input",render));$("sort").addEventListener("input",e=>{sortv=e.target.value||"new";render()});
+document.addEventListener("click",e=>{const t=e.target.closest("button")||e.target;if(t.dataset.c){ch=t.dataset.c;pl="all";render()}if(t.dataset.p){pl=t.dataset.p;render()}if(t.dataset.s){ps=t.dataset.s;render()}if(t.dataset.pp){pp=t.dataset.pp;render()}if(t.dataset.pc){pc=t.dataset.pc;render()}if(t.dataset.cmc){cmc=t.dataset.cmc;render()}if(t.dataset.sort){sortv=t.dataset.sort;render()}if(t.dataset.gc){gc=t.dataset.gc;render()}if(t.dataset.gm){gmode=localStorage.gmode=t.dataset.gm;render()}if(t.dataset.pv){pv=localStorage.pv=t.dataset.pv;pc=pp="all";render()}if(t.dataset.tts){ttShow=!ttShow;render()}if(t.dataset.cc)copyText(TL[+t.dataset.cc].caption,t);if(t.dataset.cs)copyText(TL[+t.dataset.cs].sound.split(/ \(/)[0],t);if(t.dataset.td){const k=t.dataset.td;if(ttDone[k])delete ttDone[k];else ttDone[k]=Date.now();localStorage.tt_done=JSON.stringify(ttDone);render()}});
+["q","range","live","psort","grange","crange"].forEach(i=>$(i).addEventListener("input",render));$("sort").addEventListener("input",e=>{sortv=e.target.value||"new";render()});
 const FN="/.netlify/functions/refresh";
 let busy=false;const say=t=>$("rmsg").textContent=t;
 async function newer(){try{const n=await(await fetch("stats.json?"+Date.now(),{cache:"no-store"})).json();if(n.at!==D.at){say("New data found, loading…");location.reload();return true}}catch(e){}return false}
@@ -751,11 +778,23 @@ def breakouts(out):
         return None
 
 
+def top_comments(out):
+    """Most liked comments for the dashboard (top_comments.py), reusing last run's where nothing changed."""
+    from . import breakout, top_comments as tc
+    try:
+        prev = (breakout.fetch_stats(PATH) or {}).get("top_comments")
+        out["top_comments"] = tc.build(out, prev)
+        print(f"Top comments: {len(out['top_comments']['items'])} kept, {out['top_comments']['fetched']} posts read")
+    except Exception as e:  # noqa: BLE001  the dashboard deploys anyway
+        out.setdefault("notes", []).append(f"top comments: {e}")
+
+
 if __name__ == "__main__":
     out = stats.pull(write_tracker=False)   # the page build never rewrites data/videos
     out["planned"] = build_planned(out=out)
     out["tiktok"] = build_tiktok(out)
     hold_last_good(out)
+    top_comments(out)
     history = breakouts(out)
     build(out, history)
     print(stats.summary(out)[-600:])
