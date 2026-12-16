@@ -1,0 +1,31 @@
+{
+  "profile": "poljoprivreda",
+  "status": "scheduled",
+  "made": "2026-12-16",
+  "autopilot": true,
+  "autopilot_platforms": [
+    "instagram",
+    "facebook",
+    "youtube"
+  ],
+  "platforms": "IG+FB+YT via autopilot (Actions) live at the slot",
+  "id": "polj-sirova-drva",
+  "title": "Sirova drva greju vodu, a ne kuću",
+  "file": "ready/zanimljiva-poljoprivreda/16-sirova-drva.mp4",
+  "length_s": 30.6,
+  "scheduled": "2026-12-20 19:30 CET",
+  "caption": "Sirova drva daju otprilike upola manje toplote od suvih. 🪵\nTek posečeno drvo je skoro do pola voda, a dim od njega ostavlja katran u dimnjaku.\nDa li vi sečete drva godinu unapred ili ložite ovogodišnja? 👇\n#drva #ogrev #grejanje #selo #zanimljivapoljoprivreda",
+  "runner": "actions",
+  "note_pace": "fast pace (1.25x), 720p, loudnorm; live at slot, no API scheduling",
+  "media": {
+    "status": "pending",
+    "release": "media-polj-sirova-drva",
+    "files": {
+      "polj-sirova-drva.mp4": {
+        "sha256": "9f90067a1f9fa49748d9a56e440e4cd2c1a186c33ed87db52f934e69148a9eee",
+        "size": 4019548
+      }
+    },
+    "handed_over": "2026-12-17 00:19"
+  }
+}
