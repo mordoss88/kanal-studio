@@ -64,13 +64,6 @@
    "status": "scheduled"
   },
   {
-   "key": "lovelies:facebook",
-   "sha256": "26446ad8159dcbad691e9d1ad0695340971d9d63a554975803821ed31029695b",
-   "video": "kh-s2e02",
-   "url": "https://www.facebook.com/reel/3299782683539176",
-   "status": "scheduled"
-  },
-  {
    "key": "lovelies:youtube",
    "sha256": "26446ad8159dcbad691e9d1ad0695340971d9d63a554975803821ed31029695b",
    "video": "kh-s2e02",
@@ -678,6 +671,27 @@
    "video": "kh-s2e07",
    "url": null,
    "status": "in-inbox-needs-tap"
+  },
+  {
+   "key": "lovelies:facebook",
+   "sha256": "26446ad8159dcbad691e9d1ad0695340971d9d63a554975803821ed31029695b",
+   "video": "kfb-kh-s2e02",
+   "url": "https://www.facebook.com/reel/2398065500996890",
+   "status": "published"
+  },
+  {
+   "key": "lovelies:instagram",
+   "sha256": "ccd0ced70ea61332fb4750d8cad2c3ec2d3b71a14d328c9453e32c980f46fd39",
+   "video": "kh-s2e07",
+   "url": "https://www.instagram.com/reel/DhA1dWoNwZ_/",
+   "status": "published"
+  },
+  {
+   "key": "poljoprivreda:facebook",
+   "sha256": "4da489c809108f6100ffb1dcc9815708902145dd250c51f7e5252f8831d22d47",
+   "video": "pfb-sneg-grane",
+   "url": "https://www.facebook.com/reel/1152687654281622",
+   "status": "published"
   }
  ]
 }
