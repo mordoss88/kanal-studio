@@ -1,0 +1,29 @@
+{
+  "id": "ktt-kokoske-svetlo",
+  "profile": "kombend",
+  "title": "Zašto kokoške zimi ne nose?",
+  "file": "ready/zanimljiva-poljoprivreda/fast/04-kokoske-svetlo.mp4",
+  "caption": "Kokoške zimi ne nose jaja jer nemaju dovoljno svetla. 🐔\nTreba im oko 14 do 16 sati svetlosti dnevno, a zimi ga nema. Neki dodaju sijalicu u kokošinjac, ali ne preterujte.\nDa li vaše kokoške nose preko zime? 👇\n#kokoške #jaja #domaćinstvo #srbija #zanimljivapoljoprivreda",
+  "status": "scheduled",
+  "autopilot": true,
+  "runner": "actions",
+  "autopilot_platforms": [
+    "tiktok"
+  ],
+  "platforms": "TikTok (ex Koma, renamed Zanimljiva poljoprivreda 2026-12-16): inbox ~1 h before, Milos posts from the app with a sound",
+  "scheduled": "2026-12-17 13:00 CET",
+  "source_video": "pfb-kokoske-svetlo",
+  "note": "Best Poljo advice reels re-posted on the renamed TikTok (Milos 2026-12-16)",
+  "made": "2026-12-16",
+  "media": {
+    "status": "pending",
+    "release": "media-ktt-kokoske-svetlo",
+    "files": {
+      "ktt-kokoske-svetlo.mp4": {
+        "sha256": "983351af90d3fe6109cb475af28c46b267e8176d92ec3b9680b7122b5ebebec7",
+        "size": 6846661
+      }
+    },
+    "handed_over": "2026-12-16 01:13"
+  }
+}
