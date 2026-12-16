@@ -1,0 +1,31 @@
+{
+  "profile": "poljoprivreda",
+  "status": "scheduled",
+  "made": "2026-12-16",
+  "autopilot": true,
+  "autopilot_platforms": [
+    "instagram",
+    "facebook",
+    "youtube"
+  ],
+  "platforms": "IG+FB+YT via autopilot (Actions) live at the slot",
+  "id": "polj-krompir-zelen",
+  "title": "Pozeleneo krompir nije samo boja",
+  "file": "ready/zanimljiva-poljoprivreda/21-krompir-zelen.mp4",
+  "length_s": 32.2,
+  "scheduled": "2026-12-25 19:30 CET",
+  "caption": "Zeleni krompir: malo zelenila se debelo iseče, a jako zelen ili gorak se baca. 🥔\nNa svetlu u krompiru raste solanin, a kuvanje ga ne uništava.\nDa li vi zeleni krompir očistite ili bacite? 👇\n#krompir #ostava #zimnica #domaćinstvo #zanimljivapoljoprivreda",
+  "runner": "actions",
+  "note_pace": "fast pace (1.25x), 720p, loudnorm; live at slot, no API scheduling",
+  "media": {
+    "status": "pending",
+    "release": "media-polj-krompir-zelen",
+    "files": {
+      "polj-krompir-zelen.mp4": {
+        "sha256": "874450e90fca797bd319df7f597d14824f73ce5689bb9c622241f979b1449386",
+        "size": 3420240
+      }
+    },
+    "handed_over": "2026-12-17 00:21"
+  }
+}
