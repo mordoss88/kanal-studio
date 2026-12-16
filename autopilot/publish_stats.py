@@ -180,7 +180,7 @@ a.chip{text-decoration:none;display:inline-flex;align-items:center}.chip.warn{ba
 #tip{position:fixed;z-index:9;pointer-events:none;background:var(--sf);color:var(--tx);border-radius:10px;padding:8px 10px;font-size:12.5px;box-shadow:0 6px 24px rgba(0,0,0,.45),inset 0 0 0 1px var(--grid);display:none;min-width:140px}
 #tip b{display:block;margin-bottom:4px}#tip div{display:flex;align-items:center;gap:6px;justify-content:space-between}#tip i{width:8px;height:8px;border-radius:50%;background:var(--c);display:inline-block;margin-right:6px}
 [data-theme=light] .cc,[data-theme=light] #tip{border-radius:0}
-</style>
+.tag.pdone{opacity:.45;text-decoration:line-through}</style>
 <div class=app>
 <aside class=side>
 <div class=logo title="Kanal Studio"><svg width=36 height=36 viewBox="0 0 36 36"><rect width=36 height=36 rx=4 fill="#d9f67a"/><path d="M8 7h6v22H8zM15 18L28 7v22z" fill="#0b0c10"/></svg><span>Kanal<i>.</i></span></div>
@@ -312,7 +312,7 @@ function renderPlanned(){
   <b class=pt>${esc(x.title)}</b>
   ${t?`<div class=pw><b>${hm(t)}</b> · ${ago(t)}${due?" · tap ↻ to see if it went out":""}</div>`:""}
   ${x.note?`<div class=pn>${esc(x.note)}</div>`:""}
-  <div class=pls>${(x.platforms||[]).map(p=>{const q=(x.ps||{})[p],m={done:"\u2713 ",inbox:"\u23f3 ",error:"\u2717 ",wait:""}[q]||"";return `<span class="tag ${PL[p]}" title="${q||""}">${m}${PL[p]||p}</span>`}).join("")}</div>${acts(x)}</div>`};
+  <div class=pls>${(x.platforms||[]).map(p=>{const q=(x.ps||{})[p],m={done:"\u2713 ",inbox:"\u23f3 ",error:"\u2717 ",wait:""}[q]||"";return `<span class="tag ${PL[p]}${q=="done"?" pdone":""}" title="${q=="done"?"already posted":q||""}">${m}${PL[p]||p}</span>`}).join("")}</div>${acts(x)}</div>`};
  $("list").innerHTML=L.length?(pv=="next"?byDay(L,card):L.map(card).join("")):'<div class=empty>Nothing here</div>';
 }
 // ---- Top comments (2026-12-16): most liked comments on FB, IG and YouTube (D.top_comments, autopilot/top_comments.py),
