@@ -1,0 +1,29 @@
+{
+  "id": "ktt-kreci-vocke",
+  "profile": "kombend",
+  "title": "Zašto deda kreči voćke?",
+  "file": "ready/zanimljiva-poljoprivreda/fast/01-kreci-vocke.mp4",
+  "caption": "Deda nije krečio voćke zbog lepote. 🌳\nBela boja štiti koru od zimskog pucanja, a pukotine su ulaz za bolesti i štetočine. Najviše treba mladim voćkama.\nKrečite li vi voćke, i kada? 👇\n#poljoprivreda #voćnjak #savetizabaštu #srbija #zanimljivapoljoprivreda",
+  "status": "scheduled",
+  "autopilot": true,
+  "runner": "actions",
+  "autopilot_platforms": [
+    "tiktok"
+  ],
+  "platforms": "TikTok (ex Koma, renamed Zanimljiva poljoprivreda 2026-12-16): inbox ~1 h before, Milos posts from the app with a sound",
+  "scheduled": "2026-12-18 13:00 CET",
+  "source_video": "pfb-kreci-vocke",
+  "note": "Best Poljo advice reels re-posted on the renamed TikTok (Milos 2026-12-16)",
+  "made": "2026-12-16",
+  "media": {
+    "status": "pending",
+    "release": "media-ktt-kreci-vocke",
+    "files": {
+      "ktt-kreci-vocke.mp4": {
+        "sha256": "07bc4a45044cf24714a522f4a959a6f5436c7fe753500585a8c95ff3149d8eaf",
+        "size": 13504830
+      }
+    },
+    "handed_over": "2026-12-16 01:13"
+  }
+}
