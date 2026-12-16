@@ -90,24 +90,6 @@ class Fixes(unittest.TestCase):
             rows = alerts.token_rows()
         self.assertEqual([(r["login"], r["ok"]) for r in rows], [("meta:a", True), ("meta:b", False)])
 
-    def test_pull_results_into_tracker(self):
-        from autopilot import reconcile
-        legacy = [{"id": "a", "status": "scheduled", "caption": "tracker caption",
-                   "publish": {"youtube": {"status": "scheduled", "id": "yt-new"}}},
-                  {"id": "only-tracker", "status": "ready"}]
-        repo = {"a": {"id": "a", "status": "posted", "posted": "2026-12-14 19:31 CET", "runner": "actions",
-                      "caption": "repo caption", "media": {"status": "ready"},
-                      "publish": {"youtube": {"status": "scheduled", "id": "yt-old"},
-                                  "instagram": {"status": "published", "id": "ig"},
-                                  "facebook": {"status": "error"}}}}
-        self.assertEqual(reconcile.pull_results(legacy, repo), ["a"])
-        a = legacy[0]
-        self.assertEqual((a["status"], a["runner"], a["caption"]), ("posted", "actions", "tracker caption"))
-        self.assertEqual(a["publish"]["youtube"]["id"], "yt-new")      # tracker's finished result is kept
-        self.assertEqual(a["publish"]["instagram"]["id"], "ig")
-        self.assertNotIn("facebook", a["publish"])                     # errors are not copied
-        self.assertEqual(reconcile.pull_results(legacy, repo), [])     # second run changes nothing
-
     def test_workflows_keep_runner_context_out_of_job_env(self):
         import re
         for wf in (Path(__file__).resolve().parent.parent / ".github" / "workflows").glob("*.yml"):

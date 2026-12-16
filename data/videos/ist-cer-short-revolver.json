@@ -1,5 +1,5 @@
 {
-  "autopilot": true,
+  "autopilot": false,
   "autopilot_platforms": [
     "instagram",
     "facebook",
@@ -10,12 +10,12 @@
   "runner": "actions",
   "profile": "istorija",
   "made": "2026-12-14",
-  "note": "Teaser Short for the Cer long video (JWmZJPQD_oA). Work files shorts/srpska-istorija/cer-long/ (assemble_shorts.py)",
+  "note": "Teaser Short for the Cer long video (JWmZJPQD_oA). Work files shorts/srpska-istorija/cer-long/ (assemble_shorts.py) | 2026-12-16 Milos: REMOVED from every platform by him (\"good story, needs a better video\"). Remake candidate: see ist-revolver-prva-vazdusna-borba.",
   "id": "ist-cer-short-revolver",
   "title": "Cer: revolver u oblacima (teaser Short)",
   "file": "ready/istorija-bez-filtera/31-cer-short-revolver.mp4",
   "scheduled": "2026-12-14 20:00 CET",
-  "status": "posted",
+  "status": "dropped",
   "caption": "Prva vazdušna borba u ratu – revolverom, iznad Srbije\n\nAvgust 1914. Srpski pilot Miodrag Tomić izviđa iznad Cera, a austrougarski pilot na njega puca – iz revolvera. Prva zabeležena vazdušna borba u Prvom svetskom ratu.\nCelu Cersku bitku, potez po potez, odigrali smo na stolu: https://youtu.be/JWmZJPQD_oA\nDa li ste znali za ovu priču?\n#istorija #cerskabitka #prvisvetskirat #srbija #istorijabezfiltera",
   "platforms": "IG+FB+YouTube via Actions at the slot; same file to TikTok inbox",
   "media": {
@@ -37,35 +37,43 @@
   },
   "publish": {
     "tiktok": {
-      "status": "in-inbox-needs-tap",
+      "status": "deleted",
       "publish_id": "v_inbox_file~v2.7719217261848741894",
       "note": "Open TikTok, tap the inbox notification, paste caption, turn ON the AI label (mandatory, never skip), check Stitch + Duet + Comments are ON, post.",
       "caption_to_paste": "Prva vazdušna borba u ratu – revolverom, iznad Srbije\n\nAvgust 1914. Srpski pilot Miodrag Tomić izviđa iznad Cera, a austrougarski pilot na njega puca – iz revolvera. Prva zabeležena vazdušna borba u Prvom svetskom ratu.\nCelu Cersku bitku, potez po potez, odigrali smo na stolu: https://youtu.be/JWmZJPQD_oA\nDa li ste znali za ovu priču?\n#istorija #cerskabitka #prvisvetskirat #srbija #istorijabezfiltera",
       "chat_message": "TikTok inbox: Cer: revolver u oblacima (teaser Short)\nOpen TikTok, tap the inbox notification, paste this caption, add a sound, turn the AI label ON (mandatory, never skip it), check Stitch/Duet/Comments are ON, Post.\n\nPrva vazdušna borba u ratu – revolverom, iznad Srbije\n\nAvgust 1914. Srpski pilot Miodrag Tomić izviđa iznad Cera, a austrougarski pilot na njega puca – iz revolvera. Prva zabeležena vazdušna borba u Prvom svetskom ratu.\nCelu Cersku bitku, potez po potez, odigrali smo na stolu: https://youtu.be/JWmZJPQD_oA\nDa li ste znali za ovu priču?\n#istorija #cerskabitka #prvisvetskirat #srbija #istorijabezfiltera",
-      "at": "2026-12-14 18:46"
+      "at": "2026-12-14 18:46",
+      "was": "in-inbox-needs-tap",
+      "deleted_by": "Milos 2026-12-16"
     },
     "instagram": {
-      "status": "published",
+      "status": "deleted",
       "id": "18150295273581309",
       "url": "https://www.instagram.com/reel/Dg8JkXYBGXx/",
-      "at": "2026-12-14 19:57"
+      "at": "2026-12-14 19:57",
+      "was": "published",
+      "deleted_by": "Milos 2026-12-16"
     },
     "facebook": {
-      "status": "published",
+      "status": "deleted",
       "id": "1886764785793952",
       "url": "https://www.facebook.com/reel/1886764785793952",
       "scheduled_for": null,
-      "at": "2026-12-14 19:58"
+      "at": "2026-12-14 19:58",
+      "was": "published",
+      "deleted_by": "Milos 2026-12-16"
     },
     "youtube": {
-      "status": "private-needs-tap",
+      "status": "deleted",
       "id": "pbdGoe_P_tg",
       "url": "https://youtube.com/shorts/pbdGoe_P_tg",
       "account": "Istorija bez filtera TV",
       "playlists": [
         "nothing to do"
       ],
-      "at": "2026-12-14 19:58"
+      "at": "2026-12-14 19:58",
+      "was": "private-needs-tap",
+      "deleted_by": "Milos 2026-12-16"
     }
   },
   "posted": "2026-12-14 19:58 CET"

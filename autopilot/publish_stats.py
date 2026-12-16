@@ -6,10 +6,12 @@ Runs from GitHub Actions or cron with no Claude involved:
 Env: NETLIFY_AUTH_TOKEN, NETLIFY_SITE_ID (deploy); AUTOPILOT_SECRETS (tokens.json path);
 STATS_PATH (obscure folder name on the site, default 'stats-x7k2'). --draft: draft deploy for testing.
 """
+import difflib
 import html
 from datetime import timedelta
 import io
 import os
+import re
 import shutil
 import sys
 import zipfile
@@ -378,8 +380,17 @@ def render(out):
     return PAGE.replace("__DATA__", data).replace("__NAMES__", json.dumps(NAMES, ensure_ascii=False))
 
 
-PLANNED = store.TOOL_DIR / "planned.json"
-STATUS = {"idea": "Planned", "script": "Scripted", "ready": "Made", "scheduled": "Scheduled"}
+STATUS = {"idea": "Idea", "script": "Idea", "ready": "Made", "scheduled": "Scheduled", "hold": "On hold",
+          "on-hold": "On hold"}
+TT_DONE = ("published", "manual", "posted-by-hand", "private", "deleted")
+TT_BACK = timedelta(days=3)     # a TikTok not posted 3 days after its slot leaves the list
+# Default sound hints per TikTok account (a video's own "sound" field wins). Milos picks the sound in
+# the app: sounds added from the web or API get no reach (2026-12-02).
+TT_SOUNDS = {
+    "istorija": "Trending zvuk iz aplikacije, tiho (10-15%) ispod naracije; za dramu nešto mračno, za smešne priče šaljivo.",
+    "lovelies": "Trending ugandski zvuk (pretraga: Uganda, Ugandan afrobeat) ili naša tema serije; uvek iz aplikacije.",
+    "kombend": "Stara domaća pesma ili trending zvuk o selu i traktorima, tiho ispod glasa.",
+}
 
 
 def _plat_state(r):
@@ -397,85 +408,146 @@ def _plat_state(r):
     return "wait"
 
 
-def build_planned():
-    """Not-yet-posted videos from tracker.json, drama manifests and the Istorija batch file.
-    Saved to planned.json so the cloud runner (no project files) can reuse the last snapshot."""
-    if not store.has_tracker():  # tracker.json (running copy) or data/videos (repo)
-        return store.load_json(PLANNED, [])
-    import re
+def _channel(profile):
+    try:
+        return store.channel_for_profile(profile)
+    except SystemExit:
+        return None, {}
+
+
+def build_planned(now=None):
+    """Videos that are not out yet, from data/videos only (the one list of videos; 2026-12-16).
+    Scheduled = has a future slot; Overdue = an autopilot slot passed in the last 2 days and a platform
+    is still missing; Made / Idea / On hold = no date yet (the page shows those only when asked)."""
+    from .cli import tiktok_mode
+    now = now or store.now_local()
     t = store.tracker()
     names = {p["id"]: p["name"] for p in t.get("profiles", [])}
-    def plats(profile, v=None):
-        if v and v.get("autopilot_platforms"):
-            return v["autopilot_platforms"]
-        try:
-            return store.channel_for_profile(profile)[1].get("platforms", [])
-        except SystemExit:
-            txt = ((v or {}).get("platforms") or "").lower()
-            return [p for p in ("tiktok", "instagram", "facebook", "youtube") if p in txt or p[:2] in txt.split("+")]
-
     items = []
     for v in t["videos"]:
-        if v.get("status") == "scheduled":
-            slot = store.parse_slot(v.get("scheduled"))
-            if not slot:
-                continue
-            pub = v.get("publish", {})
-            platforms = list(plats(v["profile"], v))
-            if "tiktok" in pub and "tiktok" not in platforms:
-                platforms.append("tiktok")
-            ps = {p: _plat_state(pub.get(p)) for p in platforms}
-            late = slot < store.now_local()
-            if late and (not v.get("autopilot") or slot < store.now_local() - timedelta(days=2)):
-                continue   # old or hand-posted: not tracked as overdue
-            missing = [p for p, st in ps.items() if st in ("wait", "error")]
-            if late and not missing:
-                continue   # everything went out
-            yt = pub.get("youtube")
-            note = ""
-            if late:
-                note = "slot passed: " + ", ".join(f"{p} {'failed' if ps[p] == 'error' else 'not posted'}" for p in missing)
-            items.append({"title": v.get("title") or v["id"], "channel": names.get(v["profile"], v["profile"]),
-                          "status": "Overdue" if late else "Scheduled", "when": slot.strftime("%Y-%m-%d %H:%M"),
-                          "note": note, "platforms": platforms, "ps": ps, "id": v["id"],
-                          "yt": yt.get("id") if isinstance(yt, dict) else yt})
+        status = v.get("status")
+        if status not in STATUS or v.get("profile") in (None, "none"):
             continue
-        if v.get("status") not in ("idea", "ready"):
+        cid, ch = _channel(v["profile"])
+        base = {"id": v["id"], "title": v.get("title") or v["id"], "cid": cid,
+                "channel": NAMES.get(cid) or names.get(v["profile"], v["profile"])}
+        platforms = list(v.get("autopilot_platforms") or ch.get("platforms", []))
+        pub = v.get("publish") or {}
+        if tiktok_mode(v, ch) != "no" and "tiktok" not in platforms:
+            platforms.append("tiktok")
+        for p in pub:
+            if p not in platforms and _plat_state(pub[p]) != "wait":
+                platforms.append(p)
+        if status != "scheduled":
+            note = v.get("hold_reason") or v.get("note") or ""
+            items.append({**base, "status": STATUS[status], "when": "", "note": note[:90], "platforms": platforms})
             continue
-        note = (v.get("note") or "")
-        if note.startswith("Rejected") or "Replaced by" in note or v["id"] == "ist-kuga" or v["profile"] in ("none",):
+        slot = store.parse_slot(v.get("scheduled"))
+        if not slot:
             continue
-        planned = v.get("planned") or v.get("scheduled") or ""
-        when = planned.split(" CET")[0][:16]
-        st = STATUS[v["status"]]
-        if "HOLD" in planned:
-            st, note = "Waiting", "waiting for Facebook page rename approval"
-        items.append({"title": v.get("title") or v["id"], "channel": names.get(v["profile"], v["profile"]),
-                      "status": st, "when": when, "note": note[:90], "platforms": plats(v["profile"], v)})
-    for d in t.get("dramas", []):
-        try:
-            m = store.load_json(store.ROOT / d["manifest"]) or {}
-        except Exception:
-            continue
-        for e in m.get("episodes", []):
-            if e.get("status") == "script":
-                items.append({"title": f"{d['series']} S{e.get('season', 1)} ep{e['n']}: {e.get('title')}",
-                              "channel": names.get(d["profile"], d["profile"]), "status": "Scripted",
-                              "when": "", "note": "needs images, voice and render",
-                              "platforms": plats(d["profile"])})
-    batch = store.ROOT / "shorts/srpska-istorija/BATCH-2026-12-04.md"
-    if batch.exists():
-        for line in batch.read_text(encoding="utf-8").splitlines():
-            m = re.match(r"\|\s*\d+\s*\|\s*([\w-]+)\s*\|\s*([^|]+)\|", line)
-            if m:
-                note = "waiting for Milos's go (token reset)"
-                if m.group(1) == "princ-djordje":
-                    note += ", fact check first"
-                items.append({"title": m.group(2).strip(), "channel": "Istorija bez filtera",
-                              "status": "Scripted", "when": "", "note": note,
-                              "platforms": plats("istorija")})
-    store.save_json(PLANNED, items)
+        ps = {p: _plat_state(pub.get(p)) for p in platforms}
+        late = slot < now
+        missing = [p for p, st in ps.items() if st in ("wait", "error") and p != "tiktok"]
+        if late and (not v.get("autopilot") or slot < now - timedelta(days=2) or not missing):
+            continue   # went out, hand-posted, or too old to chase: not "planned" any more
+        yt = pub.get("youtube")
+        note = ("slot passed: " + ", ".join(f"{p} {'failed' if ps[p] == 'error' else 'not posted'}" for p in missing)
+                if late else "")
+        items.append({**base, "status": "Overdue" if late else "Scheduled", "when": slot.strftime("%Y-%m-%d %H:%M"),
+                      "note": note, "platforms": platforms, "ps": ps,
+                      "yt": yt.get("id") if isinstance(yt, dict) else yt})
     return items
+
+
+def _flat(text, n=None):
+    t = " ".join((text or "").lower().split())
+    return t[:n] if n else t
+
+
+def _tiktok_score(v, r, slot=None):
+    """How surely live TikTok post r is video v: 3 same opening, 2 similar text, 1 posted near the slot
+    with 4+ longer words in common, or 7+ at any time (Milos often rewrites the first line in the app
+    and posts hand-made videos days before the Meta slot), 0 not it.
+    Hashtags are ignored: every video of a channel carries the same ones."""
+    cap = v.get("caption") or ""
+    ours, theirs = _flat(cap), _flat(r.get("caption"))
+    if len(ours) < 20 or len(theirs) < 20:
+        return 0
+    if stats._norm(cap) == stats._norm(r.get("caption")) or theirs[:50] in ours or ours[:50] in theirs:
+        return 3
+    a, b = ours[:300], theirs[:300]
+    if stats._similar(cap, r.get("caption")) \
+            or difflib.SequenceMatcher(None, a, b, autojunk=False).find_longest_match(0, len(a), 0, len(b)).size >= 30:
+        return 2    # similar text, or one whole sentence (30+ characters) is the same
+    at = stats_time(r.get("at"))
+    strip = lambda t: set(re.findall(r"\w{6,}", re.sub(r"#\w+", "", t)[:300]))
+    common = len(strip(ours) & strip(theirs))
+    near = bool(slot and at and slot - timedelta(hours=4) <= at <= slot + timedelta(hours=36))
+    return 1 if common >= (4 if near else 7) else 0
+
+
+def tiktok_matches(videos, rows_by_account):
+    """{video id: live TikTok row}. videos = [(video, account, slot)]. Each live post is given to one
+    video only: the surest match first, then the one whose slot is nearest to the post time."""
+    far = timedelta(days=999)
+    cands = []
+    for v, acc, slot in videos:
+        for r in rows_by_account.get(acc) or []:
+            sc = _tiktok_score(v, r, slot)
+            if sc:
+                at = stats_time(r.get("at"))
+                cands.append((-sc, abs(at - slot) if at and slot else far, v["id"], acc, r))
+    out, taken = {}, set()
+    for _sc, _gap, vid, acc, r in sorted(cands, key=lambda c: c[:3]):
+        if vid not in out and (acc, r.get("id")) not in taken:
+            out[vid] = r
+            taken.add((acc, r.get("id")))
+    return out
+
+
+def stats_time(text):
+    """'2026-12-15T19:05:29+0000' -> aware datetime; None when missing or odd."""
+    from datetime import datetime
+    try:
+        return datetime.strptime(text, "%Y-%m-%dT%H:%M:%S%z")
+    except (TypeError, ValueError):
+        return None
+
+
+def build_tiktok(out, now=None):
+    """The "TikTok to post" list (replaces the old "TikTok red za objavu" page, 2026-12-16): every
+    video that still has to go out on TikTok, soonest first, with the caption to paste (5 hashtags at
+    most) and a sound. A video leaves the list by itself once it shows up among the account's live
+    TikTok posts (out["channels"][account]["tiktok"], pulled by stats), which was the bug in the old
+    page: it could not know what was already posted."""
+    from .cli import tiktok_caption, tiktok_mode
+    now = now or store.now_local()
+    cands = []
+    for v in store.tracker()["videos"]:
+        if v.get("status") in ("dropped", "idea", "script") or v.get("profile") in (None, "none"):
+            continue
+        cid, ch = _channel(v["profile"])
+        mode = tiktok_mode(v, ch)
+        acc = v.get("tiktok_account") or cid
+        if mode != "no" and acc:
+            cands.append((v, acc, store.parse_slot(v.get("scheduled")), mode))
+    live = tiktok_matches([c[:3] for c in cands],
+                          {c: (p or {}).get("tiktok") for c, p in (out.get("channels") or {}).items()})
+    rows = []
+    for v, acc, slot, mode in cands:
+        res = (v.get("publish") or {}).get("tiktok") or {}
+        if v.get("status") in ("hold", "on-hold") or not slot or slot < now - TT_BACK:
+            continue
+        if v["id"] in live or res.get("status") in TT_DONE:
+            continue
+        caption = v.get("caption") or ""
+        rows.append({"id": v["id"], "cid": acc, "channel": NAMES.get(acc, acc), "title": v.get("title") or v["id"],
+                     "when": slot.strftime("%Y-%m-%d %H:%M"), "caption": tiktok_caption(caption),
+                     "tags_cut": max(0, len(re.findall(r"#\w+", caption)) - 5),
+                     "sound": v.get("sound") or "", "sound_hint": "" if v.get("sound") else TT_SOUNDS.get(acc, ""),
+                     "mode": mode, "inbox": res.get("status") == "in-inbox-needs-tap",
+                     "len": v.get("length_tiktok_s") or v.get("length_s")})
+    return sorted(rows, key=lambda r: r["when"])
 
 
 def glance(out):
@@ -626,8 +698,9 @@ def breakouts(out):
 
 
 if __name__ == "__main__":
-    out = stats.pull(write_tracker=os.path.exists(store.TRACKER))
+    out = stats.pull(write_tracker=False)   # the page build never rewrites data/videos
     out["planned"] = build_planned()
+    out["tiktok"] = build_tiktok(out)
     hold_last_good(out)
     history = breakouts(out)
     build(out, history)
