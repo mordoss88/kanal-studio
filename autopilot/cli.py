@@ -358,42 +358,91 @@ def plan(channel=None, days=14, apply=False):
 def run(dry_run=False):
     """What the scheduler calls: post every queued video whose slot has come,
     only on the platforms still missing. Appends a line per post to runs.log."""
-    done = []
-    for item in due():
-        res = post(item["video"], only=set(item["missing"]), dry_run=dry_run)
-        statuses = {p: r["status"] for p, r in res["results"].items()}
-        entry = {"video": item["video"], "slot": item["slot"], "results": statuses}
-        tk = res["results"].get("tiktok", {})
-        if tk.get("chat_message") and tk.get("status") == "in-inbox-needs-tap":
-            entry["POST_THIS_TO_MILOS_IN_CHAT"] = tk["chat_message"]
-        done.append(entry)
-        live = [p for p, r in res["results"].items() if r.get("status") in ("published", "dry-run")]
-        story = stories(item["video"], live, dry_run)
-        if not dry_run:
-            store.RUNLOG.parent.mkdir(parents=True, exist_ok=True)
-            with open(store.RUNLOG, "a", encoding="utf-8") as f:
-                f.write(json.dumps({"at": store.now_local().isoformat(timespec="minutes"),
-                                    "video": item["video"], "results": statuses}, ensure_ascii=False) + "\n")
-            if all(s in DONE for s in statuses.values()):
-                data = store.tracker()
-                for v in data["videos"]:
-                    if v["id"] == item["video"] and v.get("status") != "posted":
-                        v["status"] = "posted"
-                        v["posted"] = store.now_local().strftime("%Y-%m-%d %H:%M CET")
-                store.save_tracker(data)
-        entry["results"].update(story)   # after the "posted" check: a failed story doesn't re-post the reel
-    if not dry_run:  # catch videos uploaded by hand or by other scripts
-        try:
-            from . import playlists
-            playlists.sync()
-        except BaseException as e:  # noqa: BLE001  never break the scheduler
-            print(f"playlists sync skipped: {e}", file=sys.stderr)
-        try:  # drama captions: previous / next / Part 1 / playlist links (episode_links.py)
-            from . import episode_links
-            episode_links.run(log=lambda m: print(m, file=sys.stderr))
-        except BaseException as e:  # noqa: BLE001
-            print(f"episode links skipped: {e}", file=sys.stderr)
+    done = [_post_item(item, dry_run) for item in due()]
+    if not dry_run:
+        _after_posting()
     return done
+
+
+def post_now(video_id, dry_run=False):
+    """Dashboard "Post it" (Milos 2026-12-16): post a queued video right now instead of at its slot,
+    on every platform it still misses, the same way the slot pass would (stories, runs.log, "posted").
+    A YouTube Short already uploaded with a later publishAt is made public now. Only videos this
+    runner owns (post.yml: runner "actions"), so the project-files copy never posts it a second time."""
+    from .publishers import youtube
+    v = store.find_video(video_id)
+    if not v.get("autopilot") or not _runner_ok(v):
+        raise SystemExit(f"'{video_id}' is not queued for this runner, so Post it can't send it")
+    if v.get("status") == "posted":
+        raise SystemExit(f"'{video_id}' is already posted")
+    name, ch = store.channel_for_profile(v["profile"])
+    if ch.get("manual"):
+        raise SystemExit(f"Channel '{name}' is manual: autopilot never posts there")
+    pub = v.get("publish", {})
+    allowed = v.get("autopilot_platforms") or ch.get("platforms", [])
+    missing = [p for p in allowed if pub.get(p, {}).get("status") not in DONE and p not in _skipped()]
+    extra = {}
+    yt = pub.get("youtube") or {}
+    if "youtube" in allowed and yt.get("status") == "scheduled" and yt.get("id"):
+        if dry_run:
+            extra["youtube"] = "dry-run"
+        else:
+            token, _ = youtube._access_token(name)
+            if youtube.make_public(token, yt["id"]):
+                store.record_publish(video_id, "youtube", {**yt, "status": "published", "publish_at": None,
+                                                          "at": store.now_local().strftime("%Y-%m-%d %H:%M"),
+                                                          "note": "made public early (Post it)"})
+                extra["youtube"] = "published"
+            else:
+                extra["youtube"] = "error"
+    if not missing and not extra:
+        raise SystemExit(f"'{video_id}' has nothing left to post")
+    entry = _post_item({"video": video_id, "slot": v.get("scheduled"), "missing": missing, "extra": extra}, dry_run)
+    if not dry_run:
+        _after_posting()
+    return entry
+
+
+def _post_item(item, dry_run=False):
+    """One video of a posting pass: post the missing platforms, log it, mark it posted, share stories."""
+    # only=set() would mean "every platform", so an empty list posts nothing
+    res = post(item["video"], only=set(item["missing"]), dry_run=dry_run) if item["missing"] else {"results": {}}
+    statuses = {p: r["status"] for p, r in res["results"].items()}
+    statuses.update(item.get("extra") or {})
+    entry = {"video": item["video"], "slot": item["slot"], "results": statuses}
+    tk = res["results"].get("tiktok", {})
+    if tk.get("chat_message") and tk.get("status") == "in-inbox-needs-tap":
+        entry["POST_THIS_TO_MILOS_IN_CHAT"] = tk["chat_message"]
+    live = [p for p, r in res["results"].items() if r.get("status") in ("published", "dry-run")]
+    story = stories(item["video"], live, dry_run)
+    if not dry_run:
+        store.RUNLOG.parent.mkdir(parents=True, exist_ok=True)
+        with open(store.RUNLOG, "a", encoding="utf-8") as f:
+            f.write(json.dumps({"at": store.now_local().isoformat(timespec="minutes"),
+                                "video": item["video"], "results": statuses}, ensure_ascii=False) + "\n")
+        if all(s in DONE for s in statuses.values()):
+            data = store.tracker()
+            for v in data["videos"]:
+                if v["id"] == item["video"] and v.get("status") != "posted":
+                    v["status"] = "posted"
+                    v["posted"] = store.now_local().strftime("%Y-%m-%d %H:%M CET")
+            store.save_tracker(data)
+    entry["results"].update(story)   # after the "posted" check: a failed story doesn't re-post the reel
+    return entry
+
+
+def _after_posting():
+    """Catch videos uploaded by hand or by other scripts; fix drama caption links."""
+    try:
+        from . import playlists
+        playlists.sync()
+    except BaseException as e:  # noqa: BLE001  never break the scheduler
+        print(f"playlists sync skipped: {e}", file=sys.stderr)
+    try:  # drama captions: previous / next / Part 1 / playlist links (episode_links.py)
+        from . import episode_links
+        episode_links.run(log=lambda m: print(m, file=sys.stderr))
+    except BaseException as e:  # noqa: BLE001
+        print(f"episode links skipped: {e}", file=sys.stderr)
 
 
 def tiktok_early(dry_run=False, lead_min=90):

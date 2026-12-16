@@ -1,4 +1,5 @@
 name: post
+run-name: ${{ inputs.post_now && format('post now {0}', inputs.post_now) || 'post' }}  # "post now <id>": dashboard Post it
 # Posts queued videos at their slot (docs/ARCHITECTURE.md step 3). No Claude.
 #
 # Safety while the Video generation copy still posts:
@@ -31,6 +32,10 @@ on:
         default: ""
       video:
         description: "Optional: dry-run just this video id (any runner)"
+        type: string
+        default: ""
+      post_now:
+        description: "Post this queued video now instead of at its slot (dashboard Post it button; live unless dry run)"
         type: string
         default: ""
 permissions:
@@ -79,8 +84,13 @@ jobs:
           VIDEO: ${{ inputs.video }}
           EARLY: ${{ inputs.early }}
           TT: ${{ inputs.tiktok_video }}
+          NOW_ID: ${{ inputs.post_now }}
         run: |
-          if [ -n "$TT" ]; then
+          if [ -n "$NOW_ID" ] && [ "$LIVE" = "true" ]; then
+            python -m autopilot.actions_post --now "$NOW_ID" --live
+          elif [ -n "$NOW_ID" ]; then
+            python -m autopilot.actions_post --now "$NOW_ID"
+          elif [ -n "$TT" ]; then
             python -m autopilot.actions_post --tiktok "$TT"
           elif [ "$EARLY" = "true" ] && [ "$LIVE" = "true" ]; then
             python -m autopilot.actions_post --early --live
@@ -94,7 +104,7 @@ jobs:
             python -m autopilot.actions_post
           fi
       - name: FB question posts (data/fb_posts, approved entries only, live at their time)
-        if: always() && !inputs.early && !inputs.tiktok_video
+        if: always() && !inputs.early && !inputs.tiktok_video && !inputs.post_now
         run: |
           if [ "$LIVE" = "true" ]; then python -m autopilot.fb_posts --live; else python -m autopilot.fb_posts; fi
       - name: Save rotated TikTok token
