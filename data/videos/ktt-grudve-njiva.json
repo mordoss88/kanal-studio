@@ -1,0 +1,29 @@
+{
+  "id": "ktt-grudve-njiva",
+  "profile": "kombend",
+  "title": "Zašto se njiva ne ravna pre zime",
+  "file": "ready/zanimljiva-poljoprivreda/10-grudve-njiva.mp4",
+  "caption": "Njiva preorana u grube grudve nije neuredna. ❄️🚜\nMraz ih preko zime razbije i zemlja ostane rastresita, a poravnata pre zime se slepi u koru.\nKada vi orete njivu, u jesen ili u proleće? 👇\n#njiva #zima #oranje #srbija #zanimljivapoljoprivreda",
+  "status": "scheduled",
+  "autopilot": true,
+  "runner": "actions",
+  "autopilot_platforms": [
+    "tiktok"
+  ],
+  "platforms": "TikTok (ex Koma, renamed Zanimljiva poljoprivreda 2026-12-16): inbox ~1 h before, Milos posts from the app with a sound",
+  "scheduled": "2026-12-19 13:00 CET",
+  "source_video": "polj-grudve-njiva",
+  "note": "Best Poljo advice reels re-posted on the renamed TikTok (Milos 2026-12-16)",
+  "made": "2026-12-16",
+  "media": {
+    "status": "pending",
+    "release": "media-ktt-grudve-njiva",
+    "files": {
+      "ktt-grudve-njiva.mp4": {
+        "sha256": "2558484f24a4ce5dbe664487747cd87d34f3e25a4defe2a56f8b24b7aa8e00c8",
+        "size": 7713349
+      }
+    },
+    "handed_over": "2026-12-16 01:13"
+  }
+}
