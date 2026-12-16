@@ -1,0 +1,31 @@
+{
+  "profile": "poljoprivreda",
+  "status": "scheduled",
+  "made": "2026-12-16",
+  "autopilot": true,
+  "autopilot_platforms": [
+    "instagram",
+    "facebook",
+    "youtube"
+  ],
+  "platforms": "IG+FB+YT via autopilot (Actions) live at the slot",
+  "id": "polj-kokoske-vlaga",
+  "title": "Kokoškama ne smeta mraz, nego vlaga",
+  "file": "ready/zanimljiva-poljoprivreda/17-kokoske-vlaga.mp4",
+  "length_s": 33.7,
+  "scheduled": "2026-12-21 19:30 CET",
+  "caption": "Kokoške zimi lakše podnose mraz nego vlagu u kokošinjcu. 🐔\nU skroz zatvorenom kokošinjcu vlaga ostaje unutra, pa promrzavaju kreste i kokoške obolevaju.\nDa li vi kokošinjac zimi zatvarate skroz ili ostavljate otvor? 👇\n#kokoške #kokošinjac #živina #selo #zanimljivapoljoprivreda",
+  "runner": "actions",
+  "note_pace": "fast pace (1.25x), 720p, loudnorm; live at slot, no API scheduling",
+  "media": {
+    "status": "pending",
+    "release": "media-polj-kokoske-vlaga",
+    "files": {
+      "polj-kokoske-vlaga.mp4": {
+        "sha256": "f7b77210b8026bd35b0ef0723b5902dcb883a1f1fbfc8e20edd4974c325699ed",
+        "size": 5223676
+      }
+    },
+    "handed_over": "2026-12-17 00:20"
+  }
+}
