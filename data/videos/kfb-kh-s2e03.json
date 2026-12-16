@@ -1,7 +1,7 @@
 {
   "id": "kfb-kh-s2e03",
   "profile": "lovelies",
-  "status": "scheduled",
+  "status": "posted",
   "autopilot": true,
   "autopilot_platforms": [
     "facebook"
@@ -17,7 +17,8 @@
   "note": "FB repost, Milos 2026-12-14. Old reel deleted by the runner right before posting. FB catch-up in story order (Milos 2026-12-16): S2 Parts 2-5 were missing on Kiki Tells FB.",
   "replaces_fb": {
     "video": "kh-s2e03",
-    "id": "1168210932269412"
+    "id": "1168210932269412",
+    "deleted": "gone"
   },
   "media": {
     "status": "ready",
@@ -35,5 +36,25 @@
     },
     "handed_over": "2026-12-09 22:20",
     "ingested": "2026-12-09 22:21"
-  }
+  },
+  "publish": {
+    "facebook": {
+      "status": "published",
+      "id": "1670518174772491",
+      "url": "https://www.facebook.com/reel/1670518174772491",
+      "scheduled_for": null,
+      "at": "2026-12-16 17:53"
+    }
+  },
+  "stories": {
+    "facebook": {
+      "status": "published",
+      "id": "1222431433683779",
+      "post_id": "1168146259143091",
+      "url": "https://www.facebook.com/stories/1491062974088781",
+      "timeline_unpublish": "200 {\"success\":true}",
+      "at": "2026-12-16 17:54"
+    }
+  },
+  "posted": "2026-12-16 17:54 CET"
 }

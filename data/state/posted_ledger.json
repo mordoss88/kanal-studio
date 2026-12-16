@@ -71,13 +71,6 @@
    "status": "scheduled"
   },
   {
-   "key": "lovelies:facebook",
-   "sha256": "6d9f2a4c3791ca0375e47b033d19856d5ee418ffedc99fe1412f2978c1f7c5b2",
-   "video": "kh-s2e03",
-   "url": "https://www.facebook.com/reel/1168210932269412",
-   "status": "scheduled"
-  },
-  {
    "key": "lovelies:youtube",
    "sha256": "6d9f2a4c3791ca0375e47b033d19856d5ee418ffedc99fe1412f2978c1f7c5b2",
    "video": "kh-s2e03",
@@ -698,6 +691,13 @@
    "sha256": "cf4dcb9d6c2deb875aa697af67589e3b3e8d2321aa2e68da1c6b90ef2dcb3428",
    "video": "ifb-ist-lazni-kralj",
    "url": "https://www.facebook.com/reel/1495941299159865",
+   "status": "published"
+  },
+  {
+   "key": "lovelies:facebook",
+   "sha256": "6d9f2a4c3791ca0375e47b033d19856d5ee418ffedc99fe1412f2978c1f7c5b2",
+   "video": "kfb-kh-s2e03",
+   "url": "https://www.facebook.com/reel/1670518174772491",
    "status": "published"
   }
  ]
