@@ -35,6 +35,20 @@
       ],
       "at": "2026-12-04 15:35",
       "publish_at": "2026-12-06 20:00 CET"
+    },
+    "instagram": {
+      "status": "published",
+      "id": "18104326289391824",
+      "url": "https://www.instagram.com/reel/Dgnj_SIxsFc/",
+      "at": "2026-12-06 20:04"
+    },
+    "tiktok": {
+      "status": "in-inbox-needs-tap",
+      "publish_id": "v_inbox_file~v2.7716268948160907271",
+      "note": "Open TikTok, tap the inbox notification, paste caption, turn on AI label, check Stitch + Duet + Comments are ON, post.",
+      "caption_to_paste": "Ajnštajna su u Novom Sadu zvali „onaj šašavi Marićev zet“. 🧠\nNosio je sina na ramenu po ulicama, pričao viceve i, kažu, hvalio Srbe. A Milevi je obećao ceo novac od Nobelove nagrade.\nKo je najšašaviji genije koga znate? 👇\n#istorija #ajnstajn #novisad #milevamaric #istorijabezfiltera",
+      "chat_message": "TikTok inbox: Ajnštajn, šašavi Marićev zet\nOpen TikTok, tap the inbox notification, paste this caption, add a sound, turn the AI label ON, check Stitch/Duet/Comments are ON, Post.\n\nAjnštajna su u Novom Sadu zvali „onaj šašavi Marićev zet“. 🧠\nNosio je sina na ramenu po ulicama, pričao viceve i, kažu, hvalio Srbe. A Milevi je obećao ceo novac od Nobelove nagrade.\nKo je najšašaviji genije koga znate? 👇\n#istorija #ajnstajn #novisad #milevamaric #istorijabezfiltera",
+      "at": "2026-12-06 20:05"
     }
   },
   "stats": {
@@ -44,7 +58,21 @@
       "comments": 0,
       "url": "https://youtube.com/shorts/XYBQAKJi-jw"
     },
-    "updated": "2026-12-05T18:50+01:00"
+    "updated": "2026-12-05T18:50+01:00",
+    "instagram": {
+      "views": 134,
+      "likes": 1,
+      "comments": 0,
+      "shares": 1,
+      "url": "https://www.instagram.com/reel/Dgnj_SIxsFc/"
+    },
+    "facebook": {
+      "views": 67,
+      "likes": 0,
+      "comments": 0,
+      "url": "https://facebook.com/reel/1592383982575991/"
+    }
   },
-  "posted": "2026-12-06 20:00 CET"
+  "posted": "2026-12-06 20:00 CET",
+  "ai_label_meta": true
 }

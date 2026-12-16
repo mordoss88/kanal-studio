@@ -1,0 +1,23 @@
+{
+  "profile": "poljoprivreda",
+  "status": "posted",
+  "made": "2026-12-13",
+  "id": "polj-borovnica-2027-long",
+  "title": "Da li se borovnica isplati u 2027? Računica za 40 ari + poređenje sa malinom (long-form)",
+  "file": "ready/zanimljiva-poljoprivreda/borovnica-2027-dugi-video.mp4",
+  "length_s": 484.1,
+  "scheduled": "2026-12-14 12:30 CET",
+  "autopilot": false,
+  "platforms": "YouTube long-form only, scheduled natively; captions SRT + playlist done; custom thumbnail by Milos in Studio",
+  "publish": {
+    "youtube": {
+      "status": "scheduled",
+      "id": "KTVbc7AECGM",
+      "url": "https://youtu.be/KTVbc7AECGM",
+      "account": "Zanimljiva Poljoprivreda",
+      "at": "2026-12-13 22:45",
+      "publish_at": "2026-12-14 12:30"
+    }
+  },
+  "posted": "2026-12-14 12:30 CET"
+}

@@ -35,6 +35,21 @@
       ],
       "at": "2026-12-03 15:02",
       "publish_at": "2026-12-08 20:00 CET"
+    },
+    "tiktok": {
+      "status": "in-inbox-needs-tap",
+      "publish_id": "v_inbox_file~v2.7716990586654099477",
+      "note": "Open TikTok, tap the inbox notification, paste caption, turn on AI label, check Stitch + Duet + Comments are ON, post.",
+      "caption_to_paste": "Pikaso i Hemingvej su je obožavali. Beograd joj je ponudio pečeno prase. 🐷🎭\nŽozefina Bejker, najveća zvezda Pariza, u Beogradu 1929: stanica puna ljudi, hotel Ekscelzior i jedan veoma gostoljubiv Beograđanin.\nČime biste vi dočekali svetsku zvezdu? 👇\n#istorija #beograd #zozefinabejker #istorijabezfiltera #zanimljivosti",
+      "chat_message": "TikTok inbox: Jagnje za Žozefinu Bejker (Beograd 1929)\nOpen TikTok, tap the inbox notification, paste this caption, add a sound, turn the AI label ON, check Stitch/Duet/Comments are ON, Post.\n\nPikaso i Hemingvej su je obožavali. Beograd joj je ponudio pečeno prase. 🐷🎭\nŽozefina Bejker, najveća zvezda Pariza, u Beogradu 1929: stanica puna ljudi, hotel Ekscelzior i jedan veoma gostoljubiv Beograđanin.\nČime biste vi dočekali svetsku zvezdu? 👇\n#istorija #beograd #zozefinabejker #istorijabezfiltera #zanimljivosti",
+      "at": "2026-12-08 18:45"
+    },
+    "instagram": {
+      "status": "published",
+      "id": "17980801635170672",
+      "url": "https://www.instagram.com/reel/DgstYwoNBip/",
+      "ai_label": true,
+      "at": "2026-12-08 20:03"
     }
   },
   "stats": {
@@ -44,7 +59,21 @@
       "comments": 0,
       "url": "https://youtube.com/shorts/-U0KU9GeNhc"
     },
-    "updated": "2026-12-05T18:50+01:00"
+    "updated": "2026-12-05T18:50+01:00",
+    "instagram": {
+      "views": 138,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "url": "https://www.instagram.com/reel/DgstYwoNBip/"
+    },
+    "facebook": {
+      "views": 43,
+      "likes": 0,
+      "comments": 0,
+      "url": "https://facebook.com/reel/1508896974494765/"
+    }
   },
-  "posted": "2026-12-08 20:00 CET"
+  "posted": "2026-12-08 20:00 CET",
+  "ai_label_meta": true
 }

@@ -1,0 +1,26 @@
+{
+  "id": "ta-imt-vs-mine",
+  "profile": "tractoranatomy-yt",
+  "status": "scheduled",
+  "made": "2026-12-16",
+  "title": "Tractor vs anti-tank mine (Tractor Anatomy #2)",
+  "file": "ready/tractor-anatomy/02-imt-vs-mine.mp4",
+  "length_s": 58,
+  "autopilot": false,
+  "autopilot_platforms": [
+    "youtube"
+  ],
+  "caption": "What's left of a tractor after it hits an anti-tank mine? 💥 (3D test)\nA remote-controlled IMT 539 (no driver) rolls over a Yugoslav TMA-3 anti-tank mine in a fenced test field. 3D simulation, not real footage.\n\n- TMA-3: 6.5 kg of TNT (about 14 lb), set off by roughly 180 kg (about 400 lb)\n- IMT 539: 1,630 kg (about 3,600 lb). One front wheel is enough\n- Almost no metal inside, so detectors struggle to find it\n- Bosnia and Herzegovina: around 800 km² still suspected of mines (BHMAC, 2025)\n\nSee a mine sign in the Balkans? Stay out. Do you know someone who farms near an old front line?\n\nSources: Jane's Mines and Mine Clearance (via Wikipedia, TMA-3), BHMAC (May 2025), Croatian government mine action report 2025, tractordata.com.\n3D model: Farming Simulator 22 mod \"IMT 539\" by STEVA (Baltich, Emrah, Xtveki, Rankelja99, Jovan89), used with the authors' permission. Background: Poly Haven (CC0). Narration is an AI voice.\n#tractor #3danimation #landmine #balkans #oldtractors",
+  "note": "English version of the Koma/Poljo mine test, Gemini Charon voice, 3D Blender render.",
+  "publish": {
+    "youtube": {
+      "status": "scheduled",
+      "id": "0b6C9U8J0zQ",
+      "url": "https://youtube.com/shorts/0b6C9U8J0zQ",
+      "account": "Tractor Anatomy",
+      "at": "2026-12-16 03:54",
+      "publish_at": "2026-12-17 15:00"
+    }
+  },
+  "scheduled": "2026-12-17 15:00 CET"
+}

@@ -55,5 +55,26 @@
     "ingested": "2026-12-10 13:44"
   },
   "runner": "actions",
-  "posted": "2026-12-10 20:22 CET"
+  "posted": "2026-12-10 20:22 CET",
+  "stats": {
+    "instagram": {
+      "views": 619,
+      "likes": 20,
+      "comments": 0,
+      "shares": 7,
+      "url": "https://www.instagram.com/reel/Dgx5MGkBYLP/"
+    },
+    "facebook": {
+      "views": 6,
+      "likes": 0,
+      "comments": 0,
+      "url": "https://facebook.com/reel/29776076975337907/"
+    },
+    "youtube": {
+      "views": 31756,
+      "likes": 190,
+      "comments": 10,
+      "url": "https://youtube.com/shorts/UJiX7ibl1MY"
+    }
+  }
 }

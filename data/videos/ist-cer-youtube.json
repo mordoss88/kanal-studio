@@ -1,0 +1,25 @@
+{
+  "id": "ist-cer-youtube",
+  "profile": "istorija",
+  "title": "Cerska bitka 1914 na stolu (YouTube 16:9, 2:33, 6 poglavlja)",
+  "status": "posted",
+  "file": "ready/istorija-bez-filtera/30-cerska-bitka-youtube.mp4",
+  "note": "v2 2026-12-14 (high camera, better trees, no clipping, calmer sound). Long-form YouTube, thumbnail + opis + SRT next to it; not scheduled",
+  "scheduled": "2026-12-14 19:30 CET",
+  "platforms": "YouTube long natively scheduled 19:30 (JWmZJPQD_oA, SRT uploaded); FB uploaded unpublished (1796519029142576), made live by Claude at 19:30",
+  "publish": {
+    "youtube": {
+      "status": "published",
+      "id": "JWmZJPQD_oA",
+      "url": "https://youtu.be/JWmZJPQD_oA",
+      "publish_at": "2026-12-14 19:30"
+    },
+    "facebook": {
+      "status": "published",
+      "id": "1796519029142576",
+      "url": "https://www.facebook.com/reel/1796519029142576",
+      "at": "2026-12-14 19:30"
+    }
+  },
+  "posted": "2026-12-14 19:30 CET"
+}

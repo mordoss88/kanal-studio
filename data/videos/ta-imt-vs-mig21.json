@@ -1,0 +1,26 @@
+{
+  "id": "ta-imt-vs-mig21",
+  "profile": "tractoranatomy-yt",
+  "status": "scheduled",
+  "made": "2026-12-16",
+  "title": "Tractor vs MiG-21 (Tractor Anatomy #4)",
+  "file": "ready/tractor-anatomy/04-imt-vs-mig21.mp4",
+  "length_s": 70,
+  "autopilot": false,
+  "autopilot_platforms": [
+    "youtube"
+  ],
+  "caption": "Can a 39 hp tractor tow a fighter jet? (IMT 539 vs MiG-21)\nA 1,630 kg Yugoslav farm tractor against a 5-tonne supersonic fighter. The surprise is not that it works, it is by how much.\n\n- MiG-21 F-13: about 5 tonnes empty, over 7 tonnes fuelled. Yugoslavia operated 261 MiG-21s from 1962.\n- IMT 539: 1,630 kg (3,600 lb), 39 hp, built in Belgrade.\n- Rolling an aircraft on concrete takes only about 2% of its weight in force, so one fuelled MiG-21 needs roughly 150 kgf.\n- The tractor can put about 740 kgf on the ground before the rear tyres break loose.\n- That is enough for about five fuelled MiG-21s, roughly 36 tonnes. Grip runs out long before the engine does.\n\nThis is why ground crews really do tow aircraft with ordinary tractors.\n\nHow many jets did you think it would manage?\n\nSources: Engineering ToolBox (aircraft rolling resistance), Eagle Tugs technical brief (drawbar pull = drive weight x friction coefficient), globalmilitary.net and MILAVIA (MiG-21F-13 weights), tractordata.com (IMT 539), Serbian MoD / Helion (261 Yugoslav MiG-21s).\n3D models: Farming Simulator 22 mod \"IMT 539\" by STEVA (Baltich, Emrah, Xtveki, Rankelja99, Jovan89), used with the authors' permission; \"MiG-21 Fishbed F (Yugoslav Air Force)\" by diablomj (CC BY 4.0). Background: Poly Haven (CC0). Narration is an AI voice. Simulation from published figures, not real footage.\n#tractor #mig21 #3danimation #oldtractors #aviation",
+  "note": "First bizarre calculated test (Milos picked it). Blender, Gemini Charon voice, Sketchfab MiG-21 CC BY.",
+  "publish": {
+    "youtube": {
+      "status": "scheduled",
+      "id": "zi2-Y0_CgWM",
+      "url": "https://youtube.com/shorts/zi2-Y0_CgWM",
+      "account": "Tractor Anatomy",
+      "at": "2026-12-16 12:09",
+      "publish_at": "2026-12-19 15:00"
+    }
+  },
+  "scheduled": "2026-12-19 15:00 CET"
+}

@@ -1,0 +1,47 @@
+{
+  "profile": "poljoprivreda",
+  "status": "posted",
+  "made": "2026-12-14",
+  "autopilot_platforms": [
+    "instagram",
+    "facebook"
+  ],
+  "platforms": "Posted live 2026-12-15 on Poljo IG+FB+YT (Milos picked, Tomo requests came from there); Koma TikTok by Milos",
+  "id": "polj-tomo-vinkovic-3d",
+  "title": "Tomo Vinković 420 3D - zašto ga i danas kupuju",
+  "file": "ready/other/tomo-vinkovic-420-3d.mp4",
+  "length_s": 56,
+  "note": "3D kako radi, FS22 mod AcaDorcol312/Djordjevich/Bof, not posted",
+  "autopilot": false,
+  "caption": "Mali je, savija se na sredini i ima jedan cilindar. Zašto ljudi i danas kupuju Tomu Vinkovića 420? 🚜\n\n🔧 Motor: Lombardini dizel, 1 cilindar, 817 cm³, oko 18 KS, hlađen vazduhom\n🔄 Zglobni 4x4: savija se na sredini, sva četiri točka vuku\n⚙️ Pozadi priključno vratilo i hidraulika (freza, kosačica, prskalica)\n⚖️ Masa: 851 kg (bez tegova i vozača)\n🏭 Tomo Vinković, Bjelovar, 1953 – 2003\n💶 Polovan: oko 2.500 – 4.650 € (oglasi, decembar 2026)\n\nOd Vardara do Triglava, ko je vozio Tomu? Koliko bi ti dao za njega? 👇\n\nIzvori: uputstvo TV-420 M / TV-523 M, oglasi (polovniautomobili, landwirt.com, bazos.sk), Wikipedia (Tomo Vinković).\n3D model: FS22 mod \"Tomo Vinković 419\" (AcaDorcol312, Djordjevich, Bof), korišćen uz dozvolu autora. Pozadina: Poly Haven (CC0). 3D animacija.\n#tomovinkovic #traktor #zglobnitraktor #poljoprivreda #exyu #vinograd #vocnjak #oldtimer",
+  "publish": {
+    "instagram": {
+      "status": "published",
+      "id": "18043099748885761",
+      "url": "https://www.instagram.com/reel/Dg99mwOOn3o/",
+      "ai_label": true,
+      "at": "2026-12-15 12:51"
+    },
+    "facebook": {
+      "status": "published",
+      "id": "1522200933131473",
+      "url": "https://www.facebook.com/reel/1522200933131473",
+      "scheduled_for": null,
+      "ai_label": true,
+      "at": "2026-12-15 12:52"
+    },
+    "youtube": {
+      "status": "scheduled",
+      "id": "HMNP97gEKmQ",
+      "url": "https://youtube.com/shorts/HMNP97gEKmQ",
+      "account": "Zanimljiva Poljoprivreda",
+      "playlists": [
+        "nothing to do"
+      ],
+      "at": "2026-12-15 12:52",
+      "publish_at": "2026-12-15 13:04 CET"
+    }
+  },
+  "posted": "2026-12-15 13:04 CET",
+  "scheduled": "2026-12-15 13:04 CET"
+}

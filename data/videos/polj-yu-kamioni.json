@@ -1,0 +1,64 @@
+{
+  "profile": "poljoprivreda",
+  "status": "posted",
+  "made": "2026-12-08",
+  "autopilot": false,
+  "autopilot_platforms": [
+    "instagram",
+    "facebook"
+  ],
+  "platforms": "IG+FB live at 13:00 via one-shot task; YouTube scheduled natively; Koma TikTok by Milos",
+  "id": "polj-yu-kamioni",
+  "title": "Top 5 jugoslovenskih kamiona",
+  "file": "ready/other/yu-kamioni-top5.mp4",
+  "length_s": 41.4,
+  "caption": "Top 5 jugoslovenskih kamiona 🚛 Pola Jugoslavije se vozilo na ovome. Koji je tvoj najbolji? Piši u komentarima 👇\n\nFoto: Wikimedia Commons (CC BY-SA / CC0): Srđan Popović, Andrej Danković, ArhistefoBL i drugi.\n#kamion #tam #fap #jugoslavija #zastava",
+  "scheduled": "2026-12-09 13:00 CET",
+  "publish": {
+    "youtube": {
+      "status": "scheduled",
+      "id": "E7IOlrsmKE4",
+      "url": "https://youtube.com/shorts/E7IOlrsmKE4",
+      "account": "Zanimljiva Poljoprivreda",
+      "at": "2026-12-09 07:00",
+      "publish_at": "2026-12-09 13:00"
+    },
+    "instagram": {
+      "status": "published",
+      "id": "18083482736595058",
+      "url": "https://www.instagram.com/reel/DgujilBJHYv/",
+      "ai_label": true,
+      "at": "2026-12-09 13:15"
+    },
+    "facebook": {
+      "status": "published",
+      "id": "1141249595182393",
+      "url": "https://www.facebook.com/reel/1141249595182393",
+      "scheduled_for": null,
+      "ai_label": true,
+      "at": "2026-12-09 13:15"
+    }
+  },
+  "stats": {
+    "instagram": {
+      "views": 474,
+      "likes": 17,
+      "comments": 0,
+      "shares": 2,
+      "url": "https://www.instagram.com/reel/DgujilBJHYv/"
+    },
+    "updated": "2026-12-14T10:07+01:00",
+    "facebook": {
+      "views": 16,
+      "likes": 0,
+      "comments": 0,
+      "url": "https://facebook.com/reel/1141249595182393/"
+    },
+    "youtube": {
+      "views": 452,
+      "likes": 6,
+      "comments": 0,
+      "url": "https://youtube.com/shorts/E7IOlrsmKE4"
+    }
+  }
+}

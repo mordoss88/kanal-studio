@@ -1,0 +1,83 @@
+{
+  "id": "ist-manojlo",
+  "profile": "istorija",
+  "title": "Prvi Srbin koji je poleteo (full motion test)",
+  "status": "posted",
+  "made": "2026-12-09",
+  "file": "ready/istorija-bez-filtera/21-prvi-srbin-poleteo.mp4",
+  "file_tiktok": "ready/istorija-bez-filtera/21-prvi-srbin-poleteo-tiktok.mp4",
+  "length_s": 75.8,
+  "length_tiktok_s": 45.2,
+  "scheduled": "2026-12-09 20:00 CET",
+  "caption": "Beograd, 1841. Kovački kalfa Manojlo napravio je krila od platna i pruća i skočio sa krova Đumrukane da preleti Savu. 🪽\nPrvo ga je stražar oterao sa zvonika Saborne crkve. U zapisniku piše da je „zaklepetao krilima kao slepi miš“, a spasao ga je samo dubok sneg. Šezdeset dve godine pre braće Rajt.\nKo od vaših drugara uvek ima neki plan B? 👇\n#istorija #beograd #avijacija #srbija #istorijabezfiltera",
+  "autopilot": true,
+  "autopilot_platforms": [
+    "instagram",
+    "facebook",
+    "youtube",
+    "tiktok"
+  ],
+  "platforms": "YouTube native; FB+IG live at 20:01 via autopilot run (live-vs-scheduled test); TikTok inbox 18:45",
+  "ai_label_meta": true,
+  "note": "full-motion photoreal test, shorts/srpska-istorija/manojlo-let",
+  "publish": {
+    "youtube": {
+      "status": "private-needs-tap",
+      "id": "hx-_b8imC-Y",
+      "url": "https://youtube.com/shorts/hx-_b8imC-Y",
+      "account": "Istorija bez filtera TV",
+      "playlists": [
+        "nothing to do"
+      ],
+      "at": "2026-12-09 15:17",
+      "publish_at": "2026-12-09 20:00"
+    },
+    "instagram": {
+      "status": "published",
+      "id": "18138780226808696",
+      "url": "https://www.instagram.com/reel/DgvS5oLNv5M/",
+      "note": "found already live (duplicate guard)",
+      "ai_label": true,
+      "at": "2026-12-09 22:14"
+    },
+    "facebook": {
+      "status": "published",
+      "id": "1584868603402676",
+      "url": "https://www.facebook.com/reel/1584868603402676/",
+      "note": "found already live (duplicate guard)",
+      "ai_label": true,
+      "at": "2026-12-09 22:14"
+    },
+    "tiktok": {
+      "status": "in-inbox-needs-tap",
+      "publish_id": "v_inbox_file~v2.7717415217092921351",
+      "note": "Open TikTok, tap the inbox notification, paste caption, turn on AI label, check Stitch + Duet + Comments are ON, post.",
+      "caption_to_paste": "Beograd, 1841. Kovački kalfa Manojlo napravio je krila od platna i pruća i skočio sa krova Đumrukane da preleti Savu. 🪽\nPrvo ga je stražar oterao sa zvonika Saborne crkve. U zapisniku piše da je „zaklepetao krilima kao slepi miš“, a spasao ga je samo dubok sneg. Šezdeset dve godine pre braće Rajt.\nKo od vaših drugara uvek ima neki plan B? 👇\n#istorija #beograd #avijacija #srbija #istorijabezfiltera",
+      "chat_message": "TikTok inbox: Prvi Srbin koji je poleteo (full motion test)\nOpen TikTok, tap the inbox notification, paste this caption, add a sound, turn the AI label ON, check Stitch/Duet/Comments are ON, Post.\n\nBeograd, 1841. Kovački kalfa Manojlo napravio je krila od platna i pruća i skočio sa krova Đumrukane da preleti Savu. 🪽\nPrvo ga je stražar oterao sa zvonika Saborne crkve. U zapisniku piše da je „zaklepetao krilima kao slepi miš“, a spasao ga je samo dubok sneg. Šezdeset dve godine pre braće Rajt.\nKo od vaših drugara uvek ima neki plan B? 👇\n#istorija #beograd #avijacija #srbija #istorijabezfiltera",
+      "at": "2026-12-09 22:14"
+    }
+  },
+  "posted": "2026-12-09 22:14 CET",
+  "stats": {
+    "instagram": {
+      "views": 142,
+      "likes": 2,
+      "comments": 0,
+      "shares": 0,
+      "url": "https://www.instagram.com/reel/DgvS5oLNv5M/"
+    },
+    "updated": "2026-12-14T10:07+01:00",
+    "facebook": {
+      "views": 34536,
+      "likes": 256,
+      "comments": 4,
+      "url": "https://facebook.com/reel/1584868603402676/"
+    },
+    "youtube": {
+      "views": 5526,
+      "likes": 144,
+      "comments": 2,
+      "url": "https://youtube.com/shorts/hx-_b8imC-Y"
+    }
+  }
+}

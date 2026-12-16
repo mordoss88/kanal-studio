@@ -1,6 +1,6 @@
 {
   "profile": "istorija",
-  "status": "ready",
+  "status": "posted",
   "made": "2026-12-02",
   "autopilot": false,
   "platforms": "TikTok photo slideshow + Meta/YouTube mp4 with our original music; Milos posts all by hand",
@@ -28,6 +28,22 @@
       "likes": 55,
       "comments": 5,
       "url": "https://facebook.com/reel/4720932568193641/"
+    }
+  },
+  "ai_label_meta": true,
+  "publish": {
+    "facebook": {
+      "status": "published",
+      "id": "4720932568193641",
+      "url": "https://www.facebook.com/reel/4720932568193641",
+      "at": "2026-12-02 20:10",
+      "source": "api-sync 2026-12-09"
+    },
+    "instagram": {
+      "status": "published",
+      "url": "https://www.instagram.com/reel/DgdYQPJK1Zt/",
+      "at": "2026-12-02 20:10",
+      "source": "api-sync 2026-12-09"
     }
   }
 }

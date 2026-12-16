@@ -1,0 +1,23 @@
+{
+  "profile": "poljoprivreda",
+  "status": "posted",
+  "made": "2026-12-11",
+  "id": "polj-malina-2027-long",
+  "title": "Da li se malina isplati u 2027? Računica za 40 ari (long-form)",
+  "file": "ready/zanimljiva-poljoprivreda/malina-2027-dugi-video.mp4",
+  "length_s": 432.1,
+  "scheduled": "2026-12-11 12:30 CET",
+  "autopilot": false,
+  "platforms": "YouTube long-form only, scheduled natively",
+  "publish": {
+    "youtube": {
+      "status": "scheduled",
+      "id": "zaMykVbYiHQ",
+      "url": "https://youtu.be/zaMykVbYiHQ",
+      "account": "Zanimljiva Poljoprivreda",
+      "at": "2026-12-11 00:52",
+      "publish_at": "2026-12-11 12:30"
+    }
+  },
+  "posted": "2026-12-11 12:30 CET"
+}

@@ -1,0 +1,26 @@
+{
+  "id": "ta-imt539",
+  "profile": "tractoranatomy-yt",
+  "status": "scheduled",
+  "made": "2026-12-15",
+  "title": "IMT 539 in 3D (Tractor Anatomy #1)",
+  "file": "ready/tractor-anatomy/01-imt539.mp4",
+  "length_s": 46,
+  "autopilot": false,
+  "autopilot_platforms": [
+    "youtube"
+  ],
+  "caption": "The Massey Ferguson 35 that was born in Yugoslavia 🚜 (IMT 539 in 3D)\n\nYugoslavia's IMT factory built Massey Ferguson designs under licence from the 1950s, and the 539 grew out of the MF 35.\n\n🔧 3-cylinder diesel, 2.5 L, 39 hp, based on a Perkins design\n⛽ 35 L (about 9 US gal) tank, mechanical injection pump\n⚙️ 6 forward, 2 reverse\n🏗️ Three-point hitch lifts 1,100 kg (about 2,400 lb)\n⚖️ 1,630 kg (about 3,600 lb)\n🏭 1988: the factory's record year, 42,000 tractors\n\nWould you take one over a real MF 35? Ever seen an IMT where you live? 👇\n\nSources: tractordata.com, koneviesti.fi, Wikipedia (Industry of Machinery and Tractors). 3D model: Farming Simulator 22 mod \"IMT 539\" by STEVA (Baltich, Emrah, Xtveki, Rankelja99, Jovan89), used with the authors' permission. Background: Poly Haven (CC0). AI narration.\n#tractor #masseyferguson #oldtractors #3danimation #howitworks",
+  "note": "English re-voice of the IMT 539 teardown, ElevenLabs Bill, country stamp YUGOSLAVIA + trivia. YouTube scheduled natively with yt_one.py.",
+  "publish": {
+    "youtube": {
+      "status": "scheduled",
+      "id": "9RfVuKAiVHQ",
+      "url": "https://youtube.com/shorts/9RfVuKAiVHQ",
+      "account": "Tractor Anatomy",
+      "at": "2026-12-16 00:04",
+      "publish_at": "2026-12-16 15:00"
+    }
+  },
+  "scheduled": "2026-12-16 15:00 CET"
+}

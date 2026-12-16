@@ -29,5 +29,25 @@
     },
     "handed_over": "2026-12-15 10:42",
     "ingested": "2026-12-15 10:44"
-  }
+  },
+  "publish": {
+    "youtube": {
+      "status": "scheduled",
+      "id": "k7mYPlFbHJc",
+      "url": "https://youtube.com/shorts/k7mYPlFbHJc",
+      "account": "Zanimljiva Poljoprivreda",
+      "playlists": [
+        "nothing to do"
+      ],
+      "at": "2026-12-15 21:56",
+      "publish_at": "2026-12-16 18:00 CET"
+    }
+  },
+  "series": "IMT vs Rakovica",
+  "episode": 1,
+  "score": "Rakovica 1:0",
+  "youtube_playlist": "PLKwmrgUniEb8",
+  "aka": [
+    "polj-imt-vs-rak-1"
+  ]
 }

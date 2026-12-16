@@ -1,0 +1,32 @@
+{
+  "profile": "poljoprivreda",
+  "status": "posted",
+  "autopilot": false,
+  "autopilot_platforms": [
+    "facebook"
+  ],
+  "platforms": "FB new page only, posted live by Claude (Milos asked 2026-12-14 23:07)",
+  "id": "pfb-imt-vs-rak-1",
+  "source_video": "polj-imt-vs-rak-1",
+  "title": "IMT vs Rakovica · Epizoda 1: vuča",
+  "file": "ready/other/imt-vs-rakovica-1-vuca-poljo.mp4",
+  "caption": "IMT vs Rakovica · Epizoda 1\nIMT 539 ili Rakovica 65? Vezali smo ih lancem da vidimo ko je jači ⛓️🚜\n\n🔴 IMT 539: 39 KS, 1.630 kg\n🔵 Rakovica 65: 63 KS, preko 2 tone\n🏆 Disciplina 1, vuča: Rakovica vodi 1:0\n\nU vuči odlučuju snaga i težina, a Rakovica ima 24 konja više i preko pola tone više. Simulacija po fabričkim podacima.\n\nKoju disciplinu testiramo sledeću: hidrauliku, brzinu ili potrošnju? I za koga navijaš, piši odakle si 👇\n\nPodaci: tractordata.com, de.wikibooks Traktorenlexikon. 3D modeli: FS22 mod \"IMT 539\" (STEVA; Baltich, Emrah, Xtveki, Rankelja99, Jovan89) i FS17 mod \"Rakovica65\" (Milos_98; Nik445, Dorcolac94, Evandor el Maestro), uz dozvolu autora. Model vozača: jungle_jim (Sketchfab, CC BY).\n#imt539 #rakovica #traktor #poljoprivreda #exyu",
+  "series": "IMT vs Rakovica",
+  "episode": 1,
+  "note": "Clothed-driver Poljo version, Epizoda 1, no links in caption.",
+  "publish": {
+    "facebook": {
+      "status": "published",
+      "id": "1467080752299829",
+      "url": "https://www.facebook.com/reel/1467080752299829",
+      "scheduled_for": null,
+      "ai_label": true,
+      "at": "2026-12-14 23:07"
+    }
+  },
+  "stats": {
+    "facebook": {
+      "url": "https://www.facebook.com/reel/1467080752299829"
+    }
+  }
+}

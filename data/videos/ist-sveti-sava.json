@@ -19,11 +19,12 @@
   "platforms": "IG+FB+YouTube via autopilot at the slot; TikTok cut (file_tiktok) posted by Milos by hand at the same time",
   "publish": {
     "facebook": {
-      "status": "scheduled",
-      "id": "1882224526185085",
-      "url": "https://www.facebook.com/reel/1882224526185085",
-      "scheduled_for": "2026-12-07T20:00:00+01:00",
-      "at": "2026-12-02 14:02"
+      "status": "published",
+      "id": "1724416542528369",
+      "url": "https://www.facebook.com/reel/1724416542528369",
+      "note": "shared from Milos's hand IG post; autopilot repost 2147638576124218 deleted (double post) 2026-12-07",
+      "ai_label": true,
+      "at": "2026-12-07 21:30"
     },
     "youtube": {
       "status": "scheduled",
@@ -33,6 +34,20 @@
       "at": "2026-12-02 13:24",
       "publish_at": "2026-12-07 20:00 CET",
       "note": "v1 cut and caption kept on YouTube by Milos's choice (2026-12-02)"
+    },
+    "tiktok": {
+      "status": "in-inbox-needs-tap",
+      "publish_id": "v_inbox_file~v2.7716619316371900424",
+      "note": "Open TikTok, tap the inbox notification, paste caption, turn on AI label, check Stitch + Duet + Comments are ON, post.",
+      "caption_to_paste": "„Istok na Zapadu, Zapad na Istoku“: reči koje su Svetom Savi stavljene u usta. 📜\nPrvi put su štampane tek 1980, u zbirci priča iz Krnjeva kod Velike Plane. To je dokazao akademik Sima Ćirković.\nKoji još citat mislite da je izmišljen? 👇\n#istorija #srbija #svetisava #istorijabezfiltera #zanimljivosti",
+      "chat_message": "TikTok inbox: Sveti Sava to nije rekao (Istok na Zapadu)\nOpen TikTok, tap the inbox notification, paste this caption, add a sound, turn the AI label ON, check Stitch/Duet/Comments are ON, Post.\n\n„Istok na Zapadu, Zapad na Istoku“: reči koje su Svetom Savi stavljene u usta. 📜\nPrvi put su štampane tek 1980, u zbirci priča iz Krnjeva kod Velike Plane. To je dokazao akademik Sima Ćirković.\nKoji još citat mislite da je izmišljen? 👇\n#istorija #srbija #svetisava #istorijabezfiltera #zanimljivosti",
+      "at": "2026-12-07 18:46"
+    },
+    "instagram": {
+      "status": "published",
+      "by": "hand (Milos, 720p copy)",
+      "at": "2026-12-07 21:30",
+      "url": "https://www.instagram.com/reel/DgqSp7WtUIl/"
     }
   },
   "replaced": "2026-12-02 v2 (respectful framing) on FB/IG/TikTok; YouTube keeps v1 U2DWsIaCobQ (Milos: YT viewers less bigoted)",
@@ -43,7 +58,21 @@
       "comments": 0,
       "url": "https://youtube.com/shorts/U2DWsIaCobQ"
     },
-    "updated": "2026-12-05T18:50+01:00"
+    "updated": "2026-12-05T18:50+01:00",
+    "instagram": {
+      "views": 132,
+      "likes": 2,
+      "comments": 0,
+      "shares": 0,
+      "url": "https://www.instagram.com/reel/DgqSp7WtUIl/"
+    },
+    "facebook": {
+      "views": 2118,
+      "likes": 6,
+      "comments": 0,
+      "url": "https://facebook.com/reel/1724416542528369/"
+    }
   },
-  "posted": "2026-12-07 20:00 CET"
+  "posted": "2026-12-07 20:00 CET",
+  "ai_label_meta": true
 }

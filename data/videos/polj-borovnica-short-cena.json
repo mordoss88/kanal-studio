@@ -57,5 +57,13 @@
     "handed_over": "2026-12-13 22:29",
     "ingested": "2026-12-13 22:30"
   },
-  "posted": "2026-12-14 13:03 CET"
+  "posted": "2026-12-14 13:03 CET",
+  "stats": {
+    "youtube": {
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "url": "https://youtube.com/shorts/3qA_VOSdQXw"
+    }
+  }
 }
