@@ -1,0 +1,31 @@
+{
+  "profile": "poljoprivreda",
+  "status": "scheduled",
+  "made": "2026-12-16",
+  "autopilot": true,
+  "autopilot_platforms": [
+    "instagram",
+    "facebook",
+    "youtube"
+  ],
+  "platforms": "IG+FB+YT via autopilot (Actions) live at the slot",
+  "id": "polj-tuja-zima",
+  "title": "Tuja se zimi ne smrzne, nego osuši",
+  "file": "ready/zanimljiva-poljoprivreda/23-tuja-zima.mp4",
+  "length_s": 30.4,
+  "scheduled": "2026-12-27 19:30 CET",
+  "caption": "Tuje i četinari posle zime žute od suše, a ne od mraza. 🌲\nZimzelene biljke i zimi gube vodu, a koren je iz smrznute zemlje ne može povući.\nDa li vi zalivate tuje i četinare zimi? 👇\n#tuja #četinari #dvorište #bašta #zanimljivapoljoprivreda",
+  "runner": "actions",
+  "note_pace": "fast pace (1.25x), 720p, loudnorm; live at slot, no API scheduling",
+  "media": {
+    "status": "pending",
+    "release": "media-polj-tuja-zima",
+    "files": {
+      "polj-tuja-zima.mp4": {
+        "sha256": "e7587f93784cc44b1fa5e72c4d25c5b6daa60d3f1be5af748ae4882751271893",
+        "size": 8272178
+      }
+    },
+    "handed_over": "2026-12-17 00:22"
+  }
+}
