@@ -44,6 +44,43 @@
       "caption_to_paste": "Petar Živković, 2. deo: general sa orgija postaje premijer Šestojanuarske diktature. ⚖️\nSolunski proces, ubistva protivnika režima, apel koji je potpisao Ajnštajn, a on umire mirno u Londonu.\nKo je po vama najgori premijer u našoj istoriji? 👇\n#istorija #petarzivkovic #sestojanuarskadiktatura #kraljaleksandar #istorijabezfiltera",
       "chat_message": "TikTok inbox: Petar Živković, 2. deo: od orgija do diktature\nOpen TikTok, tap the inbox notification, paste this caption, add a sound, turn the AI label ON (mandatory, never skip it), check Stitch/Duet/Comments are ON, Post.\n\nPetar Živković, 2. deo: general sa orgija postaje premijer Šestojanuarske diktature. ⚖️\nSolunski proces, ubistva protivnika režima, apel koji je potpisao Ajnštajn, a on umire mirno u Londonu.\nKo je po vama najgori premijer u našoj istoriji? 👇\n#istorija #petarzivkovic #sestojanuarskadiktatura #kraljaleksandar #istorijabezfiltera",
       "at": "2026-12-16 18:38"
+    },
+    "instagram": {
+      "status": "error",
+      "error": "RuntimeError: Instagram upload failed after 8 attempts: Meta API error 400: {'debug_info': {'retriable': False, 'type': 'ProcessingFailedError', 'message': 'Request processing failed'}}",
+      "at": "2026-12-16 19:59"
+    },
+    "facebook": {
+      "status": "published",
+      "id": "1827014881891311",
+      "url": "https://www.facebook.com/reel/1827014881891311",
+      "scheduled_for": null,
+      "at": "2026-12-16 20:00",
+      "first_comment": {
+        "status": "posted",
+        "id": "1827014881891311_1088268454285039",
+        "text": "Da li ste znali za ovu priču? Koju priču da ispričamo sledeću? 👇"
+      }
+    },
+    "youtube": {
+      "status": "published",
+      "id": "EtT_bWHfrm0",
+      "url": "https://youtube.com/shorts/EtT_bWHfrm0",
+      "account": "Istorija bez filtera TV",
+      "playlists": [
+        "nothing to do"
+      ],
+      "at": "2026-12-16 20:00"
+    }
+  },
+  "stories": {
+    "facebook": {
+      "status": "published",
+      "id": "1162461593314008",
+      "post_id": "1999653508066075",
+      "url": "https://www.facebook.com/stories/1478540475350326",
+      "timeline_unpublish": "200 {\"success\":true}",
+      "at": "2026-12-16 20:01"
     }
   }
 }

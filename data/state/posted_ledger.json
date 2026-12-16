@@ -727,6 +727,20 @@
    "video": "polj-sinica-vocnjak",
    "url": "https://www.facebook.com/reel/2261144988164120",
    "status": "published"
+  },
+  {
+   "key": "istorija:facebook",
+   "sha256": "a132ba6ea6f431aa374e462be12fc72e081fdcc2e7969a8c878d2e00aefb2775",
+   "video": "ist-orgije-2",
+   "url": "https://www.facebook.com/reel/1827014881891311",
+   "status": "published"
+  },
+  {
+   "key": "istorija:youtube",
+   "sha256": "a132ba6ea6f431aa374e462be12fc72e081fdcc2e7969a8c878d2e00aefb2775",
+   "video": "ist-orgije-2",
+   "url": "https://youtube.com/shorts/EtT_bWHfrm0",
+   "status": "published"
   }
  ]
 }
