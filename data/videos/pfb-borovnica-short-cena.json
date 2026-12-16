@@ -1,7 +1,7 @@
 {
   "profile": "poljoprivreda",
-  "status": "scheduled",
-  "autopilot": true,
+  "status": "dropped",
+  "autopilot": false,
   "autopilot_platforms": [
     "facebook"
   ],
@@ -13,7 +13,7 @@
   "scheduled": "2026-12-24 11:00 CET",
   "caption": "Borovnica na 40 ari: 21.600 € ulaganja, a cena pala sa 760 na 200 dinara?! Cela računica u videu na kanalu: https://youtu.be/KTVbc7AECGM Da li bi ti sadio borovnicu ili malinu?\n\n#borovnica #poljoprivreda #voćarstvo #malina #isplativost",
   "runner": "actions",
-  "note": "Backfill onto new FB page (went to old page Dec 14 before the token switch).",
+  "note": "Backfill onto new FB page (went to old page Dec 14 before the token switch). | 2026-12-16 Milos: DROPPED, no more shorts cut from longer videos (\"don't look wholesome\").",
   "media": {
     "status": "ready",
     "release": "media-pfb-borovnica-short-cena",

@@ -1,6 +1,6 @@
 {
   "profile": "poljoprivreda",
-  "status": "scheduled",
+  "status": "dropped",
   "made": "2026-12-13",
   "id": "polj-borovnica-short-cekanje",
   "title": "Koliko se čeka pun rod borovnice?",
@@ -8,7 +8,7 @@
   "length_s": 44.4,
   "caption": "Koliko se čeka pun rod borovnice? Godina po godina, kilogram po kilogram. Da li se na kraju isplati, pogledaj u celom videu na kanalu: https://youtu.be/KTVbc7AECGM Koliko vaša borovnica rađa?\n\n#borovnica #voćarstvo #prinos #poljoprivreda #malina",
   "scheduled": "2026-12-17 13:00 CET",
-  "autopilot": true,
+  "autopilot": false,
   "autopilot_platforms": [
     "instagram",
     "facebook"
@@ -35,13 +35,14 @@
   },
   "publish": {
     "youtube": {
-      "status": "scheduled",
+      "status": "cancelled",
       "id": "OiLlZYnthp4",
       "url": "https://youtube.com/shorts/OiLlZYnthp4",
       "account": "Zanimljiva Poljoprivreda",
       "at": "2026-12-15 14:00",
-      "publish_at": "2026-12-17 13:00"
+      "publish_at": "2026-12-17 13:00",
+      "note": "set private, publishAt removed 2026-12-16"
     }
   },
-  "note": "re-cut 2026-12-15: new clear opening (sh_cek2) instead of 'A sad, strpljenje'"
+  "note": "re-cut 2026-12-15: new clear opening (sh_cek2) instead of 'A sad, strpljenje' | 2026-12-16 Milos: DROPPED, no more shorts cut from longer videos (\"don't look wholesome\")."
 }
