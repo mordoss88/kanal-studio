@@ -35,12 +35,13 @@
   },
   "publish": {
     "youtube": {
-      "status": "scheduled",
+      "status": "deleted",
       "id": "k3488G3vRAY",
       "url": "https://youtube.com/shorts/k3488G3vRAY",
       "account": "Zanimljiva Poljoprivreda",
       "at": "2026-12-14 19:51",
-      "publish_at": "2026-12-15 13:00"
+      "publish_at": "2026-12-15 13:00",
+      "note": "deleted 2026-12-16: cut-down short below account median (Milos)"
     },
     "instagram": {
       "status": "published",

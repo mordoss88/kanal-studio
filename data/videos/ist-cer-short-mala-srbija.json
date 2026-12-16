@@ -50,14 +50,15 @@
       "at": "2026-12-15 13:03"
     },
     "youtube": {
-      "status": "private-needs-tap",
+      "status": "deleted",
       "id": "m0wf767Aa0o",
       "url": "https://youtube.com/shorts/m0wf767Aa0o",
       "account": "Istorija bez filtera TV",
       "playlists": [
         "nothing to do"
       ],
-      "at": "2026-12-15 13:03"
+      "at": "2026-12-15 13:03",
+      "note": "deleted 2026-12-16: cut-down short below account median (Milos)"
     },
     "tiktok": {
       "status": "in-inbox-needs-tap",

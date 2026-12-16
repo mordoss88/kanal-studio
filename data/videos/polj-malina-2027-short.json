@@ -18,12 +18,13 @@
   "platforms": "IG+FB via Actions 13:00; YouTube Short scheduled natively (7vDJxleGxjo) linking to long video zaMykVbYiHQ; TikTok by Milos",
   "publish": {
     "youtube": {
-      "status": "scheduled",
+      "status": "deleted",
       "id": "7vDJxleGxjo",
       "url": "https://youtube.com/shorts/7vDJxleGxjo",
       "account": "Zanimljiva Poljoprivreda",
       "at": "2026-12-11 00:57",
-      "publish_at": "2026-12-11 13:00"
+      "publish_at": "2026-12-11 13:00",
+      "note": "deleted 2026-12-16: cut-down short below account median (Milos)"
     },
     "instagram": {
       "status": "published",
@@ -32,11 +33,12 @@
       "at": "2026-12-11 13:18"
     },
     "facebook": {
-      "status": "published",
+      "status": "deleted",
       "id": "1467953621630692",
       "url": "https://www.facebook.com/reel/1467953621630692",
       "scheduled_for": null,
-      "at": "2026-12-11 13:18"
+      "at": "2026-12-11 13:18",
+      "note": "deleted 2026-12-16: cut-down short below account median (Milos)"
     }
   },
   "media": {
