@@ -9,7 +9,7 @@
   "ai_label_meta": true,
   "runner": "actions",
   "profile": "istorija",
-  "status": "scheduled",
+  "status": "posted",
   "made": "2026-12-11",
   "platforms": "IG+FB+YouTube via Actions at the slot; same file to TikTok inbox",
   "id": "ist-orgije-2",
@@ -46,9 +46,15 @@
       "at": "2026-12-16 18:38"
     },
     "instagram": {
-      "status": "error",
-      "error": "RuntimeError: Instagram upload failed after 8 attempts: Meta API error 400: {'debug_info': {'retriable': False, 'type': 'ProcessingFailedError', 'message': 'Request processing failed'}}",
-      "at": "2026-12-16 19:59"
+      "status": "published",
+      "id": "18135107996477378",
+      "url": "https://www.instagram.com/reel/DhBVnP3sz1z/",
+      "at": "2026-12-16 20:19",
+      "first_comment": {
+        "status": "posted",
+        "id": "18667310380026363",
+        "text": "Da li ste znali za ovu priču? Koju priču da ispričamo sledeću? 👇"
+      }
     },
     "facebook": {
       "status": "published",
@@ -81,6 +87,12 @@
       "url": "https://www.facebook.com/stories/1478540475350326",
       "timeline_unpublish": "200 {\"success\":true}",
       "at": "2026-12-16 20:01"
+    },
+    "instagram": {
+      "status": "error",
+      "error": "RuntimeError: Instagram story upload failed: Meta API error 400: {'debug_info': {'retriable': False, 'type': 'ProcessingFailedError', 'message': 'Request processing failed'}}",
+      "at": "2026-12-16 20:25"
     }
-  }
+  },
+  "posted": "2026-12-16 20:25 CET"
 }
