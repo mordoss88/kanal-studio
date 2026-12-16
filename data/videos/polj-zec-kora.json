@@ -1,0 +1,31 @@
+{
+  "profile": "poljoprivreda",
+  "status": "scheduled",
+  "made": "2026-12-16",
+  "autopilot": true,
+  "autopilot_platforms": [
+    "instagram",
+    "facebook",
+    "youtube"
+  ],
+  "platforms": "IG+FB+YT via autopilot (Actions) live at the slot",
+  "id": "polj-zec-kora",
+  "title": "Zec zimi glođe mlade voćke",
+  "file": "ready/zanimljiva-poljoprivreda/18-zec-kora.mp4",
+  "length_s": 31.5,
+  "scheduled": "2026-12-22 19:30 CET",
+  "caption": "Zec zimi glođe koru mladih voćaka, i to može da ih osuši. 🐇\nAko je kora oglodana ukrug oko stabla, sokovi ne mogu da prođu.\nKo je vama pravio veću štetu u voćnjaku, zec ili srna? 👇\n#voćnjak #voćke #zec #selo #zanimljivapoljoprivreda",
+  "runner": "actions",
+  "note_pace": "fast pace (1.25x), 720p, loudnorm; live at slot, no API scheduling",
+  "media": {
+    "status": "pending",
+    "release": "media-polj-zec-kora",
+    "files": {
+      "polj-zec-kora.mp4": {
+        "sha256": "6496e29f142a73499d2084dafef80c47ea81ce09ba1eac5121f1dc6707673d56",
+        "size": 4826136
+      }
+    },
+    "handed_over": "2026-12-17 00:20"
+  }
+}
