@@ -16,14 +16,20 @@
   "note": "Best Poljo advice reels re-posted on the renamed TikTok (Milos 2026-12-16)",
   "made": "2026-12-16",
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-ktt-krompir-sladak",
     "files": {
       "ktt-krompir-sladak.mp4": {
+        "asset_id": 887816684,
+        "name": "ktt-krompir-sladak.mp4",
+        "size": 6705890,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/887816684",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-ktt-krompir-sladak/ktt-krompir-sladak.mp4",
         "sha256": "0f509124dc9f47c680596807dbe2c8c6e3b86f68f3d3007d913a6d2401ef3c9e",
-        "size": 6705890
+        "role": "video"
       }
     },
-    "handed_over": "2026-12-16 01:14"
+    "handed_over": "2026-12-16 01:14",
+    "ingested": "2026-12-16 01:15"
   }
 }

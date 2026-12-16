@@ -16,14 +16,20 @@
   "note": "Best Poljo advice reels re-posted on the renamed TikTok (Milos 2026-12-16)",
   "made": "2026-12-16",
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-ktt-pcele-zimi",
     "files": {
       "ktt-pcele-zimi.mp4": {
+        "asset_id": 887811698,
+        "name": "ktt-pcele-zimi.mp4",
+        "size": 6767885,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/887811698",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-ktt-pcele-zimi/ktt-pcele-zimi.mp4",
         "sha256": "ad87ce8d598dec24781a0ed31712589c5777940a655fdbf10260120b8b357c3c",
-        "size": 6767885
+        "role": "video"
       }
     },
-    "handed_over": "2026-12-16 01:13"
+    "handed_over": "2026-12-16 01:13",
+    "ingested": "2026-12-16 01:15"
   }
 }

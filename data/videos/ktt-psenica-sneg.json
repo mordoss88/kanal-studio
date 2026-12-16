@@ -16,14 +16,20 @@
   "note": "Best Poljo advice reels re-posted on the renamed TikTok (Milos 2026-12-16)",
   "made": "2026-12-16",
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-ktt-psenica-sneg",
     "files": {
       "ktt-psenica-sneg.mp4": {
+        "asset_id": 887817197,
+        "name": "ktt-psenica-sneg.mp4",
+        "size": 8095167,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/887817197",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-ktt-psenica-sneg/ktt-psenica-sneg.mp4",
         "sha256": "5ec73d2635796d73d2eef74df24a416e96708740fd633a94ff00559ebe3f34a4",
-        "size": 8095167
+        "role": "video"
       }
     },
-    "handed_over": "2026-12-16 01:14"
+    "handed_over": "2026-12-16 01:14",
+    "ingested": "2026-12-16 01:15"
   }
 }

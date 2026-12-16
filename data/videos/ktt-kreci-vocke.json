@@ -16,14 +16,20 @@
   "note": "Best Poljo advice reels re-posted on the renamed TikTok (Milos 2026-12-16)",
   "made": "2026-12-16",
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-ktt-kreci-vocke",
     "files": {
       "ktt-kreci-vocke.mp4": {
+        "asset_id": 887816362,
+        "name": "ktt-kreci-vocke.mp4",
+        "size": 13504830,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/887816362",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-ktt-kreci-vocke/ktt-kreci-vocke.mp4",
         "sha256": "07bc4a45044cf24714a522f4a959a6f5436c7fe753500585a8c95ff3149d8eaf",
-        "size": 13504830
+        "role": "video"
       }
     },
-    "handed_over": "2026-12-16 01:13"
+    "handed_over": "2026-12-16 01:13",
+    "ingested": "2026-12-16 01:15"
   }
 }

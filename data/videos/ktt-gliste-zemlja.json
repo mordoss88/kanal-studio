@@ -16,14 +16,20 @@
   "note": "Best Poljo advice reels re-posted on the renamed TikTok (Milos 2026-12-16)",
   "made": "2026-12-16",
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-ktt-gliste-zemlja",
     "files": {
       "ktt-gliste-zemlja.mp4": {
+        "asset_id": 887815859,
+        "name": "ktt-gliste-zemlja.mp4",
+        "size": 7422675,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/887815859",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-ktt-gliste-zemlja/ktt-gliste-zemlja.mp4",
         "sha256": "9e09b2bd01ee9ceea4d33ed7c0d34d6f17be80b563f65bced478c14dee14805d",
-        "size": 7422675
+        "role": "video"
       }
     },
-    "handed_over": "2026-12-16 01:14"
+    "handed_over": "2026-12-16 01:14",
+    "ingested": "2026-12-16 01:15"
   }
 }

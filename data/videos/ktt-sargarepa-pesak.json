@@ -16,14 +16,20 @@
   "note": "Best Poljo advice reels re-posted on the renamed TikTok (Milos 2026-12-16)",
   "made": "2026-12-16",
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-ktt-sargarepa-pesak",
     "files": {
       "ktt-sargarepa-pesak.mp4": {
+        "asset_id": 887817442,
+        "name": "ktt-sargarepa-pesak.mp4",
+        "size": 4566316,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/887817442",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-ktt-sargarepa-pesak/ktt-sargarepa-pesak.mp4",
         "sha256": "6d48b1b8d5a95072f7e9b48e39ef1239aab475e42e9a0271151c1f3841438669",
-        "size": 4566316
+        "role": "video"
       }
     },
-    "handed_over": "2026-12-16 01:14"
+    "handed_over": "2026-12-16 01:14",
+    "ingested": "2026-12-16 01:15"
   }
 }
