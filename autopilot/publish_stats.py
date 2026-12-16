@@ -24,7 +24,7 @@ from . import stats, store
 BUILD = store.TOOL_DIR / "build"
 PATH = os.environ.get("STATS_PATH", "stats-x7k2")
 NAMES = {"istorija": "Istorija bez filtera", "lovelies": "Kiki Tells", "poljoprivreda": "Zanimljiva poljoprivreda",
-         "kombend": "Poljo TikTok (ex Koma)"}
+         "kombend": "Poljo TikTok (ex Koma)", "tractoranatomy": "Tractor Anatomy"}
 
 
 def _n(v):
@@ -148,6 +148,13 @@ input,select{background:var(--sf);border:0;color:var(--tx);border-radius:12px;pa
 .pcard .pls{margin-top:auto;display:flex;flex-wrap:wrap;gap:6px}.pcard .pls .tag{margin:0}
 .chip .av{width:18px;height:18px;margin-right:6px;box-shadow:none}
 .sep{display:inline-block;width:12px}
+.dh{grid-column:1/-1;margin:14px 4px 0;font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;color:var(--lime)}.dh:first-child{margin-top:0}
+.pvb{font-size:14px;padding:10px 15px}.pvb b{margin-left:4px;opacity:.8}.pvb .ic{width:15px;height:15px;vertical-align:-2px}
+.cap{white-space:pre-wrap;font-size:14px;line-height:1.45;padding:12px;border-radius:12px;box-shadow:var(--neoin);overflow-wrap:anywhere;user-select:all}
+.snd{font-size:13px;color:var(--mu)}.snd b{color:var(--tx);display:inline;margin:0}.bts{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.tt.dn{opacity:.45}.tip2{grid-column:1/-1;font-size:12.5px;color:var(--mu);padding:0 4px}.s-Onhold,.s-Overdue{background:var(--pink)}.s-Idea{background:#aab3c5}
+[data-theme=light] .dh{color:#6d6875}
+
 .pchip{display:inline-flex;align-items:center;justify-content:center;min-width:40px;height:36px;padding:0 12px}.ic{width:18px;height:18px;display:block}
 .pchip.facebook.on{color:var(--fb)}.pchip.instagram.on{color:var(--ig)}.pchip.youtube.on{color:var(--yt)}.pchip.tiktok.on{color:var(--tx)}
 .seg{display:flex;gap:4px;padding:4px;border-radius:12px;box-shadow:var(--neoin);background:var(--sf)}
@@ -224,25 +231,55 @@ const chans=Object.keys(D.channels);
 function rows(){const out=[];for(const c of chans){if(ch!="all"&&ch!=c)continue;
  for(const[p,items]of Object.entries(D.channels[c]))for(const r of items)out.push({...r,c,p});}return out}
 const chanId=n=>chans.find(c=>NAMES[c]==n)||"";
+// ---- Planned tab (2026-12-16): three views. next = only what is still to go out, by day; tiktok = the
+// TikTok posts Milos finishes by hand (caption to paste, sound, copy buttons); nodate = made/idea/on hold.
+const TT=D.tiktok||[];let pv=localStorage.pv||"next",ttShow=false,TL=[];
+if(location.hash=="#tiktok"){ch="planned";pv="tiktok"}
+let ttDone={};try{ttDone=JSON.parse(localStorage.tt_done||"{}")}catch(e){}
+const isNext=x=>x.status=="Scheduled"||x.status=="Overdue";
+const ymd=t=>t.toLocaleDateString("sv-SE",{timeZone:TZ});
+const dayHead=d=>{if(!d)return"No date";const lab=day(asDate(d+" 12:00"));return d==ymd(new Date())?"Today · "+lab:d==ymd(new Date(Date.now()+864e5))?"Tomorrow · "+lab:d<ymd(new Date())?"Earlier · "+lab:lab};
+const byDay=(L,card)=>{let out="",cur=null;for(const x of L){const d=(x.when||"").slice(0,10);if(d!==cur){cur=d;out+=`<h3 class=dh>${dayHead(d)}</h3>`}out+=card(x)}return out};
+const esc=t=>(t||"").replace(/&/g,"&amp;").replace(/</g,"&lt;");
+async function copyText(text,btn){let ok=false;try{await navigator.clipboard.writeText(text);ok=true}catch(e){}
+ if(!ok){try{const ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();ok=document.execCommand("copy");ta.remove()}catch(e){}}
+ const o=btn.textContent;btn.textContent=ok?"✓ Copied":"Copy failed";setTimeout(()=>{btn.textContent=o},1400)}
 function renderPlanned(){
- const chip=(arr,cur,key,all,lab)=>["all",...arr].map(p=>`<button class="chip ${p==cur?"on":""}" data-${key}="${p}">${p=="all"?all:lab(p)}</button>`).join(" ");
- const chs=[...new Set(P.map(x=>x.channel))];
- $("chips").innerHTML=chip(chs,pc,"pc","All channels",c=>AV(chanId(c))+c);
- const sts=[...new Set(P.map(x=>x.status))];
- $("chips2").innerHTML=chip(sts,ps,"s","All statuses",x=>x)+'<span class=sep></span>'+["all",...new Set(P.flatMap(x=>x.platforms||[]))].map(p=>pchip(p,p==pp,"pp")).join(" ");
+ const now=Date.now(),NX=P.filter(x=>isNext(x)&&(x.status=="Overdue"||asDate(x.when)>now-6*36e5)),ND=P.filter(x=>!isNext(x));
+ const open=TT.filter(x=>!ttDone[x.id]);
+ const base={next:NX,tiktok:TT,nodate:ND}[pv]||NX;
+ $("chips").innerHTML=[["next","Next up",NX.length],["tiktok","TikTok to post",open.length],["nodate","No date yet",ND.length]].map(([k,l,c])=>`<button class="chip pvb ${k==pv?"on":""}" data-pv="${k}">${k=="tiktok"?ICO("tiktok")+" ":""}${l} <b>${c}</b></button>`).join(" ");
+ const chs=[...new Set(base.map(x=>x.channel))];if(pc!="all"&&!chs.includes(pc))pc="all";
+ $("chips2").innerHTML=["all",...chs].map(c=>`<button class="chip ${c==pc?"on":""}" data-pc="${c}">${c=="all"?"All channels":AV(chanId(c))+c}</button>`).join(" ")
+  +(pv=="next"?'<span class=sep></span>'+["all",...new Set(base.flatMap(x=>x.platforms||[]))].map(p=>pchip(p,p==pp,"pp")).join(" "):"")
+  +(pv=="tiktok"&&TT.length>open.length?`<span class=sep></span><button class="chip ${ttShow?"on":""}" data-tts=1>Show ticked (${TT.length-open.length})</button>`:"");
  const q=$("q").value.toLowerCase();
- let L=P.filter(x=>(pc=="all"||x.channel==pc)&&(pp=="all"||(x.platforms||[]).includes(pp))&&(ps=="all"||x.status==ps)&&(!q||(x.title+" "+x.channel+" "+(x.note||"")).toLowerCase().includes(q)));
- const s=$("psort").value,ORD={Overdue:-1,Scheduled:0,Waiting:1,Made:2,Scripted:3,Planned:4},W=x=>x.when||"9999",cmp=(a,b)=>a<b?-1:a>b?1:0;
- L.sort((a,b)=>s=="status"?(ORD[a.status]-ORD[b.status])||cmp(W(a),W(b)):s=="channel"?cmp(a.channel,b.channel)||(ORD[a.status]-ORD[b.status]):cmp(W(a),W(b))||(ORD[a.status]-ORD[b.status]));
- const base=P.filter(x=>pc=="all"||x.channel==pc),cnt=k=>base.filter(x=>x.status==k).length;
- $("kpi").innerHTML=Object.keys(ORD).filter(k=>cnt(k)).map(k=>`<div class=k><b>${cnt(k)}</b><span>${k}</span></div>`).join("");
- const C={Planned:"mu",Scripted:"lil",Made:"yel",Waiting:"pink",Overdue:"pink",Scheduled:"grn"},esc=t=>(t||"").replace(/</g,"&lt;");
- $("list").innerHTML=L.length?L.map(x=>`<div class="row pcard" style="--c:var(--${C[x.status]||"lime"})">
-  <div class=ph>${x.cid?AV(x.cid,x.plat):AV(chanId(x.channel))}<span class=pch>${esc(x.channel)}</span><span class="st s-${x.status}">${x.status}</span></div>
+ let L=base.filter(x=>(pc=="all"||x.channel==pc)&&(pv!="next"||pp=="all"||(x.platforms||[]).includes(pp))&&(!q||(x.title+" "+x.channel+" "+(x.note||"")+" "+(x.caption||"")).toLowerCase().includes(q)));
+ const cmp=(a,b)=>a<b?-1:a>b?1:0;L.sort((a,b)=>cmp(a.when||"9999",b.when||"9999")||cmp(a.channel,b.channel));
+ const td=ymd(new Date()),cnt=f=>L.filter(f).length;
+ if(pv=="tiktok"){
+  L=L.filter(x=>ttShow||!ttDone[x.id]);TL=L;
+  $("kpi").innerHTML=[["To post",cnt(x=>!ttDone[x.id])],["Today",cnt(x=>x.when.slice(0,10)==td&&!ttDone[x.id])],["In your inbox",cnt(x=>x.inbox&&!ttDone[x.id])]].map(([a,b])=>`<div class=k><b>${b}</b><span>${a}</span></div>`).join("");
+  $("list").innerHTML=L.length?`<div class=tip2>Posted videos leave this list by themselves at the next update (↻). Tick one to hide it right away. Always: AI label ON · Stitch, Duet, Comments ON · sound from the app · 5 hashtags at most.</div>`+byDay(L,(x)=>{const i=TL.indexOf(x),dn=ttDone[x.id];
+   return `<div class="row pcard tt ${dn?"dn":""}" style="--c:var(--lime)">
+   <div class=ph>${AV(x.cid,"tiktok")||AV(x.cid)}<span class=pch>${esc(x.channel)}</span><span class="st s-${x.inbox?"Scheduled":x.mode=="hand"?"Made":"Planned"}">${x.inbox?"in your inbox":x.mode=="hand"?"post by hand":"inbox ~1 h before"}</span></div>
+   <b class=pt>${esc(x.title)}</b>
+   <div class=pw><b>${hm(asDate(x.when))}</b> · ${ago(asDate(x.when))}${x.len?" · "+Math.round(x.len)+" s":""}</div>
+   <div class=cap>${esc(x.caption)}</div>
+   ${x.tags_cut?`<div class=pn>Cut to 5 hashtags for TikTok (${x.tags_cut} removed).</div>`:""}
+   <div class=snd>🎵 ${x.sound?"<b>"+esc(x.sound)+"</b>":"<span>"+esc(x.sound_hint||"Pick a trending sound in the app.")+"</span>"}</div>
+   <div class=bts><button class="chip on" data-cc="${i}">Copy caption</button>${x.sound?`<button class=chip data-cs="${i}">Copy sound name</button>`:""}<button class=chip data-td="${x.id}">${dn?"↩ Not posted":"✓ Posted"}</button></div></div>`}):'<div class=empty>Nothing to post on TikTok 🎉</div>';
+  return}
+ const C={Idea:"mu","On hold":"pink",Made:"yel",Overdue:"pink",Scheduled:"grn"};
+ $("kpi").innerHTML=(pv=="next"?[["Coming up",L.length],["Today",cnt(x=>x.when.slice(0,10)==td)],["Overdue",cnt(x=>x.status=="Overdue")]]:[["Made",cnt(x=>x.status=="Made")],["Ideas",cnt(x=>x.status=="Idea")],["On hold",cnt(x=>x.status=="On hold")]]).map(([a,b])=>`<div class=k><b>${b}</b><span>${a}</span></div>`).join("");
+ const card=x=>{const t=x.when&&asDate(x.when),due=t&&t<now&&x.status=="Scheduled";
+  return `<div class="row pcard" style="--c:var(--${C[x.status]||"lime"})">
+  <div class=ph>${x.cid?AV(x.cid,x.plat):AV(chanId(x.channel))}<span class=pch>${esc(x.channel)}</span><span class="st s-${due?"Waiting":x.status.replace(" ","")}">${due?"due now":x.status}</span></div>
   <b class=pt>${esc(x.title)}</b>
-  ${x.when?`<div class=pw>${x.status=="Scheduled"?"Goes live":"Planned for"} <b>${nice(x.when)}</b></div>`:""}
+  ${t?`<div class=pw><b>${hm(t)}</b> · ${ago(t)}${due?" · tap ↻ to see if it went out":""}</div>`:""}
   ${x.note?`<div class=pn>${esc(x.note)}</div>`:""}
-  <div class=pls>${(x.platforms||[]).map(p=>{const q=(x.ps||{})[p],m={done:"\u2713 ",inbox:"\u23f3 ",error:"\u2717 ",wait:""}[q]||"";return `<span class="tag ${PL[p]}" title="${q||""}">${m}${PL[p]||p}</span>`}).join("")}</div></div>`).join(""):'<div class=empty>Nothing here</div>';
+  <div class=pls>${(x.platforms||[]).map(p=>{const q=(x.ps||{})[p],m={done:"\u2713 ",inbox:"\u23f3 ",error:"\u2717 ",wait:""}[q]||"";return `<span class="tag ${PL[p]}" title="${q||""}">${m}${PL[p]||p}</span>`}).join("")}</div></div>`};
+ $("list").innerHTML=L.length?(pv=="next"?byDay(L,card):L.map(card).join("")):'<div class=empty>Nothing here</div>';
 }
 // ---- Growth charts: followers & totals per day (D.daily, grows run by run) + views/likes by week posted (from posts)
 const GP=["facebook","youtube","instagram","tiktok"],VC=p=>`var(--v-${p})`;let gc="all",gmode=localStorage.gmode||"gain";
@@ -320,8 +357,8 @@ function renderGrowth(){
 }
 let rz;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{if(ch=="growth")renderGrowth()},150)});
 function render(){
- $("tabs").innerHTML=["all",...chans,"growth","planned"].map(c=>`<button class="tab ${c==ch?"on":""}" data-c="${c}">${c=="all"||c=="planned"||c=="growth"?"":AV(c)}${c=="all"?"All channels":c=="growth"?"📈 Growth charts":c=="planned"?"Planned videos ("+P.length+")":NAMES[c]||c}</button>`).join("");
- const G=ch=="growth";$("live").style.display=$("range").style.display=$("sort").style.display=$("seg").style.display=ch=="planned"||G?"none":"";$("psort").style.display=ch=="planned"?"":"none";
+ $("tabs").innerHTML=["all",...chans,"growth","planned"].map(c=>`<button class="tab ${c==ch?"on":""}" data-c="${c}">${c=="all"||c=="planned"||c=="growth"?"":AV(c)}${c=="all"?"All channels":c=="growth"?"📈 Growth charts":c=="planned"?"Planned videos ("+P.filter(isNext).length+")":NAMES[c]||c}</button>`).join("");
+ const G=ch=="growth";$("live").style.display=$("range").style.display=$("sort").style.display=$("seg").style.display=ch=="planned"||G?"none":"";$("psort").style.display="none";
  $("q").style.display=$("view").style.display=G?"none":"";$("grange").style.display=$("gmode").style.display=G?"":"none";$("list").classList.toggle("gr",G);
  if(ch=="planned"){return renderPlanned()}
  if(G){return renderGrowth()}
@@ -345,7 +382,7 @@ function render(){
   <div class=meta>${NAMES[r.c]||r.c} · ${fdt(r.at)} · ${n(r.likes)} likes · ${n(r.comments)} comments${r.shares!=null?" · "+n(r.shares)+" shares":""}${r.avg_watch_s!=null?` · <span title="average watched${r.hold_3s!=null?"; "+r.hold_3s+"% still watching at ~3 s":""}">⏱ ${r.avg_watch_s.toFixed(1)} s${r.watched_pct!=null?" ("+Math.round(r.watched_pct)+"%)":""}</span>`:""}</div></div>
   <div class=num>${isS(r)?'<span class="st s-Scheduled">Scheduled</span><small>'+nice(r.publish_at)+'</small>':n(r.views)+'<small>views</small>'}</div></div>`}).join(""):'<div class=empty>No videos match</div>';
 }
-document.addEventListener("click",e=>{const t=e.target.closest("button")||e.target;if(t.dataset.c){ch=t.dataset.c;pl="all";render()}if(t.dataset.p){pl=t.dataset.p;render()}if(t.dataset.s){ps=t.dataset.s;render()}if(t.dataset.pp){pp=t.dataset.pp;render()}if(t.dataset.pc){pc=t.dataset.pc;render()}if(t.dataset.sort){sortv=t.dataset.sort;render()}if(t.dataset.gc){gc=t.dataset.gc;render()}if(t.dataset.gm){gmode=localStorage.gmode=t.dataset.gm;render()}});
+document.addEventListener("click",e=>{const t=e.target.closest("button")||e.target;if(t.dataset.c){ch=t.dataset.c;pl="all";render()}if(t.dataset.p){pl=t.dataset.p;render()}if(t.dataset.s){ps=t.dataset.s;render()}if(t.dataset.pp){pp=t.dataset.pp;render()}if(t.dataset.pc){pc=t.dataset.pc;render()}if(t.dataset.sort){sortv=t.dataset.sort;render()}if(t.dataset.gc){gc=t.dataset.gc;render()}if(t.dataset.gm){gmode=localStorage.gmode=t.dataset.gm;render()}if(t.dataset.pv){pv=localStorage.pv=t.dataset.pv;pc=pp="all";render()}if(t.dataset.tts){ttShow=!ttShow;render()}if(t.dataset.cc)copyText(TL[+t.dataset.cc].caption,t);if(t.dataset.cs)copyText(TL[+t.dataset.cs].sound.split(/ \(/)[0],t);if(t.dataset.td){const k=t.dataset.td;if(ttDone[k])delete ttDone[k];else ttDone[k]=Date.now();localStorage.tt_done=JSON.stringify(ttDone);render()}});
 ["q","range","live","psort","grange"].forEach(i=>$(i).addEventListener("input",render));$("sort").addEventListener("input",e=>{sortv=e.target.value||"new";render()});
 const FN="/.netlify/functions/refresh";
 let busy=false;const say=t=>$("rmsg").textContent=t;
@@ -415,7 +452,7 @@ def _channel(profile):
         return None, {}
 
 
-def build_planned(now=None):
+def build_planned(now=None, out=None):
     """Videos that are not out yet, from data/videos only (the one list of videos; 2026-12-16).
     Scheduled = has a future slot; Overdue = an autopilot slot passed in the last 2 days and a platform
     is still missing; Made / Idea / On hold = no date yet (the page shows those only when asked)."""
@@ -423,6 +460,7 @@ def build_planned(now=None):
     now = now or store.now_local()
     t = store.tracker()
     names = {p["id"]: p["name"] for p in t.get("profiles", [])}
+    on_tiktok = _tiktok_state(out)[1] if out else {}
     items = []
     for v in t["videos"]:
         status = v.get("status")
@@ -446,6 +484,8 @@ def build_planned(now=None):
         if not slot:
             continue
         ps = {p: _plat_state(pub.get(p)) for p in platforms}
+        if v["id"] in on_tiktok:
+            ps["tiktok"] = "done"
         late = slot < now
         missing = [p for p, st in ps.items() if st in ("wait", "error") and p != "tiktok"]
         if late and (not v.get("autopilot") or slot < now - timedelta(days=2) or not missing):
@@ -465,9 +505,10 @@ def _flat(text, n=None):
 
 
 def _tiktok_score(v, r, slot=None):
-    """How surely live TikTok post r is video v: 3 same opening, 2 similar text, 1 posted near the slot
-    with 4+ longer words in common, or 7+ at any time (Milos often rewrites the first line in the app
-    and posts hand-made videos days before the Meta slot), 0 not it.
+    """How surely live TikTok post r is video v: 3 same opening (any time), 2 similar text or a shared
+    sentence in a post made from 7 days before to 3 days after the slot (hand-posted videos often go
+    out on TikTok days before the Meta slot), 1 posted near the slot (4 h before to 36 h after) with
+    4+ longer words in common (Milos often rewrites the first line in the app), 0 not it.
     Hashtags are ignored: every video of a channel carries the same ones."""
     cap = v.get("caption") or ""
     ours, theirs = _flat(cap), _flat(r.get("caption"))
@@ -475,15 +516,21 @@ def _tiktok_score(v, r, slot=None):
         return 0
     if stats._norm(cap) == stats._norm(r.get("caption")) or theirs[:50] in ours or ours[:50] in theirs:
         return 3
-    a, b = ours[:300], theirs[:300]
+    at = stats_time(r.get("at"))
+    if not (slot and at):
+        return 0
+    # weaker tests only count for a post made around the slot: episodes of a series share whole
+    # sentences, and old episodes that are not in data/videos would be taken for new ones
+    if not slot - timedelta(days=7) <= at <= slot + timedelta(days=3):
+        return 0
+    bare = lambda t: re.sub(r"#\w+", "", t)[:300]
+    a, b = bare(ours), bare(theirs)
     if stats._similar(cap, r.get("caption")) \
             or difflib.SequenceMatcher(None, a, b, autojunk=False).find_longest_match(0, len(a), 0, len(b)).size >= 30:
         return 2    # similar text, or one whole sentence (30+ characters) is the same
-    at = stats_time(r.get("at"))
-    strip = lambda t: set(re.findall(r"\w{6,}", re.sub(r"#\w+", "", t)[:300]))
-    common = len(strip(ours) & strip(theirs))
-    near = bool(slot and at and slot - timedelta(hours=4) <= at <= slot + timedelta(hours=36))
-    return 1 if common >= (4 if near else 7) else 0
+    near = slot - timedelta(hours=4) <= at <= slot + timedelta(hours=36)
+    common = len(set(re.findall(r"\w{6,}", a)) & set(re.findall(r"\w{6,}", b)))
+    return 1 if near and common >= 4 else 0
 
 
 def tiktok_matches(videos, rows_by_account):
@@ -514,14 +561,9 @@ def stats_time(text):
         return None
 
 
-def build_tiktok(out, now=None):
-    """The "TikTok to post" list (replaces the old "TikTok red za objavu" page, 2026-12-16): every
-    video that still has to go out on TikTok, soonest first, with the caption to paste (5 hashtags at
-    most) and a sound. A video leaves the list by itself once it shows up among the account's live
-    TikTok posts (out["channels"][account]["tiktok"], pulled by stats), which was the bug in the old
-    page: it could not know what was already posted."""
-    from .cli import tiktok_caption, tiktok_mode
-    now = now or store.now_local()
+def _tiktok_state(out):
+    """([(video, TikTok account, slot, mode)] for every video meant for TikTok, {video id: live post})."""
+    from .cli import tiktok_mode
     cands = []
     for v in store.tracker()["videos"]:
         if v.get("status") in ("dropped", "idea", "script") or v.get("profile") in (None, "none"):
@@ -532,7 +574,19 @@ def build_tiktok(out, now=None):
         if mode != "no" and acc:
             cands.append((v, acc, store.parse_slot(v.get("scheduled")), mode))
     live = tiktok_matches([c[:3] for c in cands],
-                          {c: (p or {}).get("tiktok") for c, p in (out.get("channels") or {}).items()})
+                          {c: (p or {}).get("tiktok") for c, p in ((out or {}).get("channels") or {}).items()})
+    return cands, live
+
+
+def build_tiktok(out, now=None):
+    """The "TikTok to post" list (replaces the old "TikTok red za objavu" page, 2026-12-16): every
+    video that still has to go out on TikTok, soonest first, with the caption to paste (5 hashtags at
+    most) and a sound. A video leaves the list by itself once it shows up among the account's live
+    TikTok posts (out["channels"][account]["tiktok"], pulled by stats), which was the bug in the old
+    page: it could not know what was already posted."""
+    from .cli import tiktok_caption
+    now = now or store.now_local()
+    cands, live = _tiktok_state(out)
     rows = []
     for v, acc, slot, mode in cands:
         res = (v.get("publish") or {}).get("tiktok") or {}
@@ -699,7 +753,7 @@ def breakouts(out):
 
 if __name__ == "__main__":
     out = stats.pull(write_tracker=False)   # the page build never rewrites data/videos
-    out["planned"] = build_planned()
+    out["planned"] = build_planned(out=out)
     out["tiktok"] = build_tiktok(out)
     hold_last_good(out)
     history = breakouts(out)

@@ -81,6 +81,11 @@ def has_tracker():
 
 def tracker():
     """{profiles, dramas, videos}: the extra descriptions plus every data/videos file."""
+    if not VIDEOS_DIR.is_dir() and (TOOL_DIR / "VERSION").exists():
+        # the code copy in project files (tools/sync_running_copy.py writes VERSION): it has no videos
+        raise SystemExit("This copy of the code has no video list. Videos live only in the kanal-studio repo "
+                         "(data/videos). Run the command from a fresh checkout: "
+                         "bash /mnt/project-files/tools/autopilot/tools/fresh.sh <command>")
     data = dict(load_json(TRACKER_EXTRA, {}) or {})
     data["videos"] = list(repo_videos().values())
     return data

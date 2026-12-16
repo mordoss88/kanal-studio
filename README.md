@@ -77,13 +77,21 @@ Slot times per channel are in `channels.json` `slots`.
 
 ## Repo database and video hand-over (2026-12-05, docs/ARCHITECTURE.md steps 1-2)
 
-Videos live one file per video in `data/videos/<id>.json` (same fields as a tracker entry, caption
-inline, plus `media`). During the move, every command reads both `data/videos/` and the legacy
-`tracker/tracker.json`; a video in both is taken from `data/videos/`, and writes go back to where the
-video lives. Non-video tracker keys (profiles, dramas) are in `data/tracker_extra.json`.
+**One list of videos (2026-12-16).** Every video lives in `data/videos/<id>.json` in this repo and
+nowhere else: status, slot, caption, sound, what was posted where. The old `tracker/tracker.json` in the
+Video generation project files is retired; nothing reads or writes it. Profile and drama-series
+descriptions are in `data/tracker_extra.json`. The dashboard's Planned tab (Next up / TikTok to post /
+No date yet) is built from these files plus the platforms' live data at every stats run.
 
-- Copy the tracker in: `python3 -m autopilot.migrate --tracker /mnt/project-files/tracker/tracker.json`
-  (keeps existing files unless `--force`; `--ids a,b` for some; `--dry-run`).
+- New video or changed fields: write the entry to a small JSON file and run
+  `python3 handoff.py <video-id> --from entry.json [--runner actions]`. Results the robot wrote
+  (publish, stats, media, runner, posted) are never wiped by `--from`.
+- TikTok per video: `"tiktok": "inbox"` (robot uploads to the TikTok inbox ~1 h before the slot),
+  `"hand"` (Milos posts the file himself; `"tiktok_account": "<channel>"` when it goes to another
+  channel's TikTok) or `"no"`. Without the field: inbox for channels that have TikTok, unless
+  `autopilot_platforms` leaves TikTok out. `"sound": "Artist – Song"` shows on the TikTok list.
+- From a session without a clone (scheduled Claude tasks): `bash tools/fresh.sh runway` runs a
+  read-only command from a fresh checkout with the tokens kept in project files.
 - Hand a finished video over (from a clone of this repo in the Video generation project):
   `python3 handoff.py <video-id>` (`--dry-run` checks files first). It pushes the mp4 (+ TikTok cut)
   to the orphan branch `media-inbox` and `data/videos/<id>.json` (media.status `pending`) to `main`.
