@@ -18,14 +18,20 @@
   "runner": "actions",
   "note_pace": "fast pace (1.25x), 720p, loudnorm; live at slot, no API scheduling",
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-polj-kokoske-vlaga",
     "files": {
       "polj-kokoske-vlaga.mp4": {
-        "sha256": "f7b77210b8026bd35b0ef0723b5902dcb883a1f1fbfc8e20edd4974c325699ed",
-        "size": 5223676
+        "asset_id": 892947742,
+        "name": "polj-kokoske-vlaga.mp4",
+        "size": 5229551,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/892947742",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-polj-kokoske-vlaga/polj-kokoske-vlaga.mp4",
+        "sha256": "84741ba7e747c1dbd16ca00daec92dc124d966401e705cf3c17190a916a0a8be",
+        "role": "video"
       }
     },
-    "handed_over": "2026-12-17 00:20"
+    "handed_over": "2026-12-17 00:20",
+    "ingested": "2026-12-17 00:20"
   }
 }
