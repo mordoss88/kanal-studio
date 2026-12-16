@@ -1,0 +1,29 @@
+{
+  "id": "ktt-psenica-sneg",
+  "profile": "kombend",
+  "title": "Zašto pšenica voli sneg?",
+  "file": "ready/zanimljiva-poljoprivreda/fast/05-psenica-sneg.mp4",
+  "caption": "Pšenica voli sneg: pokriva je kao ćebe i čuva od jakih mrazeva. ❄️🌾\nI još čuva vlagu koja se u proleće polako upija u zemlju.\nImate li njivu, ili ste je nekad imali? 👇\n#pšenica #ratarstvo #njiva #srbija #zanimljivapoljoprivreda",
+  "status": "scheduled",
+  "autopilot": true,
+  "runner": "actions",
+  "autopilot_platforms": [
+    "tiktok"
+  ],
+  "platforms": "TikTok (ex Koma, renamed Zanimljiva poljoprivreda 2026-12-16): inbox ~1 h before, Milos posts from the app with a sound",
+  "scheduled": "2026-12-22 13:00 CET",
+  "source_video": "pfb-psenica-sneg",
+  "note": "Best Poljo advice reels re-posted on the renamed TikTok (Milos 2026-12-16)",
+  "made": "2026-12-16",
+  "media": {
+    "status": "pending",
+    "release": "media-ktt-psenica-sneg",
+    "files": {
+      "ktt-psenica-sneg.mp4": {
+        "sha256": "5ec73d2635796d73d2eef74df24a416e96708740fd633a94ff00559ebe3f34a4",
+        "size": 8095167
+      }
+    },
+    "handed_over": "2026-12-16 01:14"
+  }
+}
