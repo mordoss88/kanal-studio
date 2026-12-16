@@ -145,7 +145,8 @@
         ]
       },
       "stories": [
-        "instagram"
+        "instagram",
+        "facebook"
       ],
       "youtube": {
         "category_id": 27,

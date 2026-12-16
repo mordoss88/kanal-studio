@@ -413,8 +413,16 @@ def post_facebook_story(channel, video_path, dry_run=False):
     _rupload(start.get("upload_url") or f"{RUPLOAD}/video-upload/{API}/{vid}", tok, video_path)
     fin = _check(requests.post(f"{GRAPH}/{page}/video_stories", data={
         "access_token": tok, "upload_phase": "finish", "video_id": vid, "is_ai_generated": "true"}))
-    return {"status": "published", "id": vid, "post_id": fin.get("post_id"),
-            "url": f"https://www.facebook.com/stories/{page}"}
+    out = {"status": "published", "id": vid, "post_id": fin.get("post_id"),
+           "url": f"https://www.facebook.com/stories/{page}"}
+    # 2026-12-16: an API video story also shows as a video post on the Page timeline (Milos: Stories yes,
+    # timeline no). Test: unpublish the story's video object right away, the story itself should stay.
+    try:
+        r = requests.post(f"{GRAPH}/{vid}", data={"access_token": tok, "published": "false"}, timeout=60)
+        out["timeline_unpublish"] = f"{r.status_code} {r.text[:120]}"
+    except Exception as e:  # noqa: BLE001
+        out["timeline_unpublish"] = f"failed: {e}"
+    return out
 
 
 def delete_instagram(channel, media_id):
