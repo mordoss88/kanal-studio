@@ -1,0 +1,25 @@
+name: fb-story-check
+# Manual: what does a Page video story leave on the timeline? (autopilot/fb_story_check.py). No posting.
+on:
+  workflow_dispatch:
+    inputs:
+      channel: { description: "channel (poljoprivreda, istorija, lovelies)", default: "poljoprivreda" }
+      hide: { description: "Hide feed copies of our stories", type: boolean, default: false }
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: { python-version: "3.12" }
+      - run: pip install requests
+      - env:
+          TOKENS_JSON: ${{ secrets.TOKENS_JSON }}
+        run: mkdir -p secrets && printf '%s' "$TOKENS_JSON" > secrets/tokens.json
+      - env:
+          CH: ${{ inputs.channel }}
+          HIDE: ${{ inputs.hide }}
+        run: python -m autopilot.fb_story_check "$CH" $([ "$HIDE" = "true" ] && echo --hide)
