@@ -18,14 +18,20 @@
   "runner": "actions",
   "note_pace": "fast pace (1.25x), 720p, loudnorm; live at slot, no API scheduling",
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-polj-sirova-drva",
     "files": {
       "polj-sirova-drva.mp4": {
+        "asset_id": 892946304,
+        "name": "polj-sirova-drva.mp4",
+        "size": 4019548,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/892946304",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-polj-sirova-drva/polj-sirova-drva.mp4",
         "sha256": "9f90067a1f9fa49748d9a56e440e4cd2c1a186c33ed87db52f934e69148a9eee",
-        "size": 4019548
+        "role": "video"
       }
     },
-    "handed_over": "2026-12-17 00:19"
+    "handed_over": "2026-12-17 00:19",
+    "ingested": "2026-12-17 00:20"
   }
 }
