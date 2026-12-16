@@ -1,0 +1,31 @@
+{
+  "profile": "poljoprivreda",
+  "status": "scheduled",
+  "made": "2026-12-16",
+  "autopilot": true,
+  "autopilot_platforms": [
+    "instagram",
+    "facebook",
+    "youtube"
+  ],
+  "platforms": "IG+FB+YT via autopilot (Actions) live at the slot",
+  "id": "polj-kajsija-rezidba",
+  "title": "Kajsiju ne orezuj zimi",
+  "file": "ready/zanimljiva-poljoprivreda/19-kajsija-rezidba.mp4",
+  "length_s": 31.9,
+  "scheduled": "2026-12-23 19:30 CET",
+  "caption": "Kajsija se ne orezuje zimi, nego u proleće ili leti posle berbe. ✂️\nZimi joj rane sporo zarastaju i kroz njih ulaze bolesti. Isto važi i za trešnju.\nKad vi orezujete kajsiju, zimi ili leti? 👇\n#kajsija #rezidba #voćnjak #voćke #zanimljivapoljoprivreda",
+  "runner": "actions",
+  "note_pace": "fast pace (1.25x), 720p, loudnorm; live at slot, no API scheduling",
+  "media": {
+    "status": "pending",
+    "release": "media-polj-kajsija-rezidba",
+    "files": {
+      "polj-kajsija-rezidba.mp4": {
+        "sha256": "927659b3285517a02f5b29e41e814e48086cc5bb01802fa5404e5886511ec601",
+        "size": 5656165
+      }
+    },
+    "handed_over": "2026-12-17 00:21"
+  }
+}
