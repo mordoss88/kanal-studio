@@ -30,6 +30,19 @@ def story_ids():
     return out
 
 
+def hide_story_post(tok, page, video_id):
+    """Hide the timeline post that carries a story's video (the story itself stays)."""
+    import re
+    v = get(str(video_id), tok, fields="permalink_url,post_id")
+    m = re.match(r"/(\d+)/videos/", v.get("permalink_url") or "")
+    pid = v.get("post_id") or (m and m.group(1))
+    if not pid:
+        return {"video": video_id, "status": "no post found", "raw": v}
+    full = pid if "_" in str(pid) else f"{page}_{pid}"
+    r = requests.post(f"{meta.GRAPH}/{full}", data={"access_token": tok, "is_hidden": "true"}, timeout=60)
+    return {"video": video_id, "post": full, "status": r.status_code, "body": r.text[:200]}
+
+
 def main(argv=None):
     argv = argv if argv is not None else sys.argv[1:]
     ch, hide = argv[0], "--hide" in argv
@@ -45,6 +58,14 @@ def main(argv=None):
                                              fields="id,created_time,published,permalink_url,description"), indent=1)[:3000])
     if not hide:
         return
+    # 2026-12-16 finding: a video story is not in /feed, but its video object is a published Page video with
+    # its own post (permalink /<post>/videos/<id>) that shows on the timeline. Hide that post, keep the story.
+    for st in get(f"{page}/stories", tok).get("data", []):
+        mid = st.get("media_id")
+        if not mid or mid not in ours:
+            continue
+        print("hide story post:", json.dumps(hide_story_post(tok, page, mid)))
+    print("== stories after"); print(json.dumps(get(f"{page}/stories", tok), indent=1)[:1500])
     for p in feed.get("data", []):
         ids = {p["id"], p["id"].split("_")[-1]}
         for at in (p.get("attachments") or {}).get("data", []):
