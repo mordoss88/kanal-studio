@@ -59,7 +59,7 @@
       "platforms": [
         "tiktok"
       ],
-      "note": "Koma Trans = TikTok only (Milos 2026-12-15 evening: no Koma FB page or YouTube channel; tractor and 3D videos post on the Poljo FB/IG/YouTube accounts). TikTok stays MANUAL: Milos posts from the phone with a sound. Bikini-driver 3D versions are TikTok only.",
+      "note": "Renamed 2026-12-16 from Koma Trans to 'Zanimljiva poljoprivreda' (Milos); username change allowed from 2027-01-06 (@zanimljivapoljoprivreda). TikTok only. Autopilot sends queued videos (ktt-*: best Poljo advice reels, 13:00) to the TikTok inbox ~1 h before the slot; Milos finishes them in the app with a sound. Tractor/3D videos stay hand-posted. Earlier (2026-12-15): no Koma FB/YouTube.",
       "youtube": {
         "category_id": 2,
         "audited": false,
@@ -81,7 +81,7 @@
           "18:00"
         ]
       },
-      "manual": true
+      "manual": false
     },
     "lovelies": {
       "tracker_profiles": [
