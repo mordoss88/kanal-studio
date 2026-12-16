@@ -1,0 +1,29 @@
+{
+  "id": "ktt-med-kristal",
+  "profile": "kombend",
+  "title": "Med se zacementirao? Nije pokvaren",
+  "file": "ready/zanimljiva-poljoprivreda/fast/06-med-kristal.mp4",
+  "caption": "Med se zacementirao? Nije pokvaren. 🍯\nKristalizacija je prirodna i često znak da je med pravi. Ako ga želite tečnog, zagrejte teglu u toploj vodi, ispod 40 stepeni.\nKoji med kod vas prvi kristališe? 👇\n#med #pčelarstvo #domaćinstvo #srbija #zanimljivapoljoprivreda",
+  "status": "scheduled",
+  "autopilot": true,
+  "runner": "actions",
+  "autopilot_platforms": [
+    "tiktok"
+  ],
+  "platforms": "TikTok (ex Koma, renamed Zanimljiva poljoprivreda 2026-12-16): inbox ~1 h before, Milos posts from the app with a sound",
+  "scheduled": "2026-12-20 13:00 CET",
+  "source_video": "pfb-med-kristal",
+  "note": "Best Poljo advice reels re-posted on the renamed TikTok (Milos 2026-12-16)",
+  "made": "2026-12-16",
+  "media": {
+    "status": "pending",
+    "release": "media-ktt-med-kristal",
+    "files": {
+      "ktt-med-kristal.mp4": {
+        "sha256": "e4f60b703cf3332454d0a4cca37e51b0a787a8511fa35488dd278e04ef7191cf",
+        "size": 5211504
+      }
+    },
+    "handed_over": "2026-12-16 01:14"
+  }
+}
