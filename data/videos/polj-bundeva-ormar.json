@@ -18,14 +18,20 @@
   "runner": "actions",
   "note_pace": "fast pace (1.25x), 720p, loudnorm; live at slot, no API scheduling",
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-polj-bundeva-ormar",
     "files": {
       "polj-bundeva-ormar.mp4": {
-        "sha256": "b702f3ff185fac7272d9f8f79be9926d643a498d4ad491f627f2bb31bd3114e8",
-        "size": 4155706
+        "asset_id": 892954786,
+        "name": "polj-bundeva-ormar.mp4",
+        "size": 4161581,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/892954786",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-polj-bundeva-ormar/polj-bundeva-ormar.mp4",
+        "sha256": "49b2f8b5f18afebc56abd561ce2bfc173f644c08ab816fd43ddb5cd4f7921774",
+        "role": "video"
       }
     },
-    "handed_over": "2026-12-17 00:22"
+    "handed_over": "2026-12-17 00:22",
+    "ingested": "2026-12-17 00:22"
   }
 }
