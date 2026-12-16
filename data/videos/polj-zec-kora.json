@@ -18,14 +18,20 @@
   "runner": "actions",
   "note_pace": "fast pace (1.25x), 720p, loudnorm; live at slot, no API scheduling",
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-polj-zec-kora",
     "files": {
       "polj-zec-kora.mp4": {
-        "sha256": "6496e29f142a73499d2084dafef80c47ea81ce09ba1eac5121f1dc6707673d56",
-        "size": 4826136
+        "asset_id": 892949316,
+        "name": "polj-zec-kora.mp4",
+        "size": 4832011,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/892949316",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-polj-zec-kora/polj-zec-kora.mp4",
+        "sha256": "5295113e3d1f1417f9645839870635c81c1db916842eb154dde27a0ca3751b75",
+        "role": "video"
       }
     },
-    "handed_over": "2026-12-17 00:20"
+    "handed_over": "2026-12-17 00:20",
+    "ingested": "2026-12-17 00:21"
   }
 }
