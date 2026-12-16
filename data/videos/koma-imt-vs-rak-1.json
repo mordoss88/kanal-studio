@@ -4,7 +4,7 @@
   "title": "IMT vs Rakovica · Epizoda 1: vuča",
   "id": "koma-imt-vs-rak-1",
   "profile": "poljoprivreda",
-  "status": "scheduled",
+  "status": "posted",
   "autopilot": true,
   "autopilot_platforms": [
     "instagram"
@@ -43,9 +43,15 @@
       "publish_at": "2026-12-16 18:00 CET"
     },
     "instagram": {
-      "status": "error",
-      "error": "RuntimeError: Instagram upload failed after 8 attempts: Meta API error 400: {'debug_info': {'retriable': False, 'type': 'ProcessingFailedError', 'message': 'Request processing failed'}}",
-      "at": "2026-12-16 17:52"
+      "status": "published",
+      "id": "18173329801486529",
+      "url": "https://www.instagram.com/reel/DhBGsYQg0v7/",
+      "at": "2026-12-16 18:08",
+      "first_comment": {
+        "status": "posted",
+        "id": "18456881995131158",
+        "text": "Koliko danas košta ovakav traktor kod vas? Napišite cenu i mesto 👇"
+      }
     }
   },
   "series": "IMT vs Rakovica",
@@ -56,5 +62,14 @@
     "polj-imt-vs-rak-1"
   ],
   "tiktok": "hand",
-  "tiktok_account": "kombend"
+  "tiktok_account": "kombend",
+  "stories": {
+    "instagram": {
+      "status": "published",
+      "id": "18022180730976167",
+      "url": "https://www.instagram.com/stories/zanimljivapoljoprivreda/4053551659404948284",
+      "at": "2026-12-16 18:11"
+    }
+  },
+  "posted": "2026-12-16 18:11 CET"
 }
