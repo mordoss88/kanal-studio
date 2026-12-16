@@ -18,14 +18,20 @@
   "runner": "actions",
   "note_pace": "fast pace (1.25x), 720p, loudnorm; live at slot, no API scheduling",
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-polj-akumulator-zima",
     "files": {
       "polj-akumulator-zima.mp4": {
+        "asset_id": 892957499,
+        "name": "polj-akumulator-zima.mp4",
+        "size": 4814033,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/892957499",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-polj-akumulator-zima/polj-akumulator-zima.mp4",
         "sha256": "25b91885f3696a52305f4d1ecb2b50de201a16fdcd705922b765e09c2f60cd28",
-        "size": 4814033
+        "role": "video"
       }
     },
-    "handed_over": "2026-12-17 00:22"
+    "handed_over": "2026-12-17 00:22",
+    "ingested": "2026-12-17 00:23"
   }
 }
