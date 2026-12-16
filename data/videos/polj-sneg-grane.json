@@ -21,7 +21,42 @@
       "url": "https://www.facebook.com/reel/1217276437290169",
       "scheduled_for": "2026-12-06T19:30:00+01:00",
       "at": "2026-12-05 12:19"
+    },
+    "instagram": {
+      "status": "published",
+      "id": "17957607948326314",
+      "url": "https://www.instagram.com/reel/DgngiemBHNG/",
+      "at": "2026-12-06 19:34"
+    },
+    "youtube": {
+      "status": "scheduled",
+      "id": "7zgNnDGJ7OQ",
+      "url": "https://youtube.com/shorts/7zgNnDGJ7OQ",
+      "account": "Zanimljiva Poljoprivreda",
+      "at": "2026-12-06 19:54",
+      "publish_at": "2026-12-06 20:12 CET"
     }
   },
-  "posted": "2026-12-06 19:30 CET"
+  "posted": "2026-12-06 19:30 CET",
+  "stats": {
+    "instagram": {
+      "views": 362,
+      "likes": 4,
+      "comments": 0,
+      "shares": 0,
+      "url": "https://www.instagram.com/reel/DgngiemBHNG/"
+    },
+    "facebook": {
+      "views": 11,
+      "likes": 0,
+      "comments": 0,
+      "url": "https://facebook.com/reel/1217276437290169/"
+    },
+    "youtube": {
+      "views": 2412,
+      "likes": 12,
+      "comments": 0,
+      "url": "https://youtube.com/shorts/7zgNnDGJ7OQ"
+    }
+  }
 }

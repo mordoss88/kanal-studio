@@ -1,0 +1,64 @@
+{
+  "profile": "poljoprivreda",
+  "status": "posted",
+  "made": "2026-12-07",
+  "autopilot": false,
+  "autopilot_platforms": [
+    "instagram",
+    "facebook"
+  ],
+  "platforms": "IG+FB live at 13:00 via one-shot task; YouTube scheduled natively",
+  "id": "polj-rakovica-prica",
+  "title": "Rakovica: traktor rođak aviona",
+  "file": "ready/other/rakovica-prica.mp4",
+  "length_s": 46.1,
+  "scheduled": "2026-12-08 14:30 CET",
+  "caption": "Ovaj traktor je rođak aviona ✈️🚜 Fabrika u Rakovici počela je sa avionskim motorima, pa kamioni, pa traktori. Imate li Rakovicu u dvorištu? 👇\n\nIzvor: Wikipedia. Foto: Wikimedia Commons (CC BY-SA / CC BY / javno vlasništvo): Nenad Stojković, Михаило Јовановић, Petar Milošević, Бошко Пиљегић i drugi.\n#traktor #rakovica #poljoprivreda #jugoslavija #zanimljivapoljoprivreda",
+  "publish": {
+    "youtube": {
+      "status": "scheduled",
+      "id": "QR-TClKCoWw",
+      "url": "https://youtube.com/shorts/QR-TClKCoWw",
+      "account": "Zanimljiva Poljoprivreda",
+      "at": "2026-12-07 20:01",
+      "publish_at": "2026-12-08 14:30"
+    },
+    "instagram": {
+      "status": "published",
+      "id": "18037043252859493",
+      "url": "https://www.instagram.com/reel/DgsHh2CBUtw/",
+      "ai_label": true,
+      "at": "2026-12-08 14:32"
+    },
+    "facebook": {
+      "status": "published",
+      "id": "2915378662177804",
+      "url": "https://www.facebook.com/reel/2915378662177804",
+      "scheduled_for": null,
+      "ai_label": true,
+      "at": "2026-12-08 14:32"
+    }
+  },
+  "stats": {
+    "youtube": {
+      "views": 22886,
+      "likes": 180,
+      "comments": 7,
+      "url": "https://youtube.com/shorts/QR-TClKCoWw"
+    },
+    "updated": "2026-12-14T10:07+01:00",
+    "instagram": {
+      "views": 530,
+      "likes": 14,
+      "comments": 0,
+      "shares": 18,
+      "url": "https://www.instagram.com/reel/DgsHh2CBUtw/"
+    },
+    "facebook": {
+      "views": 16,
+      "likes": 0,
+      "comments": 0,
+      "url": "https://facebook.com/reel/2915378662177804/"
+    }
+  }
+}

@@ -56,5 +56,13 @@
   },
   "runner": "actions",
   "note_pace": "re-rendered 25% faster 2026-12-13 (Milos: advice videos too slow); FB posts live at slot",
-  "posted": "2026-12-14 19:18 CET"
+  "posted": "2026-12-14 19:18 CET",
+  "stats": {
+    "youtube": {
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "url": "https://youtube.com/shorts/Y0tdo9-Q0PM"
+    }
+  }
 }

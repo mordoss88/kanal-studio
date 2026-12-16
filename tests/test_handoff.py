@@ -1,4 +1,4 @@
-"""Offline test of the step 1-2 backend: data/videos store, migrate, handoff, ingest.
+"""Offline test of the step 1-2 backend: data/videos store, handoff, ingest.
 Uses local git repos (a bare 'origin' and clones) and a fake gh CLI."""
 import json
 import os
@@ -10,7 +10,7 @@ from unittest import mock
 
 import _env  # noqa: F401  (test env before autopilot)
 
-from autopilot import handoff, ingest, migrate, store
+from autopilot import handoff, ingest, store
 
 
 def sh(cwd, *args):
@@ -29,10 +29,16 @@ class Backend(unittest.TestCase):
         (self.root / "ready" / "v1-tt.mp4").write_bytes(b"tiktok-1" * 50)
         (self.root / "captions" / "v1.txt").write_text("Naslov\nopis #istorija\n", encoding="utf-8")
         self.tracker = self.root / "tracker" / "tracker.json"
-        store.save_json(self.tracker, {"profiles": [{"id": "istorija", "name": "Istorija"}], "videos": [
-            {"id": "v1", "profile": "istorija", "file": "ready/v1.mp4", "file_tiktok": "ready/v1-tt.mp4",
-             "caption_file": "captions/v1.txt", "status": "ready"},
-            {"id": "v2", "profile": "istorija", "file": "ready/v1.mp4", "caption": "c2", "status": "idea"}]})
+        self.entries = {
+            "v1": {"id": "v1", "profile": "istorija", "title": "V1", "file": "ready/v1.mp4",
+                   "file_tiktok": "ready/v1-tt.mp4", "caption_file": "captions/v1.txt", "status": "ready"},
+            "v2": {"id": "v2", "profile": "istorija", "title": "V2", "file": "ready/v1.mp4", "caption": "c2",
+                   "status": "idea"}}
+        # the retired tracker.json still lies around in project files: nothing may read or write it
+        store.save_json(self.tracker, {"videos": [{"id": "v1", "profile": "istorija", "status": "posted",
+                                                   "caption": "OLD TRACKER COPY"},
+                                                  {"id": "only-in-tracker", "profile": "istorija"}]})
+        self.tracker_bytes = self.tracker.read_bytes()
         self.use(self.work)
 
     def clone(self, name, init=False):
@@ -60,29 +66,37 @@ class Backend(unittest.TestCase):
             p.start()
         self.addCleanup(lambda: [p.stop() for p in self._patches])
 
-    # ---------- step 1 ----------
-    def test_migrate(self):
-        res = migrate.migrate(self.tracker)
-        self.assertEqual(res["written"], ["v1", "v2"])
-        v1 = store.load_json(self.work / "data/videos/v1.json")
-        self.assertEqual(v1["caption"], "Naslov\nopis #istorija")
-        self.assertEqual(store.load_json(store.TRACKER_EXTRA)["profiles"][0]["id"], "istorija")
-        store.save_json(self.work / "data/videos/v1.json", {**v1, "status": "posted"})
-        self.assertEqual(migrate.migrate(self.tracker)["kept"], ["v1", "v2"])
-        self.assertEqual(store.find_video("v1")["status"], "posted")
-
-    def test_merge_and_write_back(self):
+    # ---------- one list ----------
+    def test_tracker_json_is_never_read_or_written(self):
         store.save_json(self.work / "data/videos/v1.json", {"id": "v1", "profile": "istorija", "status": "scheduled"})
         store.save_json(self.work / "data/videos/v3.json", {"id": "v3", "profile": "istorija"})
-        self.assertEqual([v["id"] for v in store.tracker()["videos"]], ["v1", "v2", "v3"])
+        self.assertEqual([v["id"] for v in store.tracker()["videos"]], ["v1", "v3"])
+        self.assertEqual(store.find_video("v1")["status"], "scheduled")
+        with self.assertRaises(SystemExit):
+            store.find_video("only-in-tracker")
         store.record_publish("v1", "facebook", {"status": "published"})
-        store.record_publish("v2", "facebook", {"status": "published"})
         self.assertEqual(store.load_json(self.work / "data/videos/v1.json")["publish"]["facebook"]["status"], "published")
-        legacy = {v["id"]: v for v in store.load_json(self.tracker)["videos"]}
-        self.assertNotIn("publish", legacy["v1"])             # legacy copy of a repo video untouched
-        self.assertEqual(legacy["v2"]["publish"]["facebook"]["status"], "published")
-        self.assertNotIn("v3", legacy)
-        self.assertEqual(store.load_json(self.tracker)["profiles"][0]["id"], "istorija")
+        self.assertEqual(self.tracker.read_bytes(), self.tracker_bytes)
+
+    def test_from_file_makes_and_updates_without_wiping_results(self):
+        with self.assertRaises(SystemExit):          # not in data/videos and no entry given
+            handoff.handoff("v2", push=False)
+        handoff.handoff("v2", push=False, entry=self.entries["v2"])
+        path = self.work / "data/videos/v2.json"
+        v = store.load_json(path)
+        self.assertEqual((v["caption"], v["status"]), ("c2", "idea"))
+        store.save_json(path, {**v, "runner": "actions", "status": "scheduled",
+                               "publish": {"facebook": {"status": "published"}}})
+        handoff.handoff("v2", push=False, entry={"caption": "new caption", "status": "scheduled",
+                                                 "publish": {"facebook": {"status": "x"}, "tiktok": {"status": "manual"}}})
+        v = store.load_json(path)
+        self.assertEqual(v["caption"], "new caption")
+        self.assertEqual(v["runner"], "actions")
+        self.assertEqual(v["publish"], {"facebook": {"status": "published"}, "tiktok": {"status": "manual"}})
+        with self.assertRaises(SystemExit):          # wrong id in the file
+            handoff.handoff("v2", push=False, entry={"id": "other"})
+        with self.assertRaises(SystemExit):          # unknown profile
+            handoff.handoff("v7", push=False, entry={**self.entries["v2"], "id": "v7", "profile": "nope"})
 
     def test_bad_id(self):
         with self.assertRaises(SystemExit):
@@ -90,7 +104,7 @@ class Backend(unittest.TestCase):
 
     # ---------- step 2 ----------
     def test_handoff_then_ingest(self):
-        out = handoff.handoff("v1")
+        out = handoff.handoff("v1", entry=self.entries["v1"])
         self.assertTrue(out["media_moves"] and out["pushed_main"])
         tip = sh(self.origin, "git", "rev-parse", "media-inbox")
         files = sh(self.origin, "git", "ls-tree", "-r", "--name-only", tip).splitlines()
@@ -137,11 +151,11 @@ class Backend(unittest.TestCase):
         self.assertEqual(store.load_json(self.work / "data/videos/v1.json")["media"]["status"], "ready")
 
     def test_dry_run_and_size_limit(self):
-        out = handoff.handoff("v1", dry_run=True)
+        out = handoff.handoff("v1", dry_run=True, entry=self.entries["v1"])
         self.assertFalse((self.work / "data/videos/v1.json").exists())
         self.assertIn("v1.mp4", out["files"])
         with mock.patch.object(handoff, "MAX_BYTES", 10), self.assertRaises(SystemExit):
-            handoff.handoff("v1", dry_run=True)
+            handoff.handoff("v1", dry_run=True, entry=self.entries["v1"])
 
     def test_push_main_wins_race_with_batch_handoff(self):
         """2026-12-13: ingest failed with "Could not push" while a batch handoff pushed main every ~5 s.
@@ -209,7 +223,7 @@ class Backend(unittest.TestCase):
 
     def test_queue_runner(self):
         from autopilot import cli
-        migrate.migrate(self.tracker)
+        store.save_json(self.work / "data/videos/v1.json", self.entries["v1"])
         self.assertEqual(cli.set_queue("v1", True, "actions")["runner"], "actions")
         self.assertEqual(store.load_json(self.work / "data/videos/v1.json")["runner"], "actions")
         self.assertIsNone(cli.set_queue("v1", True, "")["runner"])

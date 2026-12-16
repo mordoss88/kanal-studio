@@ -1,0 +1,66 @@
+{
+  "profile": "poljoprivreda",
+  "status": "posted",
+  "made": "2026-12-07",
+  "autopilot": false,
+  "autopilot_platforms": [
+    "instagram",
+    "facebook"
+  ],
+  "platforms": "IG+FB live at 13:00 via one-shot task; YouTube scheduled natively",
+  "id": "polj-traktor-do-20000",
+  "title": "Najbolji traktor do 20.000 evra",
+  "file": "ready/other/traktor-do-20000.mp4",
+  "length_s": 48.4,
+  "scheduled": "2026-12-08 16:00 CET",
+  "caption": "Imaš 20.000 € za traktor? 🚜 Top 5 koji su prava stvar. Cene su okvirne, sa oglasa.\n\nAli pazi: broj 3, \"Sremac 680 DT\", ne postoji. Izmislili smo ga, a izgleda sasvim stvarno. Slika, cena, opis, sve. Ako je to prošlo kod tebe, zapitaj se šta još na internetu gutaš bez provere. Ne veruj ničemu samo zato što izgleda stvarno. 🧠\n\nJesi li ga prepoznao pre nego što smo rekli? 👇\n\nFoto: Wikimedia Commons (CC BY-SA / CC0): Fraxinus Croat, Raf24, Benoît Prieur, Jwh i drugi.\n#traktor #johndeere #poljoprivreda #zetor #zanimljivapoljoprivreda",
+  "publish": {
+    "youtube": {
+      "status": "scheduled",
+      "id": "LlnAeWHbEEw",
+      "url": "https://youtube.com/shorts/LlnAeWHbEEw",
+      "account": "Zanimljiva Poljoprivreda",
+      "at": "2026-12-07 20:07",
+      "publish_at": "2026-12-08 16:00"
+    },
+    "instagram": {
+      "status": "published",
+      "id": "17942539086123904",
+      "url": "https://www.instagram.com/reel/DgsXV7jgyL-/",
+      "ai_label": true,
+      "at": "2026-12-08 16:50"
+    },
+    "facebook": {
+      "status": "published",
+      "id": "2382289432548303",
+      "url": "https://www.facebook.com/reel/2382289432548303",
+      "scheduled_for": null,
+      "ai_label": true,
+      "at": "2026-12-08 16:14"
+    }
+  },
+  "note": "#3 Sremac 680 DT is a deliberate made-up brand (Milos's idea, 2026-12-07)",
+  "stats": {
+    "youtube": {
+      "views": 16382,
+      "likes": 105,
+      "comments": 5,
+      "url": "https://youtube.com/shorts/LlnAeWHbEEw"
+    },
+    "updated": "2026-12-14T10:07+01:00",
+    "instagram": {
+      "views": 493,
+      "likes": 16,
+      "comments": 0,
+      "shares": 1,
+      "url": "https://www.instagram.com/reel/DgsXV7jgyL-/"
+    },
+    "facebook": {
+      "views": 18,
+      "likes": 0,
+      "comments": 0,
+      "url": "https://facebook.com/reel/2382289432548303/"
+    }
+  },
+  "posted": "2026-12-08 16:00 CET"
+}

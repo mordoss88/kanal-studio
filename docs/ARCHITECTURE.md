@@ -3,6 +3,11 @@
 Milos chose "GitHub only": the repo is the database and the queue, GitHub Releases hold the videos,
 GitHub Actions does all scheduled work. No new accounts, no Claude tokens for routine runs.
 
+> **2026-12-16: one list.** `data/videos/<id>.json` is the only list of videos. tracker.json in the
+> Video generation project is retired (never read or written), `autopilot.migrate` is gone, and
+> `handoff.py <id> --from entry.json` is how a session adds or changes a video. Where the text below
+> still says "tracker", read "data/videos".
+
 ## Who does what
 
 | Side | Job |
@@ -18,7 +23,7 @@ GitHub Actions does all scheduled work. No new accounts, no Claude tokens for ro
   between threads.
 - `data/channels.json`, `data/playlists.json`, `data/photo_posts.json` – config (moved from root).
 - `data/state/` – comments_seen.json, runs log.
-- `data/planned.json` – generated view for the Planned tab.
+- The Planned tab and the TikTok-to-post list are built at each stats run (`publish_stats.build_planned`, `build_tiktok`); nothing is stored.
 
 ## Handing over a video (the "API")
 

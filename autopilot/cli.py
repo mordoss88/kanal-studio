@@ -94,14 +94,31 @@ def tiktok_message(video_id, title, caption):
             + tiktok_caption(caption))
 
 
-def tiktok_wanted(v, ch, name):
-    """Videos of channels with TikTok get an inbox upload at the slot (opt out: tiktok_inbox=false).
-    A video whose autopilot_platforms leaves TikTok out never gets one (2026-12-16: FB-only repost
-    entries kfb-*/ifb-*/pfb-* were sent to the TikTok inbox once the early tick ran before 13:00 slots)."""
+TIKTOK_MODES = ("inbox", "hand", "no")
+
+
+def tiktok_mode(v, ch):
+    """How this video reaches TikTok: "inbox" (the robot uploads it to the TikTok inbox ~1 h before the
+    slot and Milos finishes it in the app), "hand" (Milos posts the file himself) or "no".
+    The video's own "tiktok" field decides when it is set (2026-12-16: after a Facebook catch-up moved
+    Facebook out of autopilot_platforms, Kampala Hearts episodes silently lost their inbox upload).
+    Without it: a channel with TikTok sends every video to the inbox, except a video whose
+    autopilot_platforms leaves TikTok out (FB-only repost entries kfb-*/ifb-*/pfb-*) or that has
+    tiktok_inbox=false."""
+    mode = v.get("tiktok")
+    if mode in TIKTOK_MODES:
+        return mode
+    if "tiktok" not in ch.get("platforms", []):
+        return "no"
+    if v.get("tiktok_inbox") is False:
+        return "hand"
     plats = v.get("autopilot_platforms")
-    if plats and "tiktok" not in plats:
-        return False
-    return ("tiktok" in ch.get("platforms", []) and v.get("tiktok_inbox") is not False
+    return "no" if plats and "tiktok" not in plats else "inbox"
+
+
+def tiktok_wanted(v, ch, name):
+    """True when the robot should upload this video to the channel's TikTok inbox."""
+    return (tiktok_mode(v, ch) == "inbox" and "tiktok" in ch.get("platforms", [])
             and bool(store.account(f"tiktok:{name}")))
 
 

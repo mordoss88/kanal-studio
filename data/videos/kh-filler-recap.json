@@ -33,6 +33,20 @@
         "nothing to do"
       ],
       "publish_at": "2026-12-08 15:30"
+    },
+    "tiktok": {
+      "status": "published",
+      "publish_id": "v_inbox_file~v2.7716921142967109638",
+      "note": "Open TikTok, tap the inbox notification, paste caption, turn on AI label, check Stitch + Duet + Comments are ON, post.",
+      "caption_to_paste": "Kampala Hearts: the whole Season 1 in 60 seconds 💛\nA boda crash, a mama who said NEVER, a burned stall, a fake baby… and a wedding nobody will forget 😳\nSeason 2 starts Thursday 🇺🇬\nTeam Nakato or Team Grace? 👇\n#kampalahearts #ugandandrama #kampala #uganda #lovestory",
+      "at": "2026-12-08 14:15"
+    },
+    "instagram": {
+      "status": "published",
+      "id": "18168853909545501",
+      "url": "https://www.instagram.com/reel/DgsOZHpMnI4/",
+      "ai_label": true,
+      "at": "2026-12-08 15:32"
     }
   },
   "stats": {
@@ -42,7 +56,20 @@
       "comments": 0,
       "url": "https://youtube.com/shorts/PuvTjTvjrlE"
     },
-    "updated": "2026-12-05T18:50+01:00"
+    "updated": "2026-12-05T18:50+01:00",
+    "instagram": {
+      "views": 5,
+      "likes": 1,
+      "comments": 0,
+      "shares": 0,
+      "url": "https://www.instagram.com/reel/DgsOZHpMnI4/"
+    },
+    "facebook": {
+      "views": 9,
+      "likes": 0,
+      "comments": 0,
+      "url": "https://facebook.com/reel/990978877427977/"
+    }
   },
   "posted": "2026-12-08 15:30 CET"
 }

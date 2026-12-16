@@ -9,7 +9,7 @@ from zoneinfo import ZoneInfo
 
 ROOT = Path(os.environ.get("AUTOPILOT_PROJECT_ROOT", "/mnt/project-files"))
 TOOL_DIR = Path(__file__).resolve().parent.parent
-TRACKER = ROOT / "tracker" / "tracker.json"
+TRACKER = ROOT / "tracker" / "tracker.json"   # RETIRED 2026-12-16: never read or written; see tracker()
 CHANNELS = TOOL_DIR / "channels.json"
 DATA = Path(os.environ.get("AUTOPILOT_DATA", TOOL_DIR / "data"))
 VIDEOS_DIR = DATA / "videos"
@@ -50,12 +50,11 @@ def channel_for_profile(profile):
     raise SystemExit(f"No channel in channels.json covers tracker profile '{profile}'")
 
 
-# ---------- tracker ----------
-# Transition (docs/ARCHITECTURE.md step 1): videos live one file per video in
-# data/videos/<id>.json in the repo. The legacy tracker.json (Video generation
-# project) is still read; a video present in both is taken from data/videos.
-# Writes go back to where the video lives, so the running copy (no data/videos)
-# behaves exactly as before.
+# ---------- videos ----------
+# ONE list of videos (Milos 2026-12-16: "remove multiple sources of truth"): data/videos/<id>.json
+# in this repo, one file per video. The old tracker/tracker.json in the Video generation project
+# files is retired and is no longer read or written by anything here. data/tracker_extra.json keeps
+# the profile and drama-series descriptions that used to sit next to the videos.
 
 VIDEO_ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,120}$")
 
@@ -77,16 +76,18 @@ def repo_videos():
 
 
 def has_tracker():
-    return TRACKER.exists() or any(VIDEOS_DIR.glob("*.json"))
+    return VIDEOS_DIR.is_dir() and any(VIDEOS_DIR.glob("*.json"))
 
 
 def tracker():
-    legacy = load_json(TRACKER)
-    data = dict(legacy) if legacy else dict(load_json(TRACKER_EXTRA, {}))
-    repo = repo_videos()
-    videos = [repo.pop(v["id"], v) for v in (legacy or {}).get("videos", [])]
-    videos += list(repo.values())
-    data["videos"] = videos
+    """{profiles, dramas, videos}: the extra descriptions plus every data/videos file."""
+    if not VIDEOS_DIR.is_dir() and (TOOL_DIR / "VERSION").exists():
+        # the code copy in project files (tools/sync_running_copy.py writes VERSION): it has no videos
+        raise SystemExit("This copy of the code has no video list. Videos live only in the kanal-studio repo "
+                         "(data/videos). Run the command from a fresh checkout: "
+                         "bash /mnt/project-files/tools/autopilot/tools/fresh.sh <command>")
+    data = dict(load_json(TRACKER_EXTRA, {}) or {})
+    data["videos"] = list(repo_videos().values())
     return data
 
 
@@ -97,34 +98,16 @@ def save_video(v):
 
 
 def save_tracker(data):
-    """Write each video back where it lives: data/videos if it has a file there,
-    else tracker.json (new videos go to tracker.json while it exists)."""
-    in_repo = set(repo_videos())
-    legacy = load_json(TRACKER)
-    by_id = {v["id"]: v for v in data["videos"]}
-    for vid in in_repo & set(by_id):
-        save_video(by_id[vid])
-    if legacy is None:
-        for vid, v in by_id.items():
-            if vid not in in_repo:
-                save_video(v)
-        return
-    out = {k: val for k, val in data.items() if k != "videos"}
-    kept, seen = [], set()
-    for v in legacy.get("videos", []):
-        seen.add(v["id"])  # repo copy wins; legacy keeps its own entry untouched
-        kept.append(v if v["id"] in in_repo else by_id.get(v["id"], v))
-    kept += [v for vid, v in by_id.items() if vid not in seen and vid not in in_repo]
-    out["videos"] = kept
-    out["updated"] = now_local().strftime("%Y-%m-%d %H:%M")
-    save_json(TRACKER, out)
+    """Write every video back to its data/videos file (only changed files are rewritten)."""
+    for v in data["videos"]:
+        save_video(v)
 
 
 def find_video(video_id):
     for v in tracker()["videos"]:
         if v["id"] == video_id:
             return v
-    raise SystemExit(f"Video '{video_id}' not found in {VIDEOS_DIR} or {TRACKER}")
+    raise SystemExit(f"Video '{video_id}' not found in {VIDEOS_DIR}")
 
 
 def record_publish(video_id, platform, result):

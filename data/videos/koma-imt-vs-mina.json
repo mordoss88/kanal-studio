@@ -30,5 +30,23 @@
     },
     "handed_over": "2026-12-15 10:43",
     "ingested": "2026-12-15 10:44"
-  }
+  },
+  "publish": {
+    "youtube": {
+      "status": "scheduled",
+      "id": "G4UqAG6YhnU",
+      "url": "https://youtube.com/shorts/G4UqAG6YhnU",
+      "account": "Zanimljiva Poljoprivreda",
+      "playlists": [
+        "nothing to do"
+      ],
+      "at": "2026-12-15 22:32",
+      "publish_at": "2026-12-20 18:00 CET"
+    }
+  },
+  "aka": [
+    "polj-imt-vs-mina"
+  ],
+  "tiktok": "hand",
+  "tiktok_account": "kombend"
 }

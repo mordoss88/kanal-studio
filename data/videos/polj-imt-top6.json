@@ -1,0 +1,63 @@
+{
+  "profile": "poljoprivreda",
+  "status": "posted",
+  "made": "2026-12-07",
+  "autopilot": false,
+  "autopilot_platforms": [
+    "instagram",
+    "facebook"
+  ],
+  "platforms": "IG+FB live at 13:00 via one-shot task",
+  "id": "polj-imt-top6",
+  "title": "Top 5 IMT traktora",
+  "file": "ready/other/imt-top-5.mp4",
+  "length_s": 46.7,
+  "scheduled": "2026-12-07 13:00 CET",
+  "caption": "Traktor koji je vukao Jugoslaviju 🚜 Top 5 IMT traktora: od 560 do legendarnog 533.\nKoji IMT je bio u vašem dvorištu? 👇\n\nFoto: Wikimedia Commons (CC BY-SA / CC0): Делфина, Petar Milošević, Mihailo Jovanović, Srđan Popović, Andy Mabbett, Fallaner\n#imt #traktor #imt539 #poljoprivreda #zanimljivapoljoprivreda",
+  "publish": {
+    "instagram": {
+      "status": "published",
+      "id": "18147197860613525",
+      "url": "https://www.instagram.com/reel/Dgpg88pAqAJ/",
+      "ai_label": true,
+      "at": "2026-12-07 14:16"
+    },
+    "facebook": {
+      "status": "published",
+      "id": "1696742375432814",
+      "url": "https://www.facebook.com/reel/1696742375432814",
+      "scheduled_for": null,
+      "ai_label": true,
+      "at": "2026-12-07 14:10"
+    },
+    "youtube": {
+      "status": "published",
+      "id": "HytAemeUoxY",
+      "url": "https://youtube.com/shorts/HytAemeUoxY",
+      "account": "Zanimljiva Poljoprivreda",
+      "at": "2026-12-07 14:15"
+    }
+  },
+  "stats": {
+    "instagram": {
+      "views": 528,
+      "likes": 19,
+      "comments": 1,
+      "shares": 4,
+      "url": "https://www.instagram.com/reel/Dgpg88pAqAJ/"
+    },
+    "updated": "2026-12-14T10:07+01:00",
+    "facebook": {
+      "views": 32,
+      "likes": 0,
+      "comments": 0,
+      "url": "https://facebook.com/reel/1696742375432814/"
+    },
+    "youtube": {
+      "views": 128541,
+      "likes": 1032,
+      "comments": 121,
+      "url": "https://youtube.com/shorts/HytAemeUoxY"
+    }
+  }
+}

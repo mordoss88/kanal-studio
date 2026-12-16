@@ -31,5 +31,14 @@
     "handed_over": "2026-12-15 10:42",
     "ingested": "2026-12-15 10:44"
   },
-  "hold_reason": "Queued file and caption are the first cut; Milos asked for a clearer hook (TEST POTROŠNJE) on 2026-12-14 and that recut is not finished. Was slot 2026-12-17 18:00 CET"
+  "hold_reason": "Queued file and caption are the first cut; Milos asked for a clearer hook (TEST POTROŠNJE) on 2026-12-14 and that recut is not finished. Was slot 2026-12-17 18:00 CET",
+  "series": "IMT vs Rakovica",
+  "episode": 2,
+  "score": "1:1",
+  "youtube_playlist": "PLKwmrgUniEb8",
+  "aka": [
+    "polj-imt-vs-rak-2"
+  ],
+  "tiktok": "hand",
+  "tiktok_account": "kombend"
 }

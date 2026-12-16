@@ -44,7 +44,20 @@
       "comments": 0,
       "url": "https://youtube.com/shorts/QZgtn1R12AQ"
     },
-    "updated": "2026-12-08T09:31+01:00"
+    "updated": "2026-12-08T09:31+01:00",
+    "instagram": {
+      "views": 349,
+      "likes": 5,
+      "comments": 0,
+      "shares": 0,
+      "url": "https://www.instagram.com/reel/Dg5gSRiuwjD/"
+    },
+    "facebook": {
+      "views": 2,
+      "likes": 0,
+      "comments": 0,
+      "url": "https://facebook.com/reel/1168579072563505/"
+    }
   },
   "media": {
     "status": "ready",

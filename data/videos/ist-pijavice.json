@@ -70,5 +70,26 @@
   },
   "runner": "actions",
   "notes_fb": "2026-12-13: API-scheduled FB reel 1754324953086469 deleted (scheduled reels get <70 plays); runner posts FB live at the slot.",
-  "posted": "2026-12-13 20:07 CET"
+  "posted": "2026-12-13 20:07 CET",
+  "stats": {
+    "instagram": {
+      "views": 1173,
+      "likes": 8,
+      "comments": 0,
+      "shares": 3,
+      "url": "https://www.instagram.com/reel/Dg5l2Y6OMbt/"
+    },
+    "facebook": {
+      "views": 2,
+      "likes": 0,
+      "comments": 0,
+      "url": "https://facebook.com/reel/1475465371399741/"
+    },
+    "youtube": {
+      "views": 611,
+      "likes": 6,
+      "comments": 0,
+      "url": "https://youtube.com/shorts/iX7pGe1krLk"
+    }
+  }
 }

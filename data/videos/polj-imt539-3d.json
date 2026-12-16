@@ -1,0 +1,66 @@
+{
+  "profile": "poljoprivreda",
+  "status": "posted",
+  "made": "2026-12-13",
+  "autopilot_platforms": [
+    "instagram",
+    "facebook"
+  ],
+  "platforms": "FB+IG+YouTube live 2026-12-13 21:48 (Milos: post now); Koma TikTok by Milos 19:45",
+  "id": "polj-imt539-3d",
+  "title": "IMT 539 – kako radi (3D)",
+  "file": "ready/other/imt539-3d.mp4",
+  "length_s": 43,
+  "note": "3D Blender exploded view, field background, FS22 mod by STEVA et al. (permission). Captions ready/other/imt539-3d-opis.txt. Voice: Gemini Algenib (George version archived, Milos disliked its accent).",
+  "autopilot": true,
+  "scheduled": "2026-12-13 21:48 CET",
+  "caption": "IMT 539 rastavljen do poslednjeg šrafa 🚜 Samo 39 konja, a vozi se od Vardara do Triglava već 40 godina.\n\n🔧 Motor IMR M33: 3 cilindra, 2,5 L, 39 KS\n⛽ Rezervoar 35 L, mehanička pumpa, nula elektronike\n⚙️ Menjač sa 6 brzina\n🏗️ Hidraulika u tri tačke diže 1.100 kg\n⚖️ Težina 1.630 kg\n💶 Polovan od 1.650 do 9.800 €, nov IMT 539.2 oko 14.800 €\n\nKoliko bi ti dao za 539, i ima li ga još kod vas u selu? Piši u komentar odakle si 👇\n\nPodaci: tractordata.com, oglasi polovniautomobili.com (decembar 2026). 3D model: FS22 mod \"IMT 539\" (STEVA; Baltich, Emrah, Xtveki, Rankelja99, Jovan89), korišćen uz dozvolu autora.\n#imt539 #imt #traktor #poljoprivreda #exyu",
+  "publish": {
+    "youtube": {
+      "status": "published",
+      "id": "tj1XSIUeplA",
+      "url": "https://youtube.com/shorts/tj1XSIUeplA",
+      "account": "Zanimljiva Poljoprivreda",
+      "at": "2026-12-13 21:49",
+      "publish_at": null
+    },
+    "instagram": {
+      "status": "published",
+      "id": "17891527281691903",
+      "url": "https://www.instagram.com/reel/Dg5xZT7t4Sb/",
+      "ai_label": true,
+      "at": "2026-12-13 21:48"
+    },
+    "facebook": {
+      "status": "published",
+      "id": "922994800841676",
+      "url": "https://www.facebook.com/reel/922994800841676",
+      "scheduled_for": null,
+      "ai_label": true,
+      "at": "2026-12-13 21:48"
+    }
+  },
+  "stats": {
+    "youtube": {
+      "views": 9101,
+      "likes": 119,
+      "comments": 2,
+      "url": "https://youtube.com/shorts/tj1XSIUeplA"
+    },
+    "updated": "2026-12-14T10:07+01:00",
+    "instagram": {
+      "views": 43685,
+      "likes": 1411,
+      "comments": 20,
+      "shares": 179,
+      "url": "https://www.instagram.com/reel/Dg5xZT7t4Sb/"
+    },
+    "facebook": {
+      "views": 1,
+      "likes": 0,
+      "comments": 0,
+      "url": "https://facebook.com/reel/922994800841676/"
+    }
+  },
+  "posted": "2026-12-13 21:49 CET"
+}

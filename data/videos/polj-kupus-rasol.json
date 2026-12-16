@@ -42,5 +42,13 @@
     "ingested": "2026-12-13 19:42"
   },
   "runner": "actions",
-  "note_pace": "re-rendered 25% faster 2026-12-13 (Milos: advice videos too slow); FB posts live at slot"
+  "note_pace": "re-rendered 25% faster 2026-12-13 (Milos: advice videos too slow); FB posts live at slot",
+  "stats": {
+    "youtube": {
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "url": "https://youtube.com/shorts/PQ78O5IMd2U"
+    }
+  }
 }

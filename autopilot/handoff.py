@@ -2,12 +2,13 @@
 
 Run from a clone of the repo, in the Video generation project:
 
-  python3 -m autopilot.handoff <video-id> [--dry-run] [--no-push]
+  python3 -m autopilot.handoff <video-id> --from entry.json [--runner actions]   # new video / changed fields
+  python3 -m autopilot.handoff <video-id> [--dry-run] [--no-push]               # files changed, entry as stored
   python3 -m autopilot.handoff --verify     # queued copies still equal to the files in project files?
 
-1. Pushes the mp4 (and the optional TikTok cut, tracker "file_tiktok") to the
+1. Pushes the mp4 (and the optional TikTok cut, "file_tiktok") to the
    orphan branch media-inbox as inbox/<id>/<id>.mp4 and inbox/<id>/<id>-tiktok.mp4.
-2. Writes data/videos/<id>.json (the tracker entry, caption inline,
+2. Writes data/videos/<id>.json (the ONLY list of videos; caption inline,
    media.status = "pending") and pushes it to main. That push starts ingest.yml,
    which moves the files to the Release media-<id> and fills in media.files.
 
@@ -38,7 +39,7 @@ def media_files(v):
     """{inbox name: local path} for the video's files."""
     vid = v["id"]
     if not v.get("file"):
-        raise SystemExit(f"Video '{vid}' has no file in the tracker")
+        raise SystemExit(f"Video '{vid}' has no file")
     out = {}
     for key, suffix in (("file", ""), ("file_tiktok", "-tiktok")):
         if not v.get(key):
@@ -106,25 +107,39 @@ def push_main(repo, paths, message, remote="origin", branch="main", tries=8):
     raise SystemExit(f"Could not push {', '.join(rels)} to {branch} after {tries} tries")
 
 
-def source_entry(video_id, old):
-    """The tracker.json entry wins (it is where videos are made); results that only
-    the repo copy has (posts/stats written by Actions) are kept."""
-    legacy = next((v for v in (store.load_json(store.TRACKER) or {}).get("videos", [])
-                   if v.get("id") == video_id), None)
-    if legacy is None:
-        return store.find_video(video_id)
-    v = {**(old or {}), **legacy}
-    for key in ("publish", "stats"):
-        if (old or {}).get(key):
-            v[key] = {**old[key], **legacy.get(key, {})}
+KEEP = ("publish", "stats", "media", "runner", "posted")   # written by the robot; a --from file never wipes them
+
+
+def source_entry(video_id, old, entry=None):
+    """The video's entry. data/videos/<id>.json is the only list (the old tracker.json is retired).
+    entry = fields for a new video or changes to an existing one (from --from file.json): they win
+    over the stored copy, except the robot's own results (KEEP), which are merged, never replaced."""
+    if entry is None:
+        if old is None:
+            raise SystemExit(f"Video '{video_id}' is not in data/videos yet: pass its entry with --from <file.json>")
+        return old
+    if entry.get("id", video_id) != video_id:
+        raise SystemExit(f"--from file is for '{entry.get('id')}', not '{video_id}'")
+    v = {**(old or {}), **entry, "id": video_id}
+    for key in KEEP:
+        if (old or {}).get(key) is None:
+            continue
+        if isinstance(old[key], dict) and key in ("publish", "stats"):
+            v[key] = {**entry.get(key, {}), **old[key]}
+        else:
+            v[key] = old[key]
+    for need in ("profile", "title"):
+        if not v.get(need):
+            raise SystemExit(f"Video '{video_id}' needs a '{need}'")
+    store.channel_for_profile(v["profile"])   # unknown profile = stop here, not at posting time
     return v
 
 
-def handoff(video_id, dry_run=False, push=True, remote="origin", branch="main", runner=None):
+def handoff(video_id, dry_run=False, push=True, remote="origin", branch="main", runner=None, entry=None):
     repo = store.DATA.parent
     path = store.video_file(video_id)
     old = store.load_json(path)
-    v = source_entry(video_id, old)
+    v = source_entry(video_id, old, entry)
     files = media_files(v)
     data, new_media = video_json(v, files, old)
     if runner:   # e.g. "actions": post.yml posts it from now on (stop the old scheduled task first)
@@ -144,10 +159,10 @@ def handoff(video_id, dry_run=False, push=True, remote="origin", branch="main", 
 
 
 def upcoming_ids():
-    """Queued (autopilot) tracker videos whose slot is today or later and that still miss a platform."""
+    """Queued (autopilot) videos whose slot is today or later and that still miss a platform."""
     now = store.now_local()
     ids = []
-    for v in (store.load_json(store.TRACKER) or {}).get("videos", []):
+    for v in store.repo_videos().values():
         slot = store.parse_slot(v.get("scheduled"))
         if not v.get("autopilot") or v.get("status") == "posted" or not slot or slot.date() < now.date():
             continue
@@ -200,7 +215,9 @@ def main(argv=None):
     ap.add_argument("--verify", action="store_true",
                     help="list queued videos whose handed-over copy differs from the file in project files")
     ap.add_argument("--upcoming", action="store_true",
-                    help="every queued tracker.json video not yet posted on all its platforms (batch cutover)")
+                    help="every queued video not yet posted on all its platforms (hand the files over again)")
+    ap.add_argument("--from", dest="entry", metavar="FILE.json",
+                    help="the video's entry (new video, or changed fields of an existing one)")
     ap.add_argument("--dry-run", action="store_true", help="check files and show what would happen")
     ap.add_argument("--no-push", action="store_true", help="only write data/videos/<id>.json")
     ap.add_argument("--remote", default="origin")
@@ -224,7 +241,10 @@ def main(argv=None):
         return
     if not a.video:
         raise SystemExit("give a video id or --upcoming")
-    out = handoff(a.video, a.dry_run, not a.no_push, a.remote, a.branch, a.runner)
+    entry = store.load_json(a.entry) if a.entry else None
+    if a.entry and entry is None:
+        raise SystemExit(f"No file {a.entry}")
+    out = handoff(a.video, a.dry_run, not a.no_push, a.remote, a.branch, a.runner, entry)
     print(json.dumps(out, ensure_ascii=False, indent=2))
 
 

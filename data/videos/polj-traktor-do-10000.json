@@ -1,0 +1,64 @@
+{
+  "profile": "poljoprivreda",
+  "status": "posted",
+  "made": "2026-12-07",
+  "autopilot": false,
+  "autopilot_platforms": [
+    "instagram",
+    "facebook"
+  ],
+  "platforms": "IG+FB live at 13:00 via one-shot task; YouTube scheduled natively",
+  "id": "polj-traktor-do-10000",
+  "title": "Najbolji traktor do 10.000 evra",
+  "file": "ready/other/traktor-do-10000.mp4",
+  "length_s": 51.1,
+  "scheduled": "2026-12-08 13:00 CET",
+  "caption": "Imaš 10.000 € i treba ti traktor? 🚜 Top 5 polovnjaka koji vrede svaki evro. Cene su okvirne, sa oglasa u Srbiji. Šta bi ti kupio? 👇\n\nFoto: Wikimedia Commons (CC BY-SA): PaComa, Raf24, Harold, Jiří Erben i drugi.\n#traktor #imt #poljoprivreda #zetor #zanimljivapoljoprivreda",
+  "publish": {
+    "youtube": {
+      "status": "scheduled",
+      "id": "Q_1qqZq0kkg",
+      "url": "https://youtube.com/shorts/Q_1qqZq0kkg",
+      "account": "Zanimljiva Poljoprivreda",
+      "at": "2026-12-07 20:01",
+      "publish_at": "2026-12-08 13:00"
+    },
+    "instagram": {
+      "status": "published",
+      "id": "17925558183528917",
+      "url": "https://www.instagram.com/reel/Dgr-NusqQ3G/",
+      "ai_label": true,
+      "at": "2026-12-08 13:10"
+    },
+    "facebook": {
+      "status": "published",
+      "id": "1691423239036194",
+      "url": "https://www.facebook.com/reel/1691423239036194",
+      "scheduled_for": null,
+      "ai_label": true,
+      "at": "2026-12-08 13:11"
+    }
+  },
+  "stats": {
+    "youtube": {
+      "views": 46884,
+      "likes": 346,
+      "comments": 21,
+      "url": "https://youtube.com/shorts/Q_1qqZq0kkg"
+    },
+    "updated": "2026-12-14T10:07+01:00",
+    "instagram": {
+      "views": 563,
+      "likes": 22,
+      "comments": 1,
+      "shares": 2,
+      "url": "https://www.instagram.com/reel/Dgr-NusqQ3G/"
+    },
+    "facebook": {
+      "views": 19,
+      "likes": 0,
+      "comments": 0,
+      "url": "https://facebook.com/reel/1691423239036194/"
+    }
+  }
+}

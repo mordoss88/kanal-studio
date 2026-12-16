@@ -69,5 +69,26 @@
       "at": "2026-12-10 20:19"
     }
   },
-  "posted": "2026-12-10 20:19 CET"
+  "posted": "2026-12-10 20:19 CET",
+  "stats": {
+    "instagram": {
+      "views": 59,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "url": "https://www.instagram.com/reel/Dgx4aBFs2fU/"
+    },
+    "facebook": {
+      "views": 5,
+      "likes": 0,
+      "comments": 0,
+      "url": "https://facebook.com/reel/1698293765300087/"
+    },
+    "youtube": {
+      "views": 24,
+      "likes": 1,
+      "comments": 0,
+      "url": "https://youtube.com/shorts/sEyWQC3jOGw"
+    }
+  }
 }

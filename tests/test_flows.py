@@ -48,8 +48,8 @@ class Flows(unittest.TestCase):
     def setUp(self):
         (TMP / "tracker").mkdir(exist_ok=True); (TMP / "ready").mkdir(exist_ok=True)
         (TMP / "ready" / "v.mp4").write_bytes(b"0" * 1000)
-        store.save_json(TMP / "tracker" / "tracker.json", {"videos": [{"id": "v1", "profile": "istorija", "title": "T",
-            "file": "ready/v.mp4", "caption": "Naslov\nopis #istorija", "scheduled": "2030-01-01 19:00 CET"}]})
+        store.save_json(TMP / "data" / "videos" / "v1.json", {"id": "v1", "profile": "istorija", "title": "T",
+            "file": "ready/v.mp4", "caption": "Naslov\nopis #istorija", "scheduled": "2030-01-01 19:00 CET"})
         store.save_json(TMP / "tokens.json", {"apps": {}, "accounts": {
             "youtube:istorija": {"refresh_token": "GR"}, "tiktok:istorija": {"refresh_token": "TR"}}})
         calls.clear()

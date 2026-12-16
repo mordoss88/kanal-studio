@@ -30,5 +30,26 @@
     },
     "handed_over": "2026-12-13 23:29",
     "ingested": "2026-12-13 23:31"
+  },
+  "stats": {
+    "instagram": {
+      "views": 3553,
+      "likes": 85,
+      "comments": 1,
+      "shares": 14,
+      "url": "https://www.instagram.com/reel/DgvT0y6t6Ch/"
+    },
+    "facebook": {
+      "views": 13,
+      "likes": 0,
+      "comments": 0,
+      "url": "https://facebook.com/reel/1880581330034306/"
+    },
+    "youtube": {
+      "views": 42671,
+      "likes": 497,
+      "comments": 3,
+      "url": "https://youtube.com/shorts/JYwlBWIT6TE"
+    }
   }
 }

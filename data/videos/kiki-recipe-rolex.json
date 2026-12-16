@@ -1,0 +1,36 @@
+{
+  "id": "kiki-recipe-rolex",
+  "profile": "kiki",
+  "title": "Mama's Rolex: full meal under UGX 3,000",
+  "status": "posted",
+  "file": "ready/kiki/kiki-recipe-rolex.mp4",
+  "length_s": 35.2,
+  "made": "2026-12-11",
+  "autopilot": false,
+  "autopilot_platforms": [
+    "facebook"
+  ],
+  "series": "kiki-recipe",
+  "caption": "A full meal for under UGX 3,000 (about €0.60 / 70 RSD) 🌯🔥\nMama's Rolex:\n1️⃣ 2 eggs, 1 tomato, a little cabbage, 1 onion (UGX 2,000)\n2️⃣ Chop small, beat the eggs with a pinch of salt\n3️⃣ Hot pan, pour it in, don't stir\n4️⃣ Press a warm chapati on top (UGX 500)\n5️⃣ Flip, roll tight, wrap in paper. Done!\n\nWhat do you put in YOUR rolex? Tell us below 👇\nSend this to a friend who needs a cheap meal.\n\nAI-generated images and voice.\n#rolex #ugandanfood #cheapmeals #kampala #uganda #kikitells",
+  "note": "Milos 2026-12-11: cheap recipe, FB only. Video slideshow (AI photo posts banned on FB API), Z-Image food stills + Mama cast photo, Gemini Gacrux voice.",
+  "publish": {
+    "facebook": {
+      "status": "published",
+      "id": "1930819151695597",
+      "url": "https://www.facebook.com/reel/1930819151695597",
+      "scheduled_for": null,
+      "ai_label": true,
+      "at": "2026-12-11 10:32"
+    }
+  },
+  "stats": {
+    "facebook": {
+      "views": 4,
+      "likes": 0,
+      "comments": 0,
+      "url": "https://facebook.com/reel/1930819151695597/"
+    },
+    "updated": "2026-12-14T10:07+01:00"
+  },
+  "posted": "2026-12-11 10:32 CET"
+}

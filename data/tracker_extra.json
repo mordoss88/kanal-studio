@@ -97,15 +97,15 @@
     },
     {
       "id": "poljoprivreda",
-      "name": "Zanimljiva poljoprivreda",
-      "handle": "Zanimljiva poljoprivreda",
+      "name": "Zanimljiva poljoprivreda TV",
+      "handle": "facebook.com/zanimljivapoljoprivredasrbija",
       "platform": "Facebook",
       "state": "ready",
       "created": "2026-12-03",
       "owner": "Milos",
       "language": "Serbian",
       "bio": "Korisni i zanimljivi saveti za poljoprivredu u Srbiji",
-      "note": "Old page 'Besplatne aplikacije za poljoprivrednike' (1,296 followers), page id 1211224129031170, autopilot channel 'poljoprivreda'."
+      "note": "FB = new page 'Zanimljiva poljoprivreda TV' (id 1480478261825840, since 2026-12-14). Old page 1211224129031170 retired from posting/stats; IG still linked to it."
     },
     {
       "id": "poljoprivreda-ig",
@@ -130,6 +130,18 @@
       "url": "https://www.youtube.com/channel/UCH0SkP3BBp3KoqVwx8OzFRA",
       "bio": "Korisni i zanimljivi saveti za poljoprivredu",
       "note": "Brand channel under Milos's main account; OAuth done 2026-12-06. Shorts via autopilot yt_one.py with publishAt."
+    },
+    {
+      "id": "tractoranatomy-yt",
+      "name": "Tractor Anatomy",
+      "handle": "@tractoranatomy",
+      "platform": "YouTube",
+      "state": "ready",
+      "created": "2026-12-15",
+      "owner": "Milos",
+      "language": "English",
+      "bio": "Old tractors taken apart in 3D, and tested in ways the factory never planned",
+      "note": "Channel UC9480xCg5B7DgKotkYfO5BA, brand channel under Milos main Google account. Autopilot channel tractoranatomy (YouTube only for the test)."
     }
   ],
   "dramas": [

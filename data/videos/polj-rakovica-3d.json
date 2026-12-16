@@ -1,0 +1,65 @@
+{
+  "profile": "poljoprivreda",
+  "status": "posted",
+  "made": "2026-12-12",
+  "autopilot": false,
+  "autopilot_platforms": [
+    "instagram",
+    "facebook"
+  ],
+  "platforms": "FB+IG+YouTube live 2026-12-13 by Claude; Koma TikTok by Milos",
+  "id": "polj-rakovica-3d",
+  "title": "Rakovica 65 do poslednjeg šrafa (3D)",
+  "file": "shorts/rakovica-3d/archive/rakovica-65-3d-krem.mp4",
+  "length_s": 43.5,
+  "caption": "Rakovica 65 rastavljena do poslednjeg šrafa 🚜🔧 Motor DM 34 rađen po licenci Perkinsa: 4 cilindra, 3,3 litra i 63 KS. Menjač 6 napred + 2 nazad, hidraulika u tri tačke, teška preko 2 tone. Fabrika je stala 2015, a od 2025. Rakovica se ponovo pravi u Trsteniku. Polovna danas: od 4.600 do 10.000 € (tražene cene iz oglasa).\nDa li bi ti dao 10.000 € za Rakovicu? 👇\n\nIzvori: tractordata.com, Traktorenlexikon, oglasi na polovniautomobili.com. 3D model: FS17 mod Rakovica 65 (Milos_98).\n#rakovica65 #traktor #imr #poljoprivreda #kakoradi",
+  "publish": {
+    "instagram": {
+      "status": "published",
+      "id": "18121795613013784",
+      "url": "https://www.instagram.com/reel/Dg46ApVi47x/",
+      "ai_label": true,
+      "at": "2026-12-13 13:44"
+    },
+    "facebook": {
+      "status": "published",
+      "id": "4725817471076064",
+      "url": "https://www.facebook.com/reel/4725817471076064",
+      "scheduled_for": null,
+      "ai_label": true,
+      "at": "2026-12-13 13:44"
+    },
+    "youtube": {
+      "status": "scheduled",
+      "id": "Y-spiZ_gFPU",
+      "url": "https://youtube.com/shorts/Y-spiZ_gFPU",
+      "account": "Zanimljiva Poljoprivreda",
+      "at": "2026-12-13 13:44",
+      "publish_at": "2026-12-13 14:00"
+    }
+  },
+  "scheduled": "2026-12-13 13:44 CET",
+  "note": "Posted on Poljo with the cream background. Orchard-background version (2026-12-13): ready/other/rakovica-65-3d-vocnjak.mp4, for Koma TikTok.",
+  "stats": {
+    "instagram": {
+      "views": 137841,
+      "likes": 2764,
+      "comments": 68,
+      "shares": 794,
+      "url": "https://www.instagram.com/reel/Dg46ApVi47x/"
+    },
+    "updated": "2026-12-14T10:07+01:00",
+    "facebook": {
+      "views": 3,
+      "likes": 0,
+      "comments": 0,
+      "url": "https://facebook.com/reel/4725817471076064/"
+    },
+    "youtube": {
+      "views": 46235,
+      "likes": 239,
+      "comments": 17,
+      "url": "https://youtube.com/shorts/Y-spiZ_gFPU"
+    }
+  }
+}

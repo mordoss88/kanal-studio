@@ -1,0 +1,26 @@
+{
+  "id": "ta-rakovica65",
+  "profile": "tractoranatomy-yt",
+  "status": "scheduled",
+  "made": "2026-12-16",
+  "title": "Rakovica 65 in 3D (Tractor Anatomy #3)",
+  "file": "ready/tractor-anatomy/03-rakovica65.mp4",
+  "length_s": 49,
+  "autopilot": false,
+  "autopilot_platforms": [
+    "youtube"
+  ],
+  "caption": "This tractor comes from an aircraft-engine factory (Rakovica 65 in 3D)\nThe Rakovica 65 taken apart in 3D. Its maker, IMR in Belgrade, started in 1927 building aircraft engines and later built diesel engines under a Perkins licence.\n\n- Engine: 4-cylinder diesel, 3.3 L, 63 hp, Perkins licence\n- Gearbox: 6 forward, 2 reverse\n- Three-point hitch\n- Weight: over 2 tonnes, top speed 30 km/h (19 mph)\n- Factory closed in 2015; production restarted in 2025 in Trstenik, Serbia\n\nEver seen a Rakovica outside the Balkans?\n\nSources: tractordata.com, Wikipedia (Industrija Motora Rakovica), IMR company profile, Vreme.\n3D model: Farming Simulator 17 mod \"Rakovica 65\" by Milos_98, used with the author's permission. Background: Poly Haven (CC0). Narration is an AI voice.\n#tractor #oldtractors #3danimation #howitworks #yugoslavia",
+  "note": "English re-voice of the Rakovica 65 teardown, ElevenLabs Bill, country stamp.",
+  "publish": {
+    "youtube": {
+      "status": "scheduled",
+      "id": "4F5YSSZlKAs",
+      "url": "https://youtube.com/shorts/4F5YSSZlKAs",
+      "account": "Tractor Anatomy",
+      "at": "2026-12-16 04:43",
+      "publish_at": "2026-12-18 15:00"
+    }
+  },
+  "scheduled": "2026-12-18 15:00 CET"
+}

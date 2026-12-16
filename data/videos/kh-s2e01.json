@@ -41,6 +41,14 @@
       "url": "https://www.instagram.com/reel/Dgx4MrqsCSu/",
       "note": "found already live (duplicate guard)",
       "at": "2026-12-10 20:19"
+    },
+    "tiktok": {
+      "status": "in-inbox-needs-tap",
+      "publish_id": "v_inbox_file~v2.7717663273226881042",
+      "note": "Open TikTok, tap the inbox notification, paste caption, turn on AI label, check Stitch + Duet + Comments are ON, post.",
+      "caption_to_paste": "Kampala Hearts • S2 Part 1: Next Door 💔\nShe got out of prison… and moved in NEXT DOOR with a baby named Danny 😳 Then BOTH mothers showed up with suitcases.\nSeason 2 of the Kampala love story starts now 🇺🇬\nTeam Mama or Team Margaret? 👇\n#kampalahearts #ugandandrama #kampala #uganda #lovestory",
+      "chat_message": "TikTok inbox: Kampala Hearts S2 Part 1: Next Door\nOpen TikTok, tap the inbox notification, paste this caption, add a sound, turn the AI label ON, check Stitch/Duet/Comments are ON, Post.\n\nKampala Hearts • S2 Part 1: Next Door 💔\nShe got out of prison… and moved in NEXT DOOR with a baby named Danny 😳 Then BOTH mothers showed up with suitcases.\nSeason 2 of the Kampala love story starts now 🇺🇬\nTeam Mama or Team Margaret? 👇\n#kampalahearts #ugandandrama #kampala #uganda #lovestory",
+      "at": "2026-12-10 14:15"
     }
   },
   "stats": {
@@ -50,7 +58,20 @@
       "comments": 0,
       "url": "https://youtube.com/shorts/WDmXLvcKbTc"
     },
-    "updated": "2026-12-08T09:31+01:00"
+    "updated": "2026-12-08T09:31+01:00",
+    "instagram": {
+      "views": 3,
+      "likes": 1,
+      "comments": 0,
+      "shares": 0,
+      "url": "https://www.instagram.com/reel/Dgx4MrqsCSu/"
+    },
+    "facebook": {
+      "views": 7,
+      "likes": 0,
+      "comments": 0,
+      "url": "https://facebook.com/reel/1763186231412422/"
+    }
   },
   "media": {
     "status": "ready",

@@ -29,9 +29,8 @@ from . import store
 MIN_DAYS = 3
 PLATFORMS = ("facebook", "instagram", "youtube", "tiktok")
 CHANNELS = {
-    "istorija": {"label": "Istorija bez filtera", "raspored": ["ready/istorija-bez-filtera/raspored.md"]},
-    "lovelies": {"label": "Kiki Tells / LoveLies",
-                 "raspored": ["ready/lovelies-kampala-hearts/raspored.md", "ready/kiki/raspored.md"]},
+    "istorija": {"label": "Istorija bez filtera"},
+    "lovelies": {"label": "Kiki Tells / LoveLies"},
 }
 G = "https://graph.facebook.com/v27.0/"
 YT = "https://www.googleapis.com/youtube/v3/"
@@ -68,26 +67,6 @@ def _tracker_rows(channel, today):
         else:
             plats = parse_platforms(v.get("platforms"))
         rows.append((slot.date(), v["id"], plats))
-    return rows
-
-
-def _raspored_rows(channel, today):
-    rows = []
-    for rel in CHANNELS[channel]["raspored"]:
-        path = store.ROOT / rel
-        if not path.exists():
-            continue
-        for line in path.read_text(encoding="utf-8").splitlines():
-            cells = [c.strip() for c in line.strip().strip("|").split("|")]
-            m = re.match(r"(\d{4}-\d{2}-\d{2})", cells[0]) if cells else None
-            if not m:
-                continue
-            d = date.fromisoformat(m.group(1))
-            if d < today:
-                continue
-            name = cells[2] if len(cells) > 2 else ""
-            plats = parse_platforms(cells[3] if len(cells) > 3 else "")
-            rows.append((d, name, plats))
     return rows
 
 
@@ -134,7 +113,7 @@ def check():
     report = {"today": today.isoformat(), "min_days": MIN_DAYS, "channels": {}, "low": [], "errors": []}
     for ch, conf in CHANNELS.items():
         dates = {p: set() for p in PLATFORMS}
-        for d, _name, plats in _tracker_rows(ch, today) + _raspored_rows(ch, today):
+        for d, _name, plats in _tracker_rows(ch, today):
             for p in plats & {"facebook", "instagram", "tiktok"}:  # YouTube: API only
                 dates[p].add(d)
         for p, fn in (("youtube", _youtube_dates), ("facebook", _facebook_dates)):
