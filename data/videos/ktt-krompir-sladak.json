@@ -1,0 +1,29 @@
+{
+  "id": "ktt-krompir-sladak",
+  "profile": "kombend",
+  "title": "Krompir ti je sladak?",
+  "file": "ready/zanimljiva-poljoprivreda/fast/03-krompir-sladak.mp4",
+  "caption": "Ako ti je krompir sladak, bio je prehladno. 🥔\nDrži ga u mraku na oko 6-8 stepeni, a jabuke posebno, jer etilen kvari povrće.\nGde vi čuvate krompir preko zime, podrum ili trap? 👇\n#krompir #zimnica #podrum #srbija #zanimljivapoljoprivreda",
+  "status": "scheduled",
+  "autopilot": true,
+  "runner": "actions",
+  "autopilot_platforms": [
+    "tiktok"
+  ],
+  "platforms": "TikTok (ex Koma, renamed Zanimljiva poljoprivreda 2026-12-16): inbox ~1 h before, Milos posts from the app with a sound",
+  "scheduled": "2026-12-24 13:00 CET",
+  "source_video": "pfb-krompir-sladak",
+  "note": "Best Poljo advice reels re-posted on the renamed TikTok (Milos 2026-12-16)",
+  "made": "2026-12-16",
+  "media": {
+    "status": "pending",
+    "release": "media-ktt-krompir-sladak",
+    "files": {
+      "ktt-krompir-sladak.mp4": {
+        "sha256": "0f509124dc9f47c680596807dbe2c8c6e3b86f68f3d3007d913a6d2401ef3c9e",
+        "size": 6705890
+      }
+    },
+    "handed_over": "2026-12-16 01:14"
+  }
+}
