@@ -1,0 +1,31 @@
+{
+  "profile": "poljoprivreda",
+  "status": "scheduled",
+  "made": "2026-12-16",
+  "autopilot": true,
+  "autopilot_platforms": [
+    "instagram",
+    "facebook",
+    "youtube"
+  ],
+  "platforms": "IG+FB+YT via autopilot (Actions) live at the slot",
+  "id": "polj-akumulator-zima",
+  "title": "Prazan akumulator se zaledi",
+  "file": "ready/zanimljiva-poljoprivreda/24-akumulator-zima.mp4",
+  "length_s": 37.0,
+  "scheduled": "2026-12-28 19:30 CET",
+  "caption": "Prazan akumulator se zimi zaledi i pukne, a pun izdrži i najjači mraz. 🔋\nKad se isprazni, u njemu ostane skoro čista voda.\nDa li vi akumulator sa traktora preko zime skidate ili ga ostavljate? 👇\n#traktor #akumulator #zima #selo #zanimljivapoljoprivreda",
+  "runner": "actions",
+  "note_pace": "fast pace (1.25x), 720p, loudnorm; live at slot, no API scheduling",
+  "media": {
+    "status": "pending",
+    "release": "media-polj-akumulator-zima",
+    "files": {
+      "polj-akumulator-zima.mp4": {
+        "sha256": "25b91885f3696a52305f4d1ecb2b50de201a16fdcd705922b765e09c2f60cd28",
+        "size": 4814033
+      }
+    },
+    "handed_over": "2026-12-17 00:22"
+  }
+}
