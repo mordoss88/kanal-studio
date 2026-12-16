@@ -95,7 +95,12 @@ def tiktok_message(video_id, title, caption):
 
 
 def tiktok_wanted(v, ch, name):
-    """Videos of channels with TikTok get an inbox upload at the slot (opt out: tiktok_inbox=false)."""
+    """Videos of channels with TikTok get an inbox upload at the slot (opt out: tiktok_inbox=false).
+    A video whose autopilot_platforms leaves TikTok out never gets one (2026-12-16: FB-only repost
+    entries kfb-*/ifb-*/pfb-* were sent to the TikTok inbox once the early tick ran before 13:00 slots)."""
+    plats = v.get("autopilot_platforms")
+    if plats and "tiktok" not in plats:
+        return False
     return ("tiktok" in ch.get("platforms", []) and v.get("tiktok_inbox") is not False
             and bool(store.account(f"tiktok:{name}")))
 

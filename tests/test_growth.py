@@ -40,13 +40,14 @@ class Due(unittest.TestCase):
         self.video("soon", now + timedelta(hours=2))
         self.video("ig-done", now - timedelta(minutes=5), autopilot_platforms=["instagram"],
                    publish={"instagram": {"status": "published"}, "tiktok": {"status": "in-inbox-needs-tap"}})
-        self.video("tt-left", now - timedelta(minutes=5), autopilot_platforms=["instagram"],
+        self.video("tt-left", now - timedelta(minutes=5), autopilot_platforms=["instagram", "tiktok"],
                    publish={"instagram": {"status": "published"}})
         self.video("held", now + timedelta(hours=1), status="hold")
         self.video("other", now + timedelta(hours=1), runner=None)
         self.video("far", now + timedelta(days=30))
+        self.video("fb-only", now + timedelta(hours=3), autopilot_platforms=["facebook"])
         rows = due.slots(now)
-        self.assertEqual([(r["id"], r["post"], r["tiktok"]) for r in rows], [("tt-left", False, True), ("soon", True, True)])
+        self.assertEqual([(r["id"], r["post"], r["tiktok"]) for r in rows], [("tt-left", False, True), ("soon", True, True), ("fb-only", True, False)])
         self.assertTrue(rows[0]["at"].endswith("Z"))
 
 
@@ -76,6 +77,16 @@ class Ticks(unittest.TestCase):
                           ["post", "2026-07-01T16:01:00Z", None, None],      # 18:01 Belgrade in summer (DST)
                           ["post", "2026-12-16T16:31:00Z", due_, 1765903000000])  # main changed after due.json
         self.assertEqual(out, ["slot a", "", "retry a", "", "early b", "", "fallback 18:00", "fallback 18:00", ""])
+
+
+class TiktokWanted(unittest.TestCase):
+    def test_respects_autopilot_platforms(self):
+        from autopilot import cli
+        ch = {"platforms": ["facebook", "tiktok"]}
+        with mock.patch.object(store, "account", lambda k: {"x": 1}):
+            self.assertFalse(cli.tiktok_wanted({"autopilot_platforms": ["facebook"]}, ch, "lovelies"))
+            self.assertTrue(cli.tiktok_wanted({"autopilot_platforms": ["facebook", "tiktok"]}, ch, "lovelies"))
+            self.assertTrue(cli.tiktok_wanted({}, ch, "lovelies"))
 
 
 class Watch(unittest.TestCase):
