@@ -4,16 +4,17 @@
   "title": "IMT vs Rakovica · Epizoda 2: potrošnja",
   "id": "koma-imt-vs-rak-2",
   "profile": "poljoprivreda",
-  "status": "hold",
-  "autopilot": false,
+  "status": "scheduled",
+  "autopilot": true,
   "autopilot_platforms": [
     "instagram",
-    "facebook"
+    "facebook",
+    "youtube"
   ],
   "runner": "actions",
   "scheduled": "2026-12-17 18:00 CET",
-  "platforms": "Poljo IG+FB via Actions; YouTube Short natively scheduled; Koma TikTok by Milos",
-  "note": "Milos 2026-12-15 evening: no Koma FB/YouTube, tractor videos stay on Poljo. Was a Koma Trans launch entry; id kept so the media release still matches.",
+  "platforms": "Poljo IG+FB+YouTube via Actions; Koma TikTok by Milos",
+  "note": "Milos 2026-12-15 evening: no Koma FB/YouTube, tractor videos stay on Poljo. Was a Koma Trans launch entry; id kept so the media release still matches. 2026-12-16 Milos: post the first cut (Dec 14, clothed drivers) as is, before ep3.",
   "media": {
     "status": "ready",
     "release": "media-koma-imt-vs-rak-2",
