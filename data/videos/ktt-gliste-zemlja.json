@@ -1,0 +1,29 @@
+{
+  "id": "ktt-gliste-zemlja",
+  "profile": "kombend",
+  "title": "Glista je tvoj prijatelj",
+  "file": "ready/zanimljiva-poljoprivreda/fast/09-gliste-zemlja.mp4",
+  "caption": "Glista nije štetočina, ona je radnik u vašoj bašti. 🪱\nPravi tunele za vodu i vazduh, a njen izmet hrani biljke. Pokrijte zemlju slamom ili lišćem.\nImate li baštu? Šta sadite? 👇\n#bašta #zemlja #gliste #srbija #zanimljivapoljoprivreda",
+  "status": "scheduled",
+  "autopilot": true,
+  "runner": "actions",
+  "autopilot_platforms": [
+    "tiktok"
+  ],
+  "platforms": "TikTok (ex Koma, renamed Zanimljiva poljoprivreda 2026-12-16): inbox ~1 h before, Milos posts from the app with a sound",
+  "scheduled": "2026-12-25 13:00 CET",
+  "source_video": "pfb-gliste-zemlja",
+  "note": "Best Poljo advice reels re-posted on the renamed TikTok (Milos 2026-12-16)",
+  "made": "2026-12-16",
+  "media": {
+    "status": "pending",
+    "release": "media-ktt-gliste-zemlja",
+    "files": {
+      "ktt-gliste-zemlja.mp4": {
+        "sha256": "9e09b2bd01ee9ceea4d33ed7c0d34d6f17be80b563f65bced478c14dee14805d",
+        "size": 7422675
+      }
+    },
+    "handed_over": "2026-12-16 01:14"
+  }
+}
