@@ -46,6 +46,7 @@ def hide_story_post(tok, page, video_id):
 def main(argv=None):
     argv = argv if argv is not None else sys.argv[1:]
     ch, hide = argv[0], "--hide" in argv
+    unpub = "--unpublish" in argv
     a = meta._acct(ch, "facebook")
     tok, page = a["page_token"], a["page_id"]
     ours = story_ids()
@@ -56,6 +57,17 @@ def main(argv=None):
     print("== feed"); print(json.dumps(feed, indent=1)[:6000])
     print("== videos"); print(json.dumps(get(f"{page}/videos", tok, limit=6,
                                              fields="id,created_time,published,permalink_url,description"), indent=1)[:3000])
+    if unpub:
+        # test 2026-12-16: does unpublishing the story's video object drop the timeline post but keep the story?
+        for st in get(f"{page}/stories", tok).get("data", []):
+            mid = st.get("media_id")
+            if mid in ours:
+                r = requests.post(f"{meta.GRAPH}/{mid}", data={"access_token": tok, "published": "false"}, timeout=60)
+                print("unpublish video", mid, r.status_code, r.text[:200])
+                print("video now:", json.dumps(get(mid, tok, fields="published,permalink_url,post_id")))
+        print("== stories after"); print(json.dumps(get(f"{page}/stories", tok), indent=1)[:1500])
+        print("== feed ids after"); print([p["id"] for p in get(f"{page}/feed", tok, limit=5).get("data", [])])
+        return
     if not hide:
         return
     # 2026-12-16 finding: a video story is not in /feed, but its video object is a published Page video with
