@@ -19,15 +19,21 @@
   "tiktok_account": "kombend",
   "platforms": "Poljo IG+FB+YouTube via Actions; Koma TikTok by Milos",
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-polj-imt560-3d",
     "files": {
       "polj-imt560-3d.mp4": {
+        "asset_id": 891135021,
+        "name": "polj-imt560-3d.mp4",
+        "size": 12849751,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/891135021",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-polj-imt560-3d/polj-imt560-3d.mp4",
         "sha256": "ba112a0c6d036acaa686be347c207c51d680d4f6bd3749a14e08e4d9d216a7a5",
-        "size": 12849751
+        "role": "video"
       }
     },
-    "handed_over": "2026-12-16 16:34"
+    "handed_over": "2026-12-16 16:34",
+    "ingested": "2026-12-16 16:35"
   },
   "runner": "actions"
 }
