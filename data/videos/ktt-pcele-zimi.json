@@ -1,0 +1,29 @@
+{
+  "id": "ktt-pcele-zimi",
+  "profile": "kombend",
+  "title": "Pčele zimi ne spavaju",
+  "file": "ready/zanimljiva-poljoprivreda/fast/02-pcele-zimi.mp4",
+  "caption": "Pčele zimi ne spavaju, one drhte. 🐝\nU klupku oko matice proizvode toplotu, a gorivo je med iz leta. Zato pčelar ne sme da uzme sav med.\nImate li pčele, ili ste ih imali nekad? 👇\n#pčele #pčelarstvo #med #srbija #zanimljivapoljoprivreda",
+  "status": "scheduled",
+  "autopilot": true,
+  "runner": "actions",
+  "autopilot_platforms": [
+    "tiktok"
+  ],
+  "platforms": "TikTok (ex Koma, renamed Zanimljiva poljoprivreda 2026-12-16): inbox ~1 h before, Milos posts from the app with a sound",
+  "scheduled": "2026-12-16 13:00 CET",
+  "source_video": "pfb-pcele-zimi",
+  "note": "Best Poljo advice reels re-posted on the renamed TikTok (Milos 2026-12-16)",
+  "made": "2026-12-16",
+  "media": {
+    "status": "pending",
+    "release": "media-ktt-pcele-zimi",
+    "files": {
+      "ktt-pcele-zimi.mp4": {
+        "sha256": "ad87ce8d598dec24781a0ed31712589c5777940a655fdbf10260120b8b357c3c",
+        "size": 6767885
+      }
+    },
+    "handed_over": "2026-12-16 01:13"
+  }
+}
