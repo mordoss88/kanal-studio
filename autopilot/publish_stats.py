@@ -241,7 +241,12 @@ const chanId=n=>chans.find(c=>NAMES[c]==n)||"";
 const TT=D.tiktok||[];let pv=localStorage.pv||"next",ttShow=false,TL=[];
 if(location.hash=="#tiktok"){ch="planned";pv="tiktok"}
 let ttDone={};try{ttDone=JSON.parse(localStorage.tt_done||"{}")}catch(e){}
-const isNext=x=>x.status=="Scheduled"||x.status=="Overdue";
+// Videos sent with Post it on this device (2026-12-16): hide them from Next up at once, until a page
+// built after the post (D.at newer) shows the real state. Kept 2 days at most.
+let pnDone={};try{pnDone=JSON.parse(localStorage.pn_done||"{}")}catch(e){}
+for(const k in pnDone)if(pnDone[k]<new Date(D.at).getTime()-5*60e3||Date.now()-pnDone[k]>2*864e5)delete pnDone[k];
+try{localStorage.pn_done=JSON.stringify(pnDone)}catch(e){}
+const isNext=x=>(x.status=="Scheduled"||x.status=="Overdue")&&!pnDone[x.id];
 const ymd=t=>t.toLocaleDateString("sv-SE",{timeZone:TZ});
 const dayHead=d=>{if(!d)return"No date";const lab=day(asDate(d+" 12:00"));return d==ymd(new Date())?"Today · "+lab:d==ymd(new Date(Date.now()+864e5))?"Tomorrow · "+lab:d<ymd(new Date())?"Earlier · "+lab:lab};
 const byDay=(L,card)=>{let out="",cur=null;for(const x of L){const d=(x.when||"").slice(0,10);if(d!==cur){cur=d;out+=`<h3 class=dh>${dayHead(d)}</h3>`}out+=card(x)}return out};
@@ -261,12 +266,15 @@ async function postNow(id){const st=PN[id]||{};if(st.busy)return;
  if(!st.arm){pnSet(id,{arm:true,msg:"Posts it on every platform still missing, right now instead of at its time."});setTimeout(()=>{if(PN[id]&&PN[id].arm&&!PN[id].busy)pnSet(id,{arm:false,msg:""})},5000);return}
  pnSet(id,{arm:false,busy:true,msg:"Starting…"});
  let s;try{s=await(await fetch(PNF,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({id})})).json()}catch(e){s={state:"error"}}
+ if(s.state=="recent"&&s.conclusion=="success"){pnDone[id]=Date.parse(s.started)||Date.now();try{localStorage.pn_done=JSON.stringify(pnDone)}catch(e){}return pnSet(id,{busy:false,msg:""})}
  if(s.state=="recent")return pnSet(id,{busy:false,msg:`Already posted with Post it at ${hm(new Date(s.started))} (${s.conclusion=="success"?"went fine":"<a href='${s.url}' target=_blank rel=noopener>see what happened</a>"}). Tap ↻ to update the list.`});
  if(s.state!="started"&&s.state!="running")return pnSet(id,{busy:false,msg:{not_set_up:"Post it isn't switched on yet (Netlify token missing).",not_allowed:"This video isn't queued for the autopilot, so it can't be posted from here."}[s.state]||"Couldn't start posting. Try again in a minute."});
  const t0=Date.parse(s.started)||Date.now();
  const tick=async()=>{let r={};try{r=await(await fetch(PNF+"?id="+encodeURIComponent(id),{cache:"no-store"})).json()}catch(e){}
   const mine=r.state=="found"&&Date.parse(r.started)>t0-120e3,el=Date.now()-t0;
-  if(mine&&r.status=="completed")return pnSet(id,{busy:false,msg:r.conclusion=="success"?"✓ Posted. Tap ↻ to update the list.":`✗ Something went wrong. <a href="${r.url}" target=_blank rel=noopener>Open the run</a> (you also get a GitHub alert).`});
+  if(mine&&r.status=="completed"&&r.conclusion=="success"){pnDone[id]=Date.now();try{localStorage.pn_done=JSON.stringify(pnDone)}catch(e){}
+   say("✓ Posted. It left Next up.");return pnSet(id,{busy:false,msg:""})}
+  if(mine&&r.status=="completed")return pnSet(id,{busy:false,msg:`✗ Something went wrong. <a href="${r.url}" target=_blank rel=noopener>Open the run</a> (you also get a GitHub alert).`});
   if(el>20*60e3)return pnSet(id,{busy:false,msg:mine?`Still going after 20 min. <a href="${r.url}" target=_blank rel=noopener>Open the run</a>.`:"GitHub hasn't started it yet. Check again later."});
   pnSet(id,{msg:mine&&r.status=="in_progress"?"Posting… usually 2-5 min ("+Math.round(el/60e3)+" min so far)":"Waiting for GitHub to start…"});setTimeout(tick,6000)};
  setTimeout(tick,4000)}
