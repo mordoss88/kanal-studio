@@ -7,7 +7,7 @@ What runs where:
 
 | Job | Where | Why |
 | --- | --- | --- |
-| stats (hourly dashboard) | PC when it is on; GitHub only if the dashboard is ~2.5 h old | heavy, not critical |
+| stats (dashboard) | GitHub about every 4 h (Update button any time); a self-hosted runner, if ever added, hourly | heavy, not critical |
 | post, watchdog, alerts, comments, runway, ingest, tests | GitHub only | must work when the PC is off |
 
 The hourly Netlify tick (`netlify/functions/refresh.js`) decides: a run titled `stats (pc)` waits for the PC;

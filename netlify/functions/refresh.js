@@ -3,13 +3,12 @@
 // Netlify also calls it on a schedule (function_schedules in publish_stats.deploy), since GitHub's cron drops runs.
 // Needs Netlify env var GITHUB_DISPATCH_TOKEN: fine-grained token, repo kanal-studio only, Actions: read and write.
 //
-// Runner choice (2026-12-16, Actions minutes ran out): stats runs on Milos's PC (self-hosted runner, label
-// "kanal", free) whenever it can. The hourly tick sends it to the PC; if no stats run has succeeded for
-// STALE minutes (PC off), it sends one to GitHub's own runners instead, so the dashboard is never more than
-// ~3 h old. The Update button uses the PC only if a PC run succeeded recently (PC is probably on).
+// Runner choice (2026-12-16, Actions minutes ran out): the hourly tick starts a GitHub run only when no
+// stats run has succeeded for STALE minutes (so ~every 4 h; the Update button still works any time).
+// If a self-hosted runner (label "kanal") is ever added and has run lately, ticks go to it hourly for free. The Update button uses the PC only if a PC run succeeded recently (PC is probably on).
 // The run title ("stats (pc)" / "stats (github)", run-name in stats.yml) says where a run went.
 const REPO = "mordoss88/kanal-studio", WF = "stats.yml", COOLDOWN = 4 * 60e3;
-const STALE = 150 * 60e3, PC_RECENT = 120 * 60e3;
+const STALE = 240 * 60e3, PC_RECENT = 120 * 60e3;
 const H = { "content-type": "application/json", "cache-control": "no-store" };
 const res = (code, body) => ({ statusCode: code, headers: H, body: JSON.stringify(body) });
 const isPc = (run) => /\(pc\)/.test(run.display_title || "");
@@ -33,8 +32,10 @@ exports.handler = async (event) => {
   if (scheduled) {
     const hostedBusy = runs.some((x) => !isPc(x) && x.status !== "completed");
     const stale = !lastOk || age(lastOk) > STALE;
-    if (stale && hostedBusy) return res(200, { state: "running" });
-    return dispatch(gh, stale ? "github" : "pc");
+    if (stale) return hostedBusy ? res(200, { state: "running" }) : dispatch(gh, "github");
+    // No server/PC runner in use (2026-12-16, Milos chose trimming): only tick the PC if one ran lately.
+    if (pcOk && age(pcOk) < PC_RECENT) return dispatch(gh, "pc");
+    return res(200, { state: "fresh" });
   }
   const last = live[0];
   if (last) {

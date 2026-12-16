@@ -13,7 +13,7 @@ on:
         type: boolean
         default: false
   # Netlify's scheduler starts this every hour (publish_stats.SCHEDULES "tick" -> netlify/functions/refresh.js),
-  # on Milos's PC when it is on and on GitHub's runners only when the dashboard is ~2.5 h old (2026-12-16:
+  # on Milos's PC when it is on and on GitHub's runners only when the dashboard is ~4 h old (2026-12-16:
   # the free Actions minutes ran out; stats used over half of them). GitHub's own cron is just a once-a-day
   # backstop now (it drops most runs anyway). Cron is UTC.
   schedule:
