@@ -38,6 +38,7 @@ def slots(now=None):
         allowed = v.get("autopilot_platforms") or ch.get("platforms", [])
         post = any(p != "tiktok" and pub.get(p, {}).get("status") not in DONE for p in allowed)
         tiktok = ("tiktok" in ch.get("platforms", []) and v.get("tiktok_inbox") is not False
+                  and (not v.get("autopilot_platforms") or "tiktok" in v["autopilot_platforms"])
                   and pub.get("tiktok", {}).get("status") not in DONE)
         if post or tiktok:
             rows.append({"id": v["id"], "at": slot.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
