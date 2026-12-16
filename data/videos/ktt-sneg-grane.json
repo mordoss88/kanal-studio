@@ -1,0 +1,29 @@
+{
+  "id": "ktt-sneg-grane",
+  "profile": "kombend",
+  "title": "Sneg lomi voćke?",
+  "file": "ready/zanimljiva-poljoprivreda/fast/07-sneg-grane.mp4",
+  "caption": "Mokar sneg savija grane voćaka i mogu da puknu. ❄️🌳\nSkidajte ga nežno odozdo naviše, a ledene grane ostavite, jer su krte.\nImate li voćnjak? Šta gajite? 👇\n#voćnjak #zima #sneg #srbija #zanimljivapoljoprivreda",
+  "status": "scheduled",
+  "autopilot": true,
+  "runner": "actions",
+  "autopilot_platforms": [
+    "tiktok"
+  ],
+  "platforms": "TikTok (ex Koma, renamed Zanimljiva poljoprivreda 2026-12-16): inbox ~1 h before, Milos posts from the app with a sound",
+  "scheduled": "2026-12-23 13:00 CET",
+  "source_video": "pfb-sneg-grane",
+  "note": "Best Poljo advice reels re-posted on the renamed TikTok (Milos 2026-12-16)",
+  "made": "2026-12-16",
+  "media": {
+    "status": "pending",
+    "release": "media-ktt-sneg-grane",
+    "files": {
+      "ktt-sneg-grane.mp4": {
+        "sha256": "4da489c809108f6100ffb1dcc9815708902145dd250c51f7e5252f8831d22d47",
+        "size": 7350059
+      }
+    },
+    "handed_over": "2026-12-16 01:14"
+  }
+}
