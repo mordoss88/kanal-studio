@@ -22,7 +22,7 @@ from . import stats, store
 BUILD = store.TOOL_DIR / "build"
 PATH = os.environ.get("STATS_PATH", "stats-x7k2")
 NAMES = {"istorija": "Istorija bez filtera", "lovelies": "Kiki Tells", "poljoprivreda": "Zanimljiva poljoprivreda",
-         "kombend": "Koma Trans"}
+         "kombend": "Poljo TikTok (ex Koma)"}
 
 
 def _n(v):

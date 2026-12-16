@@ -37,7 +37,7 @@ PEERS, MIN_PEERS = 20, 5
 RANK = {"breakout": 1, "viral": 2}
 PL = {"facebook": "Facebook", "instagram": "Instagram", "youtube": "YouTube", "tiktok": "TikTok"}
 NAMES = {"istorija": "Istorija bez filtera", "lovelies": "Kiki Tells", "poljoprivreda": "Zanimljiva poljoprivreda",
-         "kombend": "Koma Trans"}
+         "kombend": "Poljo TikTok (ex Koma)"}
 
 
 def _t(v):
