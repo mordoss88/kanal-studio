@@ -18,11 +18,12 @@
   "note": "FB natively scheduled, YouTube publishAt, IG posted by autopilot run at the slot. TikTok: Milos posts from the app with a trending Ugandan sound.",
   "publish": {
     "facebook": {
-      "status": "scheduled",
+      "status": "deleted",
       "id": "1763186231412422",
       "url": "https://www.facebook.com/reel/1763186231412422",
       "scheduled_for": "2026-12-10T15:30:00+01:00",
-      "at": "2026-12-05 17:45"
+      "at": "2026-12-05 17:45",
+      "note": "deleted 2026-12-16 13:02, reposted as kfb-kh-s2e01"
     },
     "youtube": {
       "status": "scheduled",

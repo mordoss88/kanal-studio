@@ -1,6 +1,6 @@
 {
   "profile": "poljoprivreda",
-  "status": "scheduled",
+  "status": "posted",
   "made": "2026-12-13",
   "id": "polj-borovnica-short-saksije",
   "title": "Borovnica u saksijama: bez podsticaja od 2026!",
@@ -41,6 +41,46 @@
       "account": "Zanimljiva Poljoprivreda",
       "at": "2026-12-15 14:00",
       "publish_at": "2026-12-16 13:00"
+    },
+    "instagram": {
+      "status": "published",
+      "id": "18117625958129258",
+      "url": "https://www.instagram.com/reel/DhAjvSWTluB/",
+      "at": "2026-12-16 13:03",
+      "first_comment": {
+        "status": "posted",
+        "id": "17903488713613500",
+        "text": "Koju temu da obradimo sledeću? Pišite u komentarima 👇"
+      }
+    },
+    "facebook": {
+      "status": "published",
+      "id": "2093005531380873",
+      "url": "https://www.facebook.com/reel/2093005531380873",
+      "scheduled_for": null,
+      "at": "2026-12-16 13:03",
+      "first_comment": {
+        "status": "posted",
+        "id": "2093005531380873_2299583590941550",
+        "text": "Koju temu da obradimo sledeću? Pišite u komentarima 👇"
+      }
     }
-  }
+  },
+  "stories": {
+    "instagram": {
+      "status": "published",
+      "id": "17915259510668418",
+      "url": "https://www.instagram.com/stories/zanimljivapoljoprivreda/4053397603776605584",
+      "at": "2026-12-16 13:05"
+    },
+    "facebook": {
+      "status": "published",
+      "id": "1900767424252976",
+      "post_id": "1730867881890324",
+      "url": "https://www.facebook.com/stories/1480478261825840",
+      "timeline_unpublish": "200 {\"success\":true}",
+      "at": "2026-12-16 13:05"
+    }
+  },
+  "posted": "2026-12-16 13:05 CET"
 }

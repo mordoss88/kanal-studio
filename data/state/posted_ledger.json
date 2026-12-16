@@ -57,13 +57,6 @@
    "status": "scheduled"
   },
   {
-   "key": "lovelies:facebook",
-   "sha256": "ae2e3f8e68ffbc9784e9e584c5725f090f48ce63293b2358579421fa81908f85",
-   "video": "kh-s2e01",
-   "url": "https://www.facebook.com/reel/1763186231412422",
-   "status": "scheduled"
-  },
-  {
    "key": "lovelies:youtube",
    "sha256": "ae2e3f8e68ffbc9784e9e584c5725f090f48ce63293b2358579421fa81908f85",
    "video": "kh-s2e01",
@@ -657,6 +650,27 @@
    "video": "ktt-pcele-zimi",
    "url": null,
    "status": "in-inbox-needs-tap"
+  },
+  {
+   "key": "lovelies:facebook",
+   "sha256": "ae2e3f8e68ffbc9784e9e584c5725f090f48ce63293b2358579421fa81908f85",
+   "video": "kfb-kh-s2e01",
+   "url": "https://www.facebook.com/reel/1949530789547805",
+   "status": "published"
+  },
+  {
+   "key": "poljoprivreda:instagram",
+   "sha256": "e80758e54e2a1368a51552906ce537cb14e51485efbcb67aa0de4f3deb81da9a",
+   "video": "polj-borovnica-short-saksije",
+   "url": "https://www.instagram.com/reel/DhAjvSWTluB/",
+   "status": "published"
+  },
+  {
+   "key": "poljoprivreda:facebook",
+   "sha256": "e80758e54e2a1368a51552906ce537cb14e51485efbcb67aa0de4f3deb81da9a",
+   "video": "polj-borovnica-short-saksije",
+   "url": "https://www.facebook.com/reel/2093005531380873",
+   "status": "published"
   }
  ]
 }

@@ -1,7 +1,7 @@
 {
   "id": "kfb-kh-s2e01",
   "profile": "lovelies",
-  "status": "scheduled",
+  "status": "posted",
   "autopilot": true,
   "autopilot_platforms": [
     "facebook"
@@ -17,7 +17,8 @@
   "note": "FB repost, Milos 2026-12-14. Old reel deleted by the runner right before posting. FB catch-up in story order (Milos 2026-12-16): S2 Parts 2-5 were missing on Kiki Tells FB.",
   "replaces_fb": {
     "video": "kh-s2e01",
-    "id": "1763186231412422"
+    "id": "1763186231412422",
+    "deleted": "deleted"
   },
   "media": {
     "status": "ready",
@@ -44,6 +45,14 @@
       "caption_to_paste": "Kampala Hearts • S2 Part 1: Next Door 💔\nShe got out of prison… and moved in NEXT DOOR with a baby named Danny 😳 Then BOTH mothers showed up with suitcases.\nSeason 2 of the Kampala love story starts now 🇺🇬\nTeam Mama or Team Margaret? 👇\n#kampalahearts #ugandandrama #kampala #uganda #lovestory",
       "chat_message": "TikTok inbox: Kampala Hearts S2 Part 1: Next Door\nOpen TikTok, tap the inbox notification, paste this caption, add a sound, turn the AI label ON (mandatory, never skip it), check Stitch/Duet/Comments are ON, Post.\n\nKampala Hearts • S2 Part 1: Next Door 💔\nShe got out of prison… and moved in NEXT DOOR with a baby named Danny 😳 Then BOTH mothers showed up with suitcases.\nSeason 2 of the Kampala love story starts now 🇺🇬\nTeam Mama or Team Margaret? 👇\n#kampalahearts #ugandandrama #kampala #uganda #lovestory",
       "at": "2026-12-16 11:38"
+    },
+    "facebook": {
+      "status": "published",
+      "id": "1949530789547805",
+      "url": "https://www.facebook.com/reel/1949530789547805",
+      "scheduled_for": null,
+      "at": "2026-12-16 13:02"
     }
-  }
+  },
+  "posted": "2026-12-16 13:02 CET"
 }
