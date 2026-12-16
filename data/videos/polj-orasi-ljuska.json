@@ -1,0 +1,31 @@
+{
+  "profile": "poljoprivreda",
+  "status": "scheduled",
+  "made": "2026-12-16",
+  "autopilot": true,
+  "autopilot_platforms": [
+    "instagram",
+    "facebook",
+    "youtube"
+  ],
+  "platforms": "IG+FB+YT via autopilot (Actions) live at the slot",
+  "id": "polj-orasi-ljuska",
+  "title": "Orasi se čuvaju u ljusci",
+  "file": "ready/zanimljiva-poljoprivreda/20-orasi-ljuska.mp4",
+  "length_s": 32.5,
+  "scheduled": "2026-12-24 19:30 CET",
+  "caption": "Očišćeni orasi brzo užegnu, a u ljusci traju mesecima. 🌰\nOrah je više od pola mast, a nju kvare vazduh, svetlo i toplota.\nDa li vi orahe čuvate u ljusci ili očišćene? 👇\n#orasi #orah #zimnica #domaćinstvo #zanimljivapoljoprivreda",
+  "runner": "actions",
+  "note_pace": "fast pace (1.25x), 720p, loudnorm; live at slot, no API scheduling",
+  "media": {
+    "status": "pending",
+    "release": "media-polj-orasi-ljuska",
+    "files": {
+      "polj-orasi-ljuska.mp4": {
+        "sha256": "5cbbbd138a20dc56b21c2b255870737f574cd1f2648037a414b1b32094296f7f",
+        "size": 4164149
+      }
+    },
+    "handed_over": "2026-12-17 00:21"
+  }
+}
