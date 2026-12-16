@@ -416,7 +416,7 @@ def post_facebook_story(channel, video_path, dry_run=False):
     out = {"status": "published", "id": vid, "post_id": fin.get("post_id"),
            "url": f"https://www.facebook.com/stories/{page}"}
     # 2026-12-16: an API video story also shows as a video post on the Page timeline (Milos: Stories yes,
-    # timeline no). Test: unpublish the story's video object right away, the story itself should stay.
+    # timeline no). Unpublishing the story video right away keeps it off the timeline (confirmed by Milos 2026-12-16).
     try:
         r = requests.post(f"{GRAPH}/{vid}", data={"access_token": tok, "published": "false"}, timeout=60)
         out["timeline_unpublish"] = f"{r.status_code} {r.text[:120]}"
