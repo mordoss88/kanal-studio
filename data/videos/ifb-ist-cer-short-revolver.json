@@ -1,8 +1,8 @@
 {
   "id": "ifb-ist-cer-short-revolver",
   "profile": "istorija",
-  "status": "scheduled",
-  "autopilot": true,
+  "status": "dropped",
+  "autopilot": false,
   "autopilot_platforms": [
     "facebook"
   ],
@@ -14,7 +14,7 @@
   "caption": "Prva vazdušna borba u ratu – revolverom, iznad Srbije\n\nAvgust 1914. Srpski pilot Miodrag Tomić izviđa iznad Cera, a austrougarski pilot na njega puca – iz revolvera. Prva zabeležena vazdušna borba u Prvom svetskom ratu.\nCelu Cersku bitku, potez po potez, odigrali smo na stolu: https://youtu.be/JWmZJPQD_oA\nDa li ste znali za ovu priču?\n#istorija #cerskabitka #prvisvetskirat #srbija #istorijabezfiltera",
   "ai_label_meta": true,
   "platforms": "FB repost via Actions (first FB post was made while the Meta app was unpublished and reached nobody)",
-  "note": "FB repost, Milos 2026-12-14. Old reel deleted by the runner right before posting.",
+  "note": "FB repost, Milos 2026-12-14. Old reel deleted by the runner right before posting. | 2026-12-16 Milos: DROPPED, no more shorts cut from longer videos (\"don't look wholesome\").",
   "replaces_fb": {
     "video": "ist-cer-short-revolver",
     "id": "1886764785793952"

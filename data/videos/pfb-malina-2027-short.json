@@ -1,7 +1,7 @@
 {
   "profile": "poljoprivreda",
-  "status": "scheduled",
-  "autopilot": true,
+  "status": "dropped",
+  "autopilot": false,
   "autopilot_platforms": [
     "facebook"
   ],
@@ -13,7 +13,7 @@
   "scheduled": "2026-12-23 11:00 CET",
   "caption": "Da li se malina isplati u 2027? 🍓 Na 40 ari, pri 400 din/kg, tvoja dnevnica je oko 11.800 din (≈100 €). A pri 250 din/kg? Manja od berača kog plaćaš!\n\nCeo račun (7 min: ulaganje, subvencije, berači, 3 scenarija cene) je na našem YouTube kanalu Zanimljiva poljoprivreda: https://youtu.be/zaMykVbYiHQ\n\nKoliko ste vi dobili po kilogramu ove godine? 👇\n#malina #poljoprivreda #voćarstvo #isplativost #srbija",
   "runner": "actions",
-  "note": "Backfill onto new FB page, 2/day (Milos 2026-12-13). Needs handoff + meta:poljo-fb in TOKENS_JSON.",
+  "note": "Backfill onto new FB page, 2/day (Milos 2026-12-13). Needs handoff + meta:poljo-fb in TOKENS_JSON. | 2026-12-16 Milos: DROPPED, no more shorts cut from longer videos (\"don't look wholesome\").",
   "media": {
     "status": "ready",
     "release": "media-pfb-malina-2027-short",
