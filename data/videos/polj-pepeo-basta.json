@@ -1,0 +1,31 @@
+{
+  "profile": "poljoprivreda",
+  "status": "scheduled",
+  "made": "2026-12-16",
+  "autopilot": true,
+  "autopilot_platforms": [
+    "instagram",
+    "facebook",
+    "youtube"
+  ],
+  "platforms": "IG+FB+YT via autopilot (Actions) live at the slot",
+  "id": "polj-pepeo-basta",
+  "title": "Pepeo iz peći nije smeće",
+  "file": "ready/zanimljiva-poljoprivreda/15-pepeo-basta.mp4",
+  "length_s": 32.6,
+  "scheduled": "2026-12-19 19:30 CET",
+  "caption": "Pepeo od drveta nije smeće, nego đubrivo za baštu i voćnjak. 🔥\nU njemu ostaju kalijum i kalcijum, ali smanjuje kiselost zemlje, pa ne ide pod borovnicu i krompir.\nDa li vi pepeo bacate ili ga nosite u baštu? 👇\n#pepeo #bašta #voćnjak #selo #zanimljivapoljoprivreda",
+  "runner": "actions",
+  "note_pace": "fast pace (1.25x), 720p, loudnorm; live at slot, no API scheduling",
+  "media": {
+    "status": "pending",
+    "release": "media-polj-pepeo-basta",
+    "files": {
+      "polj-pepeo-basta.mp4": {
+        "sha256": "ce54304e922b11bf107712c034960da3a554c9badc0db43c38e85b3284e0a9fd",
+        "size": 5961378
+      }
+    },
+    "handed_over": "2026-12-17 00:04"
+  }
+}
