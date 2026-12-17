@@ -5,12 +5,18 @@
       "id": "ist-q-zozefina",
       "channel": "istorija",
       "at": "2026-12-17 13:00",
-      "status": "approved",
+      "status": "published",
       "message": "Beograd, 1929. U grad stiže Žozefina Bejker, najveća zvezda Pariza. Pikaso i Hemingvej su je obožavali, a Beograd joj je ponudio pečeno prase. 🐷💃\n\nDa danas u vaš grad dođe svetska zvezda, čime biste je dočekali: pečenje i rakija, ili šampanjac i kavijar? 👇\n\nCela priča večeras u 18h.",
       "image": "ist-zozefina.jpg",
       "image_kind": "real-photo",
       "image_source": "Henri Manuel, 1920-ih (javno vlasništvo)",
-      "approved": "Milos 2026-12-15"
+      "approved": "Milos 2026-12-15",
+      "result": {
+        "status": "published",
+        "id": "1478540475350326_122117719575558509",
+        "url": "https://www.facebook.com/1478540475350326_122117719575558509",
+        "at": "2026-12-17 15:10"
+      }
     },
     {
       "id": "ist-q-beograd-1900",
