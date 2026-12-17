@@ -91,7 +91,16 @@ input,select{background:var(--sf);border:0;color:var(--tx);border-radius:12px;pa
 
 /* spacing + responsive */
 .side{scrollbar-width:none}.side::-webkit-scrollbar{display:none}
-.tabs{scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
+@media(max-width:899px){.side{display:flex;flex-direction:column}.side>*{order:2}.side>.logo{order:0}.side>.tabs{order:1;margin:0 -24px 8px;padding:6px 24px 14px}}
+/* big, easy scrollbars (2026-12-17): page + tab strip + tables, lime thumb you can grab */
+html{scrollbar-width:auto;scrollbar-color:var(--lime) var(--sf)}
+::-webkit-scrollbar{width:16px;height:12px}
+::-webkit-scrollbar-track{background:var(--sf)}
+::-webkit-scrollbar-thumb{background:var(--lime);border-radius:10px;border:3px solid var(--sf);min-height:60px}
+::-webkit-scrollbar-thumb:hover{background:var(--grn)}
+.tabs{scrollbar-color:var(--lime) transparent}
+#top{position:fixed;right:18px;bottom:18px;z-index:8;width:56px;height:56px;border:0;border-radius:50%;font:900 24px/1 system-ui;color:#101010;background:linear-gradient(135deg,var(--lime),var(--grn));box-shadow:0 6px 24px rgba(0,0,0,.5);cursor:pointer;opacity:0;transform:translateY(20px);pointer-events:none;transition:.2s}
+#top.on{opacity:1;transform:none;pointer-events:auto}
 .app>*,.side>*,.bar>*{min-width:0}body{overflow-x:clip}
 .app{gap:28px;padding:24px}
 .side>*{margin-bottom:16px}
@@ -206,6 +215,7 @@ a.chip{text-decoration:none;display:inline-flex;align-items:center}.chip.warn{ba
 </div>
 <div class=list id=list></div>
 </main></div>
+<button id=top type=button title="Back to the top" aria-label="Back to the top">↑</button>
 <script>
 const D=__DATA__;const NAMES=__NAMES__;
 const IC={facebook:'<path d="M13.4 21v-7.3h2.5l.4-2.9h-2.9V9c0-.8.2-1.4 1.4-1.4h1.6V5.1c-.3 0-1.2-.1-2.3-.1-2.2 0-3.8 1.4-3.8 3.9v2.1H7.8v2.9h2.5V21z"/>',
@@ -214,7 +224,7 @@ const IC={facebook:'<path d="M13.4 21v-7.3h2.5l.4-2.9h-2.9V9c0-.8.2-1.4 1.4-1.4h
  tiktok:'<path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6l.8.1V9.7a5.7 5.7 0 1 0 4.9 5.7V9.1a7.3 7.3 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.2-1.6z"/>'};
 const ICO=p=>IC[p]?`<svg class=ic viewBox="0 0 24 24" fill="currentColor">${IC[p]}</svg>`:(PL[p]||p);
 const pchip=(p,on,key)=>`<button class="chip pchip ${p} ${on?"on":""}" data-${key}="${p}" title="${p=="all"?"All platforms":PL[p]||p}">${p=="all"?"All":ICO(p)}</button>`;const PL={facebook:"Facebook",instagram:"Instagram",youtube:"YouTube",tiktok:"TikTok"};
-let sortv="new",ch=location.hash.slice(1)||"all",pl="all",ps="all",pp="all",pc="all";const isS=r=>r.publish_at&&new Date(r.publish_at)>Date.now();
+let sortv="new",ch=location.hash.slice(1)||"planned",pl="all",ps="all",pp="all",pc="all";const isS=r=>r.publish_at&&new Date(r.publish_at)>Date.now();
 const fmt=d=>new Date(d).toLocaleString("sv-SE",{timeZone:"Europe/Belgrade"}).slice(0,16);
 const AV=(c,p)=>{const a=(D.avatars||{})[c]||{};const u=p?a[p]:(a.instagram||a.facebook||a.youtube);return u?`<img class=${p?"mini":"av"} src="${u}">`:""};
 const TZ="Europe/Belgrade";
@@ -238,8 +248,9 @@ function rows(){const out=[];for(const c of chans){if(ch!="all"&&ch!=c)continue;
 const chanId=n=>chans.find(c=>NAMES[c]==n)||"";
 // ---- Planned tab (2026-12-16): three views. next = only what is still to go out, by day; tiktok = the
 // TikTok posts Milos finishes by hand (caption to paste, sound, copy buttons); nodate = made/idea/on hold.
-const TT=D.tiktok||[];let pv=localStorage.pv||"next",ttShow=false,TL=[];
-if(location.hash=="#tiktok"){ch="planned";pv="tiktok"}
+const TT=D.tiktok||[];// Opens on Planned > TikTok to post (2026-12-17: Milos uses it every day). #next / #nodate open those views.
+let pv="tiktok",ttShow=false,TL=[];
+if(["#tiktok","#next","#nodate"].includes(location.hash)){ch="planned";pv=location.hash.slice(1)}
 let ttDone={};try{ttDone=JSON.parse(localStorage.tt_done||"{}")}catch(e){}
 // Videos sent with Post it on this device (2026-12-16): hide them from Next up at once, until a page
 // built after the post (D.at newer) shows the real state. Kept 2 days at most.
@@ -282,7 +293,7 @@ function renderPlanned(){
  const now=Date.now(),NX=P.filter(x=>isNext(x)&&(x.status=="Overdue"||asDate(x.when)>now-6*36e5)),ND=P.filter(x=>!isNext(x));
  const open=TT.filter(x=>!ttDone[x.id]);
  const base={next:NX,tiktok:TT,nodate:ND}[pv]||NX;
- $("chips").innerHTML=[["next","Next up",NX.length],["tiktok","TikTok to post",open.length],["nodate","No date yet",ND.length]].map(([k,l,c])=>`<button class="chip pvb ${k==pv?"on":""}" data-pv="${k}">${k=="tiktok"?ICO("tiktok")+" ":""}${l} <b>${c}</b></button>`).join(" ");
+ $("chips").innerHTML=[["tiktok","TikTok to post",open.length],["next","Next up",NX.length],["nodate","No date yet",ND.length]].map(([k,l,c])=>`<button class="chip pvb ${k==pv?"on":""}" data-pv="${k}">${k=="tiktok"?ICO("tiktok")+" ":""}${l} <b>${c}</b></button>`).join(" ");
  const chs=[...new Set(base.map(x=>x.channel))];if(pc!="all"&&!chs.includes(pc))pc="all";
  $("chips2").innerHTML=["all",...chs].map(c=>`<button class="chip ${c==pc?"on":""}" data-pc="${c}">${c=="all"?"All channels":AV(chanId(c))+c}</button>`).join(" ")
   +(pv=="next"?'<span class=sep></span>'+["all",...new Set(base.flatMap(x=>x.platforms||[]))].map(p=>pchip(p,p==pp,"pp")).join(" "):"")
@@ -413,7 +424,7 @@ function renderGrowth(){
 }
 let rz;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{if(ch=="growth")renderGrowth()},150)});
 function render(){
- $("tabs").innerHTML=["all",...chans,"comments","growth","planned"].map(c=>`<button class="tab ${c==ch?"on":""}" data-c="${c}">${c=="all"||c=="planned"||c=="growth"||c=="comments"?"":AV(c)}${c=="all"?"All channels":c=="comments"?"💬 Top comments":c=="growth"?"📈 Growth charts":c=="planned"?"Planned videos ("+P.filter(isNext).length+")":NAMES[c]||c}</button>`).join("");
+ $("tabs").innerHTML=["planned","all",...chans,"comments","growth"].map(c=>`<button class="tab ${c==ch?"on":""}" data-c="${c}">${c=="all"||c=="planned"||c=="growth"||c=="comments"?"":AV(c)}${c=="all"?"All channels":c=="comments"?"💬 Top comments":c=="growth"?"📈 Growth charts":c=="planned"?"Planned videos ("+P.filter(isNext).length+")":NAMES[c]||c}</button>`).join("");
  const G=ch=="growth",CM=ch=="comments";$("live").style.display=$("range").style.display=$("sort").style.display=$("seg").style.display=ch=="planned"||G||CM?"none":"";$("psort").style.display="none";$("crange").style.display=CM?"":"none";$("q").placeholder=CM?"Search comments...":"Search videos...";
  $("q").style.display=$("view").style.display=G?"none":"";$("grange").style.display=$("gmode").style.display=G?"":"none";$("list").classList.toggle("gr",G);
  if(ch=="planned"){return renderPlanned()}
@@ -439,7 +450,7 @@ function render(){
   <div class=meta>${NAMES[r.c]||r.c} · ${fdt(r.at)} · ${n(r.likes)} likes · ${n(r.comments)} comments${r.shares!=null?" · "+n(r.shares)+" shares":""}${r.avg_watch_s!=null?` · <span title="average watched${r.hold_3s!=null?"; "+r.hold_3s+"% still watching at ~3 s":""}">⏱ ${r.avg_watch_s.toFixed(1)} s${r.watched_pct!=null?" ("+Math.round(r.watched_pct)+"%)":""}</span>`:""}</div></div>
   <div class=num>${isS(r)?'<span class="st s-Scheduled">Scheduled</span><small>'+nice(r.publish_at)+'</small>':n(r.views)+'<small>views</small>'}</div></div>`}).join(""):'<div class=empty>No videos match</div>';
 }
-document.addEventListener("click",e=>{const t=e.target.closest("button")||e.target;if(t.dataset.c){ch=t.dataset.c;pl="all";render()}if(t.dataset.p){pl=t.dataset.p;render()}if(t.dataset.s){ps=t.dataset.s;render()}if(t.dataset.pp){pp=t.dataset.pp;render()}if(t.dataset.pc){pc=t.dataset.pc;render()}if(t.dataset.cmc){cmc=t.dataset.cmc;render()}if(t.dataset.sort){sortv=t.dataset.sort;render()}if(t.dataset.gc){gc=t.dataset.gc;render()}if(t.dataset.gm){gmode=localStorage.gmode=t.dataset.gm;render()}if(t.dataset.pv){pv=localStorage.pv=t.dataset.pv;pc=pp="all";render()}if(t.dataset.tts){ttShow=!ttShow;render()}if(t.dataset.cc)copyText(TL[+t.dataset.cc].caption,t);if(t.dataset.cs)copyText(TL[+t.dataset.cs].sound.split(/ \(/)[0],t);if(t.dataset.pn)postNow(t.dataset.pn);if(t.dataset.td){const k=t.dataset.td;if(ttDone[k])delete ttDone[k];else ttDone[k]=Date.now();localStorage.tt_done=JSON.stringify(ttDone);render()}});
+document.addEventListener("click",e=>{const t=e.target.closest("button")||e.target;if(t.dataset.c){ch=t.dataset.c;pl="all";render()}if(t.dataset.p){pl=t.dataset.p;render()}if(t.dataset.s){ps=t.dataset.s;render()}if(t.dataset.pp){pp=t.dataset.pp;render()}if(t.dataset.pc){pc=t.dataset.pc;render()}if(t.dataset.cmc){cmc=t.dataset.cmc;render()}if(t.dataset.sort){sortv=t.dataset.sort;render()}if(t.dataset.gc){gc=t.dataset.gc;render()}if(t.dataset.gm){gmode=localStorage.gmode=t.dataset.gm;render()}if(t.dataset.pv){pv=t.dataset.pv;pc=pp="all";render()}if(t.dataset.tts){ttShow=!ttShow;render()}if(t.dataset.cc)copyText(TL[+t.dataset.cc].caption,t);if(t.dataset.cs)copyText(TL[+t.dataset.cs].sound.split(/ \(/)[0],t);if(t.dataset.pn)postNow(t.dataset.pn);if(t.dataset.td){const k=t.dataset.td;if(ttDone[k])delete ttDone[k];else ttDone[k]=Date.now();localStorage.tt_done=JSON.stringify(ttDone);render()}});
 ["q","range","live","psort","grange","crange"].forEach(i=>$(i).addEventListener("input",render));$("sort").addEventListener("input",e=>{sortv=e.target.value||"new";render()});
 const FN="/.netlify/functions/refresh";
 let busy=false;const say=t=>$("rmsg").textContent=t;
@@ -464,6 +475,7 @@ function vw(){const one=localStorage.view=="one";$("list").classList.toggle("one
 $("view").onclick=()=>{localStorage.view=localStorage.view=="one"?"grid":"one";vw()};vw();
 function th(){const l=document.documentElement.dataset.theme=="light";$("theme").innerHTML=l?"🖥️ Retro light <span>switch to dark</span>":"🌙 Dark <span>switch to retro</span>"}
 $("theme").onclick=()=>{const d=document.documentElement;d.dataset.theme=d.dataset.theme=="light"?"dark":"light";localStorage.theme=d.dataset.theme;th()};th();
+$("top").onclick=()=>scrollTo({top:0,behavior:"smooth"});addEventListener("scroll",()=>$("top").classList.toggle("on",scrollY>600),{passive:true});
 render();
 </script></html>"""
 
