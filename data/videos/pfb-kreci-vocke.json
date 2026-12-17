@@ -1,6 +1,6 @@
 {
   "profile": "poljoprivreda",
-  "status": "scheduled",
+  "status": "posted",
   "autopilot": true,
   "autopilot_platforms": [
     "facebook"
@@ -51,5 +51,30 @@
       "comments": 1,
       "url": "https://youtube.com/shorts/ooxYK-aSHpY"
     }
-  }
+  },
+  "publish": {
+    "facebook": {
+      "status": "published",
+      "id": "1383707677077821",
+      "url": "https://www.facebook.com/reel/1383707677077821",
+      "scheduled_for": null,
+      "at": "2026-12-17 15:51",
+      "first_comment": {
+        "status": "posted",
+        "id": "1383707677077821_1472227951749848",
+        "text": "Koju temu da obradimo sledeću? Pišite u komentarima 👇"
+      }
+    }
+  },
+  "stories": {
+    "facebook": {
+      "status": "published",
+      "id": "1179381991464171",
+      "post_id": "1167206589569277",
+      "url": "https://www.facebook.com/stories/1480478261825840",
+      "timeline_unpublish": "200 {\"success\":true}",
+      "at": "2026-12-17 15:52"
+    }
+  },
+  "posted": "2026-12-17 15:52 CET"
 }

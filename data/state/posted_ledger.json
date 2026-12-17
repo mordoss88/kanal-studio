@@ -78,13 +78,6 @@
    "status": "scheduled"
   },
   {
-   "key": "lovelies:facebook",
-   "sha256": "0931f1b44634cf888b8cd2674e7ffbbb9fe413fcb91157144c30b90ead59fe82",
-   "video": "kh-s2e04",
-   "url": "https://www.facebook.com/reel/29358072320481065",
-   "status": "scheduled"
-  },
-  {
    "key": "lovelies:youtube",
    "sha256": "0931f1b44634cf888b8cd2674e7ffbbb9fe413fcb91157144c30b90ead59fe82",
    "video": "kh-s2e04",
@@ -769,6 +762,27 @@
    "video": "kh-s2e08",
    "url": null,
    "status": "in-inbox-needs-tap"
+  },
+  {
+   "key": "lovelies:facebook",
+   "sha256": "85c687bd42554c9c494a8fd73414e64e03aa4de3b60caf308fd9a719c7171b0b",
+   "video": "kfb-kh-s2e04",
+   "url": "https://www.facebook.com/reel/1505352638453430",
+   "status": "published"
+  },
+  {
+   "key": "lovelies:instagram",
+   "sha256": "99ef3a0ae696d53cea4e584c866b8eb21ea63242547ba2906ae4ef357a8e0f23",
+   "video": "kh-s2e08",
+   "url": "https://www.instagram.com/reel/DhDbFAgB5dH/",
+   "status": "published"
+  },
+  {
+   "key": "poljoprivreda:facebook",
+   "sha256": "07bc4a45044cf24714a522f4a959a6f5436c7fe753500585a8c95ff3149d8eaf",
+   "video": "pfb-kreci-vocke",
+   "url": "https://www.facebook.com/reel/1383707677077821",
+   "status": "published"
   }
  ]
 }

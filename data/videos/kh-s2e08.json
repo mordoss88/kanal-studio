@@ -2,7 +2,7 @@
   "id": "kh-s2e08",
   "profile": "lovelies",
   "title": "Kampala Hearts S2 Part 8: Stolen",
-  "status": "scheduled",
+  "status": "posted",
   "file": "ready/lovelies-kampala-hearts/s2/s2e08-stolen.mp4",
   "length_s": 51.0,
   "made": "2026-12-07",
@@ -34,6 +34,12 @@
       "caption_to_paste": "Kampala Hearts • S2 Part 8: Stolen 💔\nHer dresses. HIS label 👗 Brian stole Nakato's whole collection.\nNow Grace, the woman who burned her stall, wants to help take him down 🔥\nShould Grace help? YES or NO? 👇\n#kampalahearts #ugandandrama #kampala #uganda #lovestory",
       "chat_message": "TikTok inbox: Kampala Hearts S2 Part 8: Stolen\nOpen TikTok, tap the inbox notification, paste this caption, add a sound, turn the AI label ON (mandatory, never skip it), check Stitch/Duet/Comments are ON, Post.\n\nKampala Hearts • S2 Part 8: Stolen 💔\nHer dresses. HIS label 👗 Brian stole Nakato's whole collection.\nNow Grace, the woman who burned her stall, wants to help take him down 🔥\nShould Grace help? YES or NO? 👇\n#kampalahearts #ugandandrama #kampala #uganda #lovestory",
       "at": "2026-12-17 14:08"
+    },
+    "instagram": {
+      "status": "published",
+      "id": "18205146742340306",
+      "url": "https://www.instagram.com/reel/DhDbFAgB5dH/",
+      "at": "2026-12-17 15:45"
     }
   },
   "replaced": [
@@ -79,5 +85,13 @@
     "ingested": "2026-12-15 23:36"
   },
   "runner": "actions",
-  "tiktok": "inbox"
+  "tiktok": "inbox",
+  "stories": {
+    "instagram": {
+      "status": "error",
+      "error": "RuntimeError: Instagram story upload failed: Meta API error 400: {'debug_info': {'retriable': False, 'type': 'ProcessingFailedError', 'message': 'Request processing failed'}}",
+      "at": "2026-12-17 15:51"
+    }
+  },
+  "posted": "2026-12-17 15:51 CET"
 }
