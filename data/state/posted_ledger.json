@@ -748,6 +748,13 @@
    "video": "ist-orgije-2",
    "url": "https://www.instagram.com/reel/DhBVnP3sz1z/",
    "status": "published"
+  },
+  {
+   "key": "poljoprivreda:facebook",
+   "sha256": "717d9e013850b07d08c0d0137a4901f403db5734f956ef4a7bd4ce32c9d52fbf",
+   "video": "pfb-rakovica-3d",
+   "url": "https://www.facebook.com/reel/30980087211591297",
+   "status": "published"
   }
  ]
 }

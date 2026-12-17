@@ -1,6 +1,6 @@
 {
   "profile": "poljoprivreda",
-  "status": "scheduled",
+  "status": "posted",
   "autopilot": true,
   "autopilot_platforms": [
     "facebook"
@@ -51,5 +51,30 @@
       "comments": 17,
       "url": "https://youtube.com/shorts/Y-spiZ_gFPU"
     }
-  }
+  },
+  "publish": {
+    "facebook": {
+      "status": "published",
+      "id": "30980087211591297",
+      "url": "https://www.facebook.com/reel/30980087211591297",
+      "scheduled_for": null,
+      "at": "2026-12-17 11:02",
+      "first_comment": {
+        "status": "posted",
+        "id": "30980087211591297_1190333613497057",
+        "text": "Koji traktor da rastavimo sledeći? Napišite model u komentaru 👇"
+      }
+    }
+  },
+  "stories": {
+    "facebook": {
+      "status": "published",
+      "id": "1184181304023411",
+      "post_id": "1051754797481947",
+      "url": "https://www.facebook.com/stories/1480478261825840",
+      "timeline_unpublish": "200 {\"success\":true}",
+      "at": "2026-12-17 11:03"
+    }
+  },
+  "posted": "2026-12-17 11:03 CET"
 }
