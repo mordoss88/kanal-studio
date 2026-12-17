@@ -30,5 +30,15 @@
     },
     "handed_over": "2026-12-17 08:23",
     "ingested": "2026-12-17 08:24"
+  },
+  "publish": {
+    "youtube": {
+      "status": "scheduled",
+      "id": "P4qkXfqtuCY",
+      "url": "https://youtube.com/shorts/P4qkXfqtuCY",
+      "account": "Tractor Anatomy",
+      "at": "2026-12-17 08:24",
+      "publish_at": "2026-12-17 19:00"
+    }
   }
 }
