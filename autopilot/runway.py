@@ -66,6 +66,8 @@ def _tracker_rows(channel, today):
             plats = set(v["autopilot_platforms"]) | {"tiktok"}
         else:
             plats = parse_platforms(v.get("platforms"))
+        if v.get("runner") != "actions":
+            plats = plats - {"youtube"}  # natively scheduled YouTube is read from the API
         rows.append((slot.date(), v["id"], plats))
     return rows
 
@@ -114,7 +116,7 @@ def check():
     for ch, conf in CHANNELS.items():
         dates = {p: set() for p in PLATFORMS}
         for d, _name, plats in _tracker_rows(ch, today):
-            for p in plats & {"facebook", "instagram", "tiktok"}:  # YouTube: API only
+            for p in plats:  # YouTube only for Actions-run videos (uploaded at the slot, no publishAt before)
                 dates[p].add(d)
         for p, fn in (("youtube", _youtube_dates), ("facebook", _facebook_dates)):
             try:
