@@ -10,7 +10,7 @@
   "source_video": "polj-yu-kamioni",
   "title": "Top 5 jugoslovenskih kamiona",
   "file": "ready/other/yu-kamioni-top5.mp4",
-  "scheduled": "2026-12-18 11:00 CET",
+  "scheduled": "2026-12-19 19:30 CET",
   "caption": "Top 5 jugoslovenskih kamiona 🚛 Pola Jugoslavije se vozilo na ovome. Koji je tvoj najbolji? Piši u komentarima 👇\n\nFoto: Wikimedia Commons (CC BY-SA / CC0): Srđan Popović, Andrej Danković, ArhistefoBL i drugi.\n#kamion #tam #fap #jugoslavija #zastava",
   "runner": "actions",
   "note": "Backfill onto new FB page, 2/day (Milos 2026-12-13). Needs handoff + meta:poljo-fb in TOKENS_JSON. Hold lifted: Milos 2026-12-15 evening: no Koma FB/YouTube, tractor videos stay on Poljo.",

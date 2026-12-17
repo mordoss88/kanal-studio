@@ -68,6 +68,11 @@ def runway():
     r = R.check()
     r["material"], r["material_low"] = R.material(r)
     lines = runway_text(r)
+    try:  # Milos 2026-12-17: 70:30 proven formats and a gap between posts on one account
+        from . import mix
+        lines += mix.alert_lines(mix.report())
+    except Exception as e:  # noqa: BLE001 - never lose the runway alert over the mix check
+        lines.append(f"- mix check error: {e}")
     today = r["today"]
     body = f"Runway check {today} (Belgrade):\n\n" + "\n".join(lines) if lines else ""
     return report("alert-runway", f"Runway low ({today})", body, bool(lines)), r

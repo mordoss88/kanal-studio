@@ -10,7 +10,7 @@
   "source_video": "polj-kokoske-svetlo",
   "title": "Zašto kokoške zimi ne nose?",
   "file": "ready/zanimljiva-poljoprivreda/fast/04-kokoske-svetlo.mp4",
-  "scheduled": "2026-12-18 15:30 CET",
+  "scheduled": "2026-12-19 12:00 CET",
   "caption": "Kokoške zimi ne nose jaja jer nemaju dovoljno svetla. 🐔\nTreba im oko 14 do 16 sati svetlosti dnevno, a zimi ga nema. Neki dodaju sijalicu u kokošinjac, ali ne preterujte.\nDa li vaše kokoške nose preko zime? 👇\n#kokoške #jaja #domaćinstvo #srbija #zanimljivapoljoprivreda",
   "runner": "actions",
   "note": "Backfill onto new FB page, 2/day (Milos 2026-12-13). Needs handoff + meta:poljo-fb in TOKENS_JSON.",

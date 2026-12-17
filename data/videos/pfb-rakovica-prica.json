@@ -10,7 +10,7 @@
   "source_video": "polj-rakovica-prica",
   "title": "Rakovica: traktor rođak aviona",
   "file": "ready/other/rakovica-prica.mp4",
-  "scheduled": "2026-12-19 11:00 CET",
+  "scheduled": "2026-12-19 16:00 CET",
   "caption": "Ovaj traktor je rođak aviona ✈️🚜 Fabrika u Rakovici počela je sa avionskim motorima, pa kamioni, pa traktori. Imate li Rakovicu u dvorištu? 👇\n\nIzvor: Wikipedia. Foto: Wikimedia Commons (CC BY-SA / CC BY / javno vlasništvo): Nenad Stojković, Михаило Јовановић, Petar Milošević, Бошко Пиљегић i drugi.\n#traktor #rakovica #poljoprivreda #jugoslavija #zanimljivapoljoprivreda",
   "runner": "actions",
   "note": "Backfill onto new FB page, 2/day (Milos 2026-12-13). Needs handoff + meta:poljo-fb in TOKENS_JSON. Hold lifted: Milos 2026-12-15 evening: no Koma FB/YouTube, tractor videos stay on Poljo.",
