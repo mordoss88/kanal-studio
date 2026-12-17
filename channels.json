@@ -171,6 +171,22 @@
           "Kakva su vaša iskustva? Pišite u komentarima 👇",
           "Koju temu da obradimo sledeću? Pišite u komentarima 👇"
         ]
+      },
+      "mix": {
+        "note": "Milos 2026-12-17: proven formats 70:30 vs weaker ones, keep both. On Poljo 3D tractor/machine videos beat the photo stories. Same account: at least min_gap_hours between posts.",
+        "proven_share": 0.7,
+        "formats": {
+          "masine-3d": "3d|imt|rakovica|traktor|tractor|tomo|zetor|kamion|kombajn|masin|mašin|ferguson|ursus|deutz|fendt|-vs-"
+        },
+        "proven": [
+          "masine-3d"
+        ],
+        "times": [
+          "12:00",
+          "16:00",
+          "19:30"
+        ],
+        "min_gap_hours": 3
       }
     },
     "tractoranatomy": {

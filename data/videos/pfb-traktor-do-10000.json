@@ -10,7 +10,7 @@
   "source_video": "polj-traktor-do-10000",
   "title": "Najbolji traktor do 10.000 evra",
   "file": "ready/other/traktor-do-10000.mp4",
-  "scheduled": "2026-12-21 11:00 CET",
+  "scheduled": "2026-12-21 16:00 CET",
   "caption": "Imaš 10.000 € i treba ti traktor? 🚜 Top 5 polovnjaka koji vrede svaki evro. Cene su okvirne, sa oglasa u Srbiji. Šta bi ti kupio? 👇\n\nFoto: Wikimedia Commons (CC BY-SA): PaComa, Raf24, Harold, Jiří Erben i drugi.\n#traktor #imt #poljoprivreda #zetor #zanimljivapoljoprivreda",
   "runner": "actions",
   "note": "Backfill onto new FB page, 2/day (Milos 2026-12-13). Needs handoff + meta:poljo-fb in TOKENS_JSON. Hold lifted: Milos 2026-12-15 evening: no Koma FB/YouTube, tractor videos stay on Poljo.",

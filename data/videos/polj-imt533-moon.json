@@ -35,5 +35,7 @@
     "handed_over": "2026-12-17 08:24",
     "ingested": "2026-12-17 08:25"
   },
-  "runner": "actions"
+  "runner": "actions",
+  "pin": true,
+  "pin_note": "Milos 2026-12-17 asked for it on Poljo tomorrow; mix rebalance never moves it."
 }

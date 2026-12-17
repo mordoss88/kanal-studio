@@ -10,6 +10,7 @@
   python3 -m autopilot seo check VIDEO_ID [--script script.json]   caption/hook/voice use them?
   python3 -m autopilot queue ist-zubi --runner actions   ...and let GitHub Actions (post.yml) post it
   python3 -m autopilot plan [--channel istorija] [--apply]   next free slots for ready videos
+  python3 -m autopilot mix [--channel poljoprivreda] [--rebalance [--apply]]   70:30 proven mix + post gaps
   python3 -m autopilot run [--dry-run]             post everything queued and due (scheduler)
   python3 -m autopilot playlists [--channel X] [--dry-run]   create/fill YouTube playlists
   python3 -m autopilot stats                       pull views/likes/comments
@@ -306,9 +307,10 @@ def _slots(ch, day):
 def plan(channel=None, days=14, apply=False):
     """Give every ready/approved video without a slot the next free slot of its
     channel, oldest video first. Dry unless apply=True; applying also queues them."""
+    from . import mix
     data = store.tracker()
     now = store.now_local()
-    taken, todo = {}, []
+    taken, todo, busy = {}, [], {}
     for v in data["videos"]:
         try:
             name, ch = store.channel_for_profile(v["profile"])
@@ -319,11 +321,24 @@ def plan(channel=None, days=14, apply=False):
         slot = store.parse_slot(v.get("scheduled"))
         if slot:
             taken.setdefault(name, set()).add(slot.strftime("%Y-%m-%d %H:%M"))
+            busy.setdefault(name, []).append((slot, mix.platforms(v, ch)))
         elif v.get("status") in PLANNABLE and store.has_media(v):
             todo.append((name, ch, v))
     todo.sort(key=lambda t: (t[0], t[2].get("made", ""), t[2]["id"]))
     out = []
+    # channels with a "mix" rule (Poljo, 70:30 proven formats): the mix planner places them
+    for name in sorted({t[0] for t in todo if t[1].get("mix")}):
+        r = mix.rebalance(name, apply=apply, now=now, extra=[t[2] for t in todo if t[0] == name])
+        for m in r["moves"]:
+            out.append({"video": m["video"], "channel": name, "slot": m["to"], "from": m["from"]} if m["to"]
+                       else {"video": m["video"], "channel": name, "slot": None, "note": "no slot in 90 days"})
+    todo = [t for t in todo if not t[1].get("mix")]
     cursor = {}
+
+    def gap_ok(name, ch, v, s):
+        gap = timedelta(hours=mix.gap_hours(ch))
+        plats = mix.platforms(v, ch)
+        return all(abs(s - b) >= gap or not (plats & p) for b, p in busy.get(name, []))
     for name, ch, v in todo:
         day = cursor.get(name, now)
         found = None
@@ -331,7 +346,8 @@ def plan(channel=None, days=14, apply=False):
             d = (now + timedelta(days=i))
             for s in _slots(ch, d):
                 key = s.strftime("%Y-%m-%d %H:%M")
-                if s > now + timedelta(minutes=30) and s >= day and key not in taken.setdefault(name, set()):
+                if (s > now + timedelta(minutes=30) and s >= day and key not in taken.setdefault(name, set())
+                        and gap_ok(name, ch, v, s)):
                     found = s
                     break
             if found:
@@ -341,11 +357,12 @@ def plan(channel=None, days=14, apply=False):
             continue
         key = found.strftime("%Y-%m-%d %H:%M")
         taken[name].add(key)
+        busy.setdefault(name, []).append((found, mix.platforms(v, ch)))
         cursor[name] = found
         out.append({"video": v["id"], "channel": name, "slot": key + " CET"})
     if apply:
         fresh = store.tracker()
-        by_id = {o["video"]: o for o in out if o.get("slot")}
+        by_id = {o["video"]: o for o in out if o.get("slot") and "from" not in o}
         for v in fresh["videos"]:
             if v["id"] in by_id and not v.get("scheduled"):
                 v["scheduled"] = by_id[v["id"]]["slot"]
@@ -565,6 +582,11 @@ def main(argv=None):
     ps.add_argument("--dry-run", action="store_true")
     lk = sub.add_parser("links", help="add previous/Part 1/playlist links to drama captions (YouTube, Facebook)")
     lk.add_argument("--dry-run", action="store_true")
+    mx = sub.add_parser("mix", help="proven-format share (70:30) and same-account gaps; --rebalance re-plans slots")
+    mx.add_argument("--channel")
+    mx.add_argument("--days", type=int, default=14)
+    mx.add_argument("--rebalance", action="store_true")
+    mx.add_argument("--apply", action="store_true")
     sub.add_parser("runway", help="days of scheduled content left per profile/platform (alerts under 3)")
     cm = sub.add_parser("comments", help="Meta comments: new | seen IDS | like ID | reply ID TEXT | hide ID")
     cm.add_argument("action", choices=["new", "seen", "like", "reply", "hide"])
@@ -592,6 +614,9 @@ def main(argv=None):
         out = post(args.video, only, args.dry_run, args.force, args.schedule)
     elif args.cmd == "queue":
         out = set_queue(args.video, not args.off, args.runner)
+    elif args.cmd == "mix":
+        from . import mix
+        out = mix.main(args)
     elif args.cmd == "plan":
         out = plan(args.channel, args.days, args.apply)
     elif args.cmd == "tiktok-early":
