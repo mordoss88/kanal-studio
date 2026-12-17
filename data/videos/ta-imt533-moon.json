@@ -1,0 +1,28 @@
+{
+  "id": "ta-imt533-moon",
+  "profile": "tractoranatomy-yt",
+  "status": "scheduled",
+  "made": "2026-12-17",
+  "title": "IMT 533 on the Moon (Tractor Anatomy #5)",
+  "file": "ready/tractor-anatomy/05-imt533-moon.mp4",
+  "length_s": 74,
+  "autopilot": false,
+  "autopilot_platforms": [
+    "youtube"
+  ],
+  "tiktok": "no",
+  "caption": "Could a Yugoslav tractor plough the Moon? 🚜🌕 #shorts\n\nWe sent an IMT 533 to the Moon with an electric motor and a plough. The engine isn't the problem: pulling power comes from weight pressing the tyres down, and on the Moon this 1,500 kg tractor presses down like a 250 kg toy.\n\nWhich Yugoslav tractor would you send to the Moon?\n\n3D simulation from published figures, not real footage (AI/3D label on).\nSources: TractorData / Machinery Link (IMT 533: 1,516 kg, 35 hp, 1961-1988), Koneviesti (IMT 533 based on the MF 35), Penn State Extension (70% rear-axle weight), NASA (lunar gravity 1.62 m/s², Lunar Roving Vehicle 210 kg, wire-mesh wheels).\n3D credits: \"Tractor Massey Ferguson 35\" scan by Nicolai Kilstrup (Sketchfab), rebadged as IMT 533 · \"Astronaut redux\" by jungle_jim (CC BY 4.0) · \"Old Plough\" by mateuszkolakowski (CC BY 4.0) · \"LRV Wheel\" by gfjarvis3 (CC BY 4.0) · Moon rock: NASA Apollo 15 sample 15016 scan (CC0) · Earth texture: Solar System Scope (CC BY 4.0)\n\n#tractor #moon #physics #yugoslavia #imt",
+  "scheduled": "2026-12-17 19:00 CET",
+  "note": "GPU test video (RunPod 4x RTX 4090, $2.23). MF 35 scan rebadged IMT 533, astronaut, scanned plough. Posted on Milos's word 2026-12-17 (\"Post this today on anatomy\"); 15:00 was taken by the mine video, so 19:00. YouTube natively scheduled (publishAt) like the other Tractor Anatomy videos.",
+  "media": {
+    "status": "pending",
+    "release": "media-ta-imt533-moon",
+    "files": {
+      "ta-imt533-moon.mp4": {
+        "sha256": "568cb608a3aeb224aacbc46d14af9b5a1320f9f7832f0634f590284eb34b93b7",
+        "size": 74349345
+      }
+    },
+    "handed_over": "2026-12-17 08:23"
+  }
+}
