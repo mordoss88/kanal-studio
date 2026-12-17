@@ -783,6 +783,27 @@
    "video": "pfb-kreci-vocke",
    "url": "https://www.facebook.com/reel/1383707677077821",
    "status": "published"
+  },
+  {
+   "key": "istorija:facebook",
+   "sha256": "7fed737aa6ca27f4894f87a5fd896460922a4ed4e2da6e8a854b965603c46bb2",
+   "video": "ifb-ist-zozefina-bejker",
+   "url": "https://www.facebook.com/reel/1898431321612078",
+   "status": "published"
+  },
+  {
+   "key": "poljoprivreda:facebook",
+   "sha256": "b127d0aebf8ad21f4d1211f06806c2e0e1fc9809d1913cb5373f7f7f161ecf4a",
+   "video": "koma-imt-vs-rak-2",
+   "url": "https://www.facebook.com/reel/1219204534399743",
+   "status": "published"
+  },
+  {
+   "key": "poljoprivreda:youtube",
+   "sha256": "b127d0aebf8ad21f4d1211f06806c2e0e1fc9809d1913cb5373f7f7f161ecf4a",
+   "video": "koma-imt-vs-rak-2",
+   "url": "https://youtube.com/shorts/_MK3hG4Ts9c",
+   "status": "private-needs-tap"
   }
  ]
 }

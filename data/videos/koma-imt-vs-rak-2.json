@@ -41,5 +41,45 @@
     "polj-imt-vs-rak-2"
   ],
   "tiktok": "hand",
-  "tiktok_account": "kombend"
+  "tiktok_account": "kombend",
+  "publish": {
+    "instagram": {
+      "status": "error",
+      "error": "RuntimeError: Instagram upload failed after 8 attempts: Meta API error 400: {'debug_info': {'retriable': False, 'type': 'ProcessingFailedError', 'message': 'Request processing failed'}}",
+      "at": "2026-12-17 18:15"
+    },
+    "facebook": {
+      "status": "published",
+      "id": "1219204534399743",
+      "url": "https://www.facebook.com/reel/1219204534399743",
+      "scheduled_for": null,
+      "at": "2026-12-17 18:15",
+      "first_comment": {
+        "status": "posted",
+        "id": "1219204534399743_1181563891041703",
+        "text": "Da li ste vozili ovaj traktor? Šta mu je najveća mana? 👇"
+      }
+    },
+    "youtube": {
+      "status": "private-needs-tap",
+      "id": "_MK3hG4Ts9c",
+      "url": "https://youtube.com/shorts/_MK3hG4Ts9c",
+      "account": "Zanimljiva Poljoprivreda",
+      "playlists": [
+        "nothing to do"
+      ],
+      "at": "2026-12-17 18:15"
+    }
+  },
+  "stories": {
+    "facebook": {
+      "status": "published",
+      "id": "2361147771316005",
+      "post_id": "1946870076299885",
+      "url": "https://www.facebook.com/stories/1480478261825840",
+      "timeline_unpublish": "200 {\"success\":true}",
+      "note": "cut to 59.5 s (stories max 60 s)",
+      "at": "2026-12-17 18:16"
+    }
+  }
 }
