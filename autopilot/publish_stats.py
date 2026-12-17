@@ -224,7 +224,7 @@ const IC={facebook:'<path d="M13.4 21v-7.3h2.5l.4-2.9h-2.9V9c0-.8.2-1.4 1.4-1.4h
  tiktok:'<path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6l.8.1V9.7a5.7 5.7 0 1 0 4.9 5.7V9.1a7.3 7.3 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.2-1.6z"/>'};
 const ICO=p=>IC[p]?`<svg class=ic viewBox="0 0 24 24" fill="currentColor">${IC[p]}</svg>`:(PL[p]||p);
 const pchip=(p,on,key)=>`<button class="chip pchip ${p} ${on?"on":""}" data-${key}="${p}" title="${p=="all"?"All platforms":PL[p]||p}">${p=="all"?"All":ICO(p)}</button>`;const PL={facebook:"Facebook",instagram:"Instagram",youtube:"YouTube",tiktok:"TikTok"};
-let sortv="new",ch=location.hash.slice(1)||"planned",pl="all",ps="all",pp="all",pc="all";const isS=r=>r.publish_at&&new Date(r.publish_at)>Date.now();
+let sortv="new",ch=location.hash.slice(1)||"all",pl="all",ps="all",pp="all",pc="all";const isS=r=>r.publish_at&&new Date(r.publish_at)>Date.now();
 const fmt=d=>new Date(d).toLocaleString("sv-SE",{timeZone:"Europe/Belgrade"}).slice(0,16);
 const AV=(c,p)=>{const a=(D.avatars||{})[c]||{};const u=p?a[p]:(a.instagram||a.facebook||a.youtube);return u?`<img class=${p?"mini":"av"} src="${u}">`:""};
 const TZ="Europe/Belgrade";
@@ -248,7 +248,7 @@ function rows(){const out=[];for(const c of chans){if(ch!="all"&&ch!=c)continue;
 const chanId=n=>chans.find(c=>NAMES[c]==n)||"";
 // ---- Planned tab (2026-12-16): three views. next = only what is still to go out, by day; tiktok = the
 // TikTok posts Milos finishes by hand (caption to paste, sound, copy buttons); nodate = made/idea/on hold.
-const TT=D.tiktok||[];// Opens on Planned > TikTok to post (2026-12-17: Milos uses it every day). #next / #nodate open those views.
+const TT=D.tiktok||[];// Page opens on All channels (latest videos); Planned opens on TikTok to post (2026-12-17, Milos). #next / #nodate open those views.
 let pv="tiktok",ttShow=false,TL=[];
 if(["#tiktok","#next","#nodate"].includes(location.hash)){ch="planned";pv=location.hash.slice(1)}
 let ttDone={};try{ttDone=JSON.parse(localStorage.tt_done||"{}")}catch(e){}
