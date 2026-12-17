@@ -19,15 +19,21 @@
   "platforms": "Poljo IG+FB+YouTube via Actions; Koma TikTok by Milos",
   "note": "Serbian cut of the Tractor Anatomy Moon test (Algenib voice, just 'IMT 533', no 'jugoslovenski'). Posted on Milos's word 2026-12-17 (\"And on poljo tommorow\"); 13:00 because 18:00 is ep3 and 19:30 the advice video.",
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-polj-imt533-moon",
     "files": {
       "polj-imt533-moon.mp4": {
+        "asset_id": 894580321,
+        "name": "polj-imt533-moon.mp4",
+        "size": 74506534,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/894580321",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-polj-imt533-moon/polj-imt533-moon.mp4",
         "sha256": "daa5d7b5f8104f55b18c027d7602319f540c7d8b6eef889bf98c38daa6bf4100",
-        "size": 74506534
+        "role": "video"
       }
     },
-    "handed_over": "2026-12-17 08:24"
+    "handed_over": "2026-12-17 08:24",
+    "ingested": "2026-12-17 08:25"
   },
   "runner": "actions"
 }
