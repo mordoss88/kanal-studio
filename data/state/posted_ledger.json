@@ -762,6 +762,13 @@
    "video": "ktt-kokoske-svetlo",
    "url": null,
    "status": "in-inbox-needs-tap"
+  },
+  {
+   "key": "lovelies:tiktok",
+   "sha256": "99ef3a0ae696d53cea4e584c866b8eb21ea63242547ba2906ae4ef357a8e0f23",
+   "video": "kh-s2e08",
+   "url": null,
+   "status": "in-inbox-needs-tap"
   }
  ]
 }
