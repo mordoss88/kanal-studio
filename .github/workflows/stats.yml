@@ -58,6 +58,13 @@ jobs:
           AUTOPILOT_PROJECT_ROOT: ${{ runner.temp }}/project
           GH_TOKEN: ${{ github.token }}
         run: python -m autopilot.publish_stats ${{ inputs.draft && '--draft' || '' }}
+      - name: Hand logins to the live-numbers function (Netlify Blobs, autopilot/live_keys.py)
+        continue-on-error: true   # the dashboard is already deployed; live numbers just wait for the next run
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: 9782407f-a90a-4416-97a0-52d2cf7d31fc
+          AUTOPILOT_PROJECT_ROOT: ${{ runner.temp }}/project
+        run: python -m autopilot.live_keys
       - name: Save rotated TikTok token
         if: always() && env.HAS_PAT == 'true'
         env:
