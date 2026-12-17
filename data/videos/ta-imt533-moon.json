@@ -15,14 +15,20 @@
   "scheduled": "2026-12-17 19:00 CET",
   "note": "GPU test video (RunPod 4x RTX 4090, $2.23). MF 35 scan rebadged IMT 533, astronaut, scanned plough. Posted on Milos's word 2026-12-17 (\"Post this today on anatomy\"); 15:00 was taken by the mine video, so 19:00. YouTube natively scheduled (publishAt) like the other Tractor Anatomy videos.",
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-ta-imt533-moon",
     "files": {
       "ta-imt533-moon.mp4": {
+        "asset_id": 894575925,
+        "name": "ta-imt533-moon.mp4",
+        "size": 74349345,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/894575925",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-ta-imt533-moon/ta-imt533-moon.mp4",
         "sha256": "568cb608a3aeb224aacbc46d14af9b5a1320f9f7832f0634f590284eb34b93b7",
-        "size": 74349345
+        "role": "video"
       }
     },
-    "handed_over": "2026-12-17 08:23"
+    "handed_over": "2026-12-17 08:23",
+    "ingested": "2026-12-17 08:24"
   }
 }
