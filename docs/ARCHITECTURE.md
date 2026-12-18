@@ -24,6 +24,7 @@ GitHub Actions does all scheduled work. No new accounts, no Claude tokens for ro
 - `data/channels.json`, `data/playlists.json`, `data/photo_posts.json` – config (moved from root).
 - `data/state/` – comments_seen.json, runs log.
 - The Planned tab and the TikTok-to-post list are built at each stats run (`publish_stats.build_planned`, `build_tiktok`); nothing is stored.
+- Live numbers (2026-12-17): Netlify function `live` (netlify/functions/live.js) reads views, likes, comments and followers straight from YouTube, Meta and TikTok on dashboard open, on ↻ and every 10 min (`live-tick`), and keeps them in Netlify Blobs (store `live`). The page lays them over the last full build (never lower than it). Logins reach it through blob `keys`, written by `autopilot/live_keys.py` at the end of each stats run (TikTok: access token only). YouTube live refreshes stop at 1,500 quota units a day. Planned, Top comments, breakouts and watch time still come from the full stats run.
 
 ## Handing over a video (the "API")
 

@@ -196,7 +196,7 @@ a.chip{text-decoration:none;display:inline-flex;align-items:center}.chip.warn{ba
 <button class=theme id=theme></button>
 <div class=upd><i></i><div><small>Last updated</small><b id=upd></b></div>
 <button class=refresh id=refresh title="Pull the newest numbers now" aria-label="Update now"><svg class=ri viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2.4 stroke-linecap=round stroke-linejoin=round><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/></svg><span class=ld></span></button><div class=prog><b id=prog></b></div></div>
-<div class=runnow><span id=rmsg>Tap ↻ to pull the newest numbers (about 1 min). Also updates itself every hour.</span> <a href="https://github.com/mordoss88/kanal-studio/actions/workflows/stats.yml" target=_blank rel=noopener>GitHub</a></div>
+<div class=runnow><span id=rmsg>Numbers update by themselves every few minutes. Tap ↻ for right now.</span> <a href="https://github.com/mordoss88/kanal-studio/actions/workflows/stats.yml" target=_blank rel=noopener>GitHub</a></div>
 <nav class=tabs id=tabs></nav>
 <div class=kpi id=kpi></div>
 </aside>
@@ -453,23 +453,54 @@ function render(){
 document.addEventListener("click",e=>{const t=e.target.closest("button")||e.target;if(t.dataset.c){ch=t.dataset.c;pl="all";render()}if(t.dataset.p){pl=t.dataset.p;render()}if(t.dataset.s){ps=t.dataset.s;render()}if(t.dataset.pp){pp=t.dataset.pp;render()}if(t.dataset.pc){pc=t.dataset.pc;render()}if(t.dataset.cmc){cmc=t.dataset.cmc;render()}if(t.dataset.sort){sortv=t.dataset.sort;render()}if(t.dataset.gc){gc=t.dataset.gc;render()}if(t.dataset.gm){gmode=localStorage.gmode=t.dataset.gm;render()}if(t.dataset.pv){pv=t.dataset.pv;pc=pp="all";render()}if(t.dataset.tts){ttShow=!ttShow;render()}if(t.dataset.cc)copyText(TL[+t.dataset.cc].caption,t);if(t.dataset.cs)copyText(TL[+t.dataset.cs].sound.split(/ \(/)[0],t);if(t.dataset.pn)postNow(t.dataset.pn);if(t.dataset.td){const k=t.dataset.td;if(ttDone[k])delete ttDone[k];else ttDone[k]=Date.now();localStorage.tt_done=JSON.stringify(ttDone);render()}});
 ["q","range","live","psort","grange","crange"].forEach(i=>$(i).addEventListener("input",render));$("sort").addEventListener("input",e=>{sortv=e.target.value||"new";render()});
 const FN="/.netlify/functions/refresh";
-let busy=false;const say=t=>$("rmsg").textContent=t;
-async function newer(){try{const n=await(await fetch("stats.json?"+Date.now(),{cache:"no-store"})).json();if(n.at!==D.at){say("New data found, loading…");location.reload();return true}}catch(e){}return false}
+let busy=false;const say=t=>$("rmsg").textContent=t;const HINT="Numbers update by themselves every few minutes. Tap ↻ for right now.";
+// ---- Live numbers (2026-12-17). Function "live" (netlify/functions/live.js) reads YouTube, Meta and TikTok
+// itself and keeps the answers in Netlify Blobs. The page opens on the last full build (D) and lays the live
+// numbers over it: views/likes/comments never go below the build's (Meta sometimes answers lower), new posts
+// are added, followers and today's Growth point are replaced. Planned, Top comments, breakouts and watch time
+// still come from the full build (stats.yml), which the page reloads into as before when it is newer.
+const LF="/.netlify/functions/live",BASE_AT=D.at,NUMS=["views","likes","comments","shares","reach","saved"];let liveAt=null;
+function applyLive(L){if(!L||!L.parts||!Object.keys(L.parts).length)return false;const touched=new Set();
+ for(const[key,part]of Object.entries(L.parts)){const[c,p]=key.split("|");if(!part||!Array.isArray(part.rows))continue;
+  const C=D.channels[c]=D.channels[c]||{},cur=C[p]=C[p]||[],by=new Map(cur.map(r=>[String(r.id),r]));touched.add(key);
+  for(const r of part.rows){const b=by.get(String(r.id));if(!b){const x={...r};cur.push(x);by.set(String(r.id),x);continue}
+   for(const k of NUMS)if(r[k]!=null&&(b[k]==null||r[k]>b[k]))b[k]=r[k];
+   if(p=="youtube"){b.privacy=r.privacy||b.privacy;if(r.publish_at)b.publish_at=r.publish_at;else delete b.publish_at}
+   if(p=="facebook"){if(r.publish_at)b.publish_at=r.publish_at;else delete b.publish_at}}}
+ const F=D.followers=D.followers||{};for(const[c,ps]of Object.entries(L.followers||{}))for(const[p,v]of Object.entries(ps||{}))if(typeof v=="number"){(F[c]=F[c]||{})[p]=v;touched.add(c+"|"+p)}
+ if(D.daily){const td=new Date().toLocaleDateString("sv-SE",{timeZone:TZ}),T=D.daily[td]=D.daily[td]||{};
+  for(const key of touched){const[c,p]=key.split("|"),rs=((D.channels[c]||{})[p]||[]).filter(r=>!isS(r)),f=(F[c]||{})[p];
+   (T[c]=T[c]||{})[p]=[f==null?null:f,...["views","likes","comments"].map(k=>rs.reduce((t,r)=>t+(r[k]||0),0))]}}
+ if(L.at&&(!liveAt||L.at>liveAt))liveAt=L.at;return true}
+const newest=()=>new Date(Math.max(Date.parse(BASE_AT),liveAt?Date.parse(liveAt):0));
+function showAt(){const t=newest();$("upd").textContent=hm(t)+" · "+ago(t);stale()}
+async function live(method){try{const r=await fetch(LF+(method?"":"?t="+Date.now()),{method:method||"GET",cache:"no-store"});
+ const L=await r.json();if(applyLive(L)){render();showAt()}return L}catch(e){return null}}
+async function newer(){try{const n=await(await fetch("stats.json?"+Date.now(),{cache:"no-store"})).json();if(n.at!==BASE_AT){say("New data found, loading…");location.reload();return true}}catch(e){}return false}
 function done(t){busy=false;const b=$("refresh");b.disabled=false;b.classList.remove("spin");$("prog").style.width="0";if(t)say(t)}
 function follow(started){busy=true;const b=$("refresh");b.disabled=true;b.classList.add("spin");const t0=Date.parse(started)||Date.now(),EST=60e3;
  const tick=async()=>{const el=Date.now()-t0;$("prog").style.width=Math.min(95,5+el/EST*90)+"%";
   say(el<EST?"Pulling fresh numbers… about "+Math.max(1,Math.round((EST-el)/1000))+" s left":"Almost there, still pulling…");
   if(el>5*60e3)return done("This is taking longer than usual. Try again in a few minutes.");
   if(await newer())return;setTimeout(tick,2000)};tick()}
-async function update(){if(busy)return;busy=true;const b=$("refresh");b.disabled=true;b.classList.add("spin");say("Starting update…");
+// The full build (Planned list, comments) after a tap: checked quietly, the page reloads into it when it lands.
+function quiet(started){const t0=Date.parse(started)||Date.now();const q=async()=>{if(Date.now()-t0>6*60e3||await newer())return;setTimeout(q,10e3)};setTimeout(q,20e3)}
+async function update(){if(busy)return;busy=true;const b=$("refresh");b.disabled=true;b.classList.add("spin");say("Pulling fresh numbers…");$("prog").style.width="40%";
+ const L=await live("POST"),ok=L&&L.parts&&Object.keys(L.parts).length;$("prog").style.width="90%";
  let s;try{s=await(await fetch(FN,{method:"POST"})).json()}catch(e){s={state:"error"}}
- if(s.state=="started"||s.state=="running")return follow(s.started);
+ const full=s.state=="started"||s.state=="running";
+ if(ok){const bad=Object.keys(L.errors||{}).length;if(full)quiet(s.started);
+  return done("Numbers updated "+hm(new Date(L.at||Date.now()))+"."+(bad?" "+bad+" source"+(bad>1?"s":"")+" didn't answer and keep"+(bad>1?"":"s")+" older numbers.":"")+(full?" Planned list and comments follow in about a minute.":""))}
+ if(full)return follow(s.started);
  if(await newer())return;
  if(s.state=="recent")return done("Just updated at "+hm(new Date(s.started))+". You can update again in "+Math.ceil(s.wait/60)+" min.");
  done(s.state=="not_set_up"?"One-tap update isn't switched on yet. Use the GitHub link.":"Couldn't start the update. Try again in a minute.")}
-function stale(){const late=Date.now()-new Date(D.at)>75*60e3;document.querySelector(".upd i").classList.toggle("late",late);
- if(late)say("Data is over an hour old. Tap ↻ to update.");}stale();
+let lateSaid=false;
+function stale(){const late=Date.now()-newest()>75*60e3;document.querySelector(".upd i").classList.toggle("late",late);
+ if(late){say("Data is over an hour old. Tap ↻ to update.");lateSaid=true}else if(lateSaid&&!busy){say(HINT);lateSaid=false}}stale();
 $("refresh").onclick=update;setInterval(()=>{if(!busy)newer()},5*60e3);
+live();setInterval(()=>{if(!busy&&document.visibilityState=="visible")live()},2*60e3);
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState=="visible"&&!busy)live()});
 fetch(FN).then(r=>r.json()).then(s=>{if(s.state=="running"&&!busy)follow(s.started)}).catch(()=>{});
 function vw(){const one=localStorage.view=="one";$("list").classList.toggle("one",one);$("view").textContent=one?"▦ Grid view":"☰ One per row"}
 $("view").onclick=()=>{localStorage.view=localStorage.view=="one"?"grid":"one";vw()};vw();
@@ -744,13 +775,16 @@ FUNCTIONS = store.TOOL_DIR / "netlify" / "functions"
 API = "https://api.netlify.com/api/v1"
 # Netlify blocks URL calls to a scheduled function in production, so the same code ships twice:
 # "refresh" for the Update button, "tick" on Netlify's scheduler.
-ALIASES = {"tick": "refresh", "post-tick": "post-run", "early-tick": "post-early"}
+ALIASES = {"tick": "refresh", "post-tick": "post-run", "early-tick": "post-early", "live-tick": "live"}
 SCHEDULES = {"tick": "7 5-23 * * *",  # hourly 06:07-00:07 Belgrade in winter (was twice an hour; Actions minutes)
              # Every 15 min all day; post-run.js starts post.yml only when due.json shows a queued slot
              # in the last 40 min (or an overdue one, hourly). Without due.json: fixed Belgrade slots (DST-safe).
              "post-tick": "1,16,31,46 * * * *",
              # TikTok inbox send ~60-90 min before a slot that still needs TikTok (post-early.js, same rules)
-             "early-tick": "8,23,38,53 * * * *"}
+             "early-tick": "8,23,38,53 * * * *",
+             # Live numbers (live.js -> Netlify Blobs) every 10 min, 06:00-23:50 Belgrade in winter. The page
+             # also refreshes them on open and on ↻; YouTube is capped per day inside live.js.
+             "live-tick": "*/10 5-22 * * *"}
 
 
 def _zip_one(name, code):
