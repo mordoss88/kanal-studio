@@ -3,7 +3,7 @@
   "profile": "kombend",
   "title": "IMT 533 na Mesecu (3D)",
   "file": "ready/other/imt-533-na-mesecu-720.mp4",
-  "status": "scheduled",
+  "status": "posted",
   "autopilot": true,
   "runner": "actions",
   "autopilot_platforms": [
@@ -32,5 +32,16 @@
     },
     "handed_over": "2026-12-18 15:19",
     "ingested": "2026-12-18 15:19"
-  }
+  },
+  "publish": {
+    "tiktok": {
+      "status": "in-inbox-needs-tap",
+      "publish_id": "v_inbox_file~v2.7720654560657967105",
+      "note": "Open TikTok, tap the inbox notification, paste caption, turn ON the AI label (mandatory, never skip), check Stitch + Duet + Comments are ON, post.",
+      "caption_to_paste": "Može li IMT 533 da ore na Mesecu? 🚜🌕 Poslali smo ga sa elektromotorom i plugom. Problem nije motor: vuča dolazi od težine koja pritiska gume, a na Mesecu ovaj traktor od 1.500 kg pritiska tlo kao igračka od 250 kg.\n\nKoji traktor biste vi poslali na Mesec?\n\n3D simulacija po objavljenim podacima, nije pravi snimak.\n3D: sken Massey Ferguson 35, autor Nicolai Kilstrup (Sketchfab), kao IMT 533 · astronaut: jungle_jim (CC BY 4.0) · plug: mateuszkolakowski (CC BY 4.0) · NASA točak: gfjarvis3 (CC BY 4.0) · kamen: NASA Apollo 15 (CC0) · Zemlja: Solar System Scope (CC BY 4.0)\n\n#traktor #imt #mesec #poljoprivreda #3d",
+      "chat_message": "TikTok inbox: IMT 533 na Mesecu (3D)\nOpen TikTok, tap the inbox notification, paste this caption, add a sound, turn the AI label ON (mandatory, never skip it), check Stitch/Duet/Comments are ON, Post.\n\nMože li IMT 533 da ore na Mesecu? 🚜🌕 Poslali smo ga sa elektromotorom i plugom. Problem nije motor: vuča dolazi od težine koja pritiska gume, a na Mesecu ovaj traktor od 1.500 kg pritiska tlo kao igračka od 250 kg.\n\nKoji traktor biste vi poslali na Mesec?\n\n3D simulacija po objavljenim podacima, nije pravi snimak.\n3D: sken Massey Ferguson 35, autor Nicolai Kilstrup (Sketchfab), kao IMT 533 · astronaut: jungle_jim (CC BY 4.0) · plug: mateuszkolakowski (CC BY 4.0) · NASA točak: gfjarvis3 (CC BY 4.0) · kamen: NASA Apollo 15 (CC0) · Zemlja: Solar System Scope (CC BY 4.0)\n\n#traktor #imt #mesec #poljoprivreda #3d",
+      "at": "2026-12-18 15:44"
+    }
+  },
+  "posted": "2026-12-18 15:44 CET"
 }
