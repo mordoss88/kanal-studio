@@ -1,7 +1,7 @@
 {
   "id": "polj-imt533-moon",
   "profile": "poljoprivreda",
-  "status": "scheduled",
+  "status": "posted",
   "made": "2026-12-17",
   "title": "IMT 533 na Mesecu (3D)",
   "file": "ready/other/imt-533-na-mesecu-720.mp4",
@@ -40,9 +40,11 @@
   "pin_note": "Milos 2026-12-17 asked for it on Poljo tomorrow; mix rebalance never moves it.",
   "publish": {
     "instagram": {
-      "status": "error",
-      "error": "RuntimeError: Instagram upload failed after 8 attempts: Meta API error 400: {'debug_info': {'retriable': False, 'type': 'ProcessingFailedError', 'message': 'Request processing failed'}}",
-      "at": "2026-12-18 15:36"
+      "status": "published",
+      "id": "18098576141180185",
+      "url": "https://www.instagram.com/reel/DhF_m6FICcX/",
+      "at": "2026-12-18 15:43",
+      "note": "posted from a Claude session: Actions' 1080p re-encode kept failing rupload (ProcessingFailedError); files over ~10 MB fail, 9 MB 720p copy worked"
     },
     "facebook": {
       "status": "published",
@@ -77,5 +79,6 @@
       "note": "cut to 59.5 s (stories max 60 s)",
       "at": "2026-12-18 13:16"
     }
-  }
+  },
+  "posted": "2026-12-18 15:43 CET"
 }
