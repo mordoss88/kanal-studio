@@ -832,6 +832,20 @@
    "video": "ktt-kreci-vocke",
    "url": null,
    "status": "in-inbox-needs-tap"
+  },
+  {
+   "key": "poljoprivreda:facebook",
+   "sha256": "daa5d7b5f8104f55b18c027d7602319f540c7d8b6eef889bf98c38daa6bf4100",
+   "video": "polj-imt533-moon",
+   "url": "https://www.facebook.com/reel/1188585916886174",
+   "status": "published"
+  },
+  {
+   "key": "poljoprivreda:youtube",
+   "sha256": "daa5d7b5f8104f55b18c027d7602319f540c7d8b6eef889bf98c38daa6bf4100",
+   "video": "polj-imt533-moon",
+   "url": "https://youtube.com/shorts/kg_wdQpXgCw",
+   "status": "published"
   }
  ]
 }

@@ -37,5 +37,45 @@
   },
   "runner": "actions",
   "pin": true,
-  "pin_note": "Milos 2026-12-17 asked for it on Poljo tomorrow; mix rebalance never moves it."
+  "pin_note": "Milos 2026-12-17 asked for it on Poljo tomorrow; mix rebalance never moves it.",
+  "publish": {
+    "instagram": {
+      "status": "error",
+      "error": "RuntimeError: Instagram upload failed after 8 attempts: Meta API error 400: {'debug_info': {'retriable': False, 'type': 'ProcessingFailedError', 'message': 'Request processing failed'}}",
+      "at": "2026-12-18 13:15"
+    },
+    "facebook": {
+      "status": "published",
+      "id": "1188585916886174",
+      "url": "https://www.facebook.com/reel/1188585916886174",
+      "scheduled_for": null,
+      "at": "2026-12-18 13:15",
+      "first_comment": {
+        "status": "posted",
+        "id": "1188585916886174_2462700904136146",
+        "text": "Koji traktor da rastavimo sledeći? Napišite model u komentaru 👇"
+      }
+    },
+    "youtube": {
+      "status": "published",
+      "id": "kg_wdQpXgCw",
+      "url": "https://youtube.com/shorts/kg_wdQpXgCw",
+      "account": "Zanimljiva Poljoprivreda",
+      "playlists": [
+        "nothing to do"
+      ],
+      "at": "2026-12-18 13:15"
+    }
+  },
+  "stories": {
+    "facebook": {
+      "status": "published",
+      "id": "1166515689573029",
+      "post_id": "1177764285092019",
+      "url": "https://www.facebook.com/stories/1480478261825840",
+      "timeline_unpublish": "200 {\"success\":true}",
+      "note": "cut to 59.5 s (stories max 60 s)",
+      "at": "2026-12-18 13:16"
+    }
+  }
 }
