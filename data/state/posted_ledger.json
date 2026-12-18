@@ -85,13 +85,6 @@
    "status": "scheduled"
   },
   {
-   "key": "lovelies:facebook",
-   "sha256": "8694de5413e75b8e5ce174087c850becbb597519afaae59b286a22a59fd1d35a",
-   "video": "kh-s2e05",
-   "url": "https://www.facebook.com/reel/1672626564516452",
-   "status": "scheduled"
-  },
-  {
    "key": "lovelies:youtube",
    "sha256": "8694de5413e75b8e5ce174087c850becbb597519afaae59b286a22a59fd1d35a",
    "video": "kh-s2e05",
@@ -804,6 +797,34 @@
    "video": "koma-imt-vs-rak-2",
    "url": "https://youtube.com/shorts/_MK3hG4Ts9c",
    "status": "private-needs-tap"
+  },
+  {
+   "key": "lovelies:facebook",
+   "sha256": "a8ebfbd5d0d3558daaf71845350283ae5bcefb33e62a84cc4bd5bf2433f0e016",
+   "video": "kfb-kh-s2e05",
+   "url": "https://www.facebook.com/reel/1865967158181857",
+   "status": "published"
+  },
+  {
+   "key": "poljoprivreda:instagram",
+   "sha256": "b127d0aebf8ad21f4d1211f06806c2e0e1fc9809d1913cb5373f7f7f161ecf4a",
+   "video": "koma-imt-vs-rak-2",
+   "url": "https://www.instagram.com/reel/DhDyNk9yQfF/",
+   "status": "published"
+  },
+  {
+   "key": "poljoprivreda:instagram",
+   "sha256": "ab1fd36b8a695a9ab820e395efdb4ff3b08d7bd34544f90d95d2474ff36dff8a",
+   "video": "polj-kupus-rasol",
+   "url": "https://www.instagram.com/reel/DhDzdOWP9TH/",
+   "status": "published"
+  },
+  {
+   "key": "poljoprivreda:facebook",
+   "sha256": "ab1fd36b8a695a9ab820e395efdb4ff3b08d7bd34544f90d95d2474ff36dff8a",
+   "video": "polj-kupus-rasol",
+   "url": "https://www.facebook.com/reel/969673752746769",
+   "status": "published"
   }
  ]
 }

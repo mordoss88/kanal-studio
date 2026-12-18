@@ -18,11 +18,12 @@
   "note": "YouTube publishAt; Facebook + Instagram posted LIVE by autopilot run at the slot (IG task). TikTok by hand.",
   "publish": {
     "facebook": {
-      "status": "scheduled",
+      "status": "deleted",
       "id": "1672626564516452",
       "url": "https://www.facebook.com/reel/1672626564516452",
       "scheduled_for": "2026-12-18T15:30:00+01:00",
-      "at": "2026-12-06 16:24"
+      "at": "2026-12-06 16:24",
+      "note": "deleted 2026-12-17 19:01, reposted as kfb-kh-s2e05"
     },
     "youtube": {
       "status": "scheduled",
