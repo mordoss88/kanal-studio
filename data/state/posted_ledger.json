@@ -888,6 +888,13 @@
    "video": "ist-pasic-1",
    "url": null,
    "status": "in-inbox-needs-tap"
+  },
+  {
+   "key": "lovelies:facebook",
+   "sha256": "99ef3a0ae696d53cea4e584c866b8eb21ea63242547ba2906ae4ef357a8e0f23",
+   "video": "kfb-kh-s2e08",
+   "url": "https://www.facebook.com/reel/1577636707497386",
+   "status": "published"
   }
  ]
 }
