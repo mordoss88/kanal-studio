@@ -853,6 +853,20 @@
    "video": "kh-s2e09",
    "url": null,
    "status": "in-inbox-needs-tap"
+  },
+  {
+   "key": "lovelies:facebook",
+   "sha256": "ccd0ced70ea61332fb4750d8cad2c3ec2d3b71a14d328c9453e32c980f46fd39",
+   "video": "kfb-kh-s2e07",
+   "url": "https://www.facebook.com/reel/997340026494473",
+   "status": "published"
+  },
+  {
+   "key": "lovelies:instagram",
+   "sha256": "22f5a98ffa537c33b44d5381b4b0c3f6e9628a57dbf5de1832df47f226630608",
+   "video": "kh-s2e09",
+   "url": "https://www.instagram.com/reel/DhF85G9zAcR/",
+   "status": "published"
   }
  ]
 }

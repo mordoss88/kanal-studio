@@ -1,7 +1,7 @@
 {
   "id": "kfb-kh-s2e07",
   "profile": "lovelies",
-  "status": "scheduled",
+  "status": "posted",
   "autopilot": true,
   "autopilot_platforms": [
     "facebook"
@@ -31,5 +31,25 @@
     },
     "handed_over": "2026-12-15 23:35",
     "ingested": "2026-12-15 23:36"
-  }
+  },
+  "publish": {
+    "facebook": {
+      "status": "published",
+      "id": "997340026494473",
+      "url": "https://www.facebook.com/reel/997340026494473",
+      "scheduled_for": null,
+      "at": "2026-12-18 15:17"
+    }
+  },
+  "stories": {
+    "facebook": {
+      "status": "published",
+      "id": "1192586776684365",
+      "post_id": "1183455890747297",
+      "url": "https://www.facebook.com/stories/1491062974088781",
+      "timeline_unpublish": "200 {\"success\":true}",
+      "at": "2026-12-18 15:18"
+    }
+  },
+  "posted": "2026-12-18 15:18 CET"
 }
