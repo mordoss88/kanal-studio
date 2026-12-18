@@ -4,7 +4,7 @@
   "status": "scheduled",
   "made": "2026-12-17",
   "title": "IMT 533 na Mesecu (3D)",
-  "file": "ready/other/imt-533-na-mesecu.mp4",
+  "file": "ready/other/imt-533-na-mesecu-720.mp4",
   "length_s": 72,
   "autopilot": true,
   "autopilot_platforms": [
@@ -17,23 +17,17 @@
   "caption": "Može li IMT 533 da ore na Mesecu? 🚜🌕 Poslali smo ga sa elektromotorom i plugom. Problem nije motor: vuča dolazi od težine koja pritiska gume, a na Mesecu ovaj traktor od 1.500 kg pritiska tlo kao igračka od 250 kg.\n\nKoji traktor biste vi poslali na Mesec?\n\n3D simulacija po objavljenim podacima, nije pravi snimak.\n3D: sken Massey Ferguson 35, autor Nicolai Kilstrup (Sketchfab), kao IMT 533 · astronaut: jungle_jim (CC BY 4.0) · plug: mateuszkolakowski (CC BY 4.0) · NASA točak: gfjarvis3 (CC BY 4.0) · kamen: NASA Apollo 15 (CC0) · Zemlja: Solar System Scope (CC BY 4.0)\n\n#traktor #imt #mesec #poljoprivreda #3d",
   "scheduled": "2026-12-18 13:00 CET",
   "platforms": "Poljo IG+FB+YouTube via Actions; Koma TikTok by Milos",
-  "note": "Serbian cut of the Tractor Anatomy Moon test (Algenib voice, just 'IMT 533', no 'jugoslovenski'). Posted on Milos's word 2026-12-17 (\"And on poljo tommorow\"); 13:00 because 18:00 is ep3 and 19:30 the advice video.",
+  "note": "Serbian cut of the Tractor Anatomy Moon test (Algenib voice, just 'IMT 533', no 'jugoslovenski'). Posted on Milos's word 2026-12-17 (\"And on poljo tommorow\"); 13:00 because 18:00 is ep3 and 19:30 the advice video. 2026-12-18: Instagram refused the 1080p mono-audio file (ProcessingFailedError x8); switched to a 720p stereo 48 kHz copy so the slot pass retries IG.",
   "media": {
-    "status": "ready",
+    "status": "pending",
     "release": "media-polj-imt533-moon",
     "files": {
       "polj-imt533-moon.mp4": {
-        "asset_id": 894580321,
-        "name": "polj-imt533-moon.mp4",
-        "size": 74506534,
-        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/894580321",
-        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-polj-imt533-moon/polj-imt533-moon.mp4",
-        "sha256": "daa5d7b5f8104f55b18c027d7602319f540c7d8b6eef889bf98c38daa6bf4100",
-        "role": "video"
+        "sha256": "607ff9a70740fce6ca6382b965aa93f74749fba331d1f2e66027276cbe5dd739",
+        "size": 21934060
       }
     },
-    "handed_over": "2026-12-17 08:24",
-    "ingested": "2026-12-17 08:25"
+    "handed_over": "2026-12-18 15:19"
   },
   "runner": "actions",
   "pin": true,
