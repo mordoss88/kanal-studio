@@ -45,6 +45,23 @@
       ],
       "at": "2026-12-15 22:04",
       "publish_at": "2026-12-18 18:00"
+    },
+    "instagram": {
+      "status": "error",
+      "error": "RuntimeError: Instagram upload failed after 8 attempts: Meta API error 400: {'debug_info': {'retriable': False, 'type': 'ProcessingFailedError', 'message': 'Request processing failed'}}",
+      "at": "2026-12-18 18:15"
+    },
+    "facebook": {
+      "status": "published",
+      "id": "1423551013184934",
+      "url": "https://www.facebook.com/reel/1423551013184934",
+      "scheduled_for": null,
+      "at": "2026-12-18 18:15",
+      "first_comment": {
+        "status": "posted",
+        "id": "1423551013184934_1575191744413879",
+        "text": "Koliko danas košta ovakav traktor kod vas? Napišite cenu i mesto 👇"
+      }
     }
   },
   "series": "IMT vs Rakovica",
@@ -54,5 +71,16 @@
     "polj-imt-vs-rak-3"
   ],
   "tiktok": "hand",
-  "tiktok_account": "kombend"
+  "tiktok_account": "kombend",
+  "stories": {
+    "facebook": {
+      "status": "published",
+      "id": "1038719392610318",
+      "post_id": "1167996132294770",
+      "url": "https://www.facebook.com/stories/1480478261825840",
+      "timeline_unpublish": "200 {\"success\":true}",
+      "note": "cut to 59.5 s (stories max 60 s)",
+      "at": "2026-12-18 18:16"
+    }
+  }
 }
