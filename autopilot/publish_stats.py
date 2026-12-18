@@ -43,6 +43,7 @@ background:radial-gradient(900px 500px at 12% -5%,rgba(255,92,138,.30),transpare
 
 h1x{font-size:34px;line-height:1.05;margin:4px 0 4px;letter-spacing:-1px;color:var(--lime);font-weight:900}
 .mu,.meta{color:var(--mu);font-size:13px}
+.cost{display:inline-block;font-size:12px;font-weight:700;color:var(--yel);white-space:nowrap}.pls .cost{margin-left:2px;vertical-align:middle}.cost.est{font-weight:600;opacity:.85}[data-theme=light] .cost{color:#8a6a00}
 .tabs{display:flex;gap:10px;overflow-x:auto;padding:12px 4px 16px}
 .tab{background:var(--sf);border:0;color:var(--mu);padding:10px 16px;font:inherit;font-weight:700;white-space:nowrap;cursor:pointer;border-radius:14px;box-shadow:var(--neo);display:flex;align-items:center}
 .tab.on{color:#101010;background:linear-gradient(135deg,var(--lime),var(--grn));box-shadow:var(--neoin),0 0 0 1px rgba(217,246,122,.4)}
@@ -262,6 +263,8 @@ const ymd=t=>t.toLocaleDateString("sv-SE",{timeZone:TZ});
 const dayHead=d=>{if(!d)return"No date";const lab=day(asDate(d+" 12:00"));return d==ymd(new Date())?"Today · "+lab:d==ymd(new Date(Date.now()+864e5))?"Tomorrow · "+lab:d<ymd(new Date())?"Earlier · "+lab:lab};
 const byDay=(L,card)=>{let out="",cur=null;for(const x of L){const d=(x.when||"").slice(0,10);if(d!==cur){cur=d;out+=`<h3 class=dh>${dayHead(d)}</h3>`}out+=card(x)}return out};
 const esc=t=>(t||"").replace(/&/g,"&amp;").replace(/</g,"&lt;");
+// Cost to make the video (2026-12-18, Milos): exact when written on the video, else ≈ estimate from costs.json.
+const COST=c=>c&&c.usd!=null?`<span class="cost${c.est?" est":""}" title="${c.est?"Estimated cost to make":"Cost to make"}${c.what?": "+esc(c.what).replace(/"/g,"&quot;"):""}${c.est?" (set the exact cost in the video's file)":""}">💰 ${c.est?"≈":""}$${c.usd.toFixed(2)}</span>`:"";
 async function copyText(text,btn){let ok=false;try{await navigator.clipboard.writeText(text);ok=true}catch(e){}
  if(!ok){try{const ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();ok=document.execCommand("copy");ta.remove()}catch(e){}}
  const o=btn.textContent;btn.textContent=ok?"✓ Copied":"Copy failed";setTimeout(()=>{btn.textContent=o},1400)}
@@ -309,7 +312,7 @@ function renderPlanned(){
    return `<div class="row pcard tt ${dn?"dn":""}" style="--c:var(--lime)">
    <div class=ph>${AV(x.cid,"tiktok")||AV(x.cid)}<span class=pch>${esc(x.channel)}</span><span class="st s-${x.inbox?"Scheduled":x.mode=="hand"?"Made":"Planned"}">${x.inbox?"in your inbox":x.mode=="hand"?"post by hand":"inbox ~1 h before"}</span></div>
    <b class=pt>${esc(x.title)}</b>
-   <div class=pw><b>${hm(asDate(x.when))}</b> · ${ago(asDate(x.when))}${x.len?" · "+Math.round(x.len)+" s":""}</div>
+   <div class=pw><b>${hm(asDate(x.when))}</b> · ${ago(asDate(x.when))}${x.len?" · "+Math.round(x.len)+" s":""}${x.cost?" · "+COST(x.cost):""}</div>
    <div class=cap>${esc(x.caption)}</div>
    ${x.tags_cut?`<div class=pn>Cut to 5 hashtags for TikTok (${x.tags_cut} removed).</div>`:""}
    <div class=snd>🎵 ${x.sound?"<b>"+esc(x.sound)+"</b>":"<span>"+esc(x.sound_hint||"Pick a trending sound in the app.")+"</span>"}</div>
@@ -323,7 +326,7 @@ function renderPlanned(){
   <b class=pt>${esc(x.title)}</b>
   ${t?`<div class=pw><b>${hm(t)}</b> · ${ago(t)}${due?" · tap ↻ to see if it went out":""}</div>`:""}
   ${x.note?`<div class=pn>${esc(x.note)}</div>`:""}
-  <div class=pls>${(x.platforms||[]).map(p=>{const q=(x.ps||{})[p],m={done:"\u2713 ",inbox:"\u23f3 ",error:"\u2717 ",wait:""}[q]||"";return `<span class="tag ${PL[p]}${q=="done"?" pdone":""}" title="${q=="done"?"already posted":q||""}">${m}${PL[p]||p}</span>`}).join("")}</div>${acts(x)}</div>`};
+  <div class=pls>${(x.platforms||[]).map(p=>{const q=(x.ps||{})[p],m={done:"\u2713 ",inbox:"\u23f3 ",error:"\u2717 ",wait:""}[q]||"";return `<span class="tag ${PL[p]}${q=="done"?" pdone":""}" title="${q=="done"?"already posted":q||""}">${m}${PL[p]||p}</span>`}).join("")}${COST(x.cost)}</div>${acts(x)}</div>`};
  $("list").innerHTML=L.length?(pv=="next"?byDay(L,card):L.map(card).join("")):'<div class=empty>Nothing here</div>';
 }
 // ---- Top comments (2026-12-16): most liked comments on FB, IG and YouTube (D.top_comments, autopilot/top_comments.py),
@@ -447,7 +450,7 @@ function render(){
  $("list").innerHTML=L.length?L.map(r=>{const t=(r.title||r.caption||"(no caption)").split("\n")[0].slice(0,90).replace(/</g,"&lt;");
   const tag=PL[r.p]||r.p;
   return `<div class="row ${tag}"><div>${AV(r.c,r.p)}<span class="tag ${tag}">${tag}</span>${r.hot?`<span class="st s-hot" title="${r.hot.level}: vs this account's usual on ${tag}">${{viral:"🚀",breakout:"🔥",loved:"💜"}[r.hot.level]} ${r.hot.level=="loved"?"loved":r.hot.x+"×"}</span>`:""}${r.url?`<a href="${r.url}" target=_blank rel=noopener>${t}</a>`:t}
-  <div class=meta>${NAMES[r.c]||r.c} · ${fdt(r.at)} · ${n(r.likes)} likes · ${n(r.comments)} comments${r.shares!=null?" · "+n(r.shares)+" shares":""}${r.avg_watch_s!=null?` · <span title="average watched${r.hold_3s!=null?"; "+r.hold_3s+"% still watching at ~3 s":""}">⏱ ${r.avg_watch_s.toFixed(1)} s${r.watched_pct!=null?" ("+Math.round(r.watched_pct)+"%)":""}</span>`:""}</div></div>
+  <div class=meta>${NAMES[r.c]||r.c} · ${fdt(r.at)} · ${n(r.likes)} likes · ${n(r.comments)} comments${r.shares!=null?" · "+n(r.shares)+" shares":""}${r.avg_watch_s!=null?` · <span title="average watched${r.hold_3s!=null?"; "+r.hold_3s+"% still watching at ~3 s":""}">⏱ ${r.avg_watch_s.toFixed(1)} s${r.watched_pct!=null?" ("+Math.round(r.watched_pct)+"%)":""}</span>`:""}${r.cost?" · "+COST(r.cost):""}</div></div>
   <div class=num>${isS(r)?'<span class="st s-Scheduled">Scheduled</span><small>'+nice(r.publish_at)+'</small>':n(r.views)+'<small>views</small>'}</div></div>`}).join(""):'<div class=empty>No videos match</div>';
 }
 document.addEventListener("click",e=>{const t=e.target.closest("button")||e.target;if(t.dataset.c){ch=t.dataset.c;pl="all";render()}if(t.dataset.p){pl=t.dataset.p;render()}if(t.dataset.s){ps=t.dataset.s;render()}if(t.dataset.pp){pp=t.dataset.pp;render()}if(t.dataset.pc){pc=t.dataset.pc;render()}if(t.dataset.cmc){cmc=t.dataset.cmc;render()}if(t.dataset.sort){sortv=t.dataset.sort;render()}if(t.dataset.gc){gc=t.dataset.gc;render()}if(t.dataset.gm){gmode=localStorage.gmode=t.dataset.gm;render()}if(t.dataset.pv){pv=t.dataset.pv;pc=pp="all";render()}if(t.dataset.tts){ttShow=!ttShow;render()}if(t.dataset.cc)copyText(TL[+t.dataset.cc].caption,t);if(t.dataset.cs)copyText(TL[+t.dataset.cs].sound.split(/ \(/)[0],t);if(t.dataset.pn)postNow(t.dataset.pn);if(t.dataset.td){const k=t.dataset.td;if(ttDone[k])delete ttDone[k];else ttDone[k]=Date.now();localStorage.tt_done=JSON.stringify(ttDone);render()}});
@@ -739,6 +742,18 @@ def glance(out):
     }
 
 
+def add_costs(out):
+    """Cost to make each video on every card (costs.py): posted rows, Planned and TikTok-to-post cards."""
+    from . import costs
+    try:
+        by_vid = costs.attach(out, tiktok_live=_tiktok_state(out)[1])
+        for x in (out.get("planned") or []) + (out.get("tiktok") or []):
+            if x.get("id") in by_vid:
+                x["cost"] = by_vid[x["id"]]
+    except Exception as e:  # noqa: BLE001  the dashboard deploys anyway
+        out.setdefault("notes", []).append(f"costs: {e}")
+
+
 def build(out, history=None):
     if BUILD.exists():
         shutil.rmtree(BUILD)
@@ -884,6 +899,7 @@ if __name__ == "__main__":
     out = stats.pull(write_tracker=False)   # the page build never rewrites data/videos
     out["planned"] = build_planned(out=out)
     out["tiktok"] = build_tiktok(out)
+    add_costs(out)
     hold_last_good(out)
     top_comments(out)
     history = breakouts(out)
