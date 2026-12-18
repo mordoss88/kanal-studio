@@ -43,13 +43,6 @@
    "status": "scheduled"
   },
   {
-   "key": "istorija:facebook",
-   "sha256": "d151fb83d24aee38a5a47a029ed5957edc4120c485458fa3e60dc0d9f2e3e9a6",
-   "video": "ist-viljuske",
-   "url": "https://www.facebook.com/reel/1618139596302513",
-   "status": "scheduled"
-  },
-  {
    "key": "istorija:youtube",
    "sha256": "d151fb83d24aee38a5a47a029ed5957edc4120c485458fa3e60dc0d9f2e3e9a6",
    "video": "ist-viljuske",
@@ -874,6 +867,13 @@
    "video": "ktt-imt533-moon",
    "url": null,
    "status": "in-inbox-needs-tap"
+  },
+  {
+   "key": "istorija:facebook",
+   "sha256": "d151fb83d24aee38a5a47a029ed5957edc4120c485458fa3e60dc0d9f2e3e9a6",
+   "video": "ifb-ist-viljuske",
+   "url": "https://www.facebook.com/reel/3106072696414290",
+   "status": "published"
   }
  ]
 }
