@@ -916,6 +916,27 @@
    "video": "polj-jaja-ne-peri",
    "url": "https://www.facebook.com/reel/1321697153466891",
    "status": "published"
+  },
+  {
+   "key": "istorija:instagram",
+   "sha256": "7129dfbeec34e1d4cef0f4f34e3ab0f8662216805a112bbfceddb1082b1f08f4",
+   "video": "ist-pasic-1",
+   "url": "https://www.instagram.com/reel/DhGdaHePzYd/",
+   "status": "published"
+  },
+  {
+   "key": "istorija:facebook",
+   "sha256": "7129dfbeec34e1d4cef0f4f34e3ab0f8662216805a112bbfceddb1082b1f08f4",
+   "video": "ist-pasic-1",
+   "url": "https://www.facebook.com/reel/1320195023613882",
+   "status": "published"
+  },
+  {
+   "key": "istorija:youtube",
+   "sha256": "7129dfbeec34e1d4cef0f4f34e3ab0f8662216805a112bbfceddb1082b1f08f4",
+   "video": "ist-pasic-1",
+   "url": "https://youtube.com/shorts/udLQuKz-DmM",
+   "status": "published"
   }
  ]
 }
