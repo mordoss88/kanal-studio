@@ -36,5 +36,15 @@
     "handed_over": "2026-12-11 22:38",
     "ingested": "2026-12-11 22:39"
   },
-  "note_cadence": "2026-12-13: moved from 2026-12-18 20:00 CET (Milos: Istorija 4 posts a week, Tue/Wed/Fri/Sat 20:00, two-part stories on back-to-back days)."
+  "note_cadence": "2026-12-13: moved from 2026-12-18 20:00 CET (Milos: Istorija 4 posts a week, Tue/Wed/Fri/Sat 20:00, two-part stories on back-to-back days).",
+  "publish": {
+    "tiktok": {
+      "status": "in-inbox-needs-tap",
+      "publish_id": "v_inbox_file~v2.7721074180838328328",
+      "note": "Open TikTok, tap the inbox notification, paste caption, turn ON the AI label (mandatory, never skip), check Stitch + Duet + Comments are ON, post.",
+      "caption_to_paste": "Sin Nikole Pašića, 2. deo: platina u diplomatskim kovčezima, prodata nemačkim agentima usred rata. ✈️\nOrtak oslobođen, platina vraćena, a Rade Pašić pred sud nikad nije ni izašao.\nDa li bi se ovo i danas zataškalo? 👇\n#istorija #nikolapasic #radepasic #prvisvetskirat #istorijabezfiltera",
+      "chat_message": "TikTok inbox: Sin Nikole Pašića prodavao platinu Nemcima (2. deo)\nOpen TikTok, tap the inbox notification, paste this caption, add a sound, turn the AI label ON (mandatory, never skip it), check Stitch/Duet/Comments are ON, Post.\n\nSin Nikole Pašića, 2. deo: platina u diplomatskim kovčezima, prodata nemačkim agentima usred rata. ✈️\nOrtak oslobođen, platina vraćena, a Rade Pašić pred sud nikad nije ni izašao.\nDa li bi se ovo i danas zataškalo? 👇\n#istorija #nikolapasic #radepasic #prvisvetskirat #istorijabezfiltera",
+      "at": "2026-12-19 18:53"
+    }
+  }
 }
