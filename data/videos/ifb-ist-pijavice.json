@@ -1,7 +1,7 @@
 {
   "id": "ifb-ist-pijavice",
   "profile": "istorija",
-  "status": "scheduled",
+  "status": "posted",
   "autopilot": true,
   "autopilot_platforms": [
     "facebook"
@@ -17,7 +17,8 @@
   "note": "FB repost, Milos 2026-12-14. Old reel deleted by the runner right before posting.",
   "replaces_fb": {
     "video": "ist-pijavice",
-    "id": "1475465371399741"
+    "id": "1475465371399741",
+    "deleted": "deleted"
   },
   "media": {
     "status": "ready",
@@ -35,5 +36,30 @@
     },
     "handed_over": "2026-12-10 14:00",
     "ingested": "2026-12-10 14:02"
-  }
+  },
+  "publish": {
+    "facebook": {
+      "status": "published",
+      "id": "2081868059198303",
+      "url": "https://www.facebook.com/reel/2081868059198303",
+      "scheduled_for": null,
+      "at": "2026-12-19 18:02",
+      "first_comment": {
+        "status": "posted",
+        "id": "2081868059198303_1922177215624391",
+        "text": "Koju zanimljivu priču iz istorije biste voleli da vidite? Pišite u komentarima 👇"
+      }
+    }
+  },
+  "stories": {
+    "facebook": {
+      "status": "published",
+      "id": "2235598947165784",
+      "post_id": "1905142297147726",
+      "url": "https://www.facebook.com/stories/1478540475350326",
+      "timeline_unpublish": "200 {\"success\":true}",
+      "at": "2026-12-19 18:03"
+    }
+  },
+  "posted": "2026-12-19 18:03 CET"
 }

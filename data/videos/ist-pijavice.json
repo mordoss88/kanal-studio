@@ -44,11 +44,12 @@
       "at": "2026-12-13 20:07"
     },
     "facebook": {
-      "status": "published",
+      "status": "deleted",
       "id": "1475465371399741",
       "url": "https://www.facebook.com/reel/1475465371399741",
       "scheduled_for": null,
-      "at": "2026-12-13 19:55"
+      "at": "2026-12-13 19:55",
+      "note": "deleted 2026-12-19 18:02, reposted as ifb-ist-pijavice"
     }
   },
   "media": {

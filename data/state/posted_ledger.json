@@ -393,13 +393,6 @@
    "status": "published"
   },
   {
-   "key": "istorija:facebook",
-   "sha256": "3ae609699edecca1907f9c8b2eeb0b1c2639be2a88ba59d52ae89e86d84638be",
-   "video": "ist-pijavice",
-   "url": "https://www.facebook.com/reel/1475465371399741",
-   "status": "published"
-  },
-  {
    "key": "istorija:instagram",
    "sha256": "3ae609699edecca1907f9c8b2eeb0b1c2639be2a88ba59d52ae89e86d84638be",
    "video": "ist-pijavice",
@@ -979,6 +972,13 @@
    "video": "ktt-imt-vs-rak-2",
    "url": null,
    "status": "in-inbox-needs-tap"
+  },
+  {
+   "key": "istorija:facebook",
+   "sha256": "3ae609699edecca1907f9c8b2eeb0b1c2639be2a88ba59d52ae89e86d84638be",
+   "video": "ifb-ist-pijavice",
+   "url": "https://www.facebook.com/reel/2081868059198303",
+   "status": "published"
   }
  ]
 }
