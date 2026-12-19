@@ -944,6 +944,13 @@
    "video": "ktt-grudve-njiva",
    "url": null,
    "status": "in-inbox-needs-tap"
+  },
+  {
+   "key": "poljoprivreda:facebook",
+   "sha256": "983351af90d3fe6109cb475af28c46b267e8176d92ec3b9680b7122b5ebebec7",
+   "video": "pfb-kokoske-svetlo",
+   "url": "https://www.facebook.com/reel/1200988689158958",
+   "status": "published"
   }
  ]
 }
