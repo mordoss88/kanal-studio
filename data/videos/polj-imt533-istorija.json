@@ -1,0 +1,32 @@
+{
+  "title": "IMT 533 – istorija i anegdote (3D)",
+  "file": "ready/other/imt-533-istorija.mp4",
+  "status": "scheduled",
+  "autopilot": true,
+  "runner": "actions",
+  "scheduled": "2026-12-20 15:00 CET",
+  "made": "2026-12-17",
+  "length_s": 69,
+  "id": "polj-imt533-istorija",
+  "profile": "poljoprivreda",
+  "autopilot_platforms": [
+    "instagram",
+    "facebook",
+    "youtube"
+  ],
+  "caption": "IMT 533: njegov deda je stigao do Južnog pola 🚜❄️ A on je ostao kod nas da ore.\n\n📜 1955. licenca Massey Ferguson, u Beogradu se prvo sklapao Ferguson TE20 (isti model kojim je Hilari 1958. stigao do Južnog pola)\n🔧 Od 1961: IMT 533, motor iz Rakovice, 3 cilindra, 2,36 L, 35 KS\n🛠️ Forumaši se i danas svađaju: može li 533 na kurblu?\n🏭 1988. rekord: 42.000 IMT traktora, ukupno oko 780.000\n💶 Polovan 533 iz '78: oko 2.800 € (OLX, dec 2026)\n\nDa li je vaš deda imao 533 ili 539? Pišite odakle ste 👇\n\nIzvori: Konedata (koneviesti.fi), Wikipedia (IMT), Agroportal24h, Massey Ferguson (Hillary 1958), poljoprivredni-forum.com. 3D model: \"Tractor Massey Ferguson 35\" by Nicolai Kilstrup (Sketchfab), prerađen u IMT 533. Pozadina: Poly Haven (CC0). Zvuk: IMT mod (STEVA tim).\n#imt533 #imt #traktor #poljoprivreda #exyu",
+  "tiktok": "no",
+  "platforms": "Poljo IG+FB+YouTube via Actions; TikTok copy = ktt-imt533-istorija",
+  "note": "3D Blender (cloud CPU), MF35 scan rebadged IMT 533, leafy_grass ground, no stickers. History + best forum anecdotes, sources in shorts/imt533-istorija/script.json. Milos 2026-12-19: 'schedule it before, maybe tomorrow'.",
+  "media": {
+    "status": "pending",
+    "release": "media-polj-imt533-istorija",
+    "files": {
+      "polj-imt533-istorija.mp4": {
+        "sha256": "88f55e13bd0e7169e70524ce94cc9e8b7a574ce3b04a40b89a3a97293d5aa165",
+        "size": 9128862
+      }
+    },
+    "handed_over": "2026-12-19 20:09"
+  }
+}
