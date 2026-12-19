@@ -19,14 +19,20 @@
   "platforms": "Poljo IG+FB+YouTube via Actions; TikTok copy = ktt-imt533-istorija",
   "note": "3D Blender (cloud CPU), MF35 scan rebadged IMT 533, leafy_grass ground, no stickers. History + best forum anecdotes, sources in shorts/imt533-istorija/script.json. Milos 2026-12-19: 'schedule it before, maybe tomorrow'.",
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-polj-imt533-istorija",
     "files": {
       "polj-imt533-istorija.mp4": {
+        "asset_id": 907333304,
+        "name": "polj-imt533-istorija.mp4",
+        "size": 9128862,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/907333304",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-polj-imt533-istorija/polj-imt533-istorija.mp4",
         "sha256": "88f55e13bd0e7169e70524ce94cc9e8b7a574ce3b04a40b89a3a97293d5aa165",
-        "size": 9128862
+        "role": "video"
       }
     },
-    "handed_over": "2026-12-19 20:09"
+    "handed_over": "2026-12-19 20:09",
+    "ingested": "2026-12-19 20:09"
   }
 }
