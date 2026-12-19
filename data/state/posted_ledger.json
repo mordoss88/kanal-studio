@@ -965,6 +965,13 @@
    "video": "kfb-kh-s2e09",
    "url": "https://www.facebook.com/reel/2118163208887736",
    "status": "published"
+  },
+  {
+   "key": "poljoprivreda:facebook",
+   "sha256": "4384edeb2f26a6a081a1e9b41ff274168f79e96a6ff76c97718c3c504620914d",
+   "video": "pfb-rakovica-prica",
+   "url": "https://www.facebook.com/reel/1500059622077344",
+   "status": "published"
   }
  ]
 }
