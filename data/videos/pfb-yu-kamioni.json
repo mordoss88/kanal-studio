@@ -1,6 +1,6 @@
 {
   "profile": "poljoprivreda",
-  "status": "scheduled",
+  "status": "posted",
   "autopilot": true,
   "autopilot_platforms": [
     "facebook"
@@ -51,5 +51,30 @@
       "comments": 0,
       "url": "https://youtube.com/shorts/E7IOlrsmKE4"
     }
-  }
+  },
+  "publish": {
+    "facebook": {
+      "status": "published",
+      "id": "1960673468614810",
+      "url": "https://www.facebook.com/reel/1960673468614810",
+      "scheduled_for": null,
+      "at": "2026-12-19 19:25",
+      "first_comment": {
+        "status": "posted",
+        "id": "1960673468614810_1849289099694845",
+        "text": "Kakva su vaša iskustva? Pišite u komentarima 👇"
+      }
+    }
+  },
+  "stories": {
+    "facebook": {
+      "status": "published",
+      "id": "1707893007725816",
+      "post_id": "2160903021189370",
+      "url": "https://www.facebook.com/stories/1480478261825840",
+      "timeline_unpublish": "200 {\"success\":true}",
+      "at": "2026-12-19 19:25"
+    }
+  },
+  "posted": "2026-12-19 19:25 CET"
 }

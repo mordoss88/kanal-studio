@@ -2,7 +2,7 @@
   "id": "kh-s2e10",
   "profile": "lovelies",
   "title": "Kampala Hearts S2 Part 10: Kato's Wedding",
-  "status": "scheduled",
+  "status": "posted",
   "file": "ready/lovelies-kampala-hearts/s2/s2e10-katos-wedding.mp4",
   "length_s": 53.2,
   "made": "2026-12-07",
@@ -36,9 +36,10 @@
       "at": "2026-12-19 14:23"
     },
     "instagram": {
-      "status": "error",
-      "error": "RuntimeError: Instagram upload failed after 8 attempts: Meta API error 400: {'debug_info': {'retriable': False, 'type': 'ProcessingFailedError', 'message': 'Request processing failed'}}",
-      "at": "2026-12-19 19:15"
+      "status": "published",
+      "id": "17997993867069659",
+      "url": "https://www.instagram.com/reel/DhI9GRCM9YF/",
+      "at": "2026-12-19 19:19"
     }
   },
   "replaced": [
@@ -84,5 +85,13 @@
     "ingested": "2026-12-15 23:37"
   },
   "runner": "actions",
-  "tiktok": "inbox"
+  "tiktok": "inbox",
+  "stories": {
+    "instagram": {
+      "status": "error",
+      "error": "RuntimeError: Instagram story upload failed: Meta API error 400: {'debug_info': {'retriable': False, 'type': 'ProcessingFailedError', 'message': 'Request processing failed'}}",
+      "at": "2026-12-19 19:24"
+    }
+  },
+  "posted": "2026-12-19 19:24 CET"
 }

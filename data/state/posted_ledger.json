@@ -993,6 +993,20 @@
    "video": "kfb-kh-s2e10",
    "url": "https://www.facebook.com/reel/2319494645277591",
    "status": "published"
+  },
+  {
+   "key": "lovelies:instagram",
+   "sha256": "02c695b84067855d0ee78871b52ea76f1c8c75bf00e70e7efa0d14652ff6f6fc",
+   "video": "kh-s2e10",
+   "url": "https://www.instagram.com/reel/DhI9GRCM9YF/",
+   "status": "published"
+  },
+  {
+   "key": "poljoprivreda:facebook",
+   "sha256": "56681c6986b629b11cc504932dddd3cf02177e4dcc64003969577f89ae587f28",
+   "video": "pfb-yu-kamioni",
+   "url": "https://www.facebook.com/reel/1960673468614810",
+   "status": "published"
   }
  ]
 }
