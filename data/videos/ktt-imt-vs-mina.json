@@ -17,14 +17,20 @@
   "caption": "Šta ostane od IMT-a kad nagazi protivtenkovsku minu? 💥 3D simulacija, bez vozača.\n\n💣 TMA-3, jugoslovenska protivtenkovska mina: 6,5 kg TNT-a, aktivira je oko 180 kg\n🚜 IMT 539: 1.630 kg, dovoljan je jedan prednji točak\n🔍 Skoro da nema metala, zato je detektor teško nalazi\n🗺️ BiH: oko 800 km² i dalje sumnjivo na mine (BHMAC, 2025). Hrvatska krajem 2025: 1,9 km².\n\n⚠️ Vidiš tablu MINE? Ne ulazi. Pošalji ovo nekome ko ore blizu nekadašnje linije fronta.\n\nIzvori: Jane's Mines and Mine Clearance (preko Wikipedije, TMA-3), BHMAC (maj 2025), Vlada RH / Sabor, Izvješće o protuminskom djelovanju 2025. 3D model: FS22 mod \"IMT 539\" (STEVA; Baltich, Emrah, Xtveki, Rankelja99, Jovan89), uz dozvolu autora. Animacija je simulacija, ne snimak stvarnog događaja.\n#imt539 #mine #traktor #zanimljivapoljoprivreda #exyu",
   "note": "Milos 2026-12-19: 'I didn't get all videos in my tt inbox'. 3D tractor video was tiktok: hand on Poljo; TikTok copy for Zanimljiva poljoprivreda TikTok goes to the inbox.",
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-ktt-imt-vs-mina",
     "files": {
       "ktt-imt-vs-mina.mp4": {
+        "asset_id": 905599648,
+        "name": "ktt-imt-vs-mina.mp4",
+        "size": 12777189,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/905599648",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-ktt-imt-vs-mina/ktt-imt-vs-mina.mp4",
         "sha256": "2b299763915662acf111f3503caa95fcba88d816b240653afa217bd192f6fcd5",
-        "size": 12777189
+        "role": "video"
       }
     },
-    "handed_over": "2026-12-19 12:01"
+    "handed_over": "2026-12-19 12:01",
+    "ingested": "2026-12-19 12:02"
   }
 }

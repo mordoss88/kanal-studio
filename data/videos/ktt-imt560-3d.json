@@ -18,14 +18,20 @@
   "note": "Milos 2026-12-19: 'I didn't get all videos in my tt inbox'. 3D tractor video was tiktok: hand on Poljo; TikTok copy for Zanimljiva poljoprivreda TikTok goes to the inbox.",
   "length_s": 45,
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-ktt-imt560-3d",
     "files": {
       "ktt-imt560-3d.mp4": {
+        "asset_id": 905604131,
+        "name": "ktt-imt560-3d.mp4",
+        "size": 12849751,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/905604131",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-ktt-imt560-3d/ktt-imt560-3d.mp4",
         "sha256": "ba112a0c6d036acaa686be347c207c51d680d4f6bd3749a14e08e4d9d216a7a5",
-        "size": 12849751
+        "role": "video"
       }
     },
-    "handed_over": "2026-12-19 12:01"
+    "handed_over": "2026-12-19 12:01",
+    "ingested": "2026-12-19 12:03"
   }
 }
