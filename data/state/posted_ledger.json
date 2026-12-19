@@ -1007,6 +1007,27 @@
    "video": "pfb-yu-kamioni",
    "url": "https://www.facebook.com/reel/1960673468614810",
    "status": "published"
+  },
+  {
+   "key": "istorija:instagram",
+   "sha256": "cba1b61574c72f4516a5f5ad9d94f5c8cd09f6845fc4dbaa7fa411561c5ad10c",
+   "video": "ist-pasic-2",
+   "url": "https://www.instagram.com/reel/DhJAokxhdQh/",
+   "status": "published"
+  },
+  {
+   "key": "istorija:facebook",
+   "sha256": "cba1b61574c72f4516a5f5ad9d94f5c8cd09f6845fc4dbaa7fa411561c5ad10c",
+   "video": "ist-pasic-2",
+   "url": "https://www.facebook.com/reel/1720773482892649",
+   "status": "published"
+  },
+  {
+   "key": "istorija:youtube",
+   "sha256": "cba1b61574c72f4516a5f5ad9d94f5c8cd09f6845fc4dbaa7fa411561c5ad10c",
+   "video": "ist-pasic-2",
+   "url": "https://youtube.com/shorts/HZqTFLkY0Vc",
+   "status": "published"
   }
  ]
 }
