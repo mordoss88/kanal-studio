@@ -958,6 +958,13 @@
    "video": "kh-s2e10",
    "url": null,
    "status": "in-inbox-needs-tap"
+  },
+  {
+   "key": "lovelies:facebook",
+   "sha256": "22f5a98ffa537c33b44d5381b4b0c3f6e9628a57dbf5de1832df47f226630608",
+   "video": "kfb-kh-s2e09",
+   "url": "https://www.facebook.com/reel/2118163208887736",
+   "status": "published"
   }
  ]
 }

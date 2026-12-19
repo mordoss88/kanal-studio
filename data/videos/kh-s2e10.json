@@ -34,6 +34,11 @@
       "caption_to_paste": "Kampala Hearts • S2 Part 10: Kato's Wedding 💔\nSEASON FINALE 💍 Kato marries Grace (yes, that Grace)\nMama and Margaret fight over the twins' names… and Nakato's water breaks at the altar 😱\nSeason 3? YES or YES? 👇 Follow Kiki Tells\n#kampalahearts #ugandandrama #kampala #uganda #lovestory",
       "chat_message": "TikTok inbox: Kampala Hearts S2 Part 10: Kato's Wedding\nOpen TikTok, tap the inbox notification, paste this caption, add a sound, turn the AI label ON (mandatory, never skip it), check Stitch/Duet/Comments are ON, Post.\n\nKampala Hearts • S2 Part 10: Kato's Wedding 💔\nSEASON FINALE 💍 Kato marries Grace (yes, that Grace)\nMama and Margaret fight over the twins' names… and Nakato's water breaks at the altar 😱\nSeason 3? YES or YES? 👇 Follow Kiki Tells\n#kampalahearts #ugandandrama #kampala #uganda #lovestory",
       "at": "2026-12-19 14:23"
+    },
+    "instagram": {
+      "status": "error",
+      "error": "RuntimeError: Instagram upload failed after 8 attempts: Meta API error 400: {'debug_info': {'retriable': False, 'type': 'ProcessingFailedError', 'message': 'Request processing failed'}}",
+      "at": "2026-12-19 15:30"
     }
   },
   "replaced": [
