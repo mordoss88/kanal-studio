@@ -47,6 +47,11 @@ jobs:
           FORCE: ${{ inputs.force && '--force' || '' }}
           GH_TOKEN: ${{ secrets.TIKTOK_SECRETS_PAT }}
         run: |
+          if [ "$CODE" = "status" ]; then
+            python tools/tiktok_status_check.py 2026-12-12
+            python -m autopilot.tiktok_tokens save
+            exit 0
+          fi
           [ "$CODE" = "forget" ] || echo "::add-mask::$CODE"
           if [ "$CODE" = "forget" ]; then
             python -m autopilot.tiktok_tokens forget --channel "$CHANNEL"
