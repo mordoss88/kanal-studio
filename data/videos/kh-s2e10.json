@@ -38,7 +38,7 @@
     "instagram": {
       "status": "error",
       "error": "RuntimeError: Instagram upload failed after 8 attempts: Meta API error 400: {'debug_info': {'retriable': False, 'type': 'ProcessingFailedError', 'message': 'Request processing failed'}}",
-      "at": "2026-12-19 15:30"
+      "at": "2026-12-19 15:43"
     }
   },
   "replaced": [
