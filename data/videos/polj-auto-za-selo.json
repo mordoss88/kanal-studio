@@ -1,0 +1,31 @@
+{
+  "title": "5 jeftinih auta za selo (top lista)",
+  "file": "ready/zanimljiva-poljoprivreda/auto-za-selo-top5.mp4",
+  "status": "ready",
+  "autopilot": true,
+  "runner": "actions",
+  "made": "2026-12-20",
+  "length_s": 65,
+  "note": "Top 5 cheap cars for farmers (Milos 2026-12-20). Real Wikimedia photos + AI hook scene, Algenib voice. Work in shorts/auto-za-poljoprivrednike/. Waiting for Milos's review + slot.",
+  "profile": "poljoprivreda",
+  "autopilot_platforms": [
+    "instagram",
+    "facebook",
+    "youtube"
+  ],
+  "caption": "5 jeftinih auta za selo 🚜 Gde stane prase, džak đubriva i tašta!\n\n#5 Renault Kangoo 1.5 dCi: stariji od ~3.000 €, 2008–2012 oko 4.000 €\n#4 Dacia Logan MCV 1.5 dCi (2008–2009): ~2.500–3.300 €\n#3 Fiat Panda 4x4 (2005–2011): ~3.500–4.400 €\n#2 Fiat Doblo 1.9 JTD: ~1.700–3.400 €\n#1 Lada Niva (2000–2009): ~2.400–3.400 €\n\nCene su okvirne tražene cene sa oglasa (polovniautomobili.com, decembar 2026), bez registracije.\n\nNiva ili Doblo? Šta bi ti uzeo za selo? 👇\n\n#poljoprivreda #selo #polovniautomobili #ladaniva #fiatdoblo",
+  "tiktok": "no",
+  "platforms": "Poljo IG+FB+YouTube via Actions; TikTok copy = ktt-auto-za-selo",
+  "id": "polj-auto-za-selo",
+  "media": {
+    "status": "pending",
+    "release": "media-polj-auto-za-selo",
+    "files": {
+      "polj-auto-za-selo.mp4": {
+        "sha256": "cd851062e42697096bfc534900315abe3a5d6d53eeff7086c21a9d9021851010",
+        "size": 8059875
+      }
+    },
+    "handed_over": "2026-12-20 15:57"
+  }
+}
