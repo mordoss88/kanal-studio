@@ -1035,6 +1035,34 @@
    "video": "ktt-imt560-3d",
    "url": null,
    "status": "in-inbox-needs-tap"
+  },
+  {
+   "key": "kombend:tiktok",
+   "sha256": "e4f60b703cf3332454d0a4cca37e51b0a787a8511fa35488dd278e04ef7191cf",
+   "video": "ktt-med-kristal",
+   "url": null,
+   "status": "in-inbox-needs-tap"
+  },
+  {
+   "key": "poljoprivreda:instagram",
+   "sha256": "ba112a0c6d036acaa686be347c207c51d680d4f6bd3749a14e08e4d9d216a7a5",
+   "video": "polj-imt560-3d",
+   "url": "https://www.instagram.com/reel/DhK26a7hAYW/",
+   "status": "published"
+  },
+  {
+   "key": "poljoprivreda:facebook",
+   "sha256": "ba112a0c6d036acaa686be347c207c51d680d4f6bd3749a14e08e4d9d216a7a5",
+   "video": "polj-imt560-3d",
+   "url": "https://www.facebook.com/reel/1674332330830785",
+   "status": "published"
+  },
+  {
+   "key": "poljoprivreda:youtube",
+   "sha256": "ba112a0c6d036acaa686be347c207c51d680d4f6bd3749a14e08e4d9d216a7a5",
+   "video": "polj-imt560-3d",
+   "url": "https://youtube.com/shorts/Kxmvd4M-Lu8",
+   "status": "published"
   }
  ]
 }

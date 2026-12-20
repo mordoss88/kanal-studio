@@ -1,6 +1,6 @@
 {
   "profile": "poljoprivreda",
-  "status": "scheduled",
+  "status": "posted",
   "made": "2026-12-15",
   "autopilot_platforms": [
     "instagram",
@@ -35,5 +35,57 @@
     "handed_over": "2026-12-16 16:34",
     "ingested": "2026-12-16 16:35"
   },
-  "runner": "actions"
+  "runner": "actions",
+  "publish": {
+    "instagram": {
+      "status": "published",
+      "id": "18140353120708430",
+      "url": "https://www.instagram.com/reel/DhK26a7hAYW/",
+      "at": "2026-12-20 13:03",
+      "first_comment": {
+        "status": "posted",
+        "id": "18364155076247934",
+        "text": "Koliko danas košta ovakav traktor kod vas? Napišite cenu i mesto 👇"
+      }
+    },
+    "facebook": {
+      "status": "published",
+      "id": "1674332330830785",
+      "url": "https://www.facebook.com/reel/1674332330830785",
+      "scheduled_for": null,
+      "at": "2026-12-20 13:03",
+      "first_comment": {
+        "status": "posted",
+        "id": "1674332330830785_2438276580275141",
+        "text": "Koliko danas košta ovakav traktor kod vas? Napišite cenu i mesto 👇"
+      }
+    },
+    "youtube": {
+      "status": "published",
+      "id": "Kxmvd4M-Lu8",
+      "url": "https://youtube.com/shorts/Kxmvd4M-Lu8",
+      "account": "Zanimljiva Poljoprivreda",
+      "playlists": [
+        "nothing to do"
+      ],
+      "at": "2026-12-20 13:03"
+    }
+  },
+  "stories": {
+    "instagram": {
+      "status": "published",
+      "id": "18105310733388278",
+      "url": "https://www.instagram.com/stories/zanimljivapoljoprivreda/4056296741497377533",
+      "at": "2026-12-20 13:05"
+    },
+    "facebook": {
+      "status": "published",
+      "id": "1504957941608606",
+      "post_id": "1163279369850880",
+      "url": "https://www.facebook.com/stories/1480478261825840",
+      "timeline_unpublish": "200 {\"success\":true}",
+      "at": "2026-12-20 13:05"
+    }
+  },
+  "posted": "2026-12-20 13:05 CET"
 }
