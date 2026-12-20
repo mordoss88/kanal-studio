@@ -10,6 +10,7 @@ status.containsSyntheticMedia = true is YouTube's altered/synthetic disclosure.
 """
 import json
 import os
+import time
 import urllib.parse
 
 import requests
@@ -24,6 +25,60 @@ SCOPES = ("https://www.googleapis.com/auth/youtube https://www.googleapis.com/au
           "https://www.googleapis.com/auth/youtube.readonly")
 REDIRECT = "http://localhost"
 
+
+
+RETRY_STATUS = {500, 502, 503, 504}
+RETRY_WAITS = (5, 15, 45, 90)   # seconds; 5 tries in all
+
+
+def _with_retries(what, call):
+    """Run call(); retry on 5xx (YouTube now sends 503/504 + retryAvailable) or network errors."""
+    for attempt, wait in enumerate((*RETRY_WAITS, None)):
+        try:
+            r = call()
+        except (requests.ConnectionError, requests.Timeout) as e:
+            if wait is None:
+                raise
+            print(f"YouTube {what}: {type(e).__name__}, retry {attempt + 1} in {wait}s")
+        else:
+            if r.status_code not in RETRY_STATUS or wait is None:
+                return r
+            print(f"YouTube {what}: HTTP {r.status_code}, retry {attempt + 1} in {wait}s")
+        time.sleep(wait)
+
+
+def _upload_resumable(session_url, video_path, size, token):
+    """PUT the file; after a 5xx or dropped connection ask YouTube how much it has and resume."""
+    auth = {"Authorization": f"Bearer {token}"}
+    offset = 0
+    for attempt, wait in enumerate((*RETRY_WAITS, None)):
+        try:
+            with open(video_path, "rb") as f:
+                f.seek(offset)
+                hdr = {**auth, "Content-Type": "video/mp4"}
+                if offset:
+                    hdr["Content-Range"] = f"bytes {offset}-{size - 1}/{size}"
+                r = requests.put(session_url, data=f, timeout=1200, headers=hdr)
+            if r.status_code not in RETRY_STATUS:
+                return r
+            print(f"YouTube upload: HTTP {r.status_code}, retry {attempt + 1}")
+        except (requests.ConnectionError, requests.Timeout) as e:
+            print(f"YouTube upload: {type(e).__name__}, retry {attempt + 1}")
+            r = None
+        if wait is None:
+            if r is None:
+                raise RuntimeError("YouTube upload failed: connection kept dropping")
+            return r
+        time.sleep(wait)
+        st = _with_retries("status", lambda: requests.put(
+            session_url, timeout=60, headers={**auth, "Content-Range": f"bytes */{size}"}))
+        if st.status_code in (200, 201):
+            return st                       # it had arrived after all
+        if st.status_code == 308:
+            rng = st.headers.get("Range")   # e.g. "bytes=0-1048575"
+            offset = int(rng.split("-")[1]) + 1 if rng else 0
+        elif st.status_code == 404:
+            raise RuntimeError("YouTube upload session expired; post again")
 
 def auth_url():
     return AUTH_URL + "?" + urllib.parse.urlencode({
@@ -135,19 +190,16 @@ def post(channel, ch_conf, video_path, caption, title,
         return {"status": "published" if live else "private-needs-tap", **dup, "account": who,
                 "note": "found already uploaded (duplicate guard)"}
     size = os.path.getsize(video_path)
-    init = requests.post(UPLOAD_URL, params={"uploadType": "resumable", "part": "snippet,status"},
-                         headers={"Authorization": f"Bearer {token}",
-                                  "Content-Type": "application/json; charset=UTF-8",
-                                  "X-Upload-Content-Type": "video/mp4",
-                                  "X-Upload-Content-Length": str(size)},
-                         data=json.dumps(body))
+    headers = {"Authorization": f"Bearer {token}",
+               "Content-Type": "application/json; charset=UTF-8",
+               "X-Upload-Content-Type": "video/mp4",
+               "X-Upload-Content-Length": str(size)}
+    init = _with_retries("init", lambda: requests.post(
+        UPLOAD_URL, params={"uploadType": "resumable", "part": "snippet,status"},
+        headers=headers, data=json.dumps(body), timeout=120))
     if init.status_code >= 400:
         raise RuntimeError(f"YouTube init failed {init.status_code}: {init.text[:500]}")
-    with open(video_path, "rb") as f:
-        up = requests.put(init.headers["Location"], data=f, timeout=1200,
-                          headers={"Content-Type": "video/mp4"})
-    if up.status_code >= 400:
-        raise RuntimeError(f"YouTube upload failed {up.status_code}: {up.text[:500]}")
+    up = _upload_resumable(init.headers["Location"], video_path, size, token)
     vid = up.json()["id"]
     state = "scheduled" if status.get("publishAt") else ("published" if privacy == "public"
                                                          else "private-needs-tap")
