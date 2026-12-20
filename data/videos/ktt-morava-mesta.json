@@ -1,7 +1,7 @@
 {
   "title": "Gde je riba na Moravi? 4 mesta za pecanje (3D)",
   "file": "ready/other/morava-gde-je-riba.mp4",
-  "status": "hold",
+  "status": "scheduled",
   "autopilot": true,
   "runner": "actions",
   "scheduled": "2026-12-26 15:00 CET",
@@ -12,26 +12,20 @@
     "tiktok"
   ],
   "tiktok": "inbox",
-  "caption": "Gde je riba na Moravi? 4 mesta koja pecaroši promaše 🎣 Koja riba vam tamo najbolje grize? #pecanje #ribolov #morava #klen #som",
+  "caption": "Gde je riba na Moravi? 4 mesta koja pecaroši promaše 🎣 Koja riba vam tamo najbolje grize? (3D modeli: Sketchfab CC BY) #pecanje #ribolov #morava #klen #som",
   "source_video": "polj-morava-mesta",
   "platforms": "TikTok inbox, Milos posts from the app with a sound",
-  "note": "TikTok copy of polj-morava-mesta. ON HOLD 2026-12-20: Milos wants better fish models, re-render after he approves.",
+  "note": "TikTok copy of polj-morava-mesta. Re-rendered 2026-12-20 with Sketchfab fish/trees (Milos approved models).",
   "id": "ktt-morava-mesta",
   "media": {
-    "status": "ready",
+    "status": "pending",
     "release": "media-ktt-morava-mesta",
     "files": {
       "ktt-morava-mesta.mp4": {
-        "asset_id": 910443737,
-        "name": "ktt-morava-mesta.mp4",
-        "size": 8537238,
-        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/910443737",
-        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-ktt-morava-mesta/ktt-morava-mesta.mp4",
-        "sha256": "44278b0a7cbd8ee78bca578fe58025fe2782734a64561ba332d3bd55c27d4d4f",
-        "role": "video"
+        "sha256": "772b063ddc4fcf82d3043d90770ca9ef55f2870b8c389a29ff9f4948dc850b47",
+        "size": 9013929
       }
     },
-    "handed_over": "2026-12-20 12:53",
-    "ingested": "2026-12-20 12:54"
+    "handed_over": "2026-12-20 16:19"
   }
 }
