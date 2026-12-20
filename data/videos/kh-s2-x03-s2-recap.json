@@ -34,5 +34,15 @@
     "ingested": "2026-12-10 14:02"
   },
   "runner": "actions",
-  "tiktok": "inbox"
+  "tiktok": "inbox",
+  "publish": {
+    "tiktok": {
+      "status": "in-inbox-needs-tap",
+      "publish_id": "v_inbox_file~v2.7721372420480698389",
+      "note": "Open TikTok, tap the inbox notification, paste caption, turn ON the AI label (mandatory, never skip), check Stitch + Duet + Comments are ON, post.",
+      "caption_to_paste": "Kampala Hearts • S2 Special: Season 2 in 60 Seconds 💔\nA neighbour from hell, two mamas, a stolen collection… and TWINS 👶👶\nAll of Season 2 in one minute.\nYour favourite part? Which? 👇\n#kampalahearts #ugandandrama #kampala #uganda #lovestory",
+      "chat_message": "TikTok inbox: Kampala Hearts S2 Special: Season 2 in 60 Seconds\nOpen TikTok, tap the inbox notification, paste this caption, add a sound, turn the AI label ON (mandatory, never skip it), check Stitch/Duet/Comments are ON, Post.\n\nKampala Hearts • S2 Special: Season 2 in 60 Seconds 💔\nA neighbour from hell, two mamas, a stolen collection… and TWINS 👶👶\nAll of Season 2 in one minute.\nYour favourite part? Which? 👇\n#kampalahearts #ugandandrama #kampala #uganda #lovestory",
+      "at": "2026-12-20 14:08"
+    }
+  }
 }

@@ -33,5 +33,15 @@
     },
     "handed_over": "2026-12-19 20:09",
     "ingested": "2026-12-19 20:09"
+  },
+  "publish": {
+    "tiktok": {
+      "status": "in-inbox-needs-tap",
+      "publish_id": "v_inbox_file~v2.7721372421714708486",
+      "note": "Open TikTok, tap the inbox notification, paste caption, turn ON the AI label (mandatory, never skip), check Stitch + Duet + Comments are ON, post.",
+      "caption_to_paste": "IMT 533: njegov deda je stigao do Južnog pola 🚜❄️ Da li je vaš deda imao 533 ili 539? Pišite odakle ste 👇 #imt533 #imt #traktor #poljoprivreda #exyu",
+      "chat_message": "TikTok inbox: IMT 533 – istorija i anegdote (3D)\nOpen TikTok, tap the inbox notification, paste this caption, add a sound, turn the AI label ON (mandatory, never skip it), check Stitch/Duet/Comments are ON, Post.\n\nIMT 533: njegov deda je stigao do Južnog pola 🚜❄️ Da li je vaš deda imao 533 ili 539? Pišite odakle ste 👇 #imt533 #imt #traktor #poljoprivreda #exyu",
+      "at": "2026-12-20 14:08"
+    }
   }
 }
