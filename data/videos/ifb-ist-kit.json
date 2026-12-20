@@ -1,7 +1,7 @@
 {
   "id": "ifb-ist-kit",
   "profile": "istorija",
-  "status": "scheduled",
+  "status": "posted",
   "autopilot": true,
   "autopilot_platforms": [
     "facebook"
@@ -17,7 +17,8 @@
   "note": "FB repost, Milos 2026-12-14. Old reel deleted by the runner right before posting.",
   "replaces_fb": {
     "video": "ist-kit",
-    "id": "1855269455508417"
+    "id": "1855269455508417",
+    "deleted": "deleted"
   },
   "media": {
     "status": "ready",
@@ -44,5 +45,31 @@
     },
     "handed_over": "2026-12-09 22:19",
     "ingested": "2026-12-09 22:21"
-  }
+  },
+  "publish": {
+    "facebook": {
+      "status": "published",
+      "id": "2070775976924926",
+      "url": "https://www.facebook.com/reel/2070775976924926",
+      "scheduled_for": null,
+      "at": "2026-12-20 18:02",
+      "first_comment": {
+        "status": "posted",
+        "id": "2070775976924926_1204743202072481",
+        "text": "Da li ste znali za ovu priču? Koju priču da ispričamo sledeću? 👇"
+      }
+    }
+  },
+  "stories": {
+    "facebook": {
+      "status": "published",
+      "id": "1879482926427796",
+      "post_id": "1197048599497071",
+      "url": "https://www.facebook.com/stories/1478540475350326",
+      "timeline_unpublish": "200 {\"success\":true}",
+      "note": "cut to 59.5 s (stories max 60 s)",
+      "at": "2026-12-20 18:03"
+    }
+  },
+  "posted": "2026-12-20 18:03 CET"
 }

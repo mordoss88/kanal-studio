@@ -20,11 +20,12 @@
   "platforms": "IG+FB+YouTube via autopilot; TikTok cut by hand (or inbox) at the same time",
   "publish": {
     "facebook": {
-      "status": "scheduled",
+      "status": "deleted",
       "id": "1855269455508417",
       "url": "https://www.facebook.com/reel/1855269455508417",
       "scheduled_for": "2026-12-11T20:00:00+01:00",
-      "at": "2026-12-04 19:13"
+      "at": "2026-12-04 19:13",
+      "note": "deleted 2026-12-20 18:02, reposted as ifb-ist-kit"
     },
     "youtube": {
       "status": "scheduled",

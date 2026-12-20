@@ -4,7 +4,7 @@
   "title": "IMT na protivtenkovskoj mini (3D)",
   "id": "koma-imt-vs-mina",
   "profile": "poljoprivreda",
-  "status": "scheduled",
+  "status": "posted",
   "autopilot": true,
   "autopilot_platforms": [
     "instagram",
@@ -42,11 +42,51 @@
       ],
       "at": "2026-12-15 22:32",
       "publish_at": "2026-12-20 18:00 CET"
+    },
+    "instagram": {
+      "status": "published",
+      "id": "18129611663586776",
+      "url": "https://www.instagram.com/reel/DhLZ4ecO4ZB/",
+      "at": "2026-12-20 18:09",
+      "first_comment": {
+        "status": "posted",
+        "id": "18005798861816309",
+        "text": "Da li ste vozili ovaj traktor? Šta mu je najveća mana? 👇"
+      }
+    },
+    "facebook": {
+      "status": "published",
+      "id": "2411000629635713",
+      "url": "https://www.facebook.com/reel/2411000629635713",
+      "scheduled_for": null,
+      "at": "2026-12-20 18:09",
+      "first_comment": {
+        "status": "posted",
+        "id": "2411000629635713_1902049251008851",
+        "text": "Da li ste vozili ovaj traktor? Šta mu je najveća mana? 👇"
+      }
     }
   },
   "aka": [
     "polj-imt-vs-mina"
   ],
   "tiktok": "hand",
-  "tiktok_account": "kombend"
+  "tiktok_account": "kombend",
+  "stories": {
+    "instagram": {
+      "status": "published",
+      "id": "18385085182241671",
+      "url": "https://www.instagram.com/stories/zanimljivapoljoprivreda/4056451665660075937",
+      "at": "2026-12-20 18:12"
+    },
+    "facebook": {
+      "status": "published",
+      "id": "1131674666569488",
+      "post_id": "2359545812108177",
+      "url": "https://www.facebook.com/stories/1480478261825840",
+      "timeline_unpublish": "200 {\"success\":true}",
+      "at": "2026-12-20 18:13"
+    }
+  },
+  "posted": "2026-12-20 18:13 CET"
 }

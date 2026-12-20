@@ -1,13 +1,6 @@
 {
  "entries": [
   {
-   "key": "istorija:facebook",
-   "sha256": "a1cf1a77e3db0824fb9b8573d7293840b4cd5b1b15f089973930674c0c212ce4",
-   "video": "ist-kit",
-   "url": "https://www.facebook.com/reel/1855269455508417",
-   "status": "scheduled"
-  },
-  {
    "key": "istorija:youtube",
    "sha256": "a1cf1a77e3db0824fb9b8573d7293840b4cd5b1b15f089973930674c0c212ce4",
    "video": "ist-kit",
@@ -1119,6 +1112,34 @@
    "video": "kh-s2-x03-s2-recap",
    "url": "https://youtube.com/shorts/oMkXY0qfV9I",
    "status": "published"
+  },
+  {
+   "key": "istorija:facebook",
+   "sha256": "a1cf1a77e3db0824fb9b8573d7293840b4cd5b1b15f089973930674c0c212ce4",
+   "video": "ifb-ist-kit",
+   "url": "https://www.facebook.com/reel/2070775976924926",
+   "status": "published"
+  },
+  {
+   "key": "poljoprivreda:instagram",
+   "sha256": "2b299763915662acf111f3503caa95fcba88d816b240653afa217bd192f6fcd5",
+   "video": "koma-imt-vs-mina",
+   "url": "https://www.instagram.com/reel/DhLZ4ecO4ZB/",
+   "status": "published"
+  },
+  {
+   "key": "poljoprivreda:facebook",
+   "sha256": "2b299763915662acf111f3503caa95fcba88d816b240653afa217bd192f6fcd5",
+   "video": "koma-imt-vs-mina",
+   "url": "https://www.facebook.com/reel/2411000629635713",
+   "status": "published"
+  },
+  {
+   "key": "kombend:tiktok",
+   "sha256": "2b299763915662acf111f3503caa95fcba88d816b240653afa217bd192f6fcd5",
+   "video": "ktt-imt-vs-mina",
+   "url": null,
+   "status": "in-inbox-needs-tap"
   }
  ]
 }
