@@ -1,0 +1,31 @@
+{
+  "title": "Gde je riba na Moravi? 4 mesta za pecanje (3D)",
+  "file": "ready/other/morava-gde-je-riba.mp4",
+  "status": "scheduled",
+  "autopilot": true,
+  "runner": "actions",
+  "scheduled": "2026-12-26 15:00 CET",
+  "made": "2026-12-20",
+  "length_s": 66,
+  "profile": "kombend",
+  "autopilot_platforms": [
+    "tiktok"
+  ],
+  "tiktok": "inbox",
+  "caption": "Gde je riba na Moravi? 4 mesta koja pecaroši promaše 🎣 Koja riba vam tamo najbolje grize? #pecanje #ribolov #morava #klen #som",
+  "source_video": "polj-morava-mesta",
+  "platforms": "TikTok inbox, Milos posts from the app with a sound",
+  "note": "TikTok copy of polj-morava-mesta.",
+  "id": "ktt-morava-mesta",
+  "media": {
+    "status": "pending",
+    "release": "media-ktt-morava-mesta",
+    "files": {
+      "ktt-morava-mesta.mp4": {
+        "sha256": "44278b0a7cbd8ee78bca578fe58025fe2782734a64561ba332d3bd55c27d4d4f",
+        "size": 8537238
+      }
+    },
+    "handed_over": "2026-12-20 12:53"
+  }
+}
