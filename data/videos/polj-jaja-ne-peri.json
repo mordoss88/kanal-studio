@@ -1,6 +1,6 @@
 {
   "profile": "poljoprivreda",
-  "status": "scheduled",
+  "status": "posted",
   "made": "2026-12-06",
   "autopilot": true,
   "autopilot_platforms": [
@@ -22,6 +22,29 @@
       "account": "Zanimljiva Poljoprivreda",
       "at": "2026-12-13 19:41",
       "publish_at": "2026-12-18 19:30"
+    },
+    "instagram": {
+      "status": "published",
+      "id": "18125996782963230",
+      "url": "https://www.instagram.com/reel/DhGcbVYMrij/",
+      "at": "2026-12-18 19:55",
+      "first_comment": {
+        "status": "posted",
+        "id": "17989160007125765",
+        "text": "Koju temu da obradimo sledeću? Pišite u komentarima 👇"
+      }
+    },
+    "facebook": {
+      "status": "published",
+      "id": "1321697153466891",
+      "url": "https://www.facebook.com/reel/1321697153466891",
+      "scheduled_for": null,
+      "at": "2026-12-18 19:55",
+      "first_comment": {
+        "status": "posted",
+        "id": "1321697153466891_1108446372227226",
+        "text": "Koju temu da obradimo sledeću? Pišite u komentarima 👇"
+      }
     }
   },
   "media": {
@@ -50,5 +73,22 @@
       "comments": 0,
       "url": "https://youtube.com/shorts/Ku06q6CRmi8"
     }
-  }
+  },
+  "stories": {
+    "instagram": {
+      "status": "published",
+      "id": "18128984915296344",
+      "url": "https://www.instagram.com/stories/zanimljivapoljoprivreda/4055054154367145033",
+      "at": "2026-12-18 19:56"
+    },
+    "facebook": {
+      "status": "published",
+      "id": "1910188983748343",
+      "post_id": "1015137711210566",
+      "url": "https://www.facebook.com/stories/1480478261825840",
+      "timeline_unpublish": "200 {\"success\":true}",
+      "at": "2026-12-18 19:56"
+    }
+  },
+  "posted": "2026-12-18 19:56 CET"
 }

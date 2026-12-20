@@ -1,0 +1,47 @@
+{
+  "id": "ktt-imt560-3d",
+  "profile": "kombend",
+  "title": "IMT 560 – kako radi (3D)",
+  "file": "ready/other/imt560-3d.mp4",
+  "status": "scheduled",
+  "autopilot": true,
+  "runner": "actions",
+  "autopilot_platforms": [
+    "tiktok"
+  ],
+  "tiktok": "inbox",
+  "platforms": "TikTok inbox, Milos posts from the app with a sound",
+  "scheduled": "2026-12-20 12:00 CET",
+  "source_video": "polj-imt560-3d",
+  "made": "2026-12-15",
+  "caption": "IMT 560 rastavljen do poslednjeg šrafa 🚜 Ima 40 godina, a polovan i dalje košta do 6.400 €. Šta je to u njemu?\n\n🔧 Motor M34/T: 4 cilindra, 3,3 L, 58 KS\n⛽ Rezervoar 90 L, ceo dan na njivi bez točenja\n⚙️ Menjač 6+2, kočnice diskovi u ulju\n🏗️ Hidraulika u tri tačke diže 1.500 kg (fabrički priručnik)\n⚖️ Težina 2.395 kg bez kabine\n💶 Na oglasima od 4.000 do 6.400 € (leto 2026)\n\nKoliko bi ti dao za 560, i ima li ga još kod vas u selu? Piši u komentar odakle si 👇\n\nPodaci: IMT 558/560 radionički priručnik, Koneviesti, tractordata.com, oglasi polovniautomobili.com (jul-sep 2026). 3D model: FS22 mod \"IMT 560 DeLuxe\" (DiamondModding, objavio Nikolic), korišćen uz dozvolu autora. Pozadina: Poly Haven (CC0).\n#imt560 #imt #traktor #poljoprivreda #exyu",
+  "note": "Milos 2026-12-19: 'I didn't get all videos in my tt inbox'. 3D tractor video was tiktok: hand on Poljo; TikTok copy for Zanimljiva poljoprivreda TikTok goes to the inbox.",
+  "length_s": 45,
+  "media": {
+    "status": "ready",
+    "release": "media-ktt-imt560-3d",
+    "files": {
+      "ktt-imt560-3d.mp4": {
+        "asset_id": 905604131,
+        "name": "ktt-imt560-3d.mp4",
+        "size": 12849751,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/905604131",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-ktt-imt560-3d/ktt-imt560-3d.mp4",
+        "sha256": "ba112a0c6d036acaa686be347c207c51d680d4f6bd3749a14e08e4d9d216a7a5",
+        "role": "video"
+      }
+    },
+    "handed_over": "2026-12-19 12:01",
+    "ingested": "2026-12-19 12:03"
+  },
+  "publish": {
+    "tiktok": {
+      "status": "in-inbox-needs-tap",
+      "publish_id": "v_inbox_file~v2.7721321900185667591",
+      "note": "Open TikTok, tap the inbox notification, paste caption, turn ON the AI label (mandatory, never skip), check Stitch + Duet + Comments are ON, post.",
+      "caption_to_paste": "IMT 560 rastavljen do poslednjeg šrafa 🚜 Ima 40 godina, a polovan i dalje košta do 6.400 €. Šta je to u njemu?\n\n🔧 Motor M34/T: 4 cilindra, 3,3 L, 58 KS\n⛽ Rezervoar 90 L, ceo dan na njivi bez točenja\n⚙️ Menjač 6+2, kočnice diskovi u ulju\n🏗️ Hidraulika u tri tačke diže 1.500 kg (fabrički priručnik)\n⚖️ Težina 2.395 kg bez kabine\n💶 Na oglasima od 4.000 do 6.400 € (leto 2026)\n\nKoliko bi ti dao za 560, i ima li ga još kod vas u selu? Piši u komentar odakle si 👇\n\nPodaci: IMT 558/560 radionički priručnik, Koneviesti, tractordata.com, oglasi polovniautomobili.com (jul-sep 2026). 3D model: FS22 mod \"IMT 560 DeLuxe\" (DiamondModding, objavio Nikolic), korišćen uz dozvolu autora. Pozadina: Poly Haven (CC0).\n#imt560 #imt #traktor #poljoprivreda #exyu",
+      "chat_message": "TikTok inbox: IMT 560 – kako radi (3D)\nOpen TikTok, tap the inbox notification, paste this caption, add a sound, turn the AI label ON (mandatory, never skip it), check Stitch/Duet/Comments are ON, Post.\n\nIMT 560 rastavljen do poslednjeg šrafa 🚜 Ima 40 godina, a polovan i dalje košta do 6.400 €. Šta je to u njemu?\n\n🔧 Motor M34/T: 4 cilindra, 3,3 L, 58 KS\n⛽ Rezervoar 90 L, ceo dan na njivi bez točenja\n⚙️ Menjač 6+2, kočnice diskovi u ulju\n🏗️ Hidraulika u tri tačke diže 1.500 kg (fabrički priručnik)\n⚖️ Težina 2.395 kg bez kabine\n💶 Na oglasima od 4.000 do 6.400 € (leto 2026)\n\nKoliko bi ti dao za 560, i ima li ga još kod vas u selu? Piši u komentar odakle si 👇\n\nPodaci: IMT 558/560 radionički priručnik, Koneviesti, tractordata.com, oglasi polovniautomobili.com (jul-sep 2026). 3D model: FS22 mod \"IMT 560 DeLuxe\" (DiamondModding, objavio Nikolic), korišćen uz dozvolu autora. Pozadina: Poly Haven (CC0).\n#imt560 #imt #traktor #poljoprivreda #exyu",
+      "at": "2026-12-20 10:53"
+    }
+  }
+}

@@ -9,7 +9,7 @@
   "ai_label_meta": true,
   "runner": "actions",
   "profile": "istorija",
-  "status": "scheduled",
+  "status": "posted",
   "made": "2026-12-11",
   "platforms": "IG+FB+YouTube via Actions at the slot; same file to TikTok inbox",
   "id": "ist-pasic-2",
@@ -36,5 +36,64 @@
     "handed_over": "2026-12-11 22:38",
     "ingested": "2026-12-11 22:39"
   },
-  "note_cadence": "2026-12-13: moved from 2026-12-18 20:00 CET (Milos: Istorija 4 posts a week, Tue/Wed/Fri/Sat 20:00, two-part stories on back-to-back days)."
+  "note_cadence": "2026-12-13: moved from 2026-12-18 20:00 CET (Milos: Istorija 4 posts a week, Tue/Wed/Fri/Sat 20:00, two-part stories on back-to-back days).",
+  "publish": {
+    "tiktok": {
+      "status": "in-inbox-needs-tap",
+      "publish_id": "v_inbox_file~v2.7721074180838328328",
+      "note": "Open TikTok, tap the inbox notification, paste caption, turn ON the AI label (mandatory, never skip), check Stitch + Duet + Comments are ON, post.",
+      "caption_to_paste": "Sin Nikole Pašića, 2. deo: platina u diplomatskim kovčezima, prodata nemačkim agentima usred rata. ✈️\nOrtak oslobođen, platina vraćena, a Rade Pašić pred sud nikad nije ni izašao.\nDa li bi se ovo i danas zataškalo? 👇\n#istorija #nikolapasic #radepasic #prvisvetskirat #istorijabezfiltera",
+      "chat_message": "TikTok inbox: Sin Nikole Pašića prodavao platinu Nemcima (2. deo)\nOpen TikTok, tap the inbox notification, paste this caption, add a sound, turn the AI label ON (mandatory, never skip it), check Stitch/Duet/Comments are ON, Post.\n\nSin Nikole Pašića, 2. deo: platina u diplomatskim kovčezima, prodata nemačkim agentima usred rata. ✈️\nOrtak oslobođen, platina vraćena, a Rade Pašić pred sud nikad nije ni izašao.\nDa li bi se ovo i danas zataškalo? 👇\n#istorija #nikolapasic #radepasic #prvisvetskirat #istorijabezfiltera",
+      "at": "2026-12-19 18:53"
+    },
+    "instagram": {
+      "status": "published",
+      "id": "18123469073101114",
+      "url": "https://www.instagram.com/reel/DhJAokxhdQh/",
+      "at": "2026-12-19 19:50",
+      "first_comment": {
+        "status": "posted",
+        "id": "18119981717126343",
+        "text": "Koju zanimljivu priču iz istorije biste voleli da vidite? Pišite u komentarima 👇"
+      }
+    },
+    "facebook": {
+      "status": "published",
+      "id": "1720773482892649",
+      "url": "https://www.facebook.com/reel/1720773482892649",
+      "scheduled_for": null,
+      "at": "2026-12-19 19:50",
+      "first_comment": {
+        "status": "posted",
+        "id": "1720773482892649_1494583832051055",
+        "text": "Koju zanimljivu priču iz istorije biste voleli da vidite? Pišite u komentarima 👇"
+      }
+    },
+    "youtube": {
+      "status": "published",
+      "id": "HZqTFLkY0Vc",
+      "url": "https://youtube.com/shorts/HZqTFLkY0Vc",
+      "account": "Istorija bez filtera TV",
+      "playlists": [
+        "nothing to do"
+      ],
+      "at": "2026-12-19 19:50"
+    }
+  },
+  "stories": {
+    "instagram": {
+      "status": "error",
+      "error": "RuntimeError: Instagram story upload failed: Meta API error 400: {'debug_info': {'retriable': False, 'type': 'ProcessingFailedError', 'message': 'Request processing failed'}}",
+      "at": "2026-12-19 19:55"
+    },
+    "facebook": {
+      "status": "published",
+      "id": "1122630777445424",
+      "post_id": "1122898084046400",
+      "url": "https://www.facebook.com/stories/1478540475350326",
+      "timeline_unpublish": "200 {\"success\":true}",
+      "at": "2026-12-19 19:55"
+    }
+  },
+  "posted": "2026-12-19 19:55 CET"
 }

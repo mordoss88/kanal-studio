@@ -22,12 +22,18 @@
       "id": "ist-q-beograd-1900",
       "channel": "istorija",
       "at": "2026-12-20 13:00",
-      "status": "approved",
+      "status": "published",
       "message": "Terazije, početkom 20. veka: fijakeri, tramvaj na konjsku vuču, gospoda u šeširima i ni jedan semafor. 🎩🐎\n\nDa možete da birate: godinu dana u Beogradu 1910. ili godinu dana u Beogradu danas? Šta biste izabrali i zašto? 👇",
       "image": "ist-terazije-1900.jpg",
       "image_kind": "real-photo",
       "image_source": "razglednica oko 1900. (javno vlasništvo)",
-      "approved": "Milos 2026-12-15"
+      "approved": "Milos 2026-12-15",
+      "result": {
+        "status": "published",
+        "id": "1478540475350326_122118714207558509",
+        "url": "https://www.facebook.com/1478540475350326_122118714207558509",
+        "at": "2026-12-20 13:05"
+      }
     },
     {
       "id": "ist-q-kralj-milan",

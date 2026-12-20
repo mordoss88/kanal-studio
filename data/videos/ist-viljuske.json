@@ -19,11 +19,12 @@
   "platforms": "IG+FB+YouTube via autopilot; TikTok cut by hand (or inbox) at the same time",
   "publish": {
     "facebook": {
-      "status": "scheduled",
+      "status": "deleted",
       "id": "1618139596302513",
       "url": "https://www.facebook.com/reel/1618139596302513",
       "scheduled_for": "2026-12-10T20:00:00+01:00",
-      "at": "2026-12-04 15:34"
+      "at": "2026-12-04 15:34",
+      "note": "deleted 2026-12-18 17:02, reposted as ifb-ist-viljuske"
     },
     "youtube": {
       "status": "scheduled",

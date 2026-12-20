@@ -1,0 +1,36 @@
+{
+  "id": "ist-pasic-1-tt",
+  "profile": "istorija",
+  "title": "Sin Nikole Pašića i dragi kamen na kaparu (1. deo) (TikTok resend)",
+  "file": "ready/istorija-bez-filtera/25-pasicev-sin-1.mp4",
+  "status": "dropped",
+  "autopilot": false,
+  "runner": "actions",
+  "autopilot_platforms": [
+    "tiktok"
+  ],
+  "tiktok": "inbox",
+  "platforms": "TikTok inbox resend",
+  "scheduled": "2026-12-19 13:15 CET",
+  "source_video": "ist-pasic-1",
+  "made": "2026-12-11",
+  "caption": "Sin Nikole Pašića je usred Prvog svetskog rata u Parizu uzeo dragi kamen od 350.000 franaka (oko 100 kg zlata) na kaparu. 💎\nKao garanciju naveo je srpsko poslanstvo. Drugi deo sutra u 20h: platina za Nemce.\nDa li bi ovo danas prošlo? 👇\n#istorija #nikolapasic #radepasic #prvisvetskirat #istorijabezfiltera",
+  "note": "Milos 2026-12-19: first inbox upload (Dec 18) never showed in the Istorija TikTok inbox although TikTok says SEND_TO_USER_INBOX; resent. Resend blocked (same file already in inbox); file handed to Milos in chat instead.",
+  "media": {
+    "status": "ready",
+    "release": "media-ist-pasic-1-tt",
+    "files": {
+      "ist-pasic-1-tt.mp4": {
+        "asset_id": 905798272,
+        "name": "ist-pasic-1-tt.mp4",
+        "size": 9849413,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/905798272",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-ist-pasic-1-tt/ist-pasic-1-tt.mp4",
+        "sha256": "7129dfbeec34e1d4cef0f4f34e3ab0f8662216805a112bbfceddb1082b1f08f4",
+        "role": "video"
+      }
+    },
+    "handed_over": "2026-12-19 13:01",
+    "ingested": "2026-12-19 13:01"
+  }
+}

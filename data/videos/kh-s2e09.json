@@ -2,7 +2,7 @@
   "id": "kh-s2e09",
   "profile": "lovelies",
   "title": "Kampala Hearts S2 Part 9: Fashion Week",
-  "status": "scheduled",
+  "status": "posted",
   "file": "ready/lovelies-kampala-hearts/s2/s2e09-fashion-week.mp4",
   "length_s": 46.6,
   "made": "2026-12-07",
@@ -26,6 +26,20 @@
       ],
       "at": "2026-12-13 08:57",
       "publish_at": "2026-12-18 15:30"
+    },
+    "tiktok": {
+      "status": "in-inbox-needs-tap",
+      "publish_id": "v_inbox_file~v2.7720634010723960884",
+      "note": "Open TikTok, tap the inbox notification, paste caption, turn ON the AI label (mandatory, never skip), check Stitch + Duet + Comments are ON, post.",
+      "caption_to_paste": "Kampala Hearts • S2 Part 9: Fashion Week 💔\nKampala Fashion Week. Brian's big night… until the screen shows WHO really drew his collection 💥\nThen the doctor finds two heartbeats 👶👶\nBoy, girl or both? Guess? 👇\n#kampalahearts #ugandandrama #kampala #uganda #lovestory",
+      "chat_message": "TikTok inbox: Kampala Hearts S2 Part 9: Fashion Week\nOpen TikTok, tap the inbox notification, paste this caption, add a sound, turn the AI label ON (mandatory, never skip it), check Stitch/Duet/Comments are ON, Post.\n\nKampala Hearts • S2 Part 9: Fashion Week 💔\nKampala Fashion Week. Brian's big night… until the screen shows WHO really drew his collection 💥\nThen the doctor finds two heartbeats 👶👶\nBoy, girl or both? Guess? 👇\n#kampalahearts #ugandandrama #kampala #uganda #lovestory",
+      "at": "2026-12-18 14:23"
+    },
+    "instagram": {
+      "status": "published",
+      "id": "18248367682315514",
+      "url": "https://www.instagram.com/reel/DhF85G9zAcR/",
+      "at": "2026-12-18 15:19"
     }
   },
   "replaced": [
@@ -71,5 +85,14 @@
     "ingested": "2026-12-15 23:37"
   },
   "runner": "actions",
-  "tiktok": "inbox"
+  "tiktok": "inbox",
+  "stories": {
+    "instagram": {
+      "status": "published",
+      "id": "18003437436062937",
+      "url": "https://www.instagram.com/stories/dramalovelies/4054916522933472452",
+      "at": "2026-12-18 15:22"
+    }
+  },
+  "posted": "2026-12-18 15:22 CET"
 }

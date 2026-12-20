@@ -4,7 +4,7 @@
   "title": "IMT vs Rakovica · Epizoda 3: hidraulika",
   "id": "koma-imt-vs-rak-3",
   "profile": "poljoprivreda",
-  "status": "scheduled",
+  "status": "posted",
   "autopilot": true,
   "autopilot_platforms": [
     "instagram",
@@ -45,6 +45,29 @@
       ],
       "at": "2026-12-15 22:04",
       "publish_at": "2026-12-18 18:00"
+    },
+    "instagram": {
+      "status": "published",
+      "id": "17926602819532411",
+      "url": "https://www.instagram.com/reel/DhGbkumMUp8/",
+      "at": "2026-12-18 19:47",
+      "first_comment": {
+        "status": "posted",
+        "id": "18025785761730993",
+        "text": "Koliko danas košta ovakav traktor kod vas? Napišite cenu i mesto 👇"
+      }
+    },
+    "facebook": {
+      "status": "published",
+      "id": "1423551013184934",
+      "url": "https://www.facebook.com/reel/1423551013184934",
+      "scheduled_for": null,
+      "at": "2026-12-18 18:15",
+      "first_comment": {
+        "status": "posted",
+        "id": "1423551013184934_1575191744413879",
+        "text": "Koliko danas košta ovakav traktor kod vas? Napišite cenu i mesto 👇"
+      }
     }
   },
   "series": "IMT vs Rakovica",
@@ -54,5 +77,22 @@
     "polj-imt-vs-rak-3"
   ],
   "tiktok": "hand",
-  "tiktok_account": "kombend"
+  "tiktok_account": "kombend",
+  "stories": {
+    "facebook": {
+      "status": "published",
+      "id": "1038719392610318",
+      "post_id": "1167996132294770",
+      "url": "https://www.facebook.com/stories/1480478261825840",
+      "timeline_unpublish": "200 {\"success\":true}",
+      "note": "cut to 59.5 s (stories max 60 s)",
+      "at": "2026-12-18 18:16"
+    },
+    "instagram": {
+      "status": "error",
+      "error": "RuntimeError: Instagram story upload failed: Meta API error 400: {'debug_info': {'retriable': False, 'type': 'ProcessingFailedError', 'message': 'Request processing failed'}}",
+      "at": "2026-12-18 19:54"
+    }
+  },
+  "posted": "2026-12-18 19:54 CET"
 }

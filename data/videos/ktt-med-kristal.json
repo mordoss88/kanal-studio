@@ -4,7 +4,7 @@
   "title": "Med se zacementirao? Nije pokvaren",
   "file": "ready/zanimljiva-poljoprivreda/fast/06-med-kristal.mp4",
   "caption": "Med se zacementirao? Nije pokvaren. 🍯\nKristalizacija je prirodna i često znak da je med pravi. Ako ga želite tečnog, zagrejte teglu u toploj vodi, ispod 40 stepeni.\nKoji med kod vas prvi kristališe? 👇\n#med #pčelarstvo #domaćinstvo #srbija #zanimljivapoljoprivreda",
-  "status": "scheduled",
+  "status": "posted",
   "autopilot": true,
   "runner": "actions",
   "autopilot_platforms": [
@@ -31,5 +31,16 @@
     },
     "handed_over": "2026-12-16 01:14",
     "ingested": "2026-12-16 01:15"
-  }
+  },
+  "publish": {
+    "tiktok": {
+      "status": "in-inbox-needs-tap",
+      "publish_id": "v_inbox_file~v2.7721355262464182292",
+      "note": "Open TikTok, tap the inbox notification, paste caption, turn ON the AI label (mandatory, never skip), check Stitch + Duet + Comments are ON, post.",
+      "caption_to_paste": "Med se zacementirao? Nije pokvaren. 🍯\nKristalizacija je prirodna i često znak da je med pravi. Ako ga želite tečnog, zagrejte teglu u toploj vodi, ispod 40 stepeni.\nKoji med kod vas prvi kristališe? 👇\n#med #pčelarstvo #domaćinstvo #srbija #zanimljivapoljoprivreda",
+      "chat_message": "TikTok inbox: Med se zacementirao? Nije pokvaren\nOpen TikTok, tap the inbox notification, paste this caption, add a sound, turn the AI label ON (mandatory, never skip it), check Stitch/Duet/Comments are ON, Post.\n\nMed se zacementirao? Nije pokvaren. 🍯\nKristalizacija je prirodna i često znak da je med pravi. Ako ga želite tečnog, zagrejte teglu u toploj vodi, ispod 40 stepeni.\nKoji med kod vas prvi kristališe? 👇\n#med #pčelarstvo #domaćinstvo #srbija #zanimljivapoljoprivreda",
+      "at": "2026-12-20 13:02"
+    }
+  },
+  "posted": "2026-12-20 13:02 CET"
 }

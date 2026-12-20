@@ -1,0 +1,47 @@
+{
+  "id": "ktt-imt533-moon",
+  "profile": "kombend",
+  "title": "IMT 533 na Mesecu (3D)",
+  "file": "ready/other/imt-533-na-mesecu-720.mp4",
+  "status": "posted",
+  "autopilot": true,
+  "runner": "actions",
+  "autopilot_platforms": [
+    "tiktok"
+  ],
+  "tiktok": "inbox",
+  "platforms": "TikTok inbox, Milos posts from the app with a sound",
+  "scheduled": "2026-12-18 16:15 CET",
+  "source_video": "polj-imt533-moon",
+  "made": "2026-12-18",
+  "caption": "Može li IMT 533 da ore na Mesecu? 🚜🌕 Poslali smo ga sa elektromotorom i plugom. Problem nije motor: vuča dolazi od težine koja pritiska gume, a na Mesecu ovaj traktor od 1.500 kg pritiska tlo kao igračka od 250 kg.\n\nKoji traktor biste vi poslali na Mesec?\n\n3D simulacija po objavljenim podacima, nije pravi snimak.\n3D: sken Massey Ferguson 35, autor Nicolai Kilstrup (Sketchfab), kao IMT 533 · astronaut: jungle_jim (CC BY 4.0) · plug: mateuszkolakowski (CC BY 4.0) · NASA točak: gfjarvis3 (CC BY 4.0) · kamen: NASA Apollo 15 (CC0) · Zemlja: Solar System Scope (CC BY 4.0)\n\n#traktor #imt #mesec #poljoprivreda #3d",
+  "note": "Milos 2026-12-18: 'I didn't get imt on moon in tt inbox' (Poljo entry had tiktok: hand). Sent to the inbox now.",
+  "media": {
+    "status": "ready",
+    "release": "media-ktt-imt533-moon",
+    "files": {
+      "ktt-imt533-moon.mp4": {
+        "asset_id": 901436506,
+        "name": "ktt-imt533-moon.mp4",
+        "size": 21934060,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/901436506",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-ktt-imt533-moon/ktt-imt533-moon.mp4",
+        "sha256": "607ff9a70740fce6ca6382b965aa93f74749fba331d1f2e66027276cbe5dd739",
+        "role": "video"
+      }
+    },
+    "handed_over": "2026-12-18 15:19",
+    "ingested": "2026-12-18 15:19"
+  },
+  "publish": {
+    "tiktok": {
+      "status": "in-inbox-needs-tap",
+      "publish_id": "v_inbox_file~v2.7720654560657967105",
+      "note": "Open TikTok, tap the inbox notification, paste caption, turn ON the AI label (mandatory, never skip), check Stitch + Duet + Comments are ON, post.",
+      "caption_to_paste": "Može li IMT 533 da ore na Mesecu? 🚜🌕 Poslali smo ga sa elektromotorom i plugom. Problem nije motor: vuča dolazi od težine koja pritiska gume, a na Mesecu ovaj traktor od 1.500 kg pritiska tlo kao igračka od 250 kg.\n\nKoji traktor biste vi poslali na Mesec?\n\n3D simulacija po objavljenim podacima, nije pravi snimak.\n3D: sken Massey Ferguson 35, autor Nicolai Kilstrup (Sketchfab), kao IMT 533 · astronaut: jungle_jim (CC BY 4.0) · plug: mateuszkolakowski (CC BY 4.0) · NASA točak: gfjarvis3 (CC BY 4.0) · kamen: NASA Apollo 15 (CC0) · Zemlja: Solar System Scope (CC BY 4.0)\n\n#traktor #imt #mesec #poljoprivreda #3d",
+      "chat_message": "TikTok inbox: IMT 533 na Mesecu (3D)\nOpen TikTok, tap the inbox notification, paste this caption, add a sound, turn the AI label ON (mandatory, never skip it), check Stitch/Duet/Comments are ON, Post.\n\nMože li IMT 533 da ore na Mesecu? 🚜🌕 Poslali smo ga sa elektromotorom i plugom. Problem nije motor: vuča dolazi od težine koja pritiska gume, a na Mesecu ovaj traktor od 1.500 kg pritiska tlo kao igračka od 250 kg.\n\nKoji traktor biste vi poslali na Mesec?\n\n3D simulacija po objavljenim podacima, nije pravi snimak.\n3D: sken Massey Ferguson 35, autor Nicolai Kilstrup (Sketchfab), kao IMT 533 · astronaut: jungle_jim (CC BY 4.0) · plug: mateuszkolakowski (CC BY 4.0) · NASA točak: gfjarvis3 (CC BY 4.0) · kamen: NASA Apollo 15 (CC0) · Zemlja: Solar System Scope (CC BY 4.0)\n\n#traktor #imt #mesec #poljoprivreda #3d",
+      "at": "2026-12-18 15:44"
+    }
+  },
+  "posted": "2026-12-18 15:44 CET"
+}

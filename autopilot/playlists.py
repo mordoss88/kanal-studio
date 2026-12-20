@@ -34,7 +34,9 @@ def _fold(text):
 def keys_for(conf, vid, title, description=""):
     if vid in conf.get("videos", {}):
         return list(conf["videos"][vid])
-    hay = " " + _fold(title) + " " + _fold(description)
+    # match "title": descriptions carry links to other episodes ("Part 1: ..."),
+    # so series channels match on the title alone.
+    hay = " " + _fold(title) + " " + ("" if conf.get("match") == "title" else _fold(description))
     return [k for k, p in conf.get("playlists", {}).items()
             if any(kw in hay for kw in p.get("keywords", []))]
 
@@ -67,6 +69,17 @@ class YT:
             raise RuntimeError(f"YouTube {path} {r.status_code}: {msg}")
         return r.json()
 
+    def put(self, path, part, body):
+        r = requests.put(f"{API}/{path}", params={"part": part}, json=body, headers=self.h)
+        if r.status_code >= 400:
+            raise RuntimeError(f"YouTube {path} PUT {r.status_code}: {r.text[:300]}")
+        return r.json()
+
+    def delete(self, path, **params):
+        r = requests.delete(f"{API}/{path}", params=params, headers=self.h)
+        if r.status_code >= 400:
+            raise RuntimeError(f"YouTube {path} DELETE {r.status_code}: {r.text[:300]}")
+
     def pages(self, path, **params):
         items, token = [], None
         while True:
@@ -88,6 +101,9 @@ class YT:
     def items(self, pid):
         return [i["contentDetails"]["videoId"] for i in self.pages("playlistItems", part="contentDetails", playlistId=pid)]
 
+    def entries(self, pid):
+        return [(i["id"], i["contentDetails"]["videoId"]) for i in self.pages("playlistItems", part="contentDetails", playlistId=pid)]
+
 
 def _when(v):
     return v["status"].get("publishAt") or v["snippet"].get("publishedAt") or ""
@@ -96,6 +112,17 @@ def _when(v):
 def _ensure(api, channel, key, p, existing, dry_run, log):
     pid = p.get("youtube_id")
     if pid:  # trust the saved id (a fresh playlist can take a while to show in listings)
+        cur = existing.get(pid)
+        if cur and (cur["snippet"]["title"] != p["title"]
+                    or cur["snippet"].get("description", "") != p.get("description", "")):
+            if dry_run:
+                log.append(f"would rename playlist '{cur['snippet']['title']}' -> '{p['title']}'")
+            else:
+                api.put("playlists", "snippet", {"id": pid, "snippet": {
+                    "title": p["title"], "description": p.get("description", ""),
+                    "defaultLanguage": cur["snippet"].get("defaultLanguage")
+                    or store.channels().get(channel, {}).get("language", "sr")}})
+                log.append(f"updated playlist '{p['title']}'")
         return pid
     by_title = {pl["snippet"]["title"]: pl["id"] for pl in existing.values()}
     if p["title"] in by_title:
@@ -133,15 +160,30 @@ def sync(channel=None, dry_run=False, only_video=None):
             members = [v for v in videos if key in keys_for(conf, v["id"], v["snippet"]["title"], v["snippet"].get("description", ""))]
             if only_video and only_video not in [v["id"] for v in members]:
                 continue
-            if not members:
+            if not members and not p.get("youtube_id"):
                 continue
             pid = _ensure(api, name, key, p, existing, dry_run, log)
             try:
-                have = api.items(pid) if pid else []
+                entries = api.entries(pid) if pid else []
             except RuntimeError as e:
                 if "404" not in str(e):
                     raise
-                have = []  # just created, not listable yet
+                entries = []  # just created, not listable yet
+            if p.get("strict") and not only_video:
+                # strict: the playlist holds exactly its members, so deleted
+                # videos and ones that belong elsewhere are taken out.
+                ok = {v["id"] for v in members}
+                for item_id, vid in entries:
+                    if vid in ok:
+                        continue
+                    if dry_run:
+                        log.append(f"would remove {vid} from {p['title']}")
+                        continue
+                    api.delete("playlistItems", id=item_id)
+                    log.append(f"removed {vid} from {p['title']}")
+                if not dry_run:
+                    entries = [e for e in entries if e[1] in ok]
+            have = [vid for _, vid in entries]
             sort = (lambda v: _part(v["snippet"]["title"])) if p.get("order") == "part" else _when
             members.sort(key=sort)
             for v in members:

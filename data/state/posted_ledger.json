@@ -43,13 +43,6 @@
    "status": "scheduled"
   },
   {
-   "key": "istorija:facebook",
-   "sha256": "d151fb83d24aee38a5a47a029ed5957edc4120c485458fa3e60dc0d9f2e3e9a6",
-   "video": "ist-viljuske",
-   "url": "https://www.facebook.com/reel/1618139596302513",
-   "status": "scheduled"
-  },
-  {
    "key": "istorija:youtube",
    "sha256": "d151fb83d24aee38a5a47a029ed5957edc4120c485458fa3e60dc0d9f2e3e9a6",
    "video": "ist-viljuske",
@@ -397,13 +390,6 @@
    "sha256": "b056f6f19fda06b90376e5708e6b3611cd4c0180b76ed346619e041f50cc54e9",
    "video": "polj-gliste-zemlja",
    "url": "https://www.instagram.com/reel/Dg5gSRiuwjD/",
-   "status": "published"
-  },
-  {
-   "key": "istorija:facebook",
-   "sha256": "3ae609699edecca1907f9c8b2eeb0b1c2639be2a88ba59d52ae89e86d84638be",
-   "video": "ist-pijavice",
-   "url": "https://www.facebook.com/reel/1475465371399741",
    "status": "published"
   },
   {
@@ -824,6 +810,258 @@
    "sha256": "ab1fd36b8a695a9ab820e395efdb4ff3b08d7bd34544f90d95d2474ff36dff8a",
    "video": "polj-kupus-rasol",
    "url": "https://www.facebook.com/reel/969673752746769",
+   "status": "published"
+  },
+  {
+   "key": "kombend:tiktok",
+   "sha256": "07bc4a45044cf24714a522f4a959a6f5436c7fe753500585a8c95ff3149d8eaf",
+   "video": "ktt-kreci-vocke",
+   "url": null,
+   "status": "in-inbox-needs-tap"
+  },
+  {
+   "key": "poljoprivreda:facebook",
+   "sha256": "daa5d7b5f8104f55b18c027d7602319f540c7d8b6eef889bf98c38daa6bf4100",
+   "video": "polj-imt533-moon",
+   "url": "https://www.facebook.com/reel/1188585916886174",
+   "status": "published"
+  },
+  {
+   "key": "poljoprivreda:youtube",
+   "sha256": "daa5d7b5f8104f55b18c027d7602319f540c7d8b6eef889bf98c38daa6bf4100",
+   "video": "polj-imt533-moon",
+   "url": "https://youtube.com/shorts/kg_wdQpXgCw",
+   "status": "published"
+  },
+  {
+   "key": "lovelies:tiktok",
+   "sha256": "22f5a98ffa537c33b44d5381b4b0c3f6e9628a57dbf5de1832df47f226630608",
+   "video": "kh-s2e09",
+   "url": null,
+   "status": "in-inbox-needs-tap"
+  },
+  {
+   "key": "lovelies:facebook",
+   "sha256": "ccd0ced70ea61332fb4750d8cad2c3ec2d3b71a14d328c9453e32c980f46fd39",
+   "video": "kfb-kh-s2e07",
+   "url": "https://www.facebook.com/reel/997340026494473",
+   "status": "published"
+  },
+  {
+   "key": "lovelies:instagram",
+   "sha256": "22f5a98ffa537c33b44d5381b4b0c3f6e9628a57dbf5de1832df47f226630608",
+   "video": "kh-s2e09",
+   "url": "https://www.instagram.com/reel/DhF85G9zAcR/",
+   "status": "published"
+  },
+  {
+   "key": "kombend:tiktok",
+   "sha256": "607ff9a70740fce6ca6382b965aa93f74749fba331d1f2e66027276cbe5dd739",
+   "video": "ktt-imt533-moon",
+   "url": null,
+   "status": "in-inbox-needs-tap"
+  },
+  {
+   "key": "istorija:facebook",
+   "sha256": "d151fb83d24aee38a5a47a029ed5957edc4120c485458fa3e60dc0d9f2e3e9a6",
+   "video": "ifb-ist-viljuske",
+   "url": "https://www.facebook.com/reel/3106072696414290",
+   "status": "published"
+  },
+  {
+   "key": "poljoprivreda:facebook",
+   "sha256": "6a256e1b345e2cc6998fc03bc289e7e4c20b92b0f39e7762644e73b3b2a4cf75",
+   "video": "koma-imt-vs-rak-3",
+   "url": "https://www.facebook.com/reel/1423551013184934",
+   "status": "published"
+  },
+  {
+   "key": "istorija:tiktok",
+   "sha256": "7129dfbeec34e1d4cef0f4f34e3ab0f8662216805a112bbfceddb1082b1f08f4",
+   "video": "ist-pasic-1",
+   "url": null,
+   "status": "in-inbox-needs-tap"
+  },
+  {
+   "key": "lovelies:facebook",
+   "sha256": "99ef3a0ae696d53cea4e584c866b8eb21ea63242547ba2906ae4ef357a8e0f23",
+   "video": "kfb-kh-s2e08",
+   "url": "https://www.facebook.com/reel/1577636707497386",
+   "status": "published"
+  },
+  {
+   "key": "poljoprivreda:instagram",
+   "sha256": "6a256e1b345e2cc6998fc03bc289e7e4c20b92b0f39e7762644e73b3b2a4cf75",
+   "video": "koma-imt-vs-rak-3",
+   "url": "https://www.instagram.com/reel/DhGbkumMUp8/",
+   "status": "published"
+  },
+  {
+   "key": "poljoprivreda:instagram",
+   "sha256": "38522dacbfc2394d162ac433139ea3df948602e61390328e2d09fd0b64b82a84",
+   "video": "polj-jaja-ne-peri",
+   "url": "https://www.instagram.com/reel/DhGcbVYMrij/",
+   "status": "published"
+  },
+  {
+   "key": "poljoprivreda:facebook",
+   "sha256": "38522dacbfc2394d162ac433139ea3df948602e61390328e2d09fd0b64b82a84",
+   "video": "polj-jaja-ne-peri",
+   "url": "https://www.facebook.com/reel/1321697153466891",
+   "status": "published"
+  },
+  {
+   "key": "istorija:instagram",
+   "sha256": "7129dfbeec34e1d4cef0f4f34e3ab0f8662216805a112bbfceddb1082b1f08f4",
+   "video": "ist-pasic-1",
+   "url": "https://www.instagram.com/reel/DhGdaHePzYd/",
+   "status": "published"
+  },
+  {
+   "key": "istorija:facebook",
+   "sha256": "7129dfbeec34e1d4cef0f4f34e3ab0f8662216805a112bbfceddb1082b1f08f4",
+   "video": "ist-pasic-1",
+   "url": "https://www.facebook.com/reel/1320195023613882",
+   "status": "published"
+  },
+  {
+   "key": "istorija:youtube",
+   "sha256": "7129dfbeec34e1d4cef0f4f34e3ab0f8662216805a112bbfceddb1082b1f08f4",
+   "video": "ist-pasic-1",
+   "url": "https://youtube.com/shorts/udLQuKz-DmM",
+   "status": "published"
+  },
+  {
+   "key": "kombend:tiktok",
+   "sha256": "2558484f24a4ce5dbe664487747cd87d34f3e25a4defe2a56f8b24b7aa8e00c8",
+   "video": "ktt-grudve-njiva",
+   "url": null,
+   "status": "in-inbox-needs-tap"
+  },
+  {
+   "key": "poljoprivreda:facebook",
+   "sha256": "983351af90d3fe6109cb475af28c46b267e8176d92ec3b9680b7122b5ebebec7",
+   "video": "pfb-kokoske-svetlo",
+   "url": "https://www.facebook.com/reel/1200988689158958",
+   "status": "published"
+  },
+  {
+   "key": "lovelies:tiktok",
+   "sha256": "02c695b84067855d0ee78871b52ea76f1c8c75bf00e70e7efa0d14652ff6f6fc",
+   "video": "kh-s2e10",
+   "url": null,
+   "status": "in-inbox-needs-tap"
+  },
+  {
+   "key": "lovelies:facebook",
+   "sha256": "22f5a98ffa537c33b44d5381b4b0c3f6e9628a57dbf5de1832df47f226630608",
+   "video": "kfb-kh-s2e09",
+   "url": "https://www.facebook.com/reel/2118163208887736",
+   "status": "published"
+  },
+  {
+   "key": "poljoprivreda:facebook",
+   "sha256": "4384edeb2f26a6a081a1e9b41ff274168f79e96a6ff76c97718c3c504620914d",
+   "video": "pfb-rakovica-prica",
+   "url": "https://www.facebook.com/reel/1500059622077344",
+   "status": "published"
+  },
+  {
+   "key": "kombend:tiktok",
+   "sha256": "b127d0aebf8ad21f4d1211f06806c2e0e1fc9809d1913cb5373f7f7f161ecf4a",
+   "video": "ktt-imt-vs-rak-2",
+   "url": null,
+   "status": "in-inbox-needs-tap"
+  },
+  {
+   "key": "istorija:facebook",
+   "sha256": "3ae609699edecca1907f9c8b2eeb0b1c2639be2a88ba59d52ae89e86d84638be",
+   "video": "ifb-ist-pijavice",
+   "url": "https://www.facebook.com/reel/2081868059198303",
+   "status": "published"
+  },
+  {
+   "key": "istorija:tiktok",
+   "sha256": "cba1b61574c72f4516a5f5ad9d94f5c8cd09f6845fc4dbaa7fa411561c5ad10c",
+   "video": "ist-pasic-2",
+   "url": null,
+   "status": "in-inbox-needs-tap"
+  },
+  {
+   "key": "lovelies:facebook",
+   "sha256": "02c695b84067855d0ee78871b52ea76f1c8c75bf00e70e7efa0d14652ff6f6fc",
+   "video": "kfb-kh-s2e10",
+   "url": "https://www.facebook.com/reel/2319494645277591",
+   "status": "published"
+  },
+  {
+   "key": "lovelies:instagram",
+   "sha256": "02c695b84067855d0ee78871b52ea76f1c8c75bf00e70e7efa0d14652ff6f6fc",
+   "video": "kh-s2e10",
+   "url": "https://www.instagram.com/reel/DhI9GRCM9YF/",
+   "status": "published"
+  },
+  {
+   "key": "poljoprivreda:facebook",
+   "sha256": "56681c6986b629b11cc504932dddd3cf02177e4dcc64003969577f89ae587f28",
+   "video": "pfb-yu-kamioni",
+   "url": "https://www.facebook.com/reel/1960673468614810",
+   "status": "published"
+  },
+  {
+   "key": "istorija:instagram",
+   "sha256": "cba1b61574c72f4516a5f5ad9d94f5c8cd09f6845fc4dbaa7fa411561c5ad10c",
+   "video": "ist-pasic-2",
+   "url": "https://www.instagram.com/reel/DhJAokxhdQh/",
+   "status": "published"
+  },
+  {
+   "key": "istorija:facebook",
+   "sha256": "cba1b61574c72f4516a5f5ad9d94f5c8cd09f6845fc4dbaa7fa411561c5ad10c",
+   "video": "ist-pasic-2",
+   "url": "https://www.facebook.com/reel/1720773482892649",
+   "status": "published"
+  },
+  {
+   "key": "istorija:youtube",
+   "sha256": "cba1b61574c72f4516a5f5ad9d94f5c8cd09f6845fc4dbaa7fa411561c5ad10c",
+   "video": "ist-pasic-2",
+   "url": "https://youtube.com/shorts/HZqTFLkY0Vc",
+   "status": "published"
+  },
+  {
+   "key": "kombend:tiktok",
+   "sha256": "ba112a0c6d036acaa686be347c207c51d680d4f6bd3749a14e08e4d9d216a7a5",
+   "video": "ktt-imt560-3d",
+   "url": null,
+   "status": "in-inbox-needs-tap"
+  },
+  {
+   "key": "kombend:tiktok",
+   "sha256": "e4f60b703cf3332454d0a4cca37e51b0a787a8511fa35488dd278e04ef7191cf",
+   "video": "ktt-med-kristal",
+   "url": null,
+   "status": "in-inbox-needs-tap"
+  },
+  {
+   "key": "poljoprivreda:instagram",
+   "sha256": "ba112a0c6d036acaa686be347c207c51d680d4f6bd3749a14e08e4d9d216a7a5",
+   "video": "polj-imt560-3d",
+   "url": "https://www.instagram.com/reel/DhK26a7hAYW/",
+   "status": "published"
+  },
+  {
+   "key": "poljoprivreda:facebook",
+   "sha256": "ba112a0c6d036acaa686be347c207c51d680d4f6bd3749a14e08e4d9d216a7a5",
+   "video": "polj-imt560-3d",
+   "url": "https://www.facebook.com/reel/1674332330830785",
+   "status": "published"
+  },
+  {
+   "key": "poljoprivreda:youtube",
+   "sha256": "ba112a0c6d036acaa686be347c207c51d680d4f6bd3749a14e08e4d9d216a7a5",
+   "video": "polj-imt560-3d",
+   "url": "https://youtube.com/shorts/Kxmvd4M-Lu8",
    "status": "published"
   }
  ]

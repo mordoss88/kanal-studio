@@ -161,6 +161,30 @@ def ig_spec_copy(video_path):
         return video_path
 
 
+def ig_small_copy(video_path):
+    """2026-12-18: rupload refused every file over ~10 MB with ProcessingFailedError (IMT Moon 21 MB and the
+    earlier-good IMT 560 12.8 MB failed again and again; 7 MB and 9 MB copies went through first time).
+    Fallback after IG_SMALL_AFTER failed tries: 720p, ~1.2 Mbit/s, so a 75 s reel is about 9 MB."""
+    import shutil, subprocess, tempfile
+    from pathlib import Path
+    if not shutil.which("ffmpeg"):
+        return video_path
+    out = Path(tempfile.gettempdir()) / f"igsmall-{Path(video_path).stem}.mp4"
+    cmd = ["ffmpeg", "-y", "-v", "error", "-i", str(video_path), "-map", "0:v:0", "-map", "0:a:0?",
+           "-c:v", "libx264", "-profile:v", "high", "-pix_fmt", "yuv420p", "-r", "30",
+           "-preset", "slow", "-crf", "27", "-maxrate", "1200k", "-bufsize", "2400k",
+           "-vf", "scale=720:1280:force_original_aspect_ratio=decrease,pad=720:1280:(ow-iw)/2:(oh-ih)/2",
+           "-c:a", "aac", "-b:a", "128k", "-ar", "48000", "-ac", "2", "-movflags", "+faststart", str(out)]
+    try:
+        subprocess.run(cmd, check=True, timeout=900)
+        return out
+    except Exception as e:
+        print(f"[instagram] small re-encode failed ({e}), keeping the current file")
+        return video_path
+
+
+IG_SMALL_AFTER = 3
+
 # 2026-12-13: the loop had 5 tries, not the 8 that the comment in post_instagram says. On 13 Dec three post
 # runs failed after 5 tries with ProcessingFailedError, and the next run 15 min later published the same reels.
 # 8 tries with waits of 15, 30 ... 105 s give ~7 min of waits; post.yml allows 60 min.
@@ -180,9 +204,13 @@ def post_instagram(channel, video_path, caption, dry_run=False):
     found = find_recent(channel, "instagram", caption)
     if found:
         return found
+    original = video_path
     video_path = ig_spec_copy(video_path)
     cid, last = None, None
     for attempt in range(IG_UPLOAD_TRIES):
+        if attempt == IG_SMALL_AFTER and os.path.getsize(video_path) > 10_000_000:
+            print("[instagram] switching to a small 720p copy (big files fail rupload)")
+            video_path = ig_small_copy(original)
         if attempt and (found := find_recent(channel, "instagram", caption)):
             return found
         c = _check(requests.post(f"{GRAPH}/{ig}/media", data={

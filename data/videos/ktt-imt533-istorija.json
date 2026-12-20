@@ -1,0 +1,37 @@
+{
+  "title": "IMT 533 – istorija i anegdote (3D)",
+  "file": "ready/other/imt-533-istorija.mp4",
+  "status": "scheduled",
+  "autopilot": true,
+  "runner": "actions",
+  "scheduled": "2026-12-20 15:00 CET",
+  "made": "2026-12-17",
+  "length_s": 69,
+  "id": "ktt-imt533-istorija",
+  "profile": "kombend",
+  "autopilot_platforms": [
+    "tiktok"
+  ],
+  "tiktok": "inbox",
+  "caption": "IMT 533: njegov deda je stigao do Južnog pola 🚜❄️ Da li je vaš deda imao 533 ili 539? Pišite odakle ste 👇 #imt533 #imt #traktor #poljoprivreda #exyu",
+  "source_video": "polj-imt533-istorija",
+  "platforms": "TikTok inbox, Milos posts from the app with a sound",
+  "note": "TikTok copy of polj-imt533-istorija.",
+  "media": {
+    "status": "ready",
+    "release": "media-ktt-imt533-istorija",
+    "files": {
+      "ktt-imt533-istorija.mp4": {
+        "asset_id": 907333057,
+        "name": "ktt-imt533-istorija.mp4",
+        "size": 9128862,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/907333057",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-ktt-imt533-istorija/ktt-imt533-istorija.mp4",
+        "sha256": "88f55e13bd0e7169e70524ce94cc9e8b7a574ce3b04a40b89a3a97293d5aa165",
+        "role": "video"
+      }
+    },
+    "handed_over": "2026-12-19 20:09",
+    "ingested": "2026-12-19 20:09"
+  }
+}

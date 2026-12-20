@@ -1,0 +1,46 @@
+{
+  "id": "ktt-imt-vs-rak-2",
+  "profile": "kombend",
+  "title": "IMT vs Rakovica · Epizoda 2: potrošnja",
+  "file": "ready/other/imt-vs-rakovica-2-gorivo.mp4",
+  "status": "scheduled",
+  "autopilot": true,
+  "runner": "actions",
+  "autopilot_platforms": [
+    "tiktok"
+  ],
+  "tiktok": "inbox",
+  "platforms": "TikTok inbox, Milos posts from the app with a sound",
+  "scheduled": "2026-12-19 18:00 CET",
+  "source_video": "koma-imt-vs-rak-2",
+  "made": "2026-12-19",
+  "caption": "IMT vs Rakovica · Epizoda 2\nIMT kreće iz Subotice, Rakovica iz Vranja. Pun rezervoar, bez točenja. Da li će se sresti? ⛽🚜\n\n🔴 IMT 539: rezervoar 35 L, do 23 km/h, oko 3,5 L/h → oko 230 km\n🔵 Rakovica 65: rezervoar 60 L, do 30 km/h, oko 5,6 L/h → oko 320 km\n🗺️ Između njih 529 km. Sreli su se kod Umčara (Grocka), posle skoro 10 sati, na poslednjoj kapi IMT-a.\n\nIMT troši manje po kilometru (oko 6,6 km/L naspram 5,4), ali Rakovica ima skoro duplo veći rezervoar.\n🏆 Disciplina 2, potrošnja: IMT. Rezultat 1:1!\n\nŠta testiramo sledeće: hidrauliku, hladan start ili brzinu? Piši odakle bi ti krenuo 👇\n\n\nPotrošnja je procena (oko 250 g/kWh pri 40% opterećenja), ne fabrički podatak za vožnju po putu. Rezervoari i brzine: tractordata.com, koneviesti.fi. Put: OpenStreetMap (OSRM). 3D modeli: FS22 mod \"IMT 539\" (STEVA; Baltich, Emrah, Xtveki, Rankelja99, Jovan89) i FS17 mod \"Rakovica65\" (Milos_98; Nik445, Dorcolac94, Evandor el Maestro), uz dozvolu autora. Model vozača: jungle_jim (Sketchfab, CC BY).\n#imt539 #rakovica #traktor #zanimljivapoljoprivreda #exyu",
+  "note": "Milos 2026-12-19: 'I didn't get all videos in my tt inbox'. 3D tractor video was tiktok: hand on Poljo; TikTok copy for Zanimljiva poljoprivreda TikTok goes to the inbox.",
+  "media": {
+    "status": "ready",
+    "release": "media-ktt-imt-vs-rak-2",
+    "files": {
+      "ktt-imt-vs-rak-2.mp4": {
+        "asset_id": 905599823,
+        "name": "ktt-imt-vs-rak-2.mp4",
+        "size": 10452616,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/905599823",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-ktt-imt-vs-rak-2/ktt-imt-vs-rak-2.mp4",
+        "sha256": "b127d0aebf8ad21f4d1211f06806c2e0e1fc9809d1913cb5373f7f7f161ecf4a",
+        "role": "video"
+      }
+    },
+    "handed_over": "2026-12-19 12:01",
+    "ingested": "2026-12-19 12:02"
+  },
+  "publish": {
+    "tiktok": {
+      "status": "in-inbox-needs-tap",
+      "publish_id": "v_inbox_file~v2.7721043491907995649",
+      "note": "Open TikTok, tap the inbox notification, paste caption, turn ON the AI label (mandatory, never skip), check Stitch + Duet + Comments are ON, post.",
+      "caption_to_paste": "IMT vs Rakovica · Epizoda 2\nIMT kreće iz Subotice, Rakovica iz Vranja. Pun rezervoar, bez točenja. Da li će se sresti? ⛽🚜\n\n🔴 IMT 539: rezervoar 35 L, do 23 km/h, oko 3,5 L/h → oko 230 km\n🔵 Rakovica 65: rezervoar 60 L, do 30 km/h, oko 5,6 L/h → oko 320 km\n🗺️ Između njih 529 km. Sreli su se kod Umčara (Grocka), posle skoro 10 sati, na poslednjoj kapi IMT-a.\n\nIMT troši manje po kilometru (oko 6,6 km/L naspram 5,4), ali Rakovica ima skoro duplo veći rezervoar.\n🏆 Disciplina 2, potrošnja: IMT. Rezultat 1:1!\n\nŠta testiramo sledeće: hidrauliku, hladan start ili brzinu? Piši odakle bi ti krenuo 👇\n\n\nPotrošnja je procena (oko 250 g/kWh pri 40% opterećenja), ne fabrički podatak za vožnju po putu. Rezervoari i brzine: tractordata.com, koneviesti.fi. Put: OpenStreetMap (OSRM). 3D modeli: FS22 mod \"IMT 539\" (STEVA; Baltich, Emrah, Xtveki, Rankelja99, Jovan89) i FS17 mod \"Rakovica65\" (Milos_98; Nik445, Dorcolac94, Evandor el Maestro), uz dozvolu autora. Model vozača: jungle_jim (Sketchfab, CC BY).\n#imt539 #rakovica #traktor #zanimljivapoljoprivreda #exyu",
+      "chat_message": "TikTok inbox: IMT vs Rakovica · Epizoda 2: potrošnja\nOpen TikTok, tap the inbox notification, paste this caption, add a sound, turn the AI label ON (mandatory, never skip it), check Stitch/Duet/Comments are ON, Post.\n\nIMT vs Rakovica · Epizoda 2\nIMT kreće iz Subotice, Rakovica iz Vranja. Pun rezervoar, bez točenja. Da li će se sresti? ⛽🚜\n\n🔴 IMT 539: rezervoar 35 L, do 23 km/h, oko 3,5 L/h → oko 230 km\n🔵 Rakovica 65: rezervoar 60 L, do 30 km/h, oko 5,6 L/h → oko 320 km\n🗺️ Između njih 529 km. Sreli su se kod Umčara (Grocka), posle skoro 10 sati, na poslednjoj kapi IMT-a.\n\nIMT troši manje po kilometru (oko 6,6 km/L naspram 5,4), ali Rakovica ima skoro duplo veći rezervoar.\n🏆 Disciplina 2, potrošnja: IMT. Rezultat 1:1!\n\nŠta testiramo sledeće: hidrauliku, hladan start ili brzinu? Piši odakle bi ti krenuo 👇\n\n\nPotrošnja je procena (oko 250 g/kWh pri 40% opterećenja), ne fabrički podatak za vožnju po putu. Rezervoari i brzine: tractordata.com, koneviesti.fi. Put: OpenStreetMap (OSRM). 3D modeli: FS22 mod \"IMT 539\" (STEVA; Baltich, Emrah, Xtveki, Rankelja99, Jovan89) i FS17 mod \"Rakovica65\" (Milos_98; Nik445, Dorcolac94, Evandor el Maestro), uz dozvolu autora. Model vozača: jungle_jim (Sketchfab, CC BY).\n#imt539 #rakovica #traktor #zanimljivapoljoprivreda #exyu",
+      "at": "2026-12-19 16:53"
+    }
+  }
+}

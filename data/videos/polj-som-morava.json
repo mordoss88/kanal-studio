@@ -1,0 +1,38 @@
+{
+  "title": "Som iz Morave – kako radi (3D)",
+  "file": "ready/other/som-iz-morave-kako-radi.mp4",
+  "status": "scheduled",
+  "autopilot": true,
+  "runner": "actions",
+  "scheduled": "2026-12-24 15:00 CET",
+  "made": "2026-12-19",
+  "length_s": 60,
+  "profile": "poljoprivreda",
+  "autopilot_platforms": [
+    "instagram",
+    "facebook",
+    "youtube"
+  ],
+  "caption": "Ova riba izlazi na obalu da lovi golubove, i pliva u Moravi. 🐟\n\n🎣 Som ima 6 brkova kao radar za mutnu vodu\n👅 Preko 100.000 pupoljaka ukusa po koži, ceo som je jedan veliki jezik\n👂 Čuje preko plivajućeg mehura: sitne koščice nose zvuk do uha\n🕊️ U Francuskoj su snimljeni somovi kako na obali hvataju golubove\n\nJeste li vi ikad izvukli soma iz Morave? Koliko je bio težak? 👇\n\nIzvori: Cucherousset i sar. 2012, PLoS ONE (reka Tarn, Francuska); Wikipedia (Silurus glanis, Weberov aparat). 3D simulacija, nije snimak.\n#som #morava #ribolov #pecanje #exyu",
+  "tiktok": "no",
+  "platforms": "Poljo IG+FB+YouTube via Actions; TikTok copy = ktt-som-morava",
+  "note": "Procedural Blender som (wels catfish), murky Morava river, x-ray insides. Work in shorts/riba-morava/. Milos 2026-12-20: 'som is ok'.",
+  "id": "polj-som-morava",
+  "media": {
+    "status": "ready",
+    "release": "media-polj-som-morava",
+    "files": {
+      "polj-som-morava.mp4": {
+        "asset_id": 909921429,
+        "name": "polj-som-morava.mp4",
+        "size": 8312305,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/909921429",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-polj-som-morava/polj-som-morava.mp4",
+        "sha256": "e562e9d612f53968cb14ce4d6e1e8ae6ce8b128d42aa2369353f524240031087",
+        "role": "video"
+      }
+    },
+    "handed_over": "2026-12-20 10:27",
+    "ingested": "2026-12-20 10:27"
+  }
+}
