@@ -1,0 +1,33 @@
+{
+  "autopilot": true,
+  "autopilot_platforms": [
+    "instagram",
+    "facebook",
+    "youtube",
+    "tiktok"
+  ],
+  "ai_label_meta": true,
+  "runner": "actions",
+  "profile": "istorija",
+  "status": "scheduled",
+  "made": "2026-12-20",
+  "platforms": "IG+FB+YouTube via Actions at the slot; same file to TikTok inbox",
+  "id": "ist-drzavni-udar",
+  "title": "Kralj od 16 godina zaključao vladu",
+  "file": "ready/istorija-bez-filtera/34-drzavni-udar-decaka.mp4",
+  "length_s": 66.6,
+  "scheduled": "2026-12-24 20:00 CET",
+  "caption": "Kralj Aleksandar Obrenović imao je 16 godina kad je 1. aprila 1893. pozvao namesnike i ministre na večeru u dvor. 🍷\nDok su jeli, vojska je zauzela Beograd, a oni su noć proveli zaključani u trpezariji.\nGenijalan potez ili prvi korak ka tiraniji? 👇\n#istorija #aleksandarobrenovic #obrenovic #srbija #istorijabezfiltera",
+  "note": "Book 2 Dec 14 scans batch (thread 'Make five Istorija videos from Book 2 scans'). Work files shorts/srpska-istorija/drzavni-udar/. Slot set by Milos 2026-12-20.",
+  "media": {
+    "status": "pending",
+    "release": "media-ist-drzavni-udar",
+    "files": {
+      "ist-drzavni-udar.mp4": {
+        "sha256": "42bee67a6ab297b72946150a24bfddd21952f8c1228272ecf8efec87142ab49b",
+        "size": 11673440
+      }
+    },
+    "handed_over": "2026-12-20 20:42"
+  }
+}
