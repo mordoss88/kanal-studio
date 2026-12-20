@@ -18,14 +18,20 @@
   "note": "TikTok copy of polj-som-morava.",
   "id": "ktt-som-morava",
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-ktt-som-morava",
     "files": {
       "ktt-som-morava.mp4": {
+        "asset_id": 909924933,
+        "name": "ktt-som-morava.mp4",
+        "size": 8312305,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/909924933",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-ktt-som-morava/ktt-som-morava.mp4",
         "sha256": "e562e9d612f53968cb14ce4d6e1e8ae6ce8b128d42aa2369353f524240031087",
-        "size": 8312305
+        "role": "video"
       }
     },
-    "handed_over": "2026-12-20 10:28"
+    "handed_over": "2026-12-20 10:28",
+    "ingested": "2026-12-20 10:28"
   }
 }
