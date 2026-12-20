@@ -1,0 +1,32 @@
+{
+  "title": "Zmaj 142 – kako radi kombajn (3D)",
+  "file": "ready/other/zmaj-142-kako-radi.mp4",
+  "status": "scheduled",
+  "autopilot": true,
+  "runner": "actions",
+  "scheduled": "2026-12-23 18:00 CET",
+  "made": "2026-12-19",
+  "length_s": 52,
+  "id": "polj-zmaj142-3d",
+  "profile": "poljoprivreda",
+  "autopilot_platforms": [
+    "instagram",
+    "facebook",
+    "youtube"
+  ],
+  "tiktok": "no",
+  "platforms": "Poljo IG+FB+YouTube via Actions; TikTok copy = ktt-zmaj142-3d",
+  "caption": "Zmajevi kombajni su nekad požnjeli skoro svo žito Jugoslavije 🌾\nEvo kako radi Zmaj 142 iznutra: heder, kosi transporter, bubanj, slamotresi, sita, ventilator i bunker.\n\nZanimljivo:\n• Fabrika Zmaj iz Zemuna (osnovana 1927) napravila je 359 aviona do 1946, među njima i lovce Hawker Hurricane po licenci (izvor: Wikipedia, Zmaj Aircraft).\n• Posle 1946. postaje IPM Zmaj i prelazi na poljoprivredne mašine.\n• Stariji brat Zmaj 133 je nekad požnjeo oko 95% žita u Jugoslaviji (izvor: Agronews).\n\nA kod vas, radi li još neki Zmaj? Napiši iz kog si mesta 👇\n\n3D model: FS22 mod \"Zmaj 142\" (UzveceFS, Dovlaa31, konvert KoKi), korišćen uz dozvolu autora. Unutrašnji delovi su 3D simulacija. Pozadina: Poly Haven (CC0).\n#zmaj #kombajn #poljoprivreda #exyu #zetva #mehanizacija #kakoradi",
+  "note": "3D Blender Zmaj 142 combine, FS22 mod (UzveceFS, Dovlaa31) + procedural insides; new sound (Gemini tags, Lyria, MMAudio, word captions). Hook B picked by Milos 2026-12-19. Scheduled 2026-12-20 on Milos's word via coordinator (all goes to Poljo now). 9 MB copy for IG upload limit.",
+  "media": {
+    "status": "pending",
+    "release": "media-polj-zmaj142-3d",
+    "files": {
+      "polj-zmaj142-3d.mp4": {
+        "sha256": "2532a1d10d9c80d014c077ad7e992121a1a98248e5d9ca7fce77852fdb61c98c",
+        "size": 9051364
+      }
+    },
+    "handed_over": "2026-12-20 10:27"
+  }
+}
