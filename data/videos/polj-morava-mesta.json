@@ -1,7 +1,7 @@
 {
   "title": "Gde je riba na Moravi? 4 mesta za pecanje (3D)",
   "file": "ready/other/morava-gde-je-riba.mp4",
-  "status": "hold",
+  "status": "scheduled",
   "autopilot": true,
   "runner": "actions",
   "scheduled": "2026-12-26 15:00 CET",
@@ -13,26 +13,20 @@
     "facebook",
     "youtube"
   ],
-  "caption": "Većina pecaroša na Moravi baca udicu tamo gde ribe nema. 🎣\n\n1️⃣ Spoljna strana krivine: struja kopa vir, tu leže som i šaran\n2️⃣ Šav između brze i mirne vode: klen i mrena čekaju hranu\n3️⃣ Iza prepreke: kamen, stub mosta, potopljeno drvo\n4️⃣ Ušće potoka ili kanala: hrana i sveža voda\n💡 Trik: najbolje mesto spaja dve stvari, npr. vir pored šava.\n\nSvoje mesto ne morate da odate 😄 ali koja riba vam na Moravi najbolje grize? 👇\n\nPecajte uz ribolovnu dozvolu. 3D simulacija i AI slike, nije snimak.\n#pecanje #ribolov #morava #som #klen",
+  "caption": "Većina pecaroša na Moravi baca udicu tamo gde ribe nema. 🎣\n\n1️⃣ Spoljna strana krivine: struja kopa vir, tu leže som i šaran\n2️⃣ Šav između brze i mirne vode: klen i mrena čekaju hranu\n3️⃣ Iza prepreke: kamen, stub mosta, potopljeno drvo\n4️⃣ Ušće potoka ili kanala: hrana i sveža voda\n💡 Trik: najbolje mesto spaja dve stvari, npr. vir pored šava.\n\nSvoje mesto ne morate da odate 😄 ali koja riba vam na Moravi najbolje grize? 👇\n\nPecajte uz ribolovnu dozvolu. 3D simulacija i AI slike, nije snimak.\n3D modeli (Sketchfab, CC BY): som animalica, šaran Nullifiedit, vrba i topole intice184, rogoz AlkaliDragon, kamenje perz_scans, trava TatangSutari; klen i mrena ffishAsia (CC0).\n#pecanje #ribolov #morava #som #klen",
   "tiktok": "no",
   "platforms": "Poljo IG+FB+YouTube via Actions; TikTok copy = ktt-morava-mesta",
-  "note": "Hybrid Z-Image photos + procedural Blender river diorama (Milos 2026-12-20: 'use combination of z images and blender'). Work in shorts/morava-mesta/. ON HOLD 2026-12-20: Milos wants better fish models, re-render after he approves.",
+  "note": "Hybrid Z-Image photos + procedural Blender river diorama (Milos 2026-12-20: 'use combination of z images and blender'). Work in shorts/morava-mesta/. Re-rendered 2026-12-20 with Sketchfab fish/trees (Milos approved models).",
   "id": "polj-morava-mesta",
   "media": {
-    "status": "ready",
+    "status": "pending",
     "release": "media-polj-morava-mesta",
     "files": {
       "polj-morava-mesta.mp4": {
-        "asset_id": 910438331,
-        "name": "polj-morava-mesta.mp4",
-        "size": 8537238,
-        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/910438331",
-        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-polj-morava-mesta/polj-morava-mesta.mp4",
-        "sha256": "44278b0a7cbd8ee78bca578fe58025fe2782734a64561ba332d3bd55c27d4d4f",
-        "role": "video"
+        "sha256": "772b063ddc4fcf82d3043d90770ca9ef55f2870b8c389a29ff9f4948dc850b47",
+        "size": 9013929
       }
     },
-    "handed_over": "2026-12-20 12:52",
-    "ingested": "2026-12-20 12:52"
+    "handed_over": "2026-12-20 16:18"
   }
 }
