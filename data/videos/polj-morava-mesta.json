@@ -1,7 +1,7 @@
 {
   "title": "Gde je riba na Moravi? 4 mesta za pecanje (3D)",
   "file": "ready/other/morava-gde-je-riba.mp4",
-  "status": "scheduled",
+  "status": "hold",
   "autopilot": true,
   "runner": "actions",
   "scheduled": "2026-12-26 15:00 CET",
@@ -16,7 +16,7 @@
   "caption": "Većina pecaroša na Moravi baca udicu tamo gde ribe nema. 🎣\n\n1️⃣ Spoljna strana krivine: struja kopa vir, tu leže som i šaran\n2️⃣ Šav između brze i mirne vode: klen i mrena čekaju hranu\n3️⃣ Iza prepreke: kamen, stub mosta, potopljeno drvo\n4️⃣ Ušće potoka ili kanala: hrana i sveža voda\n💡 Trik: najbolje mesto spaja dve stvari, npr. vir pored šava.\n\nSvoje mesto ne morate da odate 😄 ali koja riba vam na Moravi najbolje grize? 👇\n\nPecajte uz ribolovnu dozvolu. 3D simulacija i AI slike, nije snimak.\n#pecanje #ribolov #morava #som #klen",
   "tiktok": "no",
   "platforms": "Poljo IG+FB+YouTube via Actions; TikTok copy = ktt-morava-mesta",
-  "note": "Hybrid Z-Image photos + procedural Blender river diorama (Milos 2026-12-20: 'use combination of z images and blender'). Work in shorts/morava-mesta/.",
+  "note": "Hybrid Z-Image photos + procedural Blender river diorama (Milos 2026-12-20: 'use combination of z images and blender'). Work in shorts/morava-mesta/. ON HOLD 2026-12-20: Milos wants better fish models, re-render after he approves.",
   "id": "polj-morava-mesta",
   "media": {
     "status": "ready",
