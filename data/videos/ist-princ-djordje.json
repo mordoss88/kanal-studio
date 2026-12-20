@@ -20,19 +20,30 @@
   "caption": "Princ Đorđe Karađorđević, prestolonaslednik Srbije, 1909. je u besu šutnuo svog slugu, koji je umro nekoliko dana kasnije. ⚡\nIste godine se odrekao krune, a 1925. ga je rođeni brat kralj zatvorio u ludnicu u Toponici.\nŽrtva zavere ili princ koji je sam sebi presudio? 👇\n#istorija #karadjordjevic #princdjordje #srbija #istorijabezfiltera",
   "note": "Book 2 Dec 14 scans batch (thread 'Make five Istorija videos from Book 2 scans'). Work files shorts/srpska-istorija/princ-odrice/. Slot set by Milos 2026-12-20.",
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-ist-princ-djordje",
     "files": {
-      "ist-princ-djordje.mp4": {
-        "sha256": "6f4cf37cf0be2e872bec57f9b8ea36ce6eaf6dccba0167fac14dd0cb6140a08b",
-        "size": 16117734
-      },
       "ist-princ-djordje-tiktok.mp4": {
+        "asset_id": 912594960,
+        "name": "ist-princ-djordje-tiktok.mp4",
+        "size": 15690256,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/912594960",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-ist-princ-djordje/ist-princ-djordje-tiktok.mp4",
         "sha256": "d59730f5e865d23bc33b7aad86e5d03c3bb5e09268b9427684015c738cbd7764",
-        "size": 15690256
+        "role": "tiktok"
+      },
+      "ist-princ-djordje.mp4": {
+        "asset_id": 912595111,
+        "name": "ist-princ-djordje.mp4",
+        "size": 16117734,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/912595111",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-ist-princ-djordje/ist-princ-djordje.mp4",
+        "sha256": "6f4cf37cf0be2e872bec57f9b8ea36ce6eaf6dccba0167fac14dd0cb6140a08b",
+        "role": "video"
       }
     },
-    "handed_over": "2026-12-20 22:16"
+    "handed_over": "2026-12-20 22:16",
+    "ingested": "2026-12-20 22:17"
   },
   "file_tiktok": "ready/istorija-bez-filtera/36-princ-djordje-sluga-tiktok.mp4",
   "note_sound": "2026-12-20 Milos: FB/IG/YT get an original Lyria music bed; TikTok gets the voice-only file (no music) for 2 weeks, then reconsider."
