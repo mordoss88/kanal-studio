@@ -1,0 +1,18 @@
+{
+  "about": "What it costs to make one video, shown on every dashboard card (Milos 2026-12-18). A video's own \"cost\" wins: a number in USD, or {\"usd\": 1.40, \"what\": \"4 Kling clips on fal\"}. Without one, the first rule below that matches gives an ESTIMATE (shown with ≈). A rule matches when every key it has fits: profile (list of tracker profiles), series_prefix, format, id_has (text in the id), note_has (a whole word in the note or title, any case). A copy made from another video (source_video) shows the source's cost and is counted once in totals. Edit the usd values when you know better; exact numbers go in the video's own file.",
+  "currency": "USD",
+  "rules": [
+    {"note_has": "elevenlabs", "usd": 0.15, "what": "Blender 3D on own PC + ElevenLabs voice"},
+    {"profile": ["tractoranatomy-yt"], "usd": 0.15, "what": "Blender 3D on own PC + ElevenLabs voice"},
+    {"note_has": "blender", "usd": 0.02, "what": "Blender 3D on own PC + Gemini voice"},
+    {"id_has": "3d", "usd": 0.02, "what": "Blender 3D on own PC + Gemini voice"},
+    {"note_has": "3d", "usd": 0.02, "what": "Blender 3D on own PC + Gemini voice"},
+    {"series_prefix": "kampala-hearts", "usd": 1.5, "what": "Drama episode: Gemini scenes, motion clips, Gemini voices"},
+    {"id_has": "kh-", "usd": 1.5, "what": "Drama episode: Gemini scenes, motion clips, Gemini voices"},
+    {"format": "tiktok-photo-slideshow", "usd": 0.03, "what": "Photo slideshow: Z-Image stills"},
+    {"note_has": "veo", "usd": 1.0, "what": "Veo clips + stills + Gemini voice"},
+    {"profile": ["istorija", "istorija-ig"], "usd": 0.05, "what": "Z-Image stills + Gemini voice"},
+    {"profile": ["lovelies", "kiki"], "usd": 0.1, "what": "Gemini/Z-Image stills + Gemini voice"},
+    {"profile": ["poljoprivreda", "kombend"], "usd": 0.03, "what": "Photo story: stills + Gemini voice"}
+  ]
+}

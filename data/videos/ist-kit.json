@@ -103,5 +103,9 @@
     "ingested": "2026-12-09 22:21"
   },
   "runner": "actions",
-  "posted": "2026-12-12 04:12 CET"
+  "posted": "2026-12-12 04:12 CET",
+  "cost": {
+    "usd": 1.4,
+    "what": "4 Kling 2.5 Turbo Pro clips on fal + stills"
+  }
 }
