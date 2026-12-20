@@ -1,7 +1,7 @@
 {
   "title": "Som iz Morave – kako radi (3D)",
   "file": "ready/other/som-iz-morave-kako-radi.mp4",
-  "status": "scheduled",
+  "status": "hold",
   "autopilot": true,
   "runner": "actions",
   "scheduled": "2026-12-24 15:00 CET",
@@ -15,7 +15,7 @@
   "caption": "Ova riba lovi golubove na obali i pliva u Moravi 🐟 Jeste li vi upecali soma? #som #morava #ribolov #pecanje #exyu",
   "source_video": "polj-som-morava",
   "platforms": "TikTok inbox, Milos posts from the app with a sound",
-  "note": "TikTok copy of polj-som-morava.",
+  "note": "TikTok copy of polj-som-morava. ON HOLD 2026-12-20: Milos wants better fish models.",
   "id": "ktt-som-morava",
   "media": {
     "status": "ready",
