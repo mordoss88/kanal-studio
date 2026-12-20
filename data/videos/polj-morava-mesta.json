@@ -19,14 +19,20 @@
   "note": "Hybrid Z-Image photos + procedural Blender river diorama (Milos 2026-12-20: 'use combination of z images and blender'). Work in shorts/morava-mesta/. Re-rendered 2026-12-20 with Sketchfab fish/trees (Milos approved models).",
   "id": "polj-morava-mesta",
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-polj-morava-mesta",
     "files": {
       "polj-morava-mesta.mp4": {
+        "asset_id": 911237236,
+        "name": "polj-morava-mesta.mp4",
+        "size": 9013929,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/911237236",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-polj-morava-mesta/polj-morava-mesta.mp4",
         "sha256": "772b063ddc4fcf82d3043d90770ca9ef55f2870b8c389a29ff9f4948dc850b47",
-        "size": 9013929
+        "role": "video"
       }
     },
-    "handed_over": "2026-12-20 16:18"
+    "handed_over": "2026-12-20 16:18",
+    "ingested": "2026-12-20 16:18"
   }
 }
