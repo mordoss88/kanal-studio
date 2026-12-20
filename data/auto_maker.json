@@ -1,0 +1,9 @@
+{
+  "about": "Settings for the daily auto video maker (docs/AUTO_MAKER.md). mode approve = waits for Milos's OK; veto = queues into the next free slot at least veto_hours ahead.",
+  "mode": "approve",
+  "veto_hours": 12,
+  "per_run": 1,
+  "channel": "poljoprivreda",
+  "slot": "18:00",
+  "paused": false
+}
