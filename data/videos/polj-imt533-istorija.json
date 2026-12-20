@@ -1,7 +1,7 @@
 {
   "title": "IMT 533 – istorija i anegdote (3D)",
   "file": "ready/other/imt-533-istorija.mp4",
-  "status": "scheduled",
+  "status": "posted",
   "autopilot": true,
   "runner": "actions",
   "scheduled": "2026-12-20 15:00 CET",
@@ -34,5 +34,57 @@
     },
     "handed_over": "2026-12-19 20:09",
     "ingested": "2026-12-19 20:09"
-  }
+  },
+  "publish": {
+    "instagram": {
+      "status": "published",
+      "id": "18477431155143728",
+      "url": "https://www.instagram.com/reel/DhLFCJIRpeK/",
+      "at": "2026-12-20 15:07",
+      "first_comment": {
+        "status": "posted",
+        "id": "18108545786380707",
+        "text": "Da li ste vozili ovaj traktor? Šta mu je najveća mana? 👇"
+      }
+    },
+    "facebook": {
+      "status": "published",
+      "id": "1739911081054930",
+      "url": "https://www.facebook.com/reel/1739911081054930",
+      "scheduled_for": null,
+      "at": "2026-12-20 15:07",
+      "first_comment": {
+        "status": "posted",
+        "id": "1739911081054930_993144153635967",
+        "text": "Da li ste vozili ovaj traktor? Šta mu je najveća mana? 👇"
+      }
+    },
+    "youtube": {
+      "status": "published",
+      "id": "VWDrIuPmq1Y",
+      "url": "https://youtube.com/shorts/VWDrIuPmq1Y",
+      "account": "Zanimljiva Poljoprivreda",
+      "playlists": [
+        "nothing to do"
+      ],
+      "at": "2026-12-20 15:07"
+    }
+  },
+  "stories": {
+    "instagram": {
+      "status": "error",
+      "error": "RuntimeError: Instagram story upload failed: Meta API error 400: {'debug_info': {'retriable': False, 'type': 'ProcessingFailedError', 'message': 'Request processing failed'}}",
+      "at": "2026-12-20 15:12"
+    },
+    "facebook": {
+      "status": "published",
+      "id": "1057708197348830",
+      "post_id": "1183121151314451",
+      "url": "https://www.facebook.com/stories/1480478261825840",
+      "timeline_unpublish": "200 {\"success\":true}",
+      "note": "cut to 59.5 s (stories max 60 s)",
+      "at": "2026-12-20 15:12"
+    }
+  },
+  "posted": "2026-12-20 15:12 CET"
 }
