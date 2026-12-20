@@ -1,0 +1,30 @@
+{
+  "title": "Zmaj 142 – kako radi kombajn (3D)",
+  "file": "ready/other/zmaj-142-kako-radi.mp4",
+  "status": "scheduled",
+  "autopilot": true,
+  "runner": "actions",
+  "scheduled": "2026-12-23 18:00 CET",
+  "made": "2026-12-19",
+  "length_s": 52,
+  "id": "ktt-zmaj142-3d",
+  "profile": "kombend",
+  "autopilot_platforms": [
+    "tiktok"
+  ],
+  "tiktok": "inbox",
+  "source_video": "polj-zmaj142-3d",
+  "platforms": "TikTok inbox, Milos posts from the app with a sound",
+  "caption": "Zmaj je nekad požnjeo skoro svo žito Jugoslavije 🌾 Kako radi Zmaj 142 iznutra? Radi li još neki kod vas? 👇\n3D model: FS22 mod Zmaj 142 (UzveceFS, Dovlaa31)\n#zmaj #kombajn #poljoprivreda #exyu #zetva",
+  "media": {
+    "status": "pending",
+    "release": "media-ktt-zmaj142-3d",
+    "files": {
+      "ktt-zmaj142-3d.mp4": {
+        "sha256": "5368597a85c08236901c7de638181e6e0f549f957b3d6f29e672a0e06be5bc1e",
+        "size": 9057239
+      }
+    },
+    "handed_over": "2026-12-20 10:29"
+  }
+}
