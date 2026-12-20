@@ -15,14 +15,20 @@
   "scheduled": "2026-12-21 15:00 CET",
   "note": "Milos 2026-12-20: 'race of tractors for each continent, strong hook and intense'; he picked hook A. 6 free CC BY Sketchfab models, cloud Blender CPU, race sim in shorts/continents-race/tools/sim.py. YouTube natively scheduled (publishAt) like the other Tractor Anatomy videos.",
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-ta-continents-race",
     "files": {
       "ta-continents-race.mp4": {
+        "asset_id": 911577288,
+        "name": "ta-continents-race.mp4",
+        "size": 11338292,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/911577288",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-ta-continents-race/ta-continents-race.mp4",
         "sha256": "b10616bd6e8ee55922b9035e57b13bb74ca0e0dcfe570663bef3216f35bfa9d6",
-        "size": 11338292
+        "role": "video"
       }
     },
-    "handed_over": "2026-12-20 17:40"
+    "handed_over": "2026-12-20 17:40",
+    "ingested": "2026-12-20 17:41"
   }
 }
