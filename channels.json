@@ -219,6 +219,37 @@
           "farm machinery"
         ]
       }
+    },
+    "jugolab": {
+      "tracker_profiles": [
+        "jugolab"
+      ],
+      "language": "sr",
+      "platforms": [
+        "facebook",
+        "instagram",
+        "youtube",
+        "tiktok"
+      ],
+      "slots": {
+        "weekdays": [
+          "13:00",
+          "18:00"
+        ],
+        "weekend": [
+          "13:00",
+          "18:00"
+        ]
+      },
+      "meta": {
+        "page_name": "Jugo Lab",
+        "require_name": true
+      },
+      "youtube": {
+        "category_id": 22,
+        "audited": false,
+        "handle": "@jugolab"
+      }
     }
   }
 }
