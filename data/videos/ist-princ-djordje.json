@@ -1,0 +1,33 @@
+{
+  "autopilot": true,
+  "autopilot_platforms": [
+    "instagram",
+    "facebook",
+    "youtube",
+    "tiktok"
+  ],
+  "ai_label_meta": true,
+  "runner": "actions",
+  "profile": "istorija",
+  "status": "scheduled",
+  "made": "2026-12-20",
+  "platforms": "IG+FB+YouTube via Actions at the slot; same file to TikTok inbox",
+  "id": "ist-princ-djordje",
+  "title": "Princ Đorđe šutnuo slugu i izgubio krunu",
+  "file": "ready/istorija-bez-filtera/36-princ-djordje-sluga.mp4",
+  "length_s": 62.3,
+  "scheduled": "2026-12-27 20:00 CET",
+  "caption": "Princ Đorđe Karađorđević, prestolonaslednik Srbije, 1909. je u besu šutnuo svog slugu, koji je umro nekoliko dana kasnije. ⚡\nIste godine se odrekao krune, a 1925. ga je rođeni brat kralj zatvorio u ludnicu u Toponici.\nŽrtva zavere ili princ koji je sam sebi presudio? 👇\n#istorija #karadjordjevic #princdjordje #srbija #istorijabezfiltera",
+  "note": "Book 2 Dec 14 scans batch (thread 'Make five Istorija videos from Book 2 scans'). Work files shorts/srpska-istorija/princ-odrice/. Slot set by Milos 2026-12-20.",
+  "media": {
+    "status": "pending",
+    "release": "media-ist-princ-djordje",
+    "files": {
+      "ist-princ-djordje.mp4": {
+        "sha256": "482b9ce17745cda8758c0d05ca58e12e73cedebbf8d60ee0ea9a716719dceb03",
+        "size": 10691120
+      }
+    },
+    "handed_over": "2026-12-20 20:44"
+  }
+}
