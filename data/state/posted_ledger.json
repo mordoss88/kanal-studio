@@ -1098,6 +1098,27 @@
    "video": "polj-imt533-istorija",
    "url": "https://youtube.com/shorts/VWDrIuPmq1Y",
    "status": "published"
+  },
+  {
+   "key": "lovelies:instagram",
+   "sha256": "67a904d976b7ae07c88de58b6a4f2e81269c305f1a8802e265334e08084e6d91",
+   "video": "kh-s2-x03-s2-recap",
+   "url": "https://www.instagram.com/reel/DhLGqpEvVLD/",
+   "status": "published"
+  },
+  {
+   "key": "lovelies:facebook",
+   "sha256": "67a904d976b7ae07c88de58b6a4f2e81269c305f1a8802e265334e08084e6d91",
+   "video": "kh-s2-x03-s2-recap",
+   "url": "https://www.facebook.com/reel/2398127551038990",
+   "status": "published"
+  },
+  {
+   "key": "lovelies:youtube",
+   "sha256": "67a904d976b7ae07c88de58b6a4f2e81269c305f1a8802e265334e08084e6d91",
+   "video": "kh-s2-x03-s2-recap",
+   "url": "https://youtube.com/shorts/oMkXY0qfV9I",
+   "status": "published"
   }
  ]
 }

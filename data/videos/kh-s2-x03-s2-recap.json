@@ -2,7 +2,7 @@
   "id": "kh-s2-x03-s2-recap",
   "profile": "lovelies",
   "title": "Kampala Hearts S2 Special: Season 2 in 60 Seconds",
-  "status": "scheduled",
+  "status": "posted",
   "file": "ready/lovelies-kampala-hearts/s2/special-x03-s2-recap.mp4",
   "length_s": 53.0,
   "made": "2026-12-07",
@@ -43,6 +43,45 @@
       "caption_to_paste": "Kampala Hearts • S2 Special: Season 2 in 60 Seconds 💔\nA neighbour from hell, two mamas, a stolen collection… and TWINS 👶👶\nAll of Season 2 in one minute.\nYour favourite part? Which? 👇\n#kampalahearts #ugandandrama #kampala #uganda #lovestory",
       "chat_message": "TikTok inbox: Kampala Hearts S2 Special: Season 2 in 60 Seconds\nOpen TikTok, tap the inbox notification, paste this caption, add a sound, turn the AI label ON (mandatory, never skip it), check Stitch/Duet/Comments are ON, Post.\n\nKampala Hearts • S2 Special: Season 2 in 60 Seconds 💔\nA neighbour from hell, two mamas, a stolen collection… and TWINS 👶👶\nAll of Season 2 in one minute.\nYour favourite part? Which? 👇\n#kampalahearts #ugandandrama #kampala #uganda #lovestory",
       "at": "2026-12-20 14:08"
+    },
+    "instagram": {
+      "status": "published",
+      "id": "17903355111397311",
+      "url": "https://www.instagram.com/reel/DhLGqpEvVLD/",
+      "at": "2026-12-20 15:21"
+    },
+    "facebook": {
+      "status": "published",
+      "id": "2398127551038990",
+      "url": "https://www.facebook.com/reel/2398127551038990",
+      "scheduled_for": null,
+      "at": "2026-12-20 15:21"
+    },
+    "youtube": {
+      "status": "published",
+      "id": "oMkXY0qfV9I",
+      "url": "https://youtube.com/shorts/oMkXY0qfV9I",
+      "account": "Kiki Tells",
+      "playlists": [
+        "nothing to do"
+      ],
+      "at": "2026-12-20 15:21"
     }
-  }
+  },
+  "stories": {
+    "instagram": {
+      "status": "error",
+      "error": "RuntimeError: Instagram story upload failed: Meta API error 400: {'debug_info': {'retriable': False, 'type': 'ProcessingFailedError', 'message': 'Request processing failed'}}",
+      "at": "2026-12-20 15:26"
+    },
+    "facebook": {
+      "status": "published",
+      "id": "1008727401895790",
+      "post_id": "2742686256185486",
+      "url": "https://www.facebook.com/stories/1491062974088781",
+      "timeline_unpublish": "200 {\"success\":true}",
+      "at": "2026-12-20 15:26"
+    }
+  },
+  "posted": "2026-12-20 15:26 CET"
 }
