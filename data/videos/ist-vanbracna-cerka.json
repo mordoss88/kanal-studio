@@ -15,25 +15,25 @@
   "id": "ist-vanbracna-cerka",
   "title": "Tajna ćerka kralja Aleksandra",
   "file": "ready/istorija-bez-filtera/35-vanbracna-cerka-kralja.mp4",
-  "length_s": 58.2,
+  "length_s": 80.8,
   "scheduled": "2026-12-25 20:00 CET",
   "caption": "Kralj Aleksandar Karađorđević imao je vanbračnu ćerku Jelenu, rođenu poslednjeg dana 1920. u Beogradu. 👑\nPošto se sumnjalo u njegovu muškost, regentu su dovođene strane dame „da se oproba“. Jedna od njih bila je francuska lekarka.\nDržavna briga ili skandal koji je trebalo sakriti? 👇\n#istorija #kraljaleksandar #karadjordjevic #srbija #istorijabezfiltera",
   "note": "Book 2 Dec 14 scans batch (thread 'Make five Istorija videos from Book 2 scans'). Work files shorts/srpska-istorija/vanbracna-cerka/. Slot set by Milos 2026-12-20.",
   "media": {
-    "status": "ready",
+    "status": "pending",
     "release": "media-ist-vanbracna-cerka",
     "files": {
       "ist-vanbracna-cerka.mp4": {
-        "asset_id": 912269248,
-        "name": "ist-vanbracna-cerka.mp4",
-        "size": 9018660,
-        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/912269248",
-        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-ist-vanbracna-cerka/ist-vanbracna-cerka.mp4",
-        "sha256": "d7538427837d57fffc3513e94d9b19ddcf5faa81b5ccdcba51a8255337488383",
-        "role": "video"
+        "sha256": "c57a9e912939192d807f755a32e339b5472389f1061eebdceb696b3395272f39",
+        "size": 15098430
+      },
+      "ist-vanbracna-cerka-tiktok.mp4": {
+        "sha256": "7c8aaab35885e17c8cd3e1eba0b8dbe137ac04233794f8365452bedc80e0bdfd",
+        "size": 14892208
       }
     },
-    "handed_over": "2026-12-20 20:43",
-    "ingested": "2026-12-20 20:43"
-  }
+    "handed_over": "2026-12-20 22:15"
+  },
+  "file_tiktok": "ready/istorija-bez-filtera/35-vanbracna-cerka-kralja-tiktok.mp4",
+  "note_sound": "2026-12-20 Milos: FB/IG/YT get an original Lyria music bed; TikTok gets the voice-only file (no music) for 2 weeks, then reconsider."
 }
