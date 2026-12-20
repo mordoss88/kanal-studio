@@ -115,16 +115,25 @@ def mark_seen(ids):
 
 
 def _page_for(cid, ig):
-    # FB comment ids start with the page's post id prefix; try both pages.
+    # Any page token can READ a public FB comment, so "readable" is not enough:
+    # on Facebook only the owning page's token gets can_hide=true. Without this,
+    # likes/replies/hides on Poljo comments went out with the Istorija token.
+    fallback = None
     for page in PAGES:
-        for platform in ("instagram" if ig else "facebook",):
-            try:
-                a = _tok(page, platform)
+        try:
+            a = _tok(page, "instagram" if ig else "facebook")
+            if ig:
                 _get(a["page_token"], cid, fields="id")
                 return a
-            except (urllib.error.HTTPError, KeyError):
-                continue
-    raise SystemExit(f"comment {cid} not found on either page")
+            r = _get(a["page_token"], cid, fields="id,can_hide")
+            if r.get("can_hide"):
+                return a
+            fallback = fallback or a
+        except (urllib.error.HTTPError, KeyError):
+            continue
+    if fallback:
+        return fallback
+    raise SystemExit(f"comment {cid} not found on any page")
 
 
 def like(cid):
