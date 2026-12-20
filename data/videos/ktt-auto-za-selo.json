@@ -1,0 +1,30 @@
+{
+  "title": "5 jeftinih auta za selo (top lista)",
+  "file": "ready/zanimljiva-poljoprivreda/auto-za-selo-top5.mp4",
+  "status": "ready",
+  "autopilot": true,
+  "runner": "actions",
+  "made": "2026-12-20",
+  "length_s": 65,
+  "note": "TikTok copy of polj-auto-za-selo. Top 5 cheap cars for farmers (Milos 2026-12-20). Real Wikimedia photos + AI hook scene, Algenib voice. Work in shorts/auto-za-poljoprivrednike/. Waiting for Milos's review + slot.",
+  "profile": "kombend",
+  "autopilot_platforms": [
+    "tiktok"
+  ],
+  "tiktok": "inbox",
+  "source_video": "polj-auto-za-selo",
+  "caption": "5 jeftinih auta za selo: stane prase, džak đubriva i tašta 😄 Niva ili Doblo? #poljoprivreda #selo #polovniautomobili #ladaniva #fiatdoblo",
+  "platforms": "TikTok inbox, Milos posts from the app with a sound",
+  "id": "ktt-auto-za-selo",
+  "media": {
+    "status": "pending",
+    "release": "media-ktt-auto-za-selo",
+    "files": {
+      "ktt-auto-za-selo.mp4": {
+        "sha256": "cd851062e42697096bfc534900315abe3a5d6d53eeff7086c21a9d9021851010",
+        "size": 8059875
+      }
+    },
+    "handed_over": "2026-12-20 15:59"
+  }
+}
