@@ -1,25 +1,25 @@
 {
-  "at": "2026-12-20T21:31+00:00",
+  "at": "2026-12-20T21:33+00:00",
   "formats": {
-    "advice": {
-      "x": 0.33,
-      "posts": 62,
-      "median": 4654
-    },
-    "matchup": {
-      "x": 10.59,
-      "posts": 8,
-      "median": 150327
-    },
     "toplist": {
       "x": 0.22,
       "posts": 11,
       "median": 3152
     },
+    "advice": {
+      "x": 0.33,
+      "posts": 62,
+      "median": 4654
+    },
     "whatif": {
       "x": 1.92,
       "posts": 6,
       "median": 27203
+    },
+    "matchup": {
+      "x": 10.59,
+      "posts": 8,
+      "median": 150327
     }
   },
   "series": {
