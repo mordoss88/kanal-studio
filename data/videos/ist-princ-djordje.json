@@ -20,14 +20,20 @@
   "caption": "Princ Đorđe Karađorđević, prestolonaslednik Srbije, 1909. je u besu šutnuo svog slugu, koji je umro nekoliko dana kasnije. ⚡\nIste godine se odrekao krune, a 1925. ga je rođeni brat kralj zatvorio u ludnicu u Toponici.\nŽrtva zavere ili princ koji je sam sebi presudio? 👇\n#istorija #karadjordjevic #princdjordje #srbija #istorijabezfiltera",
   "note": "Book 2 Dec 14 scans batch (thread 'Make five Istorija videos from Book 2 scans'). Work files shorts/srpska-istorija/princ-odrice/. Slot set by Milos 2026-12-20.",
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-ist-princ-djordje",
     "files": {
       "ist-princ-djordje.mp4": {
+        "asset_id": 912272710,
+        "name": "ist-princ-djordje.mp4",
+        "size": 10691120,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/912272710",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-ist-princ-djordje/ist-princ-djordje.mp4",
         "sha256": "482b9ce17745cda8758c0d05ca58e12e73cedebbf8d60ee0ea9a716719dceb03",
-        "size": 10691120
+        "role": "video"
       }
     },
-    "handed_over": "2026-12-20 20:44"
+    "handed_over": "2026-12-20 20:44",
+    "ingested": "2026-12-20 20:45"
   }
 }
