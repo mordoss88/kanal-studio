@@ -1182,6 +1182,13 @@
    "video": "kh-s2-x04-brian-lies",
    "url": "https://youtube.com/shorts/KMmpS9sTJxs",
    "status": "private-needs-tap"
+  },
+  {
+   "key": "poljoprivreda:facebook",
+   "sha256": "9c41db8436ca047ea006fa5b891f629f6b3eb45718b50ab69353d05b5112d55d",
+   "video": "pfb-traktor-do-10000",
+   "url": "https://www.facebook.com/reel/1632732578897135",
+   "status": "published"
   }
  ]
 }
