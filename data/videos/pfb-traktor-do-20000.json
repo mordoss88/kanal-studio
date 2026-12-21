@@ -10,7 +10,7 @@
   "source_video": "polj-traktor-do-20000",
   "title": "Najbolji traktor do 20.000 evra",
   "file": "ready/other/traktor-do-20000.mp4",
-  "scheduled": "2026-12-22 19:30 CET",
+  "scheduled": "2026-12-24 12:00 CET",
   "caption": "Imaš 20.000 € za traktor? 🚜 Top 5 koji su prava stvar. Cene su okvirne, sa oglasa.\n\nAli pazi: broj 3, \"Sremac 680 DT\", ne postoji. Izmislili smo ga, a izgleda sasvim stvarno. Slika, cena, opis, sve. Ako je to prošlo kod tebe, zapitaj se šta još na internetu gutaš bez provere. Ne veruj ničemu samo zato što izgleda stvarno. 🧠\n\nJesi li ga prepoznao pre nego što smo rekli? 👇\n\nFoto: Wikimedia Commons (CC BY-SA / CC0): Fraxinus Croat, Raf24, Benoît Prieur, Jwh i drugi.\n#traktor #johndeere #poljoprivreda #zetor #zanimljivapoljoprivreda",
   "runner": "actions",
   "note": "Backfill onto new FB page, 2/day (Milos 2026-12-13). Needs handoff + meta:poljo-fb in TOKENS_JSON. Hold lifted: Milos 2026-12-15 evening: no Koma FB/YouTube, tractor videos stay on Poljo.",

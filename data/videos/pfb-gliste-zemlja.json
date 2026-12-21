@@ -10,7 +10,7 @@
   "source_video": "polj-gliste-zemlja",
   "title": "Glista je tvoj prijatelj",
   "file": "ready/zanimljiva-poljoprivreda/fast/09-gliste-zemlja.mp4",
-  "scheduled": "2026-12-29 19:30 CET",
+  "scheduled": "2027-01-05 19:30 CET",
   "caption": "Glista nije štetočina, ona je radnik u vašoj bašti. 🪱\nPravi tunele za vodu i vazduh, a njen izmet hrani biljke. Pokrijte zemlju slamom ili lišćem.\nImate li baštu? Šta sadite? 👇\n#bašta #zemlja #gliste #srbija #zanimljivapoljoprivreda",
   "runner": "actions",
   "note": "Backfill onto new FB page, 2/day (Milos 2026-12-13). Needs handoff + meta:poljo-fb in TOKENS_JSON.",

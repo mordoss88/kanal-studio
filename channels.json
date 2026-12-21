@@ -60,7 +60,7 @@
       "platforms": [
         "tiktok"
       ],
-      "note": "2026-12-21 (Milos): merged into Zanimljiva poljoprivreda; the dashboard shows this TikTok as Poljo's TikTok (shown_as). It stays its own channel only for the TikTok login and the ktt-* inbox queue. Renamed 2026-12-16 from Koma Trans to 'Zanimljiva poljoprivreda' (Milos); username change allowed from 2027-01-06 (@zanimljivapoljoprivreda). TikTok only. Autopilot sends queued videos (ktt-*: best Poljo advice reels, 13:00) to the TikTok inbox ~1 h before the slot; Milos finishes them in the app with a sound. Tractor/3D videos stay hand-posted. Earlier (2026-12-15): no Koma FB/YouTube.",
+      "note": "2026-12-21 (Milos): merged into Zanimljiva poljoprivreda; the dashboard shows this TikTok as Poljo's TikTok (shown_as). It stays its own channel only for the TikTok login and the ktt-* inbox queue. Renamed 2026-12-16 from Koma Trans to 'Zanimljiva poljoprivreda' (Milos); username change allowed from 2027-01-06 (@zanimljivapoljoprivreda). TikTok only. Autopilot sends queued videos (ktt-*: best Poljo advice reels, 13:00) to the TikTok inbox ~1 h before the slot; Milos finishes them in the app with a sound. Earlier (2026-12-15): no Koma FB/YouTube.",
       "youtube": {
         "category_id": 2,
         "audited": false,
@@ -82,7 +82,23 @@
           "18:00"
         ]
       },
-      "manual": false
+      "manual": false,
+      "mix": {
+        "note": "Same as poljoprivreda (Milos 2026-12-21: 3D first everywhere, 2 3D + 1 photo story a day) for the Poljo TikTok inbox queue.",
+        "proven_share": 0.7,
+        "formats": {
+          "masine-3d": "3d|imt|rakovica|traktor|tractor|tomo|zetor|kamion|kombajn|masin|mašin|ferguson|ursus|deutz|fendt|-vs-"
+        },
+        "proven": [
+          "masine-3d"
+        ],
+        "times": [
+          "12:00",
+          "16:00",
+          "19:30"
+        ],
+        "min_gap_hours": 3
+      }
     },
     "lovelies": {
       "tracker_profiles": [
@@ -174,7 +190,7 @@
         ]
       },
       "mix": {
-        "note": "Milos 2026-12-17: proven formats 70:30 vs weaker ones, keep both. On Poljo 3D tractor/machine videos beat the photo stories. Same account: at least min_gap_hours between posts.",
+        "note": "Milos 2026-12-17: proven formats 70:30 vs weaker ones, keep both. On Poljo 3D tractor/machine videos beat the photo stories. Same account: at least min_gap_hours between posts. Milos 2026-12-21: 3D first on every account: each day at least 2 3D videos (earliest slots) and 1 photo story (last slot).",
         "proven_share": 0.7,
         "formats": {
           "masine-3d": "3d|imt|rakovica|traktor|tractor|tomo|zetor|kamion|kombajn|masin|mašin|ferguson|ursus|deutz|fendt|-vs-"

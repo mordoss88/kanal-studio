@@ -10,7 +10,7 @@
   "source_video": "polj-psenica-sneg",
   "title": "Zašto pšenica voli sneg?",
   "file": "ready/zanimljiva-poljoprivreda/fast/05-psenica-sneg.mp4",
-  "scheduled": "2026-12-23 19:30 CET",
+  "scheduled": "2027-01-02 19:30 CET",
   "caption": "Pšenica voli sneg: pokriva je kao ćebe i čuva od jakih mrazeva. ❄️🌾\nI još čuva vlagu koja se u proleće polako upija u zemlju.\nImate li njivu, ili ste je nekad imali? 👇\n#pšenica #ratarstvo #njiva #srbija #zanimljivapoljoprivreda",
   "runner": "actions",
   "note": "Backfill onto new FB page, 2/day (Milos 2026-12-13). Needs handoff + meta:poljo-fb in TOKENS_JSON.",

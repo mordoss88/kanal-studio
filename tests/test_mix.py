@@ -44,10 +44,13 @@ class Mix(unittest.TestCase):
         s = self.slots()
         self.assertEqual(s["yt-story"], "2026-12-18 19:30")
         self.assertEqual(s["pinned-3d"], "2026-12-18 13:00")
-        # Dec 18 has room for one more proven video (16:00 is 3 h from both fixed posts); then evenings first
+        # Dec 18 has room for one more proven video (16:00 is 3 h from both fixed posts); then 3D first:
+        # the earliest slots of the day go to 3D, the photo story gets the last one
         self.assertEqual(s["traktor-0"], "2026-12-18 16:00")
-        self.assertEqual(s["traktor-1"], "2026-12-19 19:30")
+        self.assertEqual(s["traktor-1"], "2026-12-19 12:00")
         self.assertEqual(s["traktor-2"], "2026-12-19 16:00")
+        self.assertEqual(s["traktor-3"], "2026-12-20 12:00")
+        self.assertTrue(all(s[k].endswith("19:30") for k in s if k.startswith("story") and s[k] >= "2026-12-19"))
         per_day = {}
         for vid, slot in s.items():
             per_day.setdefault(slot[:10], []).append(vid)
@@ -55,6 +58,20 @@ class Mix(unittest.TestCase):
             self.assertLessEqual(sum(1 for i in ids if "story" in i), 1, day)
         self.assertEqual(r["unplaced"], [])
         self.assertTrue(all(v.startswith("story") for v in [k for k, x in s.items() if x >= "2026-12-21"]))
+        self.assertEqual(mix.gap_clashes("poljoprivreda", start=self.now), [])
+
+    def test_3d_first_per_account_and_multi_platform_before_backfill(self):
+        # Milos 2026-12-21: everywhere 3D first, at least 2 3D + 1 photo story a day
+        self.video("polj-story", "2026-12-18 12:00")
+        self.video("pfb-traktor-old", "2026-12-18 16:00", autopilot_platforms=["facebook"])
+        self.video("polj-3d-a", "2026-12-19 18:00")
+        self.video("polj-3d-b", "2026-12-20 15:00")
+        mix.rebalance("poljoprivreda", apply=True, now=self.now)
+        s = self.slots()
+        self.assertEqual(s["polj-3d-a"], "2026-12-18 12:00")
+        self.assertEqual(s["polj-3d-b"], "2026-12-18 16:00")
+        self.assertEqual(s["polj-story"], "2026-12-18 19:30")
+        self.assertEqual(s["pfb-traktor-old"], "2026-12-19 12:00")
         self.assertEqual(mix.gap_clashes("poljoprivreda", start=self.now), [])
 
     def test_gap_fix_moves_the_movable_post_earlier_same_day(self):
