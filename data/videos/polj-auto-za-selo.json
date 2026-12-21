@@ -1,12 +1,12 @@
 {
   "title": "5 jeftinih auta za selo (top lista)",
   "file": "ready/zanimljiva-poljoprivreda/auto-za-selo-top5.mp4",
-  "status": "ready",
+  "status": "scheduled",
   "autopilot": true,
   "runner": "actions",
   "made": "2026-12-20",
   "length_s": 65,
-  "note": "Top 5 cheap cars for farmers (Milos 2026-12-20). Real Wikimedia photos + AI hook scene, Algenib voice. Work in shorts/auto-za-poljoprivrednike/. Waiting for Milos's review + slot.",
+  "note": "Top 5 cheap cars for farmers (Milos 2026-12-20). Real Wikimedia photos + AI hook scene, Algenib voice. Work in shorts/auto-za-poljoprivrednike/. Milos said go 2026-12-21; next free Poljo slot.",
   "profile": "poljoprivreda",
   "autopilot_platforms": [
     "instagram",
@@ -33,5 +33,6 @@
     },
     "handed_over": "2026-12-20 15:57",
     "ingested": "2026-12-20 15:58"
-  }
+  },
+  "scheduled": "2026-12-25 15:00 CET"
 }
