@@ -24,7 +24,8 @@ from . import stats, store
 BUILD = store.TOOL_DIR / "build"
 PATH = os.environ.get("STATS_PATH", "stats-x7k2")
 NAMES = {"istorija": "Istorija bez filtera", "lovelies": "Kiki Tells", "poljoprivreda": "Zanimljiva poljoprivreda",
-         "kombend": "Poljo TikTok (ex Koma)", "tractoranatomy": "Tractor Anatomy"}
+         "tractoranatomy": "Tractor Anatomy"}
+# kombend (ex Koma TikTok) shows inside poljoprivreda since 2026-12-21: channels.json "shown_as".
 
 
 def _n(v):
@@ -570,6 +571,7 @@ def build_planned(now=None, out=None):
         if status not in STATUS or v.get("profile") in (None, "none"):
             continue
         cid, ch = _channel(v["profile"])
+        cid = store.shown_as(cid) if cid else cid
         base = {"id": v["id"], "title": v.get("title") or v["id"], "cid": cid,
                 "channel": NAMES.get(cid) or names.get(v["profile"], v["profile"])}
         platforms = list(v.get("autopilot_platforms") or ch.get("platforms", []))
@@ -691,8 +693,9 @@ def _tiktok_state(out):
         acc = v.get("tiktok_account") or cid
         if mode != "no" and acc:
             cands.append((v, acc, store.parse_slot(v.get("scheduled")), mode))
+    shown = {c: (p or {}).get("tiktok") for c, p in ((out or {}).get("channels") or {}).items()}
     live = tiktok_matches([c[:3] for c in cands],
-                          {c: (p or {}).get("tiktok") for c, p in ((out or {}).get("channels") or {}).items()})
+                          {acc: shown.get(acc) or shown.get(store.shown_as(acc)) for acc in {c[1] for c in cands}})
     return cands, live
 
 
@@ -713,7 +716,8 @@ def build_tiktok(out, now=None):
         if v["id"] in live or res.get("status") in TT_DONE:
             continue
         caption = v.get("caption") or ""
-        rows.append({"id": v["id"], "cid": acc, "channel": NAMES.get(acc, acc), "title": v.get("title") or v["id"],
+        cid = store.shown_as(acc)
+        rows.append({"id": v["id"], "cid": cid, "channel": NAMES.get(cid, cid), "title": v.get("title") or v["id"],
                      "when": slot.strftime("%Y-%m-%d %H:%M"), "caption": tiktok_caption(caption),
                      "tags_cut": max(0, len(re.findall(r"#\w+", caption)) - 5),
                      "sound": v.get("sound") or "", "sound_hint": "" if v.get("sound") else TT_SOUNDS.get(acc, ""),

@@ -38,6 +38,10 @@ const ev=(m,body)=>({httpMethod:m,body,headers:{"x-nf-site-id":"S"},blobs:Buffer
  // YouTube cap
  store.snapshot.yt.used=1499;store.snapshot.parts["istorija|youtube"].at=0;const c2=calls.length;
  await live.handler(ev("POST"));assert(!calls.slice(c2).some(u=>u.includes("googleapis")),"cap respected");
+ // a channel that lost its keys (kombend folded into poljoprivreda, 2026-12-21) drops out of the view
+ store.snapshot.parts["kombend|tiktok"]={at:Date.now(),rows:[{id:"k1",views:1}]};store.snapshot.followers.kombend={tiktok:165};
+ r=JSON.parse((await live.handler(ev("GET"))).body);
+ assert(!r.parts["kombend|tiktok"]&&!r.followers.kombend,"stale channel pruned");assert(r.parts["istorija|instagram"]);
  // no storage
  r=await live.handler({httpMethod:"GET",headers:{}});assert.equal(r.statusCode,503);
  console.log("live.js OK");

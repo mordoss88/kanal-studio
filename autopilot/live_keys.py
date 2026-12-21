@@ -51,8 +51,11 @@ def build(notes=None):
                 k["tt"] = {"token": a["access_token"], "expires_at": int(a.get("access_expires_at") or 0)}
             except Exception as e:  # noqa: BLE001  the other platforms still go live
                 notes.append(f"{name} tiktok: {e}")
-        if k:
-            keys["channels"][name] = k
+        if k:   # a folded channel (channels.json "shown_as") lends its logins to the one it shows inside
+            tgt = keys["channels"].setdefault(store.shown_as(name), {})
+            for p, v in k.items():
+                if p not in tgt or store.shown_as(name) == name:
+                    tgt[p] = v
     return keys
 
 

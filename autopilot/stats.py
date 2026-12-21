@@ -260,6 +260,8 @@ def pull(write_tracker=True):
         meta = store.account(f"meta:{name}")
         fbmeta = store.meta_account(name, "facebook")   # FB may live on another Page (meta.fb_account)
         out.setdefault("avatars", {})[name] = _avatars(name, meta)
+        if meta and fbmeta is not meta:   # never the old page's picture (old Poljo FB, retired 2026-12-16)
+            out["avatars"][name].pop("facebook", None)
         if meta and fbmeta and fbmeta is not meta:
             try:
                 out["avatars"][name]["facebook"] = _img(G + fbmeta["page_id"] + f"/picture?width=96&height=96&access_token={fbmeta['page_token']}")
@@ -268,12 +270,17 @@ def pull(write_tracker=True):
         if meta:
             try:
                 out.setdefault("followers", {})[name] = _followers(meta)
-                if fbmeta is not meta:
+                if fbmeta is not meta:   # the old page's count must never stand in for the new page
+                    out["followers"][name].pop("facebook", None)
+                if fbmeta and fbmeta is not meta:
                     out["followers"][name]["facebook"] = requests.get(G + fbmeta["page_id"], params={
                         "fields": "followers_count", "access_token": fbmeta["page_token"]}).json().get("followers_count")
             except Exception as e:
                 notes.append(f"{name} followers: {e}")
             for p, fn, acct in (("instagram", _ig, meta), ("facebook", _fb, fbmeta)):
+                if not acct:
+                    notes.append(f"{name} {p}: no login")
+                    continue
                 try:
                     res[p] = fn(acct)
                 except Exception as e:
@@ -291,6 +298,8 @@ def pull(write_tracker=True):
                 notes.append(f"{name} tiktok: {e}")
         if res:
             out["channels"][name] = res
+    for k in ("channels", "followers", "avatars"):   # e.g. kombend's TikTok shows inside poljoprivreda
+        out[k] = store.fold_shown(out.get(k) or {})
     errs = out.pop("_yt_watch_errors", [])
     if errs:
         notes.append("YouTube watch time unavailable (" + errs[0] + (f", +{len(errs) - 1} more" if len(errs) > 1 else "")

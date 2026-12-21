@@ -1,5 +1,5 @@
 {
-  "about": "One entry per channel. tracker_profiles = tracker.json profile ids that belong to it. platforms = where 'post' publishes. meta.page_name must match the Facebook Page name exactly (used by 'auth meta'). youtube.audited flips uploads from private to public once Google approves the API audit. slots: posting times (Belgrade) used by 'plan'; weekdays/weekend lists of HH:MM. meta.page_aliases: other names the page may have (e.g. before a rename); meta.page_id is filled after the first auth so later renames still match. meta.require_name: when true, posting is refused unless the live Facebook Page name equals meta.page_name (guard added 2026-12-04 for the poljoprivreda rename). stories: platforms where every reel posted by the scheduler is also posted as a Story (Milos OK 2026-12-15; empty list or AUTOPILOT_NO_STORIES=1 turns it off).",
+  "about": "One entry per channel. tracker_profiles = tracker.json profile ids that belong to it. platforms = where 'post' publishes. meta.page_name must match the Facebook Page name exactly (used by 'auth meta'). youtube.audited flips uploads from private to public once Google approves the API audit. slots: posting times (Belgrade) used by 'plan'; weekdays/weekend lists of HH:MM. meta.page_aliases: other names the page may have (e.g. before a rename); meta.page_id is filled after the first auth so later renames still match. meta.require_name: when true, posting is refused unless the live Facebook Page name equals meta.page_name (guard added 2026-12-04 for the poljoprivreda rename). stories: platforms where every reel posted by the scheduler is also posted as a Story (Milos OK 2026-12-15; empty list or AUTOPILOT_NO_STORIES=1 turns it off). shown_as: show this channel's stats inside another channel on the dashboard (kombend -> poljoprivreda, 2026-12-21); its logins and posting queue stay its own.",
   "channels": {
     "istorija": {
       "tracker_profiles": [
@@ -55,11 +55,12 @@
       "tracker_profiles": [
         "kombend"
       ],
+      "shown_as": "poljoprivreda",
       "language": "sr",
       "platforms": [
         "tiktok"
       ],
-      "note": "Renamed 2026-12-16 from Koma Trans to 'Zanimljiva poljoprivreda' (Milos); username change allowed from 2027-01-06 (@zanimljivapoljoprivreda). TikTok only. Autopilot sends queued videos (ktt-*: best Poljo advice reels, 13:00) to the TikTok inbox ~1 h before the slot; Milos finishes them in the app with a sound. Tractor/3D videos stay hand-posted. Earlier (2026-12-15): no Koma FB/YouTube.",
+      "note": "2026-12-21 (Milos): merged into Zanimljiva poljoprivreda; the dashboard shows this TikTok as Poljo's TikTok (shown_as). It stays its own channel only for the TikTok login and the ktt-* inbox queue. Renamed 2026-12-16 from Koma Trans to 'Zanimljiva poljoprivreda' (Milos); username change allowed from 2027-01-06 (@zanimljivapoljoprivreda). TikTok only. Autopilot sends queued videos (ktt-*: best Poljo advice reels, 13:00) to the TikTok inbox ~1 h before the slot; Milos finishes them in the app with a sound. Tractor/3D videos stay hand-posted. Earlier (2026-12-15): no Koma FB/YouTube.",
       "youtube": {
         "category_id": 2,
         "audited": false,

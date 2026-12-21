@@ -36,12 +36,25 @@ exports.handler = async (event) => {
   catch (e) { return res(502, { state: "error", detail: String(e.message || e).slice(0, 200) }); }
   snap = snap || { parts: {}, followers: {} };
   if (!keys || !keys.channels) return res(200, { state: "no_keys", ...view(snap) });
+  prune(snap, keys);
   const now = Date.now(), jobs = plan(snap, keys, mode, now);
   if (!jobs.length) return res(200, { state: "fresh", ...view(snap) });
   await run(jobs, snap, now, DEADLINE[mode]);
   try { await B.set("snapshot", snap); } catch (e) { return res(200, { state: "unsaved", ...view(snap) }); }
   return res(200, { state: "updated", ...view(snap) });
 };
+
+// Drop parts and followers of channels or platforms that have no login in "keys" any more, e.g. the
+// ex-Koma TikTok that shows inside poljoprivreda since 2026-12-21 ("kombend|tiktok" would come back as
+// its own tab on the page otherwise).
+function prune(snap, keys) {
+  const has = (c, p) => { const k = keys.channels[c] || {}; return !!k[{ instagram: "ig", facebook: "fb", tiktok: "tt", youtube: "yt" }[p]]; };
+  for (const key of Object.keys(snap.parts || {})) { const [c, p] = key.split("|"); if (!has(c, p)) delete snap.parts[key]; }
+  for (const c of Object.keys(snap.followers || {})) {
+    for (const p of Object.keys(snap.followers[c] || {})) if (!has(c, p)) delete snap.followers[c][p];
+    if (!Object.keys(snap.followers[c]).length) delete snap.followers[c];
+  }
+}
 
 // ---- what to refresh
 function pacificDay(t) { return new Date(t).toLocaleDateString("en-CA", { timeZone: "America/Los_Angeles" }); }
@@ -216,4 +229,4 @@ function blobs(event) {
   };
 }
 
-exports._test = { plan, run, view, blobs, pacificDay };
+exports._test = { plan, run, view, blobs, pacificDay, prune };
