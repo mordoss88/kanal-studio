@@ -34,5 +34,15 @@
     "ingested": "2026-12-10 14:02"
   },
   "runner": "actions",
-  "tiktok": "inbox"
+  "tiktok": "inbox",
+  "publish": {
+    "tiktok": {
+      "status": "in-inbox-needs-tap",
+      "publish_id": "v_inbox_file~v2.7721747291475822598",
+      "note": "Open TikTok, tap the inbox notification, paste caption, turn ON the AI label (mandatory, never skip), check Stitch + Duet + Comments are ON, post.",
+      "caption_to_paste": "Kampala Hearts • S2 Special: Brian's Top Lies 💔\nFree rent. Five hundred pieces. \"The designer trusts me completely.\" 🐍\nEvery lie Brian Ssali told, until the runway caught him.\nWorst villain: Brian or Grace? Who? 👇\n#kampalahearts #ugandandrama #kampala #uganda #lovestory",
+      "chat_message": "TikTok inbox: Kampala Hearts S2 Special: Brian's Top Lies\nOpen TikTok, tap the inbox notification, paste this caption, add a sound, turn the AI label ON (mandatory, never skip it), check Stitch/Duet/Comments are ON, Post.\n\nKampala Hearts • S2 Special: Brian's Top Lies 💔\nFree rent. Five hundred pieces. \"The designer trusts me completely.\" 🐍\nEvery lie Brian Ssali told, until the runway caught him.\nWorst villain: Brian or Grace? Who? 👇\n#kampalahearts #ugandandrama #kampala #uganda #lovestory",
+      "at": "2026-12-21 14:23"
+    }
+  }
 }
