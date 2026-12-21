@@ -18,14 +18,20 @@
   "note": "TikTok copy of polj-som-morava. Re-rendered 2026-12-21 with the realistic Sketchfab som (Milos: use the picks).",
   "id": "ktt-som-morava",
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-ktt-som-morava",
     "files": {
       "ktt-som-morava.mp4": {
+        "asset_id": 915280359,
+        "name": "ktt-som-morava.mp4",
+        "size": 6994923,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/915280359",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-ktt-som-morava/ktt-som-morava.mp4",
         "sha256": "da1049e40349534f2d295c9034b3de7ec1ce8e1929958edb909d9ff6d828a0e8",
-        "size": 6994923
+        "role": "video"
       }
     },
-    "handed_over": "2026-12-21 11:30"
+    "handed_over": "2026-12-21 11:30",
+    "ingested": "2026-12-21 11:31"
   }
 }
