@@ -47,5 +47,15 @@
   },
   "file_tiktok": "ready/istorija-bez-filtera/36-princ-djordje-sluga-tiktok.mp4",
   "note_sound": "2026-12-20 Milos: FB/IG/YT get an original Lyria music bed; TikTok gets the voice-only file (no music) for 2 weeks, then reconsider.",
-  "note_slot": "2026-12-21 Milos: Princ Đorđe tonight, Vanbračna ćerka Dec 25."
+  "note_slot": "2026-12-21 Milos: Princ Đorđe tonight, Vanbračna ćerka Dec 25.",
+  "publish": {
+    "tiktok": {
+      "status": "in-inbox-needs-tap",
+      "publish_id": "v_inbox_file~v2.7721816485244667924",
+      "note": "Open TikTok, tap the inbox notification, paste caption, turn ON the AI label (mandatory, never skip), check Stitch + Duet + Comments are ON, post.",
+      "caption_to_paste": "Princ Đorđe Karađorđević, prestolonaslednik Srbije, 1909. je u besu šutnuo svog slugu, koji je umro nekoliko dana kasnije. ⚡\nIste godine se odrekao krune, a 1925. ga je rođeni brat kralj zatvorio u ludnicu u Toponici.\nŽrtva zavere ili princ koji je sam sebi presudio? 👇\n#istorija #karadjordjevic #princdjordje #srbija #istorijabezfiltera",
+      "chat_message": "TikTok inbox: Princ Đorđe šutnuo slugu i izgubio krunu\nOpen TikTok, tap the inbox notification, paste this caption, add a sound, turn the AI label ON (mandatory, never skip it), check Stitch/Duet/Comments are ON, Post.\n\nPrinc Đorđe Karađorđević, prestolonaslednik Srbije, 1909. je u besu šutnuo svog slugu, koji je umro nekoliko dana kasnije. ⚡\nIste godine se odrekao krune, a 1925. ga je rođeni brat kralj zatvorio u ludnicu u Toponici.\nŽrtva zavere ili princ koji je sam sebi presudio? 👇\n#istorija #karadjordjevic #princdjordje #srbija #istorijabezfiltera",
+      "at": "2026-12-21 18:53"
+    }
+  }
 }
