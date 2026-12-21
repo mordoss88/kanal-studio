@@ -19,14 +19,20 @@
   "note": "Procedural Blender som (wels catfish), murky Morava river, x-ray insides. Work in shorts/riba-morava/. Milos 2026-12-20: 'som is ok'. Re-rendered 2026-12-21 with the realistic Sketchfab som (Milos: use the picks).",
   "id": "polj-som-morava",
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-polj-som-morava",
     "files": {
       "polj-som-morava.mp4": {
+        "asset_id": 915274727,
+        "name": "polj-som-morava.mp4",
+        "size": 6989048,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/915274727",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-polj-som-morava/polj-som-morava.mp4",
         "sha256": "29115751bc5491c9696e2f332939f07becc1034357f0ed6f339a60c30421577c",
-        "size": 6989048
+        "role": "video"
       }
     },
-    "handed_over": "2026-12-21 11:29"
+    "handed_over": "2026-12-21 11:29",
+    "ingested": "2026-12-21 11:29"
   }
 }
