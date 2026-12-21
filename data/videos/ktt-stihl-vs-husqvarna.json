@@ -1,12 +1,12 @@
 {
   "title": "Stihl ili Husqvarna? (5 rundi)",
   "file": "ready/zanimljiva-poljoprivreda/stihl-vs-husqvarna.mp4",
-  "status": "ready",
+  "status": "hold",
   "autopilot": true,
   "runner": "actions",
   "made": "2026-12-21",
   "length_s": 64,
-  "note": "TikTok copy of polj-stihl-vs-husqvarna. Waiting for Milos's review + slot.",
+  "note": "ON HOLD (Milos 2026-12-21): doesn't like it, viewers know the real differences; topic on hold.",
   "profile": "kombend",
   "autopilot_platforms": [
     "tiktok"
