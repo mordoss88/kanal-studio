@@ -1,0 +1,31 @@
+{
+  "id": "ktt-ursus-c360",
+  "title": "Ursus C-360 može da pukne na pola (3D)",
+  "file": "ready/other/ursus-c360-3d.mp4",
+  "status": "scheduled",
+  "autopilot": true,
+  "runner": "actions",
+  "scheduled": "2026-12-25 16:00 CET",
+  "made": "2026-12-17",
+  "length_s": 57,
+  "profile": "kombend",
+  "autopilot_platforms": [
+    "tiktok"
+  ],
+  "tiktok": "inbox",
+  "caption": "Ursus C-360 može da pukne na pola 😳 Ursus ili IMT 560, ko pobeđuje u vuči? 👇 (3D model: FS25 Ursus pack, Miziuu i dr.)\n#ursus #traktor #imt #poljoprivreda #exyu",
+  "source_video": "polj-ursus-c360",
+  "platforms": "TikTok inbox, Milos posts from the app with a sound",
+  "note": "TikTok copy of polj-ursus-c360.",
+  "media": {
+    "status": "pending",
+    "release": "media-ktt-ursus-c360",
+    "files": {
+      "ktt-ursus-c360.mp4": {
+        "sha256": "9423902145937d2834798745053c69532ae09e005a1c09da0c96cabc11a7be36",
+        "size": 9357996
+      }
+    },
+    "handed_over": "2026-12-21 23:50"
+  }
+}
