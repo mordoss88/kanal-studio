@@ -19,14 +19,20 @@
   "platforms": "Poljo IG+FB+YouTube via Actions; TikTok copy = ktt-ursus-c360",
   "note": "Blender 3D Ursus C-360 story (viewer request). English cut ready/other/ursus-c360-3d-en.mp4 for Tractor Anatomy. Milos 2026-12-21: 'schedule both'.",
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-polj-ursus-c360",
     "files": {
       "polj-ursus-c360.mp4": {
+        "asset_id": 918296283,
+        "name": "polj-ursus-c360.mp4",
+        "size": 9357996,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/918296283",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-polj-ursus-c360/polj-ursus-c360.mp4",
         "sha256": "9423902145937d2834798745053c69532ae09e005a1c09da0c96cabc11a7be36",
-        "size": 9357996
+        "role": "video"
       }
     },
-    "handed_over": "2026-12-21 23:49"
+    "handed_over": "2026-12-21 23:49",
+    "ingested": "2026-12-21 23:49"
   }
 }
