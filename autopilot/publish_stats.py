@@ -857,6 +857,9 @@ def hold_last_good(out):
     try:
         hist, _ = breakout.fetch_history(PATH)
         n = breakout.hold_last_good(out, hist, breakout.fetch_stats(PATH))
+        miss = out.pop("missing", [])
+        if miss:
+            out["notes"].append("no answer this run from " + ", ".join(miss) + "; showing the last good posts")
         if n:
             out["notes"].append(f"{n} posts got lower numbers than before from the platform API "
                                 "(usually a Meta glitch); showing the last good numbers for them")

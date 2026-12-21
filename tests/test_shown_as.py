@@ -68,3 +68,20 @@ def test_old_poljo_page_never_shows(monkeypatch):
     assert out["followers"]["poljoprivreda"] == {"instagram": 50}
     assert out["avatars"]["poljoprivreda"] == {"instagram": "ig.png"}
     assert set(out["channels"]["poljoprivreda"]) == {"instagram"}
+
+
+def test_platform_that_failed_this_run_keeps_last_rows(monkeypatch):
+    """2026-12-21: a run where Meta fails for Poljo FB must not drop millions of views from the totals."""
+    _ch(monkeypatch)
+    prev = {"channels": {"poljoprivreda": {"facebook": [{"id": "f1", "views": 3_000_000}],
+                                           "instagram": [{"id": "i1", "views": 5}]},
+                         "lovelies": {"facebook": [{"id": "g", "views": 9}]}}}
+    out = {"channels": {"poljoprivreda": {"instagram": [{"id": "i1", "views": 6}]}},
+           "notes": ["poljoprivreda facebook: HTTP 500", "lovelies facebook: no login"]}
+    breakout.hold_last_good(out, {}, prev)
+    assert out["channels"]["poljoprivreda"]["facebook"] == [{"id": "f1", "views": 3_000_000, "stale": True}]
+    assert "lovelies" not in out["channels"]          # removed on purpose: not brought back
+    assert out["missing"] == ["poljoprivreda facebook"]
+    out = {"channels": {}, "notes": ["kombend tiktok: timeout"]}
+    breakout.hold_last_good(out, {}, {"channels": {"poljoprivreda": {"tiktok": [{"id": "t", "views": 1}]}}})
+    assert out["channels"]["poljoprivreda"]["tiktok"][0]["stale"]

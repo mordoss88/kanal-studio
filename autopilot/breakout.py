@@ -107,6 +107,15 @@ def hold_last_good(out, hist, prev):
             for r in rows:
                 old[f"{c}|{p}|{r.get('id')}"] = r
     held = 0
+    # A whole platform missing this run (its API call failed, e.g. Meta down for a run) would drop all its
+    # views from the totals ("my views went millions down", 2026-12-21). Keep last run's rows, marked stale.
+    # Only when this run tried that platform and got an error, so a platform removed on purpose stays gone.
+    out["missing"] = []
+    for c, plats in ((prev or {}).get("channels") or {}).items():
+        for p, rows in plats.items():
+            if p not in out["channels"].get(c, {}) and rows and _expected(out, c, p):
+                out["channels"].setdefault(c, {})[p] = [{**r, "stale": True} for r in rows]
+                out["missing"].append(f"{c} {p}")
     for c, plats in out["channels"].items():
         for p, rows in plats.items():
             for r in rows:
@@ -126,6 +135,16 @@ def hold_last_good(out, hist, prev):
                     r["stale"] = True
                     held += 1
     return held
+
+
+def _expected(out, c, p):
+    """True when this run tried platform p for channel c and got an error (a note "<c> <p>: <error>";
+    the note's channel may be one shown inside c, e.g. kombend inside poljoprivreda)."""
+    for n in out.get("notes") or []:
+        who, sep, rest = str(n).partition(" ")
+        if sep and store.shown_as(who) == c and rest.startswith(p + ":") and rest != p + ": no login":
+            return True
+    return False
 
 
 def _live(r, now):
