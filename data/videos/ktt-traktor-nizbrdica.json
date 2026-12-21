@@ -18,14 +18,20 @@
   "platforms": "TikTok inbox, Milos posts from the app with a sound",
   "note": "TikTok copy of polj-traktor-nizbrdica.",
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-ktt-traktor-nizbrdica",
     "files": {
       "ktt-traktor-nizbrdica.mp4": {
+        "asset_id": 918291381,
+        "name": "ktt-traktor-nizbrdica.mp4",
+        "size": 8412364,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/918291381",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-ktt-traktor-nizbrdica/ktt-traktor-nizbrdica.mp4",
         "sha256": "0c026a4dce09f9934af0e6139e66cb23c363e402ef6914cad86dc873ab2aa72a",
-        "size": 8412364
+        "role": "video"
       }
     },
-    "handed_over": "2026-12-21 23:48"
+    "handed_over": "2026-12-21 23:48",
+    "ingested": "2026-12-21 23:48"
   }
 }
