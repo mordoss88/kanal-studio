@@ -17,14 +17,20 @@
   "platforms": "TikTok inbox, Milos posts from the app with a sound",
   "id": "ktt-stihl-vs-husqvarna",
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-ktt-stihl-vs-husqvarna",
     "files": {
       "ktt-stihl-vs-husqvarna.mp4": {
+        "asset_id": 914790510,
+        "name": "ktt-stihl-vs-husqvarna.mp4",
+        "size": 8396014,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/914790510",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-ktt-stihl-vs-husqvarna/ktt-stihl-vs-husqvarna.mp4",
         "sha256": "e24a2936b4e256b6a9002f14e73c98500cb420f5f8adda9228b04a2391f32c0c",
-        "size": 8396014
+        "role": "video"
       }
     },
-    "handed_over": "2026-12-21 09:25"
+    "handed_over": "2026-12-21 09:25",
+    "ingested": "2026-12-21 09:25"
   }
 }
