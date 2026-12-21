@@ -36,8 +36,26 @@ KEEP_H = 30 * 24
 PEERS, MIN_PEERS = 20, 5
 RANK = {"breakout": 1, "viral": 2}
 PL = {"facebook": "Facebook", "instagram": "Instagram", "youtube": "YouTube", "tiktok": "TikTok"}
-NAMES = {"istorija": "Istorija bez filtera", "lovelies": "Kiki Tells", "poljoprivreda": "Zanimljiva poljoprivreda",
-         "kombend": "Poljo TikTok (ex Koma)"}
+NAMES = {"istorija": "Istorija bez filtera", "lovelies": "Kiki Tells", "poljoprivreda": "Zanimljiva poljoprivreda"}
+
+
+def fold(data):
+    """Last run's history/stats with folded channels (channels.json "shown_as", e.g. kombend's TikTok
+    inside poljoprivreda since 2026-12-21) moved under the channel they show as, so baselines,
+    Growth lines and held numbers carry on instead of starting over."""
+    if not isinstance(data, dict):
+        return data
+    if isinstance(data.get("videos"), dict):
+        vids = {}
+        for k, pts in data["videos"].items():
+            vids.setdefault(store.fold_key(k), pts)
+        data["videos"] = vids
+    if isinstance(data.get("daily"), dict):
+        data["daily"] = {d: store.fold_shown(v) for d, v in data["daily"].items()}
+    for k in ("channels", "followers", "avatars"):
+        if isinstance(data.get(k), dict):
+            data[k] = store.fold_shown(data[k])
+    return data
 
 
 def _t(v):
@@ -60,7 +78,7 @@ def fetch_history(path):
         if r.status_code == 404:
             return {}, None
         r.raise_for_status()
-        return r.json(), None
+        return fold(r.json()), None
     except Exception as e:  # noqa: BLE001 - never break the dashboard for this
         return {}, f"breakout history: {e}"
 
@@ -70,7 +88,7 @@ def fetch_stats(path):
     try:
         r = requests.get(f"{SITE}/{path}/stats.json", timeout=20, headers={"Cache-Control": "no-cache"})
         r.raise_for_status()
-        return r.json()
+        return fold(r.json())
     except Exception:  # noqa: BLE001 - never break the dashboard for this
         return None
 

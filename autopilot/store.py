@@ -43,6 +43,36 @@ def channels():
     return load_json(CHANNELS, {})["channels"]
 
 
+def shown_as(name):
+    """Channel the dashboard shows this one under. channels.json "shown_as" folds a channel into another
+    (2026-12-21, Milos: the ex-Koma TikTok "Zanimljiva poljoprivreda" is Poljo's TikTok, so kombend's
+    TikTok shows inside poljoprivreda). Posting still runs per channel with its own logins."""
+    return (channels().get(name) or {}).get("shown_as") or name
+
+
+def fold_shown(d):
+    """{channel: {platform: v}} -> same with folded channels merged into the one they are shown as.
+    The target keeps its own value when both have one platform."""
+    if not isinstance(d, dict):
+        return d
+    out = {}
+    for c in sorted(d, key=lambda c: shown_as(c) != c):   # targets first, so their own values win
+        v, t = d[c], shown_as(c)
+        if t == c or not isinstance(v, dict):
+            out[c] = {**v, **out[c]} if isinstance(v, dict) and isinstance(out.get(c), dict) else v
+        else:
+            tgt = out.setdefault(t, {})
+            for p, x in v.items():
+                tgt.setdefault(p, x)
+    return out
+
+
+def fold_key(key):
+    """"kombend|tiktok|123" -> "poljoprivreda|tiktok|123" (history.json post keys)."""
+    c, sep, rest = key.partition("|")
+    return shown_as(c) + sep + rest
+
+
 def channel_for_profile(profile):
     for name, ch in channels().items():
         if profile in ch.get("tracker_profiles", [name]):
