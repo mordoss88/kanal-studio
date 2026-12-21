@@ -18,14 +18,20 @@
   "platforms": "Poljo IG+FB+YouTube via Actions; TikTok copy = ktt-stihl-vs-husqvarna",
   "id": "polj-stihl-vs-husqvarna",
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-polj-stihl-vs-husqvarna",
     "files": {
       "polj-stihl-vs-husqvarna.mp4": {
+        "asset_id": 914786263,
+        "name": "polj-stihl-vs-husqvarna.mp4",
+        "size": 8396014,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/914786263",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-polj-stihl-vs-husqvarna/polj-stihl-vs-husqvarna.mp4",
         "sha256": "e24a2936b4e256b6a9002f14e73c98500cb420f5f8adda9228b04a2391f32c0c",
-        "size": 8396014
+        "role": "video"
       }
     },
-    "handed_over": "2026-12-21 09:23"
+    "handed_over": "2026-12-21 09:23",
+    "ingested": "2026-12-21 09:24"
   }
 }
