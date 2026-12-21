@@ -1,0 +1,30 @@
+{
+  "title": "Stihl ili Husqvarna? (5 rundi)",
+  "file": "ready/zanimljiva-poljoprivreda/stihl-vs-husqvarna.mp4",
+  "status": "ready",
+  "autopilot": true,
+  "runner": "actions",
+  "made": "2026-12-21",
+  "length_s": 64,
+  "note": "TikTok copy of polj-stihl-vs-husqvarna. Waiting for Milos's review + slot.",
+  "profile": "kombend",
+  "autopilot_platforms": [
+    "tiktok"
+  ],
+  "tiktok": "inbox",
+  "source_video": "polj-stihl-vs-husqvarna",
+  "caption": "U Srbiji se svaka testera zove štil, čak i kad je Husqvarna 😄 Ko pobeđuje? #stihl #husqvarna #motornatestera #drva #selo",
+  "platforms": "TikTok inbox, Milos posts from the app with a sound",
+  "id": "ktt-stihl-vs-husqvarna",
+  "media": {
+    "status": "pending",
+    "release": "media-ktt-stihl-vs-husqvarna",
+    "files": {
+      "ktt-stihl-vs-husqvarna.mp4": {
+        "sha256": "e24a2936b4e256b6a9002f14e73c98500cb420f5f8adda9228b04a2391f32c0c",
+        "size": 8396014
+      }
+    },
+    "handed_over": "2026-12-21 09:25"
+  }
+}
