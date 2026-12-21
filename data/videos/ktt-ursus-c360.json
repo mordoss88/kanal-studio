@@ -18,14 +18,20 @@
   "platforms": "TikTok inbox, Milos posts from the app with a sound",
   "note": "TikTok copy of polj-ursus-c360.",
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-ktt-ursus-c360",
     "files": {
       "ktt-ursus-c360.mp4": {
+        "asset_id": 918301073,
+        "name": "ktt-ursus-c360.mp4",
+        "size": 9357996,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/918301073",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-ktt-ursus-c360/ktt-ursus-c360.mp4",
         "sha256": "9423902145937d2834798745053c69532ae09e005a1c09da0c96cabc11a7be36",
-        "size": 9357996
+        "role": "video"
       }
     },
-    "handed_over": "2026-12-21 23:50"
+    "handed_over": "2026-12-21 23:50",
+    "ingested": "2026-12-21 23:50"
   }
 }
