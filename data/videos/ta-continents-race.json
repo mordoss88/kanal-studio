@@ -1,7 +1,7 @@
 {
   "id": "ta-continents-race",
   "profile": "tractoranatomy-yt",
-  "status": "scheduled",
+  "status": "ready",
   "made": "2026-12-20",
   "title": "One tractor from every continent: drag race (Tractor Anatomy #6)",
   "file": "ready/tractor-anatomy/06-continents-race.mp4",
@@ -12,8 +12,8 @@
   ],
   "tiktok": "no",
   "caption": "One Tractor From Every Continent Raced — The 830 HP Favourite Loses #shorts\n\nSix continents, six tractors, one 200 m drag race. Europe's Claas Axion, North America's 830-horsepower John Deere 9RX, Brazil's Valtra A750, India's Swaraj 855, Africa's Massey Ferguson 165 and New Zealand's Little Grey Fergie, the tractor model Sir Edmund Hillary took to the South Pole in 1958.\n\nWhy the biggest one loses: big tractors are geared to pull, not to run. The 9RX tops out at 40 km/h; the Axion does 50.\n\nWhich continent deserves a rematch?\n\nSimulation based on factory top speed, weight and engine power (traction-limited start, governed top speed). Sources: Deere 9RX 830 spec page and OECD tractor test reports; tractordata.com (Claas Axion 870); Guia Sobratema (Valtra A750 0.6-36.2 km/h); khetigaadi (Swaraj 855 FE); tractor-specs.net (MF 165); Nebraska Tractor Test (Ferguson TE-20); nzhistory.govt.nz (Hillary reaches the South Pole, 4 January 1958).\n\n3D models (CC BY 4.0, Sketchfab): \"Claas Axion\" by socolouy, \"John Deere Trekker 9RX\" by superwortel, \"Valtra A750 - RICK MODDING\" by Rick_modding_, \"swaraj 855 tractor\" by sanjaysinghfazilka, \"Massey Ferguson tractor\" by heredita-scan, \"Old tractor - Ferguson TE20\" by kird3rf. HDRI and textures: Poly Haven (CC0). Animated with Blender; narration is AI voice. 3D simulation, not real footage (AI/3D label on).\n\n#tractor #johndeere #claas #masseyferguson #tractorrace",
-  "scheduled": "2026-12-21 15:00 CET",
-  "note": "Milos 2026-12-20: 'race of tractors for each continent, strong hook and intense'; he picked hook A. 6 free CC BY Sketchfab models, cloud Blender CPU, race sim in shorts/continents-race/tools/sim.py. YouTube natively scheduled (publishAt) like the other Tractor Anatomy videos. Milos OK'd on a card 2026-12-20 22:14.",
+  "scheduled": "2026-12-22 15:00 CET",
+  "note": "Milos 2026-12-20: 'race of tractors for each continent, strong hook and intense'; he picked hook A. 6 free CC BY Sketchfab models, cloud Blender CPU, race sim in shorts/continents-race/tools/sim.py. YouTube natively scheduled (publishAt) like the other Tractor Anatomy videos. Milos OK'd on a card 2026-12-20 22:14. 2026-12-21: Milos spotted wobbly Claas front wheels; first upload GFs8eFq1h98 deleted on his OK, fixed re-render goes up Tue Dec 22 15:00.",
   "media": {
     "status": "ready",
     "release": "media-ta-continents-race",
@@ -30,15 +30,5 @@
     },
     "handed_over": "2026-12-20 17:40",
     "ingested": "2026-12-20 17:41"
-  },
-  "publish": {
-    "youtube": {
-      "status": "scheduled",
-      "id": "GFs8eFq1h98",
-      "url": "https://youtube.com/shorts/GFs8eFq1h98",
-      "account": "Tractor Anatomy",
-      "at": "2026-12-20 22:15",
-      "publish_at": "2026-12-21 15:00"
-    }
   }
 }
