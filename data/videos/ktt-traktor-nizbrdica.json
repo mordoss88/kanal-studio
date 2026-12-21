@@ -1,0 +1,31 @@
+{
+  "id": "ktt-traktor-nizbrdica",
+  "title": "Nizbrdo sa prikolicom: ne koči kočnicom (3D)",
+  "file": "ready/other/traktor-nizbrdica-kocenje-v2.mp4",
+  "status": "scheduled",
+  "autopilot": true,
+  "runner": "actions",
+  "scheduled": "2026-12-24 16:00 CET",
+  "made": "2026-12-20",
+  "length_s": 94,
+  "profile": "kombend",
+  "autopilot_platforms": [
+    "tiktok"
+  ],
+  "tiktok": "inbox",
+  "caption": "Ovaj traktor je zakočio i baš zato se preklopio 😳 Evo kako se pravilno spušta. A vi: niska brzina ili kočnica? 👇\n#traktor #imt #prikolica #poljoprivreda #bezbednost",
+  "source_video": "polj-traktor-nizbrdica",
+  "platforms": "TikTok inbox, Milos posts from the app with a sound",
+  "note": "TikTok copy of polj-traktor-nizbrdica.",
+  "media": {
+    "status": "pending",
+    "release": "media-ktt-traktor-nizbrdica",
+    "files": {
+      "ktt-traktor-nizbrdica.mp4": {
+        "sha256": "0c026a4dce09f9934af0e6139e66cb23c363e402ef6914cad86dc873ab2aa72a",
+        "size": 8412364
+      }
+    },
+    "handed_over": "2026-12-21 23:48"
+  }
+}
