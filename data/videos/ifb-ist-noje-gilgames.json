@@ -1,7 +1,7 @@
 {
   "id": "ifb-ist-noje-gilgames",
   "profile": "istorija",
-  "status": "scheduled",
+  "status": "posted",
   "autopilot": true,
   "autopilot_platforms": [
     "facebook"
@@ -17,7 +17,8 @@
   "note": "FB repost, Milos 2026-12-14. Old reel deleted by the runner right before posting.",
   "replaces_fb": {
     "video": "ist-noje-gilgames",
-    "id": "1683476983560362"
+    "id": "1683476983560362",
+    "deleted": "deleted"
   },
   "media": {
     "status": "ready",
@@ -35,5 +36,30 @@
     },
     "handed_over": "2026-12-10 22:19",
     "ingested": "2026-12-10 22:20"
-  }
+  },
+  "publish": {
+    "facebook": {
+      "status": "published",
+      "id": "2192508461637511",
+      "url": "https://www.facebook.com/reel/2192508461637511",
+      "scheduled_for": null,
+      "at": "2026-12-21 17:48",
+      "first_comment": {
+        "status": "error",
+        "error": "RuntimeError: Meta API error 400: {'message': \"Unsupported get request. Object with ID '2192508461637511' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api\", 'type"
+      }
+    }
+  },
+  "stories": {
+    "facebook": {
+      "status": "published",
+      "id": "2239981876551596",
+      "post_id": "1685734742996634",
+      "url": "https://www.facebook.com/stories/1478540475350326",
+      "timeline_unpublish": "200 {\"success\":true}",
+      "note": "cut to 59.5 s (stories max 60 s)",
+      "at": "2026-12-21 17:50"
+    }
+  },
+  "posted": "2026-12-21 17:50 CET"
 }
