@@ -1161,6 +1161,27 @@
    "video": "kh-s2-x04-brian-lies",
    "url": null,
    "status": "in-inbox-needs-tap"
+  },
+  {
+   "key": "lovelies:instagram",
+   "sha256": "c93aac56d0081eb500a1ca20c444c340783290d78ebab1cd99b6cb2059c41b7e",
+   "video": "kh-s2-x04-brian-lies",
+   "url": "https://www.instagram.com/reel/DhNrvbNxJ-x/",
+   "status": "published"
+  },
+  {
+   "key": "lovelies:facebook",
+   "sha256": "c93aac56d0081eb500a1ca20c444c340783290d78ebab1cd99b6cb2059c41b7e",
+   "video": "kh-s2-x04-brian-lies",
+   "url": "https://www.facebook.com/reel/1866215261351056",
+   "status": "published"
+  },
+  {
+   "key": "lovelies:youtube",
+   "sha256": "c93aac56d0081eb500a1ca20c444c340783290d78ebab1cd99b6cb2059c41b7e",
+   "video": "kh-s2-x04-brian-lies",
+   "url": "https://youtube.com/shorts/KMmpS9sTJxs",
+   "status": "private-needs-tap"
   }
  ]
 }

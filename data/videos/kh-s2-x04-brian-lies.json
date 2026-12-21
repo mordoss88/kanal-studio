@@ -2,7 +2,7 @@
   "id": "kh-s2-x04-brian-lies",
   "profile": "lovelies",
   "title": "Kampala Hearts S2 Special: Brian's Top Lies",
-  "status": "scheduled",
+  "status": "posted",
   "file": "ready/lovelies-kampala-hearts/s2/special-x04-brian-lies.mp4",
   "length_s": 58.1,
   "made": "2026-12-07",
@@ -43,6 +43,45 @@
       "caption_to_paste": "Kampala Hearts • S2 Special: Brian's Top Lies 💔\nFree rent. Five hundred pieces. \"The designer trusts me completely.\" 🐍\nEvery lie Brian Ssali told, until the runway caught him.\nWorst villain: Brian or Grace? Who? 👇\n#kampalahearts #ugandandrama #kampala #uganda #lovestory",
       "chat_message": "TikTok inbox: Kampala Hearts S2 Special: Brian's Top Lies\nOpen TikTok, tap the inbox notification, paste this caption, add a sound, turn the AI label ON (mandatory, never skip it), check Stitch/Duet/Comments are ON, Post.\n\nKampala Hearts • S2 Special: Brian's Top Lies 💔\nFree rent. Five hundred pieces. \"The designer trusts me completely.\" 🐍\nEvery lie Brian Ssali told, until the runway caught him.\nWorst villain: Brian or Grace? Who? 👇\n#kampalahearts #ugandandrama #kampala #uganda #lovestory",
       "at": "2026-12-21 14:23"
+    },
+    "instagram": {
+      "status": "published",
+      "id": "18133506701486863",
+      "url": "https://www.instagram.com/reel/DhNrvbNxJ-x/",
+      "at": "2026-12-21 15:23"
+    },
+    "facebook": {
+      "status": "published",
+      "id": "1866215261351056",
+      "url": "https://www.facebook.com/reel/1866215261351056",
+      "scheduled_for": null,
+      "at": "2026-12-21 15:23"
+    },
+    "youtube": {
+      "status": "private-needs-tap",
+      "id": "KMmpS9sTJxs",
+      "url": "https://youtube.com/shorts/KMmpS9sTJxs",
+      "account": "Kiki Tells",
+      "playlists": [
+        "nothing to do"
+      ],
+      "at": "2026-12-21 15:23"
     }
-  }
+  },
+  "stories": {
+    "instagram": {
+      "status": "error",
+      "error": "RuntimeError: Instagram story upload failed: Meta API error 400: {'debug_info': {'retriable': False, 'type': 'ProcessingFailedError', 'message': 'Request processing failed'}}",
+      "at": "2026-12-21 15:29"
+    },
+    "facebook": {
+      "status": "published",
+      "id": "1503382371220093",
+      "post_id": "1545046887464189",
+      "url": "https://www.facebook.com/stories/1491062974088781",
+      "timeline_unpublish": "200 {\"success\":true}",
+      "at": "2026-12-21 15:29"
+    }
+  },
+  "posted": "2026-12-21 15:29 CET"
 }
