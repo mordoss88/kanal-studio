@@ -10,7 +10,7 @@
   "source_video": "polj-krompir-sladak",
   "title": "Krompir ti je sladak?",
   "file": "ready/zanimljiva-poljoprivreda/fast/03-krompir-sladak.mp4",
-  "scheduled": "2026-12-25 19:30 CET",
+  "scheduled": "2027-01-03 19:30 CET",
   "caption": "Ako ti je krompir sladak, bio je prehladno. 🥔\nDrži ga u mraku na oko 6-8 stepeni, a jabuke posebno, jer etilen kvari povrće.\nGde vi čuvate krompir preko zime, podrum ili trap? 👇\n#krompir #zimnica #podrum #srbija #zanimljivapoljoprivreda",
   "runner": "actions",
   "note": "Backfill onto new FB page, 2/day (Milos 2026-12-13). Needs handoff + meta:poljo-fb in TOKENS_JSON.",

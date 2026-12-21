@@ -23,11 +23,12 @@ channels.json, per channel (only channels with "mix" are re-planned; the gap che
 Re-planning only moves videos that nothing has touched yet: status scheduled, runner actions, no
 platform result at all (a YouTube upload with a publishAt stays where it is), slot after today,
 and no "pin": true. Fixed videos keep their slot and count toward the mix and the gaps.
-Each day gets len(times) slots: one for the other formats when the share allows it (3 slots at
-70% -> 2 proven + 1 other), the rest for proven videos. Proven videos pick first, latest slot first,
-so they get the evening.
-When the proven videos run out, the other format keeps its one slot a day and the proven slots stay
-empty; the report says how many proven videos the next week still needs.
+Proven videos go first (Milos 2026-12-21: "3D videos go first, at least 2 3D and one photo story"):
+per account (channel + platform) each day gets up to 2 proven videos in the earliest slots and 1 other
+in the latest slot; new videos for several platforms are placed before single-platform backfills.
+Videos for different platforms may share a slot. When the proven videos run out, the other format
+keeps its one slot a day and the proven slots stay empty; the report says how many proven videos
+the next week still needs.
 """
 import json
 import re
@@ -153,15 +154,19 @@ def rebalance(channel, apply=False, now=None, extra=()):
     move_ids = {v["id"] for v in move}
     fixed = [(s, v) for s, v in _scheduled(vids) if v["id"] not in move_ids and s >= now - gap]
     placed = [(s, platforms(v, ch)) for s, v in fixed]
-    taken = {s for s, _ in fixed}
 
+    # 3D first (Milos 2026-12-21): new multi-platform videos before single-platform backfills,
+    # then by their old slot. Each account (channel + platform) gets per day up to proven_cap
+    # proven videos in the EARLIEST slots and other_cap others in the LATEST slot, so the day
+    # opens with 3D and ends with the photo story. Videos on different platforms can share a slot.
     def order(v):
-        return (store.parse_slot(v.get("scheduled")) or datetime.max.replace(tzinfo=store.TZ), v.get("made", ""), v["id"])
+        return (-len(platforms(v, ch)), store.parse_slot(v.get("scheduled")) or datetime.max.replace(tzinfo=store.TZ),
+                v.get("made", ""), v["id"])
     proven = sorted((v for v in move if is_proven(v, mix)), key=order)
     other = sorted((v for v in move if not is_proven(v, mix)), key=order)
 
     def fits(slot, plats):
-        if slot in taken or slot <= now + timedelta(minutes=30):
+        if slot <= now + timedelta(minutes=30):
             return False
         return all(abs(slot - s) >= gap or not (plats & p) for s, p in placed)
 
@@ -170,23 +175,23 @@ def rebalance(channel, apply=False, now=None, extra=()):
     for _ in range(90):
         if not proven and not other:
             break
-        fixed_today = [v for s, v in fixed if s.date() == day]
-        p_room = proven_cap - sum(1 for v in fixed_today if is_proven(v, mix))
-        o_room = other_cap - sum(1 for v in fixed_today if not is_proven(v, mix))
+        count = {}
+        for s, v in fixed:
+            if s.date() == day:
+                for p in platforms(v, ch):
+                    k = (p, is_proven(v, mix))
+                    count[k] = count.get(k, 0) + 1
         slots = [datetime.combine(day, t, store.TZ) for t in times]
-        for queue, room in ((proven, p_room), (other, o_room)):
-            # proven take the evening first; the other format gets the latest slot still free
-            for s in sorted(slots, reverse=True):
-                if room <= 0 or not queue:
-                    break
-                for i, v in enumerate(queue):
-                    if fits(s, platforms(v, ch)):
-                        queue.pop(i)
+        for queue, kind, cap, slot_order in ((proven, True, proven_cap, slots), (other, False, other_cap, slots[::-1])):
+            for s in slot_order:
+                for v in list(queue):
+                    plats = platforms(v, ch)
+                    if all(count.get((p, kind), 0) < cap for p in plats) and fits(s, plats):
+                        queue.remove(v)
                         new[v["id"]] = s
-                        placed.append((s, platforms(v, ch)))
-                        taken.add(s)
-                        room -= 1
-                        break
+                        placed.append((s, plats))
+                        for p in plats:
+                            count[(p, kind)] = count.get((p, kind), 0) + 1
         day += timedelta(days=1)
 
     moves = []

@@ -10,7 +10,7 @@
   "source_video": "polj-imt-top6",
   "title": "Top 5 IMT traktora",
   "file": "ready/other/imt-top-5.mp4",
-  "scheduled": "2026-12-22 16:00 CET",
+  "scheduled": "2026-12-23 16:00 CET",
   "caption": "Traktor koji je vukao Jugoslaviju 🚜 Top 5 IMT traktora: od 560 do legendarnog 533.\nKoji IMT je bio u vašem dvorištu? 👇\n\nFoto: Wikimedia Commons (CC BY-SA / CC0): Делфина, Petar Milošević, Mihailo Jovanović, Srđan Popović, Andy Mabbett, Fallaner\n#imt #traktor #imt539 #poljoprivreda #zanimljivapoljoprivreda",
   "runner": "actions",
   "note": "Backfill onto new FB page, 2/day (Milos 2026-12-13). Needs handoff + meta:poljo-fb in TOKENS_JSON. Hold lifted: Milos 2026-12-15 evening: no Koma FB/YouTube, tractor videos stay on Poljo.",
