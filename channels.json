@@ -226,9 +226,6 @@
       ],
       "language": "sr",
       "platforms": [
-        "facebook",
-        "instagram",
-        "youtube",
         "tiktok"
       ],
       "slots": {
@@ -241,15 +238,7 @@
           "18:00"
         ]
       },
-      "meta": {
-        "page_name": "Jugo Lab",
-        "require_name": true
-      },
-      "youtube": {
-        "category_id": 22,
-        "audited": false,
-        "handle": "@jugolab"
-      }
+      "note": "Testing channel (Milos 2026-12-20/21): TikTok only for now; add FB/IG/YouTube only if views are good. Autopilot sends queued videos to the TikTok inbox ~1 h before the slot; Milos finishes them in the app with a sound."
     }
   }
 }
