@@ -1,0 +1,32 @@
+{
+  "id": "polj-ursus-c360",
+  "title": "Ursus C-360 može da pukne na pola (3D)",
+  "file": "ready/other/ursus-c360-3d.mp4",
+  "status": "scheduled",
+  "autopilot": true,
+  "runner": "actions",
+  "scheduled": "2026-12-25 16:00 CET",
+  "made": "2026-12-17",
+  "length_s": 57,
+  "profile": "poljoprivreda",
+  "autopilot_platforms": [
+    "instagram",
+    "facebook",
+    "youtube"
+  ],
+  "caption": "Ursus C-360 nema klasičnu šasiju: motor i menjač su zavrnuti jedan za drugi, pa kad ga preopteretiš, pukne baš na tom spoju. 💥\nZetorov rođak iz Poljske: 4 cilindra, 3,1 L, 52 KS, oko 282.000 komada od 1976. do 1994. Polovan i danas oko 4.000–4.600 €.\n\nUrsus ili IMT 560: ko bi pobedio u vuči? 👇\n\nNa vaš zahtev iz komentara 🙌\n3D model: FS25 Ursus C355-C360 Pack (Miziuu, Driver300, Gracjan26, Prezes, Orzech, ZlotowkaScammer) · 3D simulacija\n\n#ursus #ursusc360 #traktor #poljoprivreda #exyu",
+  "tiktok": "no",
+  "platforms": "Poljo IG+FB+YouTube via Actions; TikTok copy = ktt-ursus-c360",
+  "note": "Blender 3D Ursus C-360 story (viewer request). English cut ready/other/ursus-c360-3d-en.mp4 for Tractor Anatomy. Milos 2026-12-21: 'schedule both'.",
+  "media": {
+    "status": "pending",
+    "release": "media-polj-ursus-c360",
+    "files": {
+      "polj-ursus-c360.mp4": {
+        "sha256": "9423902145937d2834798745053c69532ae09e005a1c09da0c96cabc11a7be36",
+        "size": 9357996
+      }
+    },
+    "handed_over": "2026-12-21 23:49"
+  }
+}
