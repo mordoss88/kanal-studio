@@ -4,7 +4,7 @@
   "title": "Šargarepa u pesku do proleća",
   "file": "ready/zanimljiva-poljoprivreda/11-sargarepa-pesak.mp4",
   "caption": "Šargarepa u pesku ostaje hrskava do proleća. 🥕\nPesak drži vlagu, a podrum hladnoću. Slažite redom i pazite da se ne dodiruju.\nGde vi čuvate šargarepu preko zime? 👇\n#šargarepa #podrum #zima #srbija #zanimljivapoljoprivreda",
-  "status": "scheduled",
+  "status": "posted",
   "autopilot": true,
   "runner": "actions",
   "autopilot_platforms": [
@@ -31,5 +31,16 @@
     },
     "handed_over": "2026-12-16 01:14",
     "ingested": "2026-12-16 01:15"
-  }
+  },
+  "publish": {
+    "tiktok": {
+      "status": "in-inbox-needs-tap",
+      "publish_id": "v_inbox_file~v2.7721725936725788724",
+      "note": "Open TikTok, tap the inbox notification, paste caption, turn ON the AI label (mandatory, never skip), check Stitch + Duet + Comments are ON, post.",
+      "caption_to_paste": "Šargarepa u pesku ostaje hrskava do proleća. 🥕\nPesak drži vlagu, a podrum hladnoću. Slažite redom i pazite da se ne dodiruju.\nGde vi čuvate šargarepu preko zime? 👇\n#šargarepa #podrum #zima #srbija #zanimljivapoljoprivreda",
+      "chat_message": "TikTok inbox: Šargarepa u pesku do proleća\nOpen TikTok, tap the inbox notification, paste this caption, add a sound, turn the AI label ON (mandatory, never skip it), check Stitch/Duet/Comments are ON, Post.\n\nŠargarepa u pesku ostaje hrskava do proleća. 🥕\nPesak drži vlagu, a podrum hladnoću. Slažite redom i pazite da se ne dodiruju.\nGde vi čuvate šargarepu preko zime? 👇\n#šargarepa #podrum #zima #srbija #zanimljivapoljoprivreda",
+      "at": "2026-12-21 13:02"
+    }
+  },
+  "posted": "2026-12-21 13:02 CET"
 }

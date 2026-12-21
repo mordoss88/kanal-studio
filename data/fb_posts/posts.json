@@ -39,12 +39,18 @@
       "id": "ist-q-kralj-milan",
       "channel": "istorija",
       "at": "2026-12-21 13:00",
-      "status": "approved",
+      "status": "published",
       "message": "Kralj Milan Obrenović se 1889. odrekao prestola. Imao je 34 godine. Otišao je u Pariz i tamo živeo kao kockar i bonvivan. 👑🎲\n\nDa ste vi na njegovom mestu: presto i Srbija, ili sloboda i Pariz? 👇\n\nOd sutra u 20h dvodelna priča o kralju Milanu i kraljici Nataliji.",
       "image": "ist-kralj-milan.jpg",
       "image_kind": "real-photo",
       "image_source": "arhiva (javno vlasništvo)",
-      "approved": "Milos 2026-12-15"
+      "approved": "Milos 2026-12-15",
+      "result": {
+        "status": "published",
+        "id": "1478540475350326_122119062483558509",
+        "url": "https://www.facebook.com/1478540475350326_122119062483558509",
+        "at": "2026-12-21 13:02"
+      }
     },
     {
       "id": "polj-q-krecenje",
