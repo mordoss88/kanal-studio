@@ -56,6 +56,44 @@
       "caption_to_paste": "Princ Đorđe Karađorđević, prestolonaslednik Srbije, 1909. je u besu šutnuo svog slugu, koji je umro nekoliko dana kasnije. ⚡\nIste godine se odrekao krune, a 1925. ga je rođeni brat kralj zatvorio u ludnicu u Toponici.\nŽrtva zavere ili princ koji je sam sebi presudio? 👇\n#istorija #karadjordjevic #princdjordje #srbija #istorijabezfiltera",
       "chat_message": "TikTok inbox: Princ Đorđe šutnuo slugu i izgubio krunu\nOpen TikTok, tap the inbox notification, paste this caption, add a sound, turn the AI label ON (mandatory, never skip it), check Stitch/Duet/Comments are ON, Post.\n\nPrinc Đorđe Karađorđević, prestolonaslednik Srbije, 1909. je u besu šutnuo svog slugu, koji je umro nekoliko dana kasnije. ⚡\nIste godine se odrekao krune, a 1925. ga je rođeni brat kralj zatvorio u ludnicu u Toponici.\nŽrtva zavere ili princ koji je sam sebi presudio? 👇\n#istorija #karadjordjevic #princdjordje #srbija #istorijabezfiltera",
       "at": "2026-12-21 18:53"
+    },
+    "instagram": {
+      "status": "error",
+      "error": "RuntimeError: Instagram upload failed after 8 attempts: Meta API error 400: {'debug_info': {'retriable': False, 'type': 'ProcessingFailedError', 'message': 'Request processing failed'}}",
+      "at": "2026-12-21 20:26"
+    },
+    "facebook": {
+      "status": "published",
+      "id": "2623478701413537",
+      "url": "https://www.facebook.com/reel/2623478701413537",
+      "scheduled_for": null,
+      "at": "2026-12-21 20:26",
+      "first_comment": {
+        "status": "posted",
+        "id": "2623478701413537_2974748656237784",
+        "text": "Koju zanimljivu priču iz istorije biste voleli da vidite? Pišite u komentarima 👇"
+      }
+    },
+    "youtube": {
+      "status": "published",
+      "id": "0QDk6xziNIQ",
+      "url": "https://youtube.com/shorts/0QDk6xziNIQ",
+      "account": "Istorija bez filtera TV",
+      "playlists": [
+        "nothing to do"
+      ],
+      "at": "2026-12-21 20:26"
+    }
+  },
+  "stories": {
+    "facebook": {
+      "status": "published",
+      "id": "1479265904377793",
+      "post_id": "1872891166969362",
+      "url": "https://www.facebook.com/stories/1478540475350326",
+      "timeline_unpublish": "200 {\"success\":true}",
+      "note": "cut to 59.5 s (stories max 60 s)",
+      "at": "2026-12-21 20:27"
     }
   }
 }
