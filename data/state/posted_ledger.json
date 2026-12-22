@@ -1322,6 +1322,13 @@
    "video": "ist-kralj-milan-1",
    "url": null,
    "status": "in-inbox-needs-tap"
+  },
+  {
+   "key": "lovelies:facebook",
+   "sha256": "74c69095823c4974a1c5855faffef388f6ece21d953521b9ff652b0a0ce74869",
+   "video": "kfb-kh-filler-recap",
+   "url": "https://www.facebook.com/reel/4406344993011574",
+   "status": "published"
   }
  ]
 }

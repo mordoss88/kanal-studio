@@ -18,11 +18,12 @@
   "note": "FB native schedule, YT publishAt, IG by autopilot run at the slot; TikTok by hand.",
   "publish": {
     "facebook": {
-      "status": "scheduled",
+      "status": "deleted",
       "id": "990978877427977",
       "url": "https://www.facebook.com/reel/990978877427977",
       "scheduled_for": "2026-12-08T15:30:00+01:00",
-      "at": "2026-12-05 17:46"
+      "at": "2026-12-05 17:46",
+      "note": "deleted 2026-12-22 19:02, reposted as kfb-kh-filler-recap"
     },
     "youtube": {
       "status": "scheduled",
