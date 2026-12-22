@@ -15,14 +15,20 @@
   "caption": "Tractors Play a Christmas Song With Their Engines 🎄 #shorts\n\nEvery note is a real diesel tractor engine, tuned to \"We Wish You a Merry Christmas\". Starring the IMT 539, Rakovica 65, Ursus C-360, IMT 560 and Tomo Vinković 420, classic tractors from former Yugoslavia and Poland. Sound on!\n\nMerry Christmas! Which tractor sang best?\n\n#tractor #christmas #farming",
   "note": "English copy of polj-traktor-bozic (engine-note melody). Queued for Catholic Christmas Dec 25 (coordinator pick 2026-12-22, Milos told in chat; no repost for Orthodox Christmas). YouTube natively scheduled (publishAt) like the other Tractor Anatomy videos.",
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-ta-tractors-christmas",
     "files": {
       "ta-tractors-christmas.mp4": {
+        "asset_id": 922716149,
+        "name": "ta-tractors-christmas.mp4",
+        "size": 6590417,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/922716149",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-ta-tractors-christmas/ta-tractors-christmas.mp4",
         "sha256": "433b204c50c66c88f96cb0e7921f43c438c434d2d7a4fbff1b6c33b0ac7612fd",
-        "size": 6590417
+        "role": "video"
       }
     },
-    "handed_over": "2026-12-22 17:39"
+    "handed_over": "2026-12-22 17:39",
+    "ingested": "2026-12-22 17:40"
   }
 }
