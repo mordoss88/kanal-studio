@@ -121,6 +121,8 @@
         "channel_id": "UC6tNPaEA9nH9Mlh3STC9ZWQ",
         "handle": "@kikitellsdrama"
       },
+      "ends": "2027-01-07",
+      "ends_note": "Milos 2026-12-22: Kampala Hearts Season 3 (Dec 29 - Jan 7) is the last production; no new Kiki videos after it. The runway and material checks stop warning about this channel as the date nears.",
       "slots": {
         "weekdays": [
           "18:00"
@@ -213,6 +215,8 @@
         "youtube"
       ],
       "slots": {
+        "days": ["tue", "fri"],
+        "note": "Milos 2026-12-22: no longer daily. Four more videos (mechanism explainers of machines known worldwide), then decide at 10 videos.",
         "weekdays": [
           "15:00"
         ],
