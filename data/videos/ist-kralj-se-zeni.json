@@ -1,0 +1,39 @@
+{
+  "autopilot": true,
+  "autopilot_platforms": [
+    "instagram",
+    "facebook",
+    "youtube",
+    "tiktok"
+  ],
+  "ai_label_meta": true,
+  "runner": "actions",
+  "profile": "istorija",
+  "status": "scheduled",
+  "made": "2026-12-22",
+  "platforms": "IG+FB+YouTube via Actions at the slot; TikTok inbox gets the voice-only file",
+  "id": "ist-kralj-se-zeni",
+  "title": "Kralj Petar Drugi na venčanju sedeo na jastučetu",
+  "file": "ready/istorija-bez-filtera/37-kralj-na-jastucetu.mp4",
+  "file_tiktok": "ready/istorija-bez-filtera/37-kralj-na-jastucetu-tiktok.mp4",
+  "length_s": 85.3,
+  "scheduled": "2026-12-27 20:00 CET",
+  "caption": "Kralj Petar Drugi Karađorđević oženio se u Londonu 1944. grčkom princezom Aleksandrom. 💍\nNjen otac je umro od ujeda majmuna, kraljica majka nije došla na venčanje „zbog zubobolje“, a Crnjanski piše da je mladoženja sedeo na jastučetu.\nLjubav ili politika? 👇\n#istorija #kraljpetar #karadjordjevic #jugoslavija #istorijabezfiltera",
+  "note": "Book 2 Dec 14 scans batch (thread 'Make five Istorija videos from Book 2 scans'). Work files shorts/srpska-istorija/kralj-se-zeni/.",
+  "note_sound": "2026-12-20 Milos: FB/IG/YT get an original Lyria music bed; TikTok gets the voice-only file (no music) for 2 weeks, then reconsider.",
+  "media": {
+    "status": "pending",
+    "release": "media-ist-kralj-se-zeni",
+    "files": {
+      "ist-kralj-se-zeni.mp4": {
+        "sha256": "a04c3f514bb8943176f439710c9aeb423e7239adbbbac1c79737a37f998c187b",
+        "size": 17321803
+      },
+      "ist-kralj-se-zeni-tiktok.mp4": {
+        "sha256": "4896fc1c7c18847c192e53111404c8b78cf579aa8079ddca34e58f5d81b0d438",
+        "size": 17257939
+      }
+    },
+    "handed_over": "2026-12-22 09:14"
+  }
+}
