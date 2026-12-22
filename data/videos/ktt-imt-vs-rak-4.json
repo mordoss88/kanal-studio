@@ -19,14 +19,20 @@
   "platforms": "TikTok inbox, Milos posts from the app with a sound",
   "note": "TikTok copy of polj-imt-vs-rak-4.",
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-ktt-imt-vs-rak-4",
     "files": {
       "ktt-imt-vs-rak-4.mp4": {
+        "asset_id": 920459758,
+        "name": "ktt-imt-vs-rak-4.mp4",
+        "size": 7732369,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/920459758",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-ktt-imt-vs-rak-4/ktt-imt-vs-rak-4.mp4",
         "sha256": "ff9054d71bb147a864b2834bca50440259c1623d2654d99879e241e06eba1916",
-        "size": 7732369
+        "role": "video"
       }
     },
-    "handed_over": "2026-12-22 09:27"
+    "handed_over": "2026-12-22 09:27",
+    "ingested": "2026-12-22 09:28"
   }
 }
