@@ -1,0 +1,31 @@
+{
+  "title": "Traktori sviraju Božićnu pesmu",
+  "file": "ready/zanimljiva-poljoprivreda/traktori-bozic.mp4",
+  "status": "scheduled",
+  "autopilot": true,
+  "runner": "actions",
+  "scheduled": "2026-12-24 19:30 CET",
+  "made": "2026-12-22",
+  "length_s": 16,
+  "note": "TikTok copy of polj-traktor-bozic.",
+  "id": "ktt-traktor-bozic",
+  "profile": "kombend",
+  "autopilot_platforms": [
+    "tiktok"
+  ],
+  "tiktok": "inbox",
+  "source_video": "polj-traktor-bozic",
+  "caption": "Traktori sviraju Božićnu pesmu 🎄🚜 Svaka nota je pravi dizel! Koji je najlepše pevao? 👇\n#traktor #bozic #imt #rakovica #exyu",
+  "platforms": "TikTok inbox, Milos posts from the app",
+  "media": {
+    "status": "pending",
+    "release": "media-ktt-traktor-bozic",
+    "files": {
+      "ktt-traktor-bozic.mp4": {
+        "sha256": "1d7e3fb878777a839bf748e941d996b9bc9481661d718f7695b9ecc303a9ce88",
+        "size": 6593409
+      }
+    },
+    "handed_over": "2026-12-22 17:04"
+  }
+}
