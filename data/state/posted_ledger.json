@@ -1280,6 +1280,27 @@
    "video": "kh-s2-x05-mama-schemes",
    "url": "https://youtube.com/shorts/n6sYloFvJeI",
    "status": "published"
+  },
+  {
+   "key": "poljoprivreda:instagram",
+   "sha256": "29115751bc5491c9696e2f332939f07becc1034357f0ed6f339a60c30421577c",
+   "video": "polj-som-morava",
+   "url": "https://www.instagram.com/reel/DhQUKzGTaHb/",
+   "status": "published"
+  },
+  {
+   "key": "poljoprivreda:facebook",
+   "sha256": "29115751bc5491c9696e2f332939f07becc1034357f0ed6f339a60c30421577c",
+   "video": "polj-som-morava",
+   "url": "https://www.facebook.com/reel/1008633835301281",
+   "status": "published"
+  },
+  {
+   "key": "poljoprivreda:youtube",
+   "sha256": "29115751bc5491c9696e2f332939f07becc1034357f0ed6f339a60c30421577c",
+   "video": "polj-som-morava",
+   "url": "https://youtube.com/shorts/D1WPR6cmDv4",
+   "status": "published"
   }
  ]
 }
