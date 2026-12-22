@@ -1308,6 +1308,13 @@
    "video": "ifb-ist-ajnstajn",
    "url": "https://www.facebook.com/reel/1196969702846417",
    "status": "published"
+  },
+  {
+   "key": "kombend:tiktok",
+   "sha256": "5ec73d2635796d73d2eef74df24a416e96708740fd633a94ff00559ebe3f34a4",
+   "video": "ktt-psenica-sneg",
+   "url": null,
+   "status": "in-inbox-needs-tap"
   }
  ]
 }
