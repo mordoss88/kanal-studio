@@ -1259,6 +1259,27 @@
    "video": "ktt-som-morava",
    "url": null,
    "status": "in-inbox-needs-tap"
+  },
+  {
+   "key": "lovelies:instagram",
+   "sha256": "cf88ef6c4756fdfcce8aa894c42bdbff9862cf95a45f5590faa56dcf617e4576",
+   "video": "kh-s2-x05-mama-schemes",
+   "url": "https://www.instagram.com/reel/DhQQgZYhFAr/",
+   "status": "published"
+  },
+  {
+   "key": "lovelies:facebook",
+   "sha256": "cf88ef6c4756fdfcce8aa894c42bdbff9862cf95a45f5590faa56dcf617e4576",
+   "video": "kh-s2-x05-mama-schemes",
+   "url": "https://www.facebook.com/reel/1642038243862726",
+   "status": "published"
+  },
+  {
+   "key": "lovelies:youtube",
+   "sha256": "cf88ef6c4756fdfcce8aa894c42bdbff9862cf95a45f5590faa56dcf617e4576",
+   "video": "kh-s2-x05-mama-schemes",
+   "url": "https://youtube.com/shorts/n6sYloFvJeI",
+   "status": "published"
   }
  ]
 }

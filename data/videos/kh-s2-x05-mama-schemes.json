@@ -2,7 +2,7 @@
   "id": "kh-s2-x05-mama-schemes",
   "profile": "lovelies",
   "title": "Kampala Hearts S2 Special: Mama's Craziest Schemes",
-  "status": "scheduled",
+  "status": "posted",
   "file": "ready/lovelies-kampala-hearts/s2/special-x05-mama-schemes.mp4",
   "length_s": 53.4,
   "made": "2026-12-07",
@@ -43,6 +43,45 @@
       "caption_to_paste": "Kampala Hearts • S2 Special: Mama's Craziest Schemes 💔\nMatooke wars, reverse psychology and 10 million shillings 💸\nMama Nakato will do ANYTHING for her daughter.\nIs your mama like this? Yes? 👇\n#kampalahearts #ugandandrama #kampala #uganda #lovestory",
       "chat_message": "TikTok inbox: Kampala Hearts S2 Special: Mama's Craziest Schemes\nOpen TikTok, tap the inbox notification, paste this caption, add a sound, turn the AI label ON (mandatory, never skip it), check Stitch/Duet/Comments are ON, Post.\n\nKampala Hearts • S2 Special: Mama's Craziest Schemes 💔\nMatooke wars, reverse psychology and 10 million shillings 💸\nMama Nakato will do ANYTHING for her daughter.\nIs your mama like this? Yes? 👇\n#kampalahearts #ugandandrama #kampala #uganda #lovestory",
       "at": "2026-12-22 14:14"
+    },
+    "instagram": {
+      "status": "published",
+      "id": "18121953665039248",
+      "url": "https://www.instagram.com/reel/DhQQgZYhFAr/",
+      "at": "2026-12-22 15:23"
+    },
+    "facebook": {
+      "status": "published",
+      "id": "1642038243862726",
+      "url": "https://www.facebook.com/reel/1642038243862726",
+      "scheduled_for": null,
+      "at": "2026-12-22 15:23"
+    },
+    "youtube": {
+      "status": "published",
+      "id": "n6sYloFvJeI",
+      "url": "https://youtube.com/shorts/n6sYloFvJeI",
+      "account": "Kiki Tells",
+      "playlists": [
+        "nothing to do"
+      ],
+      "at": "2026-12-22 15:23"
     }
-  }
+  },
+  "stories": {
+    "instagram": {
+      "status": "error",
+      "error": "RuntimeError: Instagram story upload failed: Meta API error 400: {'debug_info': {'retriable': False, 'type': 'ProcessingFailedError', 'message': 'Request processing failed'}}",
+      "at": "2026-12-22 15:29"
+    },
+    "facebook": {
+      "status": "published",
+      "id": "2795267657542887",
+      "post_id": "1482310514091659",
+      "url": "https://www.facebook.com/stories/1491062974088781",
+      "timeline_unpublish": "200 {\"success\":true}",
+      "at": "2026-12-22 15:29"
+    }
+  },
+  "posted": "2026-12-22 15:29 CET"
 }
