@@ -1,0 +1,32 @@
+{
+  "id": "polj-yugo-45-3d",
+  "title": "Yugo 45 rastavljen do poslednjeg šrafa (3D)",
+  "file": "ready/other/yugo-45-3d-9mb.mp4",
+  "status": "scheduled",
+  "autopilot": true,
+  "runner": "actions",
+  "scheduled": "2026-12-27 16:00 CET",
+  "made": "2026-12-18",
+  "length_s": 39,
+  "profile": "poljoprivreda",
+  "autopilot_platforms": [
+    "instagram",
+    "facebook",
+    "youtube"
+  ],
+  "caption": "Amerika ga je proglasila najgorim autom milenijuma. A mi ga i dalje vozimo, od Vardara do Triglava. 🚗🔧\n\nYugo 45 rastavljen do poslednjeg šrafa:\n• motor 903 ccm, 45 KS, poprečno napred, pogon na prednje točkove\n• rezervni točak stoji ispod haube, iznad motora (fabrika: \"upija udarac u sudaru\")\n• u Americi je 1986. koštao 3.990 $, prodato 141.651 komad\n• Kragujevac ih je napravio 794.428 (1980-2008)\n• danas polovan već od 850 €\n\nKoliko bi ti dao za jednog Jugu? Piši u komentar! 👇\n\nIzvori: Wikipedia (Yugo), Jalopnik (rezervni točak), Parkers (tehnički podaci), oglasi polovniautomobili.com (jul 2026).\n3D model: \"Yugo Koral 55\" by 3DDomino (Sketchfab, CC BY 4.0). Motor: Blender. 3D simulacija.\n#yugo #jugo #zastava #kragujevac #exyu #oldtimer #automobili #3d",
+  "tiktok": "no",
+  "platforms": "Poljo IG+FB+YouTube via Actions; TikTok copy = ktt-yugo-45-3d",
+  "note": "Blender 3D Yugo 45. Milos 2026-12-22: ok to schedule on Poljo Dec 27 16:00. 9 MB copy of yugo-45-3d.mp4 (Instagram refuses files over ~10 MB).",
+  "media": {
+    "status": "pending",
+    "release": "media-polj-yugo-45-3d",
+    "files": {
+      "polj-yugo-45-3d.mp4": {
+        "sha256": "e290261a223feed8a5e3f9b93e6bee5aabaa234a2a039bf7f344c2d219ba8cdd",
+        "size": 9285296
+      }
+    },
+    "handed_over": "2026-12-22 14:54"
+  }
+}
