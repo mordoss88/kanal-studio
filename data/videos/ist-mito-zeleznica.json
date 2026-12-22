@@ -1,0 +1,39 @@
+{
+  "autopilot": true,
+  "autopilot_platforms": [
+    "instagram",
+    "facebook",
+    "youtube",
+    "tiktok"
+  ],
+  "ai_label_meta": true,
+  "runner": "actions",
+  "profile": "istorija",
+  "status": "scheduled",
+  "made": "2026-12-22",
+  "platforms": "IG+FB+YouTube via Actions at the slot; TikTok inbox gets the voice-only file",
+  "id": "ist-mito-zeleznica",
+  "title": "Klub književnika, vila premijera i afera sa mitom",
+  "file": "ready/istorija-bez-filtera/38-mito-za-prugu.mp4",
+  "file_tiktok": "ready/istorija-bez-filtera/38-mito-za-prugu-tiktok.mp4",
+  "length_s": 94.4,
+  "scheduled": "2026-12-28 20:00 CET",
+  "caption": "Milan Piroćanac, premijer Srbije, potpisao je ugovor o pruzi Beograd–Niš bez tendera, a kredit je bio oko današnjih 17 milijardi evra (2 biliona dinara). 🚂\nBanka je propala, sud je odbio njegovu tužbu za klevetu, a vila koju je sagradio danas je Klub književnika u Francuskoj 7.\nMito ili loša sreća? 👇\n#istorija #beograd #zeleznica #srbija #istorijabezfiltera",
+  "note": "Book 2 Dec 14 scans batch (thread 'Make five Istorija videos from Book 2 scans'). Work files shorts/srpska-istorija/mito-zeleznica/.",
+  "note_sound": "2026-12-20 Milos: FB/IG/YT get an original Lyria music bed; TikTok gets the voice-only file (no music) for 2 weeks, then reconsider.",
+  "media": {
+    "status": "pending",
+    "release": "media-ist-mito-zeleznica",
+    "files": {
+      "ist-mito-zeleznica.mp4": {
+        "sha256": "719c8e10cba40dc29529b4d73031e02cdd73a13f8e6df74b13bebf08fa9d4288",
+        "size": 19957590
+      },
+      "ist-mito-zeleznica-tiktok.mp4": {
+        "sha256": "ca870f3d496745e0b10db64052bb7969a522390d3aaf95f256204f70b31bd2bd",
+        "size": 19948186
+      }
+    },
+    "handed_over": "2026-12-22 09:15"
+  }
+}
