@@ -1,7 +1,7 @@
 {
   "title": "Zmaj 142 – kako radi kombajn (3D)",
   "file": "ready/other/zmaj-142-kako-radi.mp4",
-  "status": "scheduled",
+  "status": "posted",
   "autopilot": true,
   "runner": "actions",
   "scheduled": "2026-12-22 12:00 CET",
@@ -34,5 +34,56 @@
     },
     "handed_over": "2026-12-20 10:27",
     "ingested": "2026-12-20 10:28"
-  }
+  },
+  "publish": {
+    "instagram": {
+      "status": "published",
+      "id": "18451170460182526",
+      "url": "https://www.instagram.com/reel/DhQBAbPOew-/",
+      "at": "2026-12-22 13:07",
+      "first_comment": {
+        "status": "posted",
+        "id": "18134137165893927",
+        "text": "Koji traktor da rastavimo sledeći? Napišite model u komentaru 👇"
+      }
+    },
+    "facebook": {
+      "status": "published",
+      "id": "1731810372066164",
+      "url": "https://www.facebook.com/reel/1731810372066164",
+      "scheduled_for": null,
+      "at": "2026-12-22 13:08",
+      "first_comment": {
+        "status": "posted",
+        "id": "1731810372066164_1490719809917422",
+        "text": "Koji traktor da rastavimo sledeći? Napišite model u komentaru 👇"
+      }
+    },
+    "youtube": {
+      "status": "published",
+      "id": "5DyOXUW9jTQ",
+      "url": "https://youtube.com/shorts/5DyOXUW9jTQ",
+      "account": "Zanimljiva Poljoprivreda",
+      "playlists": [
+        "nothing to do"
+      ],
+      "at": "2026-12-22 13:08"
+    }
+  },
+  "stories": {
+    "instagram": {
+      "status": "error",
+      "error": "RuntimeError: Instagram story upload failed: Meta API error 400: {'debug_info': {'retriable': False, 'type': 'ProcessingFailedError', 'message': 'Request processing failed'}}",
+      "at": "2026-12-22 13:14"
+    },
+    "facebook": {
+      "status": "published",
+      "id": "2391731431577243",
+      "post_id": "1486023697080226",
+      "url": "https://www.facebook.com/stories/1480478261825840",
+      "timeline_unpublish": "200 {\"success\":true}",
+      "at": "2026-12-22 13:14"
+    }
+  },
+  "posted": "2026-12-22 13:14 CET"
 }

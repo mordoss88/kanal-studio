@@ -1217,6 +1217,34 @@
    "video": "ist-princ-djordje",
    "url": "https://www.instagram.com/reel/DhOTHrPhmBB/",
    "status": "published"
+  },
+  {
+   "key": "kombend:tiktok",
+   "sha256": "5368597a85c08236901c7de638181e6e0f549f957b3d6f29e672a0e06be5bc1e",
+   "video": "ktt-zmaj142-3d",
+   "url": null,
+   "status": "in-inbox-needs-tap"
+  },
+  {
+   "key": "poljoprivreda:instagram",
+   "sha256": "2532a1d10d9c80d014c077ad7e992121a1a98248e5d9ca7fce77852fdb61c98c",
+   "video": "polj-zmaj142-3d",
+   "url": "https://www.instagram.com/reel/DhQBAbPOew-/",
+   "status": "published"
+  },
+  {
+   "key": "poljoprivreda:facebook",
+   "sha256": "2532a1d10d9c80d014c077ad7e992121a1a98248e5d9ca7fce77852fdb61c98c",
+   "video": "polj-zmaj142-3d",
+   "url": "https://www.facebook.com/reel/1731810372066164",
+   "status": "published"
+  },
+  {
+   "key": "poljoprivreda:youtube",
+   "sha256": "2532a1d10d9c80d014c077ad7e992121a1a98248e5d9ca7fce77852fdb61c98c",
+   "video": "polj-zmaj142-3d",
+   "url": "https://youtube.com/shorts/5DyOXUW9jTQ",
+   "status": "published"
   }
  ]
 }
