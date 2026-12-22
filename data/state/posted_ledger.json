@@ -1301,6 +1301,13 @@
    "video": "polj-som-morava",
    "url": "https://youtube.com/shorts/D1WPR6cmDv4",
    "status": "published"
+  },
+  {
+   "key": "istorija:facebook",
+   "sha256": "cf53c5b9943f3bd94169004475ad4be05f379ad06f3c8be761877aa69deba3fa",
+   "video": "ifb-ist-ajnstajn",
+   "url": "https://www.facebook.com/reel/1196969702846417",
+   "status": "published"
   }
  ]
 }

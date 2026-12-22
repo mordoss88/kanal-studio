@@ -1,7 +1,7 @@
 {
   "id": "ifb-ist-ajnstajn",
   "profile": "istorija",
-  "status": "scheduled",
+  "status": "posted",
   "autopilot": true,
   "autopilot_platforms": [
     "facebook"
@@ -17,7 +17,8 @@
   "note": "FB repost, Milos 2026-12-14. Old reel deleted by the runner right before posting.",
   "replaces_fb": {
     "video": "ist-ajnstajn",
-    "id": "1592383982575991"
+    "id": "1592383982575991",
+    "deleted": "deleted"
   },
   "media": {
     "status": "ready",
@@ -35,5 +36,30 @@
     },
     "handed_over": "2026-12-14 23:16",
     "ingested": "2026-12-15 09:07"
-  }
+  },
+  "publish": {
+    "facebook": {
+      "status": "published",
+      "id": "1196969702846417",
+      "url": "https://www.facebook.com/reel/1196969702846417",
+      "scheduled_for": null,
+      "at": "2026-12-22 17:02",
+      "first_comment": {
+        "status": "posted",
+        "id": "1196969702846417_1158513710417784",
+        "text": "Koju zanimljivu priču iz istorije biste voleli da vidite? Pišite u komentarima 👇"
+      }
+    }
+  },
+  "stories": {
+    "facebook": {
+      "status": "published",
+      "id": "2339825979892315",
+      "post_id": "1528264385977660",
+      "url": "https://www.facebook.com/stories/1478540475350326",
+      "timeline_unpublish": "200 {\"success\":true}",
+      "at": "2026-12-22 17:03"
+    }
+  },
+  "posted": "2026-12-22 17:03 CET"
 }
