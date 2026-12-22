@@ -1,0 +1,32 @@
+{
+  "title": "Traktori sviraju Božićnu pesmu",
+  "file": "ready/zanimljiva-poljoprivreda/traktori-bozic.mp4",
+  "status": "scheduled",
+  "autopilot": true,
+  "runner": "actions",
+  "scheduled": "2026-12-24 19:30 CET",
+  "made": "2026-12-22",
+  "length_s": 16,
+  "note": "Engine-sound melody (Milos idea 2026-12-22, 'good enough', post Dec 24 evening slot). Work in shorts/traktor-bozic/. Repost before Orthodox Christmas Jan 7.",
+  "id": "polj-traktor-bozic",
+  "profile": "poljoprivreda",
+  "autopilot_platforms": [
+    "instagram",
+    "facebook",
+    "youtube"
+  ],
+  "tiktok": "no",
+  "caption": "Traktori sviraju Božićnu pesmu 🎄🚜🔊\n\nSvaka nota je zvuk pravog traktorskog dizela, naštimovan na melodiju \"We Wish You a Merry Christmas\". Glume: IMT 539, Rakovica 65, Ursus C-360, IMT 560 i Tomo Vinković 420. Pojačajte zvuk!\n\nSrećni praznici svima koji slave! Koji traktor je najlepše pevao? 👇\n\n#traktor #bozic #imt #rakovica #zanimljivapoljoprivreda",
+  "platforms": "Poljo IG+FB+YouTube via Actions; TikTok copy = ktt-traktor-bozic",
+  "media": {
+    "status": "pending",
+    "release": "media-polj-traktor-bozic",
+    "files": {
+      "polj-traktor-bozic.mp4": {
+        "sha256": "1d7e3fb878777a839bf748e941d996b9bc9481661d718f7695b9ecc303a9ce88",
+        "size": 6593409
+      }
+    },
+    "handed_over": "2026-12-22 17:03"
+  }
+}
