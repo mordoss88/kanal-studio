@@ -5,5 +5,29 @@
   "per_run": 1,
   "channel": "poljoprivreda",
   "slot": "18:00",
-  "paused": false
+  "paused": false,
+  "picks_about": "Hand-picked videos that go before the idea queue, in order (Milos 2026-12-22: a machine reel every day, Ursus C-360 vs IMT 560 first). The run makes the first one, then removes it from this list.",
+  "picks": [
+    {
+      "machines": [
+        "Ursus C-360",
+        "IMT 560"
+      ],
+      "title": "Ursus C-360 vs IMT 560: 3D duel"
+    },
+    {
+      "machines": [
+        "Tomo Vinković 420",
+        "IMT 533"
+      ],
+      "title": "Tomo Vinković 420 vs IMT 533: which one for a small farm"
+    },
+    {
+      "machines": [
+        "Ursus C-360",
+        "Rakovica 65"
+      ],
+      "title": "Ursus C-360 vs Rakovica 65: 3D duel"
+    }
+  ]
 }
