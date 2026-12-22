@@ -33,5 +33,15 @@
     },
     "handed_over": "2026-12-21 11:30",
     "ingested": "2026-12-21 11:31"
+  },
+  "publish": {
+    "tiktok": {
+      "status": "in-inbox-needs-tap",
+      "publish_id": "v_inbox_file~v2.7722121328312223752",
+      "note": "Open TikTok, tap the inbox notification, paste caption, turn ON the AI label (mandatory, never skip), check Stitch + Duet + Comments are ON, post.",
+      "caption_to_paste": "Ova riba lovi golubove na obali i pliva u Moravi 🐟 Jeste li vi upecali soma? (3D som: animalica, Sketchfab CC BY) #som #morava #ribolov #pecanje #exyu",
+      "chat_message": "TikTok inbox: Som iz Morave – kako radi (3D)\nOpen TikTok, tap the inbox notification, paste this caption, add a sound, turn the AI label ON (mandatory, never skip it), check Stitch/Duet/Comments are ON, Post.\n\nOva riba lovi golubove na obali i pliva u Moravi 🐟 Jeste li vi upecali soma? (3D som: animalica, Sketchfab CC BY) #som #morava #ribolov #pecanje #exyu",
+      "at": "2026-12-22 14:36"
+    }
   }
 }
