@@ -1,38 +1,32 @@
 {
   "id": "polj-traktor-nizbrdica",
-  "title": "Nizbrdo sa prikolicom: ne koči kočnicom (3D)",
-  "file": "ready/other/traktor-nizbrdica-kocenje-v2.mp4",
+  "title": "Kočim, a ne staje! Priča vozač (3D, Rakovica 65)",
+  "file": "ready/other/traktor-nizbrdica-vozac.mp4",
   "status": "scheduled",
   "autopilot": true,
   "runner": "actions",
   "scheduled": "2026-12-24 16:00 CET",
-  "made": "2026-12-20",
-  "length_s": 94,
+  "made": "2026-12-22",
+  "length_s": 57,
   "profile": "poljoprivreda",
   "autopilot_platforms": [
     "instagram",
     "facebook",
     "youtube"
   ],
-  "caption": "Nizbrdo sa punom prikolicom: zašto kočnica nije rešenje 🚜⚠️\n\nOvaj traktor je zakočio, i baš zato se preklopio. Prikolica sa 4 tone kukuruza je duplo teža od traktora. Ako nema svoje kočnice, sve koče samo zadnji točkovi traktora.\n📉 Na nizbrdici od 10% treba mu preko 200 m da stane, a na mokrom asfaltu ne staje uopšte (procena po fabričkim podacima za IMT 560).\n🔒 Zakucaš kočnicu: zadnji točkovi se blokiraju, prikolica gura i traktor se preklopi u stranu.\n\n✅ Kako se pravilno spušta:\n1️⃣ Nisku brzinu ubaci PRE nizbrdice. Kojom se penješ, tom se i spuštaš.\n2️⃣ Nikad u ler, nikad stisnuto kvačilo.\n3️⃣ Teška prikolica mora imati ispravne kočnice. Traktorom koči blago, sa spojenim papučicama.\n\nA vi nizbrdo: niska brzina ili kočnica? 👇\n\nProcena: IMT 560 2.395 kg, na zadnjoj osovini 1.450 kg (fabrički radionički priručnik), prikolica ~5,5 t, trenje gume 0,6 suvo / 0,4 mokro. Saveti: bezbednosni priručnici za traktore (MAFES Mississippi State, uputstva proizvođača). 3D model: FS22 mod \"IMT 560 DeLuxe\" (DiamondModding, objavio Nikolic), korišćen uz dozvolu autora. Pozadina: Poly Haven (CC0).\n#traktor #bezbednost #imt #poljoprivreda #exyu",
+  "caption": "Kočim, a ne staje! Šta da radiš kad te prikolica gura nizbrdo 🚜⚠️\n\nRakovica 65, puna prikolica, nizbrdica 10%, a krenuo u trećoj brzoj. Prikolica nema svoje kočnice, pa sve drže samo dva zadnja točka traktora. Zakucaš kočnicu, točkovi se blokiraju i prikolica te okreće.\n\n✅ Ako se to desi:\n1️⃣ Pusti kočnicu. Točak koji klizi ne drži put, točak koji se vrti drži.\n2️⃣ Volan pravo, kvačilo ne diraj, nikako u ler.\n3️⃣ Koči kratko i blago, obe papučice zajedno.\n\n✅ Da se ne desi: niska brzina PRE brda i prikolica sa ispravnim kočnicama. Kojom se penješ, tom se i spuštaš.\n\nA ti, u kojoj silaziš? 👇\n\n3D simulacija, brojke su procena i zavise od tereta, guma i podloge. 3D traktor: FS25 mod Rakovica 60/65/76 (Jovan89, Nikolic, Dorcolac94). Vozač: \"Realistic Old Russian Guy\", jungle_jim, Sketchfab (CC BY). Pozadina i drveće: Poly Haven (CC0).\n#traktor #rakovica #bezbednost #poljoprivreda #exyu",
   "tiktok": "no",
   "platforms": "Poljo IG+FB+YouTube via Actions; TikTok copy = ktt-traktor-nizbrdica",
-  "note": "Blender 3D safety video, v2 cinematic. Milos 2026-12-21: 'schedule both'.",
+  "note": "Blender 3D safety video Remake told by the driver, Rakovica 65 (Milos 2026-12-22). Old v2 file kept.",
   "media": {
-    "status": "ready",
+    "status": "pending",
     "release": "media-polj-traktor-nizbrdica",
     "files": {
       "polj-traktor-nizbrdica.mp4": {
-        "asset_id": 918287873,
-        "name": "polj-traktor-nizbrdica.mp4",
-        "size": 8412364,
-        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/918287873",
-        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-polj-traktor-nizbrdica/polj-traktor-nizbrdica.mp4",
-        "sha256": "0c026a4dce09f9934af0e6139e66cb23c363e402ef6914cad86dc873ab2aa72a",
-        "role": "video"
+        "sha256": "33c5f82d5a782f8a21c156d429799f7def4081e7b7aec46994838c04bb87d344",
+        "size": 9342770
       }
     },
-    "handed_over": "2026-12-21 23:46",
-    "ingested": "2026-12-21 23:47"
+    "handed_over": "2026-12-22 13:51"
   }
 }
