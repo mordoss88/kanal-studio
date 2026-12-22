@@ -110,6 +110,12 @@ def _facebook_dates(channel, today):
     return out
 
 
+def winding_down(channel, today, days):
+    """True when the channel's planned end (channels.json "ends") is at most `days` away or past: nothing more to queue."""
+    ends = store.channels().get(channel, {}).get("ends")
+    return bool(ends) and (date.fromisoformat(ends) - today).days <= days
+
+
 def check():
     today = store.now_local().date()
     report = {"today": today.isoformat(), "min_days": MIN_DAYS, "channels": {}, "low": [], "errors": []}
@@ -129,7 +135,7 @@ def check():
             left = (last - today).days if last else 0
             res[p] = {"last": last.isoformat() if last else None, "days_left": left,
                       "scheduled_days": len(dates[p])}
-            if left < MIN_DAYS:
+            if left < MIN_DAYS and not winding_down(ch, today, MIN_DAYS):
                 report["low"].append({"profile": conf["label"], "platform": p, "days_left": left,
                                       "last": res[p]["last"]})
         report["channels"][conf["label"]] = res
@@ -161,7 +167,8 @@ def material(report):
         total = sched + ready + c.get("approved_unused", 0)
         out[c["label"]] = {"scheduled_days": sched, "ready_unscheduled": ready,
                            "approved_unused": c.get("approved_unused", 0), "total_days": total}
-        if total < conf.get("min_days", 5):
+        min_days = conf.get("min_days", 5)
+        if total < min_days and not winding_down(c.get("runway_channel") or key, today, min_days):
             low.append({"profile": c["label"], "total_days": total, "ask": c["ask"]})
     return out, low
 
