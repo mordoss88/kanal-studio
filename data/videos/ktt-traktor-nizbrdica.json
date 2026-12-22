@@ -18,14 +18,20 @@
   "platforms": "TikTok inbox, Milos posts from the app with a sound",
   "note": "TikTok copy of polj-traktor-nizbrdica. Remake told by the driver, Rakovica 65 (Milos 2026-12-22). Old v2 file kept.",
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-ktt-traktor-nizbrdica",
     "files": {
       "ktt-traktor-nizbrdica.mp4": {
+        "asset_id": 921616423,
+        "name": "ktt-traktor-nizbrdica.mp4",
+        "size": 9342770,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/921616423",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-ktt-traktor-nizbrdica/ktt-traktor-nizbrdica.mp4",
         "sha256": "33c5f82d5a782f8a21c156d429799f7def4081e7b7aec46994838c04bb87d344",
-        "size": 9342770
+        "role": "video"
       }
     },
-    "handed_over": "2026-12-22 13:52"
+    "handed_over": "2026-12-22 13:52",
+    "ingested": "2026-12-22 13:52"
   }
 }
