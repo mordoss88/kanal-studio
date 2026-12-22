@@ -25,12 +25,15 @@ Two halves:
   `"veto"` = handed off queued into the next free slot at least `veto_hours` ahead; Milos can say stop.
 - `per_run`: videos per run (start 1).
 - `channel`, `slot`: where it goes (Poljo, 18:00 Belgrade, FB + IG + YouTube via Actions, TikTok inbox twin).
+- `picks`: hand-picked videos, made in order before anything from the idea queue. Remove an entry once it is made.
 - `paused`: true = the run only reports the queue and makes nothing.
 
 ## What one run does
 
 1. Fresh clone of main. Read `data/auto_maker.json` and `data/ideas.json`. If `paused`, stop.
-2. Pick the first idea with `"status": "new"` and `"ready": true`. If none is ready, or a
+2. If `picks` in `data/auto_maker.json` is not empty, make the first one and remove it from the list (push the file with
+   step 8). Its machines all have a model in `MODELS`. Instagram needs a machine reel every day (goal: 10k followers), so
+   slot it on the first day without one. Otherwise pick the first idea with `"status": "new"` and `"ready": true`. If none is ready, or a
    needs-model idea scores more than 2x the best ready one, tell Milos which FS mod zip to drop in
    ~/Downloads (see docs/MODEL_BACKLOG.md) and make the best ready idea anyway if there is one.
    Don't make another IMT vs Rakovica episode while it is in `tired_series`: use a new pair or machine type.
