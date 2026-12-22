@@ -1329,6 +1329,27 @@
    "video": "kfb-kh-filler-recap",
    "url": "https://www.facebook.com/reel/4406344993011574",
    "status": "published"
+  },
+  {
+   "key": "poljoprivreda:instagram",
+   "sha256": "ce54304e922b11bf107712c034960da3a554c9badc0db43c38e85b3284e0a9fd",
+   "video": "polj-pepeo-basta",
+   "url": "https://www.instagram.com/reel/DhQriortMdS/",
+   "status": "published"
+  },
+  {
+   "key": "poljoprivreda:facebook",
+   "sha256": "ce54304e922b11bf107712c034960da3a554c9badc0db43c38e85b3284e0a9fd",
+   "video": "polj-pepeo-basta",
+   "url": "https://www.facebook.com/reel/1895924411728345",
+   "status": "published"
+  },
+  {
+   "key": "poljoprivreda:youtube",
+   "sha256": "ce54304e922b11bf107712c034960da3a554c9badc0db43c38e85b3284e0a9fd",
+   "video": "polj-pepeo-basta",
+   "url": "https://youtube.com/shorts/0s2cAQPGvFY",
+   "status": "published"
   }
  ]
 }
