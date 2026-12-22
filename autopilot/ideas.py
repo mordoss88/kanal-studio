@@ -37,6 +37,8 @@ TOP = 15
 # 3D models already built in /mnt/project-files/shorts/*/model (canonical machine names below).
 MODELS = {
     "IMT 533": "shorts/imt533-3d/model", "IMT 539": "shorts/imt539-3d/model", "IMT 560": "shorts/imt560-3d/model",
+    "IMT 558": "shorts/imt558-fs25/model",
+    "IMT 565": "shorts/imt565-fs25/model", "IMT 577": "shorts/imt577-fs25/model",
     "Rakovica 65": "shorts/rakovica-fs25/model", "Rakovica 60": "shorts/rakovica-fs25/model (mod has 60/65/76 configs)",
     "Rakovica 76": "shorts/rakovica-fs25/model (mod has 60/65/76 configs)",
     "Tomo Vinković 420": "shorts/tomo-vinkovic-3d/model", "Ursus C-360": "shorts/ursus-c360/model",

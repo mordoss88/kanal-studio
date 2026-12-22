@@ -34,7 +34,8 @@ def _stats():
             {"c": "istorija", "p": "facebook", "text": "IMT 558 vs Rakovica 60", "likes": 99}]}}
 
 
-def test_build_ranks_and_marks_made_and_missing_models():
+def test_build_ranks_and_marks_made_and_missing_models(monkeypatch):
+    monkeypatch.setattr(ideas, "MODELS", {k: v for k, v in ideas.MODELS.items() if k != "IMT 558"})  # keep a missing model
     videos = [{"id": "koma-imt-vs-rak-3", "title": "IMT vs Rakovica · Epizoda 3",
                "caption": "x\nIMT 560 protiv Rakovice 65: isto srce", "status": "posted"}]
     rep = ideas.build(_stats(), videos, {}, None, now=NOW)
