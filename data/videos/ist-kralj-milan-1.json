@@ -9,7 +9,7 @@
   "ai_label_meta": true,
   "runner": "actions",
   "profile": "istorija",
-  "status": "scheduled",
+  "status": "posted",
   "made": "2026-12-11",
   "platforms": "IG+FB+YouTube via Actions at the slot; same file to TikTok inbox",
   "id": "ist-kralj-milan-1",
@@ -45,6 +45,55 @@
       "caption_to_paste": "Kralj Milan Obrenović svaki dan je kod ljubavnice išao državnom kočijom sa grbom i ostavljao je da čeka u Knez Mihailovoj. 👑\nNatalija udata sa 16, a ljubavnica Artemiza Hristić. Drugi deo sutra u 20h.\nKo je ovde veći skandal, kralj ili Artemiza? 👇\n#istorija #kraljmilan #kraljicanatalija #obrenovic #istorijabezfiltera",
       "chat_message": "TikTok inbox: Kralj Milan Obrenović kočijom do ljubavnice (1. deo)\nOpen TikTok, tap the inbox notification, paste this caption, add a sound, turn the AI label ON (mandatory, never skip it), check Stitch/Duet/Comments are ON, Post.\n\nKralj Milan Obrenović svaki dan je kod ljubavnice išao državnom kočijom sa grbom i ostavljao je da čeka u Knez Mihailovoj. 👑\nNatalija udata sa 16, a ljubavnica Artemiza Hristić. Drugi deo sutra u 20h.\nKo je ovde veći skandal, kralj ili Artemiza? 👇\n#istorija #kraljmilan #kraljicanatalija #obrenovic #istorijabezfiltera",
       "at": "2026-12-22 18:54"
+    },
+    "instagram": {
+      "status": "published",
+      "id": "17939240277147757",
+      "url": "https://www.instagram.com/reel/DhQvOqfskwT/",
+      "at": "2026-12-22 19:51",
+      "first_comment": {
+        "status": "posted",
+        "id": "18139540402662142",
+        "text": "Koju zanimljivu priču iz istorije biste voleli da vidite? Pišite u komentarima 👇"
+      }
+    },
+    "facebook": {
+      "status": "published",
+      "id": "1844122950041337",
+      "url": "https://www.facebook.com/reel/1844122950041337",
+      "scheduled_for": null,
+      "at": "2026-12-22 19:51",
+      "first_comment": {
+        "status": "posted",
+        "id": "1844122950041337_1399422245527753",
+        "text": "Koju zanimljivu priču iz istorije biste voleli da vidite? Pišite u komentarima 👇"
+      }
+    },
+    "youtube": {
+      "status": "published",
+      "id": "Nw-4VV-tf4c",
+      "url": "https://youtube.com/shorts/Nw-4VV-tf4c",
+      "account": "Istorija bez filtera TV",
+      "playlists": [
+        "nothing to do"
+      ],
+      "at": "2026-12-22 19:52"
     }
-  }
+  },
+  "stories": {
+    "instagram": {
+      "status": "error",
+      "error": "RuntimeError: Instagram story upload failed: Meta API error 400: {'debug_info': {'retriable': False, 'type': 'ProcessingFailedError', 'message': 'Request processing failed'}}",
+      "at": "2026-12-22 20:04"
+    },
+    "facebook": {
+      "status": "published",
+      "id": "1873790563948868",
+      "post_id": "1815508613076827",
+      "url": "https://www.facebook.com/stories/1478540475350326",
+      "timeline_unpublish": "200 {\"success\":true}",
+      "at": "2026-12-22 20:04"
+    }
+  },
+  "posted": "2026-12-22 20:04 CET"
 }

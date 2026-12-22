@@ -1350,6 +1350,27 @@
    "video": "polj-pepeo-basta",
    "url": "https://youtube.com/shorts/0s2cAQPGvFY",
    "status": "published"
+  },
+  {
+   "key": "istorija:instagram",
+   "sha256": "d83e60689525e31c058e85f5b47b7e05957a8c64e584ee6852ad2305bace06e4",
+   "video": "ist-kralj-milan-1",
+   "url": "https://www.instagram.com/reel/DhQvOqfskwT/",
+   "status": "published"
+  },
+  {
+   "key": "istorija:facebook",
+   "sha256": "d83e60689525e31c058e85f5b47b7e05957a8c64e584ee6852ad2305bace06e4",
+   "video": "ist-kralj-milan-1",
+   "url": "https://www.facebook.com/reel/1844122950041337",
+   "status": "published"
+  },
+  {
+   "key": "istorija:youtube",
+   "sha256": "d83e60689525e31c058e85f5b47b7e05957a8c64e584ee6852ad2305bace06e4",
+   "video": "ist-kralj-milan-1",
+   "url": "https://youtube.com/shorts/Nw-4VV-tf4c",
+   "status": "published"
   }
  ]
 }
