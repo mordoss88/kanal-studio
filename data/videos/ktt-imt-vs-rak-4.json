@@ -1,0 +1,32 @@
+{
+  "title": "IMT vs Rakovica · Epizoda 4: vuča (revanš)",
+  "file": "ready/other/imt-vs-rakovica-4-vuca-revans.mp4",
+  "status": "scheduled",
+  "autopilot": true,
+  "runner": "actions",
+  "scheduled": "2026-12-26 16:00 CET",
+  "made": "2026-12-22",
+  "length_s": 48,
+  "auto_idea": "matchup-imt560-rakovica65",
+  "id": "ktt-imt-vs-rak-4",
+  "profile": "kombend",
+  "autopilot_platforms": [
+    "tiktok"
+  ],
+  "tiktok": "inbox",
+  "source_video": "polj-imt-vs-rak-4",
+  "caption": "Epizoda 4: revanš! IMT 560 protiv Rakovice 65, lancem ⛓️🚜 Razlika na zadnjim točkovima samo 40 kg. Ko je jači? Koji traktor da dovedemo sledeći? 👇\n3D simulacija po fabričkim podacima.\n#imt560 #rakovica #traktor #exyu #poljoprivreda",
+  "platforms": "TikTok inbox, Milos posts from the app with a sound",
+  "note": "TikTok copy of polj-imt-vs-rak-4.",
+  "media": {
+    "status": "pending",
+    "release": "media-ktt-imt-vs-rak-4",
+    "files": {
+      "ktt-imt-vs-rak-4.mp4": {
+        "sha256": "ff9054d71bb147a864b2834bca50440259c1623d2654d99879e241e06eba1916",
+        "size": 7732369
+      }
+    },
+    "handed_over": "2026-12-22 09:27"
+  }
+}
