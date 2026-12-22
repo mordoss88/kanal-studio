@@ -1,0 +1,37 @@
+{
+  "title": "IMT vs Rakovica · Epizoda 4: vuča (revanš)",
+  "file": "ready/other/imt-vs-rakovica-4-vuca-revans.mp4",
+  "status": "scheduled",
+  "autopilot": true,
+  "runner": "actions",
+  "scheduled": "2026-12-26 16:00 CET",
+  "made": "2026-12-22",
+  "length_s": 48,
+  "auto_idea": "matchup-imt560-rakovica65",
+  "id": "polj-imt-vs-rak-4",
+  "profile": "poljoprivreda",
+  "autopilot_platforms": [
+    "instagram",
+    "facebook",
+    "youtube"
+  ],
+  "tiktok": "no",
+  "caption": "IMT vs Rakovica · Epizoda 4\nRekli ste da IMT 539 nije fer protivnik. Evo revanša: IMT 560 protiv Rakovice 65, lancem! ⛓️🚜\n\n🔴 IMT 560: 58 KS, 2.395 kg, na zadnjoj osovini 1.450 kg, zadnje gume 16.9-28\n🔵 Rakovica 65: 63 KS, 2.255 kg, na zadnjoj osovini 1.410 kg, zadnje gume 14.9-28\n💶 Polovni danas: IMT 560 do oko 6.400 €, Rakovica 65 od 4.600 do 10.000 €\n🏆 Disciplina 4, vuča (revanš): IMT pobeđuje za dlaku. Ukupno IMT 3 : 2 Rakovica\n\nU vuči ne odlučuju konji, nego težina na pogonskim točkovima i guma. Razlika je samo 40 kg, zato je ovo skoro nerešeno. Simulacija po fabričkim podacima (radionički priručnik IMT 558/560, Traktorenlexikon), ishod je procena.\n\nKoji traktor da dovedemo sledeći? IMT 558, 565 ili 577? Pišite ispod 👇\n\n3D modeli: FS22 mod \"IMT 560 DeLuxe\" (DiamondModding, objavio Nikolic) i FS17 mod \"Rakovica65\" (Milos_98; Nik445, Dorcolac94, Evandor el Maestro), uz dozvolu autora. Model vozača: jungle_jim (Sketchfab, CC BY).\n#imt560 #rakovica #traktor #zanimljivapoljoprivreda #exyu",
+  "series": "IMT vs Rakovica",
+  "episode": 4,
+  "score": "IMT 3:2",
+  "youtube_playlist": "PLKwmrgUniEb8",
+  "platforms": "Poljo IG+FB+YouTube via Actions; TikTok copy = ktt-imt-vs-rak-4",
+  "note": "First auto-made video (daily auto video maker). Milos 2026-12-21: 'Its ok' (approved once the voice was finished).",
+  "media": {
+    "status": "pending",
+    "release": "media-polj-imt-vs-rak-4",
+    "files": {
+      "polj-imt-vs-rak-4.mp4": {
+        "sha256": "ff9054d71bb147a864b2834bca50440259c1623d2654d99879e241e06eba1916",
+        "size": 7732369
+      }
+    },
+    "handed_over": "2026-12-22 09:26"
+  }
+}
