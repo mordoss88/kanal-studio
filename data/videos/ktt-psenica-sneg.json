@@ -4,8 +4,8 @@
   "title": "Zašto pšenica voli sneg?",
   "file": "ready/zanimljiva-poljoprivreda/fast/05-psenica-sneg.mp4",
   "caption": "Pšenica voli sneg: pokriva je kao ćebe i čuva od jakih mrazeva. ❄️🌾\nI još čuva vlagu koja se u proleće polako upija u zemlju.\nImate li njivu, ili ste je nekad imali? 👇\n#pšenica #ratarstvo #njiva #srbija #zanimljivapoljoprivreda",
-  "status": "scheduled",
-  "autopilot": true,
+  "status": "dropped",
+  "autopilot": false,
   "runner": "actions",
   "autopilot_platforms": [
     "tiktok"
@@ -41,5 +41,6 @@
       "chat_message": "TikTok inbox: Zašto pšenica voli sneg?\nOpen TikTok, tap the inbox notification, paste this caption, add a sound, turn the AI label ON (mandatory, never skip it), check Stitch/Duet/Comments are ON, Post.\n\nPšenica voli sneg: pokriva je kao ćebe i čuva od jakih mrazeva. ❄️🌾\nI još čuva vlagu koja se u proleće polako upija u zemlju.\nImate li njivu, ili ste je nekad imali? 👇\n#pšenica #ratarstvo #njiva #srbija #zanimljivapoljoprivreda",
       "at": "2026-12-22 18:23"
     }
-  }
+  },
+  "dropped_note": "2026-12-22 (Milos: \"tiktok doesn't like advice\"): garden and animal tips no longer go to TikTok (350-13K views vs ~125K for 3D machines). Their FB, IG and YouTube posts stay."
 }

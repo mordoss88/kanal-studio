@@ -60,7 +60,7 @@
       "platforms": [
         "tiktok"
       ],
-      "note": "2026-12-21 (Milos): merged into Zanimljiva poljoprivreda; the dashboard shows this TikTok as Poljo's TikTok (shown_as). It stays its own channel only for the TikTok login and the ktt-* inbox queue. Renamed 2026-12-16 from Koma Trans to 'Zanimljiva poljoprivreda' (Milos); username change allowed from 2027-01-06 (@zanimljivapoljoprivreda). TikTok only. Autopilot sends queued videos (ktt-*: best Poljo advice reels, 13:00) to the TikTok inbox ~1 h before the slot; Milos finishes them in the app with a sound. Earlier (2026-12-15): no Koma FB/YouTube.",
+      "note": "2026-12-21 (Milos): merged into Zanimljiva poljoprivreda; the dashboard shows this TikTok as Poljo's TikTok (shown_as). It stays its own channel only for the TikTok login and the ktt-* inbox queue. Renamed 2026-12-16 from Koma Trans to 'Zanimljiva poljoprivreda' (Milos); username change allowed from 2027-01-06 (@zanimljivapoljoprivreda). TikTok only. Autopilot sends queued videos (ktt-*: Poljo machines, 3D, 'which one to buy' lists and fish videos; NOT garden/animal tips, Milos 2026-12-22: \"tiktok doesn't like advice\") to the TikTok inbox ~1 h before the slot; Milos finishes them in the app with a sound. Earlier (2026-12-15): no Koma FB/YouTube.",
       "youtube": {
         "category_id": 2,
         "audited": false,

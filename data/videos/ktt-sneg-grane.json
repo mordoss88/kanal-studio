@@ -4,8 +4,8 @@
   "title": "Sneg lomi voćke?",
   "file": "ready/zanimljiva-poljoprivreda/fast/07-sneg-grane.mp4",
   "caption": "Mokar sneg savija grane voćaka i mogu da puknu. ❄️🌳\nSkidajte ga nežno odozdo naviše, a ledene grane ostavite, jer su krte.\nImate li voćnjak? Šta gajite? 👇\n#voćnjak #zima #sneg #srbija #zanimljivapoljoprivreda",
-  "status": "scheduled",
-  "autopilot": true,
+  "status": "dropped",
+  "autopilot": false,
   "runner": "actions",
   "autopilot_platforms": [
     "tiktok"
@@ -31,5 +31,6 @@
     },
     "handed_over": "2026-12-16 01:14",
     "ingested": "2026-12-16 01:15"
-  }
+  },
+  "dropped_note": "2026-12-22 (Milos: \"tiktok doesn't like advice\"): garden and animal tips no longer go to TikTok (350-13K views vs ~125K for 3D machines). Their FB, IG and YouTube posts stay."
 }

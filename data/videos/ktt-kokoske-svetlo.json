@@ -4,8 +4,8 @@
   "title": "Zašto kokoške zimi ne nose?",
   "file": "ready/zanimljiva-poljoprivreda/fast/04-kokoske-svetlo.mp4",
   "caption": "Kokoške zimi ne nose jaja jer nemaju dovoljno svetla. 🐔\nTreba im oko 14 do 16 sati svetlosti dnevno, a zimi ga nema. Neki dodaju sijalicu u kokošinjac, ali ne preterujte.\nDa li vaše kokoške nose preko zime? 👇\n#kokoške #jaja #domaćinstvo #srbija #zanimljivapoljoprivreda",
-  "status": "scheduled",
-  "autopilot": true,
+  "status": "dropped",
+  "autopilot": false,
   "runner": "actions",
   "autopilot_platforms": [
     "tiktok"
@@ -41,5 +41,6 @@
       "chat_message": "TikTok inbox: Zašto kokoške zimi ne nose?\nOpen TikTok, tap the inbox notification, paste this caption, add a sound, turn the AI label ON (mandatory, never skip it), check Stitch/Duet/Comments are ON, Post.\n\nKokoške zimi ne nose jaja jer nemaju dovoljno svetla. 🐔\nTreba im oko 14 do 16 sati svetlosti dnevno, a zimi ga nema. Neki dodaju sijalicu u kokošinjac, ali ne preterujte.\nDa li vaše kokoške nose preko zime? 👇\n#kokoške #jaja #domaćinstvo #srbija #zanimljivapoljoprivreda",
       "at": "2026-12-17 11:38"
     }
-  }
+  },
+  "dropped_note": "2026-12-22 (Milos: \"tiktok doesn't like advice\"): garden and animal tips no longer go to TikTok (350-13K views vs ~125K for 3D machines). Their FB, IG and YouTube posts stay."
 }
