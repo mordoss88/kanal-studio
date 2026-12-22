@@ -17,21 +17,15 @@
   "platforms": "TikTok inbox, Milos posts from the app with a sound",
   "id": "ktt-auto-za-selo",
   "media": {
-    "status": "ready",
+    "status": "pending",
     "release": "media-ktt-auto-za-selo",
     "files": {
       "ktt-auto-za-selo.mp4": {
-        "asset_id": 911158856,
-        "name": "ktt-auto-za-selo.mp4",
-        "size": 8059875,
-        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/911158856",
-        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-ktt-auto-za-selo/ktt-auto-za-selo.mp4",
-        "sha256": "cd851062e42697096bfc534900315abe3a5d6d53eeff7086c21a9d9021851010",
-        "role": "video"
+        "sha256": "30210a82f6dfacb277336120c932e16e1f62d4d521a07bc6126ff718ef3a67dd",
+        "size": 7129337
       }
     },
-    "handed_over": "2026-12-20 15:59",
-    "ingested": "2026-12-20 15:59"
+    "handed_over": "2026-12-22 18:17"
   },
   "scheduled": "2026-12-26 19:30 CET"
 }
