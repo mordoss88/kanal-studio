@@ -32,7 +32,7 @@ Two halves:
 
 1. Fresh clone of main. Read `data/auto_maker.json` and `data/ideas.json`. If `paused`, stop.
 2. If `picks` in `data/auto_maker.json` is not empty, make the first one and remove it from the list (push the file with
-   step 8). Its machines all have a model in `MODELS`. Instagram needs a machine reel every day (goal: 10k followers), so
+   step 8). Its machines have a model in `MODELS`, or `reuse` says which finished English video to redo in Serbian. Instagram needs a machine reel every day (goal: 10k followers), so
    slot it on the first day without one. Otherwise pick the first idea with `"status": "new"` and `"ready": true`. If none is ready, or a
    needs-model idea scores more than 2x the best ready one, tell Milos which FS mod zip to drop in
    ~/Downloads (see docs/MODEL_BACKLOG.md) and make the best ready idea anyway if there is one.
