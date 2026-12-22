@@ -4,8 +4,8 @@
   "title": "Zašto se njiva ne ravna pre zime",
   "file": "ready/zanimljiva-poljoprivreda/10-grudve-njiva.mp4",
   "caption": "Njiva preorana u grube grudve nije neuredna. ❄️🚜\nMraz ih preko zime razbije i zemlja ostane rastresita, a poravnata pre zime se slepi u koru.\nKada vi orete njivu, u jesen ili u proleće? 👇\n#njiva #zima #oranje #srbija #zanimljivapoljoprivreda",
-  "status": "scheduled",
-  "autopilot": true,
+  "status": "dropped",
+  "autopilot": false,
   "runner": "actions",
   "autopilot_platforms": [
     "tiktok"
@@ -41,5 +41,6 @@
       "chat_message": "TikTok inbox: Zašto se njiva ne ravna pre zime\nOpen TikTok, tap the inbox notification, paste this caption, add a sound, turn the AI label ON (mandatory, never skip it), check Stitch/Duet/Comments are ON, Post.\n\nNjiva preorana u grube grudve nije neuredna. ❄️🚜\nMraz ih preko zime razbije i zemlja ostane rastresita, a poravnata pre zime se slepi u koru.\nKada vi orete njivu, u jesen ili u proleće? 👇\n#njiva #zima #oranje #srbija #zanimljivapoljoprivreda",
       "at": "2026-12-19 11:38"
     }
-  }
+  },
+  "dropped_note": "2026-12-22 (Milos: \"tiktok doesn't like advice\"): garden and animal tips no longer go to TikTok (350-13K views vs ~125K for 3D machines). Their FB, IG and YouTube posts stay."
 }
