@@ -38,14 +38,17 @@ Two halves:
    the TikTok safe zone, real specs with sources ("simulacija po fabričkim podacima"), clothed drivers on
    Poljo, mod creators credited on the end frame, vehicle prices in EUR only, caption = specs + real price
    + a "koji je bolji?" question, at most 5 hashtags on TikTok, AI label on, delivered file 720p under 20 MB.
-4. Script with Opus (or Fable), execution can go to Sonnet. One discipline per matchup video, 45-75 s.
-5. Render (Blender in the cloud; keep long renders alive in ~9 min foreground waits, relaunch skipping
+4. Voice: Gemini first. If its daily quota is used up (HTTP 429, GenerateRequestsPerDay), switch to ElevenLabs
+   (Milos 2026-12-22); if the free ElevenLabs credits are out too, use ElevenLabs through fal.ai (~0.10 EUR per video).
+   Never ship a video with missing voice lines. Voice first thing in the run: other threads use the same quota.
+5. Script with Opus (or Fable), execution can go to Sonnet. One discipline per matchup video, 45-75 s.
+6. Render (Blender in the cloud; keep long renders alive in ~9 min foreground waits, relaunch skipping
    existing frames). Save to `/mnt/project-files/ready/other/<slug>.mp4` + `-opis.txt`.
-6. Hand off with `handoff.py <id> --from entry.json --runner actions` (profile poljoprivreda) plus the TikTok
+7. Hand off with `handoff.py <id> --from entry.json --runner actions` (profile poljoprivreda) plus the TikTok
    twin `ktt-<slug>` (profile kombend, autopilot_platforms ["tiktok"], tiktok "inbox"), one minute apart.
    Add `"auto_idea": "<idea id>"` to both entries.
-7. `python -m autopilot.ideas --mark <idea id> made --video <id>` and push `data/ideas.json`.
-8. Post in the thread: the file, the caption, why this idea (comments + likes), and the ask (approve mode)
+8. `python -m autopilot.ideas --mark <idea id> made --video <id>` and push `data/ideas.json`.
+9. Post in the thread: the file, the caption, why this idea (comments + likes), and the ask (approve mode)
    or the slot and how to stop it (veto mode).
 
 ## Checking that it works
