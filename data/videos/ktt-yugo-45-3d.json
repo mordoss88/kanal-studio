@@ -18,14 +18,20 @@
   "platforms": "TikTok inbox, Milos posts from the app with a sound",
   "note": "TikTok copy of polj-yugo-45-3d.",
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-ktt-yugo-45-3d",
     "files": {
       "ktt-yugo-45-3d.mp4": {
+        "asset_id": 921912172,
+        "name": "ktt-yugo-45-3d.mp4",
+        "size": 9291171,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/921912172",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-ktt-yugo-45-3d/ktt-yugo-45-3d.mp4",
         "sha256": "025839da34276a7ded03dda678bbd2d5db7765cb62b1a1b43ffdb52d2aa2731e",
-        "size": 9291171
+        "role": "video"
       }
     },
-    "handed_over": "2026-12-22 14:55"
+    "handed_over": "2026-12-22 14:55",
+    "ingested": "2026-12-22 14:55"
   }
 }
