@@ -1,37 +1,31 @@
 {
   "id": "ktt-traktor-nizbrdica",
-  "title": "Nizbrdo sa prikolicom: ne koči kočnicom (3D)",
-  "file": "ready/other/traktor-nizbrdica-kocenje-v2.mp4",
+  "title": "Kočim, a ne staje! Priča vozač (3D, Rakovica 65)",
+  "file": "ready/other/traktor-nizbrdica-vozac.mp4",
   "status": "scheduled",
   "autopilot": true,
   "runner": "actions",
   "scheduled": "2026-12-24 16:00 CET",
-  "made": "2026-12-20",
-  "length_s": 94,
+  "made": "2026-12-22",
+  "length_s": 57,
   "profile": "kombend",
   "autopilot_platforms": [
     "tiktok"
   ],
   "tiktok": "inbox",
-  "caption": "Ovaj traktor je zakočio i baš zato se preklopio 😳 Evo kako se pravilno spušta. A vi: niska brzina ili kočnica? 👇\n#traktor #imt #prikolica #poljoprivreda #bezbednost",
+  "caption": "Kočim, a ne staje! Prikolica me gura nizbrdo 😳 Imaš 2 sekunde: šta radiš prvo? 👇 3D modeli: Jovan89, Nikolic, Dorcolac94; vozač jungle_jim (CC BY)\n#traktor #rakovica #prikolica #poljoprivreda #bezbednost",
   "source_video": "polj-traktor-nizbrdica",
   "platforms": "TikTok inbox, Milos posts from the app with a sound",
-  "note": "TikTok copy of polj-traktor-nizbrdica.",
+  "note": "TikTok copy of polj-traktor-nizbrdica. Remake told by the driver, Rakovica 65 (Milos 2026-12-22). Old v2 file kept.",
   "media": {
-    "status": "ready",
+    "status": "pending",
     "release": "media-ktt-traktor-nizbrdica",
     "files": {
       "ktt-traktor-nizbrdica.mp4": {
-        "asset_id": 918291381,
-        "name": "ktt-traktor-nizbrdica.mp4",
-        "size": 8412364,
-        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/918291381",
-        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-ktt-traktor-nizbrdica/ktt-traktor-nizbrdica.mp4",
-        "sha256": "0c026a4dce09f9934af0e6139e66cb23c363e402ef6914cad86dc873ab2aa72a",
-        "role": "video"
+        "sha256": "33c5f82d5a782f8a21c156d429799f7def4081e7b7aec46994838c04bb87d344",
+        "size": 9342770
       }
     },
-    "handed_over": "2026-12-21 23:48",
-    "ingested": "2026-12-21 23:48"
+    "handed_over": "2026-12-22 13:52"
   }
 }
