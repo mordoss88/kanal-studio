@@ -1462,6 +1462,27 @@
    "video": "polj-sirova-drva",
    "url": "https://youtube.com/shorts/bsiiqwLsKOE",
    "status": "published"
+  },
+  {
+   "key": "istorija:instagram",
+   "sha256": "e702b6dca816dab1cc3a2d178697b82a0bc08762a817dea9e73a1b4b7e9ecd30",
+   "video": "ist-kralj-milan-2",
+   "url": "https://www.instagram.com/reel/DhTVuSPscuH/",
+   "status": "published"
+  },
+  {
+   "key": "istorija:facebook",
+   "sha256": "e702b6dca816dab1cc3a2d178697b82a0bc08762a817dea9e73a1b4b7e9ecd30",
+   "video": "ist-kralj-milan-2",
+   "url": "https://www.facebook.com/reel/2275922409656048",
+   "status": "published"
+  },
+  {
+   "key": "istorija:youtube",
+   "sha256": "e702b6dca816dab1cc3a2d178697b82a0bc08762a817dea9e73a1b4b7e9ecd30",
+   "video": "ist-kralj-milan-2",
+   "url": "https://youtube.com/shorts/2I-nq3ynZ6I",
+   "status": "published"
   }
  ]
 }

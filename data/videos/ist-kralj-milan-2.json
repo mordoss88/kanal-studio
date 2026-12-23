@@ -9,7 +9,7 @@
   "ai_label_meta": true,
   "runner": "actions",
   "profile": "istorija",
-  "status": "scheduled",
+  "status": "posted",
   "made": "2026-12-11",
   "platforms": "IG+FB+YouTube via Actions at the slot; same file to TikTok inbox",
   "id": "ist-kralj-milan-2",
@@ -45,6 +45,56 @@
       "caption_to_paste": "Kralj Milan Obrenović, 2. deo: razvod na silu, a kraljici Nataliji nemačka policija oduzima sina. 💔\nPisma za ucenu otkupio turski sultan, a kraljica je Srbiji ostavila svoju imovinu.\nNa čijoj ste strani, Milanovoj ili Natalijinoj? 👇\n#istorija #kraljmilan #kraljicanatalija #obrenovic #istorijabezfiltera",
       "chat_message": "TikTok inbox: Kralj Milan, 2. deo: otima sina kraljici\nOpen TikTok, tap the inbox notification, paste this caption, add a sound, turn the AI label ON (mandatory, never skip it), check Stitch/Duet/Comments are ON, Post.\n\nKralj Milan Obrenović, 2. deo: razvod na silu, a kraljici Nataliji nemačka policija oduzima sina. 💔\nPisma za ucenu otkupio turski sultan, a kraljica je Srbiji ostavila svoju imovinu.\nNa čijoj ste strani, Milanovoj ili Natalijinoj? 👇\n#istorija #kraljmilan #kraljicanatalija #obrenovic #istorijabezfiltera",
       "at": "2026-12-23 18:53"
+    },
+    "instagram": {
+      "status": "published",
+      "id": "18139546423667013",
+      "url": "https://www.instagram.com/reel/DhTVuSPscuH/",
+      "at": "2026-12-23 20:06",
+      "first_comment": {
+        "status": "posted",
+        "id": "18064809998805995",
+        "text": "Koju zanimljivu priču iz istorije biste voleli da vidite? Pišite u komentarima 👇"
+      }
+    },
+    "facebook": {
+      "status": "published",
+      "id": "2275922409656048",
+      "url": "https://www.facebook.com/reel/2275922409656048",
+      "scheduled_for": null,
+      "at": "2026-12-23 20:06",
+      "first_comment": {
+        "status": "posted",
+        "id": "2275922409656048_1172935208960133",
+        "text": "Koju zanimljivu priču iz istorije biste voleli da vidite? Pišite u komentarima 👇"
+      }
+    },
+    "youtube": {
+      "status": "published",
+      "id": "2I-nq3ynZ6I",
+      "url": "https://youtube.com/shorts/2I-nq3ynZ6I",
+      "account": "Istorija bez filtera TV",
+      "playlists": [
+        "nothing to do"
+      ],
+      "at": "2026-12-23 20:06"
     }
-  }
+  },
+  "stories": {
+    "instagram": {
+      "status": "published",
+      "id": "18151464598589677",
+      "url": "https://www.instagram.com/stories/istorijabezfiltera/4058683950887054601",
+      "at": "2026-12-23 20:07"
+    },
+    "facebook": {
+      "status": "published",
+      "id": "2231436207756905",
+      "post_id": "2335475030567759",
+      "url": "https://www.facebook.com/stories/1478540475350326",
+      "timeline_unpublish": "200 {\"success\":true}",
+      "at": "2026-12-23 20:08"
+    }
+  },
+  "posted": "2026-12-23 20:08 CET"
 }
