@@ -1,0 +1,33 @@
+{
+  "id": "kh-s3-x15-margaret-luganda",
+  "profile": "lovelies",
+  "title": "Kampala Hearts Special: Margaret Learns Luganda",
+  "status": "scheduled",
+  "file": "ready/lovelies-kampala-hearts/s3/sa-jan04-margaret-learns-luganda.mp4",
+  "length_s": 39.2,
+  "made": "2026-12-23",
+  "scheduled": "2027-01-04 15:30 CET",
+  "autopilot": true,
+  "autopilot_platforms": [
+    "instagram",
+    "facebook",
+    "youtube",
+    "tiktok"
+  ],
+  "series": "kampala-hearts-s3-specials",
+  "caption": "Kampala Hearts • Margaret Learns Luganda 🇺🇬💔\n\"Oli TOYOTA?!\" 😂\nOne British mum. One Ugandan mama. One Luganda lesson.\nRate her Luganda 1-10? 👇\n#kampalahearts #ugandandrama #kampala #uganda #lovestory #minidrama #aidrama",
+  "runner": "actions",
+  "tiktok": "inbox",
+  "note": "Season 3 (last Kampala Hearts season). Milos 2026-12-23: schedule as made. AI label on everywhere.",
+  "media": {
+    "status": "pending",
+    "release": "media-kh-s3-x15-margaret-luganda",
+    "files": {
+      "kh-s3-x15-margaret-luganda.mp4": {
+        "sha256": "e62d95572d33a52a1c5aa401f159bf77769d0f31be91e9fad68bdbbc71ccb9ea",
+        "size": 18326418
+      }
+    },
+    "handed_over": "2026-12-23 12:22"
+  }
+}
