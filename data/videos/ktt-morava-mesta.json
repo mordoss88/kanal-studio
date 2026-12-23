@@ -33,5 +33,15 @@
     },
     "handed_over": "2026-12-20 16:19",
     "ingested": "2026-12-20 16:20"
+  },
+  "publish": {
+    "tiktok": {
+      "status": "in-inbox-needs-tap",
+      "publish_id": "v_inbox_file~v2.7722431235234203655",
+      "note": "Open TikTok, tap the inbox notification, paste caption, turn ON the AI label (mandatory, never skip), check Stitch + Duet + Comments are ON, post.",
+      "caption_to_paste": "Gde je riba na Moravi? 4 mesta koja pecaroši promaše 🎣 Koja riba vam tamo najbolje grize? (3D modeli: Sketchfab CC BY) #pecanje #ribolov #morava #klen #som",
+      "chat_message": "TikTok inbox: Gde je riba na Moravi? 4 mesta za pecanje (3D)\nOpen TikTok, tap the inbox notification, paste this caption, add a sound, turn the AI label ON (mandatory, never skip it), check Stitch/Duet/Comments are ON, Post.\n\nGde je riba na Moravi? 4 mesta koja pecaroši promaše 🎣 Koja riba vam tamo najbolje grize? (3D modeli: Sketchfab CC BY) #pecanje #ribolov #morava #klen #som",
+      "at": "2026-12-23 10:38"
+    }
   }
 }
