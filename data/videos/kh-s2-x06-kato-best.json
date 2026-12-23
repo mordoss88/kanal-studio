@@ -34,5 +34,15 @@
     "ingested": "2026-12-10 14:02"
   },
   "runner": "actions",
-  "tiktok": "inbox"
+  "tiktok": "inbox",
+  "publish": {
+    "tiktok": {
+      "status": "in-inbox-needs-tap",
+      "publish_id": "v_inbox_file~v2.7722488261395613716",
+      "note": "Open TikTok, tap the inbox notification, paste caption, turn ON the AI label (mandatory, never skip), check Stitch + Duet + Comments are ON, post.",
+      "caption_to_paste": "Kampala Hearts • S2 Special: Kato's Best Moments 💔\n\"Madam, this vest is my identity!\" 🦺\nKampala's worst detective, best friend… and now a husband.\nTag your Kato. Who? 👇\n#kampalahearts #ugandandrama #kampala #uganda #lovestory",
+      "chat_message": "TikTok inbox: Kampala Hearts S2 Special: Kato's Best Moments\nOpen TikTok, tap the inbox notification, paste this caption, add a sound, turn the AI label ON (mandatory, never skip it), check Stitch/Duet/Comments are ON, Post.\n\nKampala Hearts • S2 Special: Kato's Best Moments 💔\n\"Madam, this vest is my identity!\" 🦺\nKampala's worst detective, best friend… and now a husband.\nTag your Kato. Who? 👇\n#kampalahearts #ugandandrama #kampala #uganda #lovestory",
+      "at": "2026-12-23 14:19"
+    }
+  }
 }
