@@ -36,5 +36,15 @@
     "handed_over": "2026-12-11 22:39",
     "ingested": "2026-12-11 22:39"
   },
-  "note_cadence": "2026-12-13: moved from 2026-12-26 20:00 CET (Milos: prioritize better / more controversial videos; scandal stories first, quiet ones last)."
+  "note_cadence": "2026-12-13: moved from 2026-12-26 20:00 CET (Milos: prioritize better / more controversial videos; scandal stories first, quiet ones last).",
+  "publish": {
+    "tiktok": {
+      "status": "in-inbox-needs-tap",
+      "publish_id": "v_inbox_file~v2.7722558736711092245",
+      "note": "Open TikTok, tap the inbox notification, paste caption, turn ON the AI label (mandatory, never skip), check Stitch + Duet + Comments are ON, post.",
+      "caption_to_paste": "Kralj Milan Obrenović, 2. deo: razvod na silu, a kraljici Nataliji nemačka policija oduzima sina. 💔\nPisma za ucenu otkupio turski sultan, a kraljica je Srbiji ostavila svoju imovinu.\nNa čijoj ste strani, Milanovoj ili Natalijinoj? 👇\n#istorija #kraljmilan #kraljicanatalija #obrenovic #istorijabezfiltera",
+      "chat_message": "TikTok inbox: Kralj Milan, 2. deo: otima sina kraljici\nOpen TikTok, tap the inbox notification, paste this caption, add a sound, turn the AI label ON (mandatory, never skip it), check Stitch/Duet/Comments are ON, Post.\n\nKralj Milan Obrenović, 2. deo: razvod na silu, a kraljici Nataliji nemačka policija oduzima sina. 💔\nPisma za ucenu otkupio turski sultan, a kraljica je Srbiji ostavila svoju imovinu.\nNa čijoj ste strani, Milanovoj ili Natalijinoj? 👇\n#istorija #kraljmilan #kraljicanatalija #obrenovic #istorijabezfiltera",
+      "at": "2026-12-23 18:53"
+    }
+  }
 }
