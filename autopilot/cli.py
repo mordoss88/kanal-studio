@@ -17,6 +17,8 @@
   python3 -m autopilot due                         queued videos whose slot has come and aren't posted
   python3 -m autopilot channel handles|new|status|go-live ...   new channel setup (docs/NEW_CHANNEL.md)
   python3 -m autopilot auth meta [kombend] --user-token EAAB...   (naming a channel links only that one)
+  python3 -m autopilot inbox new | send PLATFORM RECIPIENT "text" --mark MIDS | skip MIDS   Poljo DMs (approved replies only)
+  python3 -m autopilot auth meta-refresh --user-token EAAB... --accounts meta:poljo-fb meta:poljoprivreda
   python3 -m autopilot auth youtube istorija [--url 'http://localhost/?code=...']
   python3 -m autopilot auth tiktok istorija  [--url 'https://.../?code=...']
 """
@@ -602,8 +604,14 @@ def main(argv=None):
     cs.add_argument("--language", default="sr")
     cs.add_argument("--only-linked", action="store_true", help="go-live: post on the linked platforms, skip the rest")
     cs.add_argument("--dry-run", action="store_true")
+    ib = sub.add_parser("inbox", help="Meta DMs: new [CHANNEL] | send PLATFORM RECIPIENT TEXT --mark MIDS | skip MIDS")
+    ib.add_argument("action", choices=["new", "send", "skip"])
+    ib.add_argument("args", nargs="*")
+    ib.add_argument("--channel", default="poljoprivreda")
+    ib.add_argument("--mark", nargs="*", default=[], help="send: message ids this reply answers")
     a = sub.add_parser("auth")
-    a.add_argument("platform", choices=["meta", "youtube", "tiktok"])
+    a.add_argument("platform", choices=["meta", "meta-refresh", "youtube", "tiktok"])
+    a.add_argument("--accounts", nargs="*", default=[], help="meta-refresh: saved logins to update, e.g. meta:poljo-fb")
     a.add_argument("channel", nargs="?")
     a.add_argument("--user-token")
     a.add_argument("--url", help="the URL the browser landed on after login")
@@ -655,6 +663,16 @@ def main(argv=None):
             out = C.reply(args.args[0], " ".join(args.args[1:]), args.ig)
         else:
             out = C.hide(args.args[0], args.ig)
+    elif args.cmd == "inbox":
+        from . import inbox as I
+        if args.action == "new":
+            out = I.new(args.args or None)
+        elif args.action == "skip":
+            out = I.mark(args.args)
+        else:
+            if len(args.args) < 3:
+                raise SystemExit('inbox send PLATFORM RECIPIENT "text" --mark MID [MID..]')
+            out = I.send(args.channel, args.args[0], args.args[1], " ".join(args.args[2:]), args.mark)
     elif args.cmd == "check":
         out = check()
     elif args.cmd == "channel":
@@ -671,7 +689,12 @@ def main(argv=None):
         else:
             out = CS.go_live(cid, args.dry_run, args.only_linked)
     else:
-        if args.platform == "meta":
+        if args.platform == "meta-refresh":
+            from . import inbox as I
+            if not (args.user_token and args.accounts):
+                raise SystemExit("Need --user-token and --accounts meta:<name> ...")
+            out = I.refresh_tokens(args.user_token, args.accounts)
+        elif args.platform == "meta":
             if not args.user_token:
                 raise SystemExit("Need --user-token from Graph API Explorer")
             found, pages = meta.auth(args.user_token, args.channel)
