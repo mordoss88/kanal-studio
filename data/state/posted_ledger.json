@@ -1399,6 +1399,27 @@
    "video": "kh-s2-x06-kato-best",
    "url": null,
    "status": "in-inbox-needs-tap"
+  },
+  {
+   "key": "lovelies:instagram",
+   "sha256": "13e1527be97dbbbe91b1bf3a43f64be231d23f423636585129fac838d6091283",
+   "video": "kh-s2-x06-kato-best",
+   "url": "https://www.instagram.com/reel/DhS3BlChFU1/",
+   "status": "published"
+  },
+  {
+   "key": "lovelies:facebook",
+   "sha256": "13e1527be97dbbbe91b1bf3a43f64be231d23f423636585129fac838d6091283",
+   "video": "kh-s2-x06-kato-best",
+   "url": "https://www.facebook.com/reel/1540264184871891",
+   "status": "published"
+  },
+  {
+   "key": "lovelies:youtube",
+   "sha256": "13e1527be97dbbbe91b1bf3a43f64be231d23f423636585129fac838d6091283",
+   "video": "kh-s2-x06-kato-best",
+   "url": "https://youtube.com/shorts/IqaXUZXzE0U",
+   "status": "published"
   }
  ]
 }
