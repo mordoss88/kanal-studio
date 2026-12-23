@@ -18,11 +18,12 @@
   "note": "FB native schedule, YT publishAt, IG by autopilot run at the slot; TikTok by hand.",
   "publish": {
     "facebook": {
-      "status": "scheduled",
+      "status": "deleted",
       "id": "29391097950551338",
       "url": "https://www.facebook.com/reel/29391097950551338",
       "scheduled_for": "2026-12-09T15:30:00+01:00",
-      "at": "2026-12-05 17:47"
+      "at": "2026-12-05 17:47",
+      "note": "deleted 2026-12-23 18:31, reposted as kfb-kh-filler-grace"
     },
     "youtube": {
       "status": "scheduled",
