@@ -8,13 +8,6 @@
    "status": "scheduled"
   },
   {
-   "key": "istorija:facebook",
-   "sha256": "143c8320c7a5bb7d97c0c571c34683ffd3dd2f9ee210f3a6c2ecfd33afc32faf",
-   "video": "ist-kuga",
-   "url": "https://www.facebook.com/reel/1552912680219423",
-   "status": "scheduled"
-  },
-  {
    "key": "istorija:youtube",
    "sha256": "143c8320c7a5bb7d97c0c571c34683ffd3dd2f9ee210f3a6c2ecfd33afc32faf",
    "video": "ist-kuga",
@@ -1426,6 +1419,13 @@
    "sha256": "1b41d7eef4f78722fde57ab3bb726df60ffbb18ff79d7cf33caa670349554c72",
    "video": "pfb-imt-top6",
    "url": "https://www.facebook.com/reel/30338508665757103",
+   "status": "published"
+  },
+  {
+   "key": "istorija:facebook",
+   "sha256": "143c8320c7a5bb7d97c0c571c34683ffd3dd2f9ee210f3a6c2ecfd33afc32faf",
+   "video": "ifb-ist-kuga",
+   "url": "https://www.facebook.com/reel/1694424709081956",
    "status": "published"
   }
  ]

@@ -1,7 +1,7 @@
 {
   "id": "ifb-ist-kuga",
   "profile": "istorija",
-  "status": "scheduled",
+  "status": "posted",
   "autopilot": true,
   "autopilot_platforms": [
     "facebook"
@@ -17,7 +17,8 @@
   "note": "FB repost, Milos 2026-12-14. Old reel deleted by the runner right before posting.",
   "replaces_fb": {
     "video": "ist-kuga",
-    "id": "1552912680219423"
+    "id": "1552912680219423",
+    "deleted": "deleted"
   },
   "media": {
     "status": "ready",
@@ -44,5 +45,31 @@
     },
     "handed_over": "2026-12-09 22:20",
     "ingested": "2026-12-09 22:21"
-  }
+  },
+  "publish": {
+    "facebook": {
+      "status": "published",
+      "id": "1694424709081956",
+      "url": "https://www.facebook.com/reel/1694424709081956",
+      "scheduled_for": null,
+      "at": "2026-12-23 17:02",
+      "first_comment": {
+        "status": "posted",
+        "id": "1694424709081956_1895308191815299",
+        "text": "Da li ste znali za ovu priču? Koju priču da ispričamo sledeću? 👇"
+      }
+    }
+  },
+  "stories": {
+    "facebook": {
+      "status": "published",
+      "id": "1139309072277428",
+      "post_id": "1004229249098753",
+      "url": "https://www.facebook.com/stories/1478540475350326",
+      "timeline_unpublish": "200 {\"success\":true}",
+      "note": "cut to 59.5 s (stories max 60 s)",
+      "at": "2026-12-23 17:03"
+    }
+  },
+  "posted": "2026-12-23 17:03 CET"
 }

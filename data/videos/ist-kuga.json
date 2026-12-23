@@ -19,11 +19,12 @@
   "platforms": "IG+FB+YouTube via autopilot; TikTok cut by hand (or inbox) at the same time",
   "publish": {
     "facebook": {
-      "status": "scheduled",
+      "status": "deleted",
       "id": "1552912680219423",
       "url": "https://www.facebook.com/reel/1552912680219423",
       "scheduled_for": "2026-12-12T20:00:00+01:00",
-      "at": "2026-12-04 15:35"
+      "at": "2026-12-04 15:35",
+      "note": "deleted 2026-12-23 17:02, reposted as ifb-ist-kuga"
     },
     "youtube": {
       "status": "scheduled",
