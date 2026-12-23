@@ -1,0 +1,33 @@
+{
+  "id": "kh-s3-x13-boda-confessions",
+  "profile": "lovelies",
+  "title": "Kampala Hearts Special: Kato's Boda Confessions",
+  "status": "scheduled",
+  "file": "ready/lovelies-kampala-hearts/s3/sa-dec31-katos-boda-confessions.mp4",
+  "length_s": 41.1,
+  "made": "2026-12-23",
+  "scheduled": "2026-12-31 15:30 CET",
+  "autopilot": true,
+  "autopilot_platforms": [
+    "instagram",
+    "facebook",
+    "youtube",
+    "tiktok"
+  ],
+  "series": "kampala-hearts-s3-specials",
+  "caption": "Kampala Hearts • Kato's Boda Confessions 🏍️💔\n\"A man proposed on my boda. While I was driving!\" 😂\nTen years. Ten thousand passengers. One goat.\nCraziest boda story you've seen? 👇\n#kampalahearts #ugandandrama #kampala #uganda #lovestory #minidrama #aidrama",
+  "runner": "actions",
+  "tiktok": "inbox",
+  "note": "Season 3 (last Kampala Hearts season). Milos 2026-12-23: schedule as made. AI label on everywhere.",
+  "media": {
+    "status": "pending",
+    "release": "media-kh-s3-x13-boda-confessions",
+    "files": {
+      "kh-s3-x13-boda-confessions.mp4": {
+        "sha256": "3a37471161009a88504cacc6eb4919af0190fba9c68cfe91a65aace53283bbe1",
+        "size": 18874448
+      }
+    },
+    "handed_over": "2026-12-23 12:17"
+  }
+}
