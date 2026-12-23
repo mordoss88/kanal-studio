@@ -1,0 +1,33 @@
+{
+  "id": "kh-s3-x14-grace-reviews",
+  "profile": "lovelies",
+  "title": "Kampala Hearts Special: Grace Reviews Kampala",
+  "status": "scheduled",
+  "file": "ready/lovelies-kampala-hearts/s3/sa-jan02-grace-reviews-kampala.mp4",
+  "length_s": 44.4,
+  "made": "2026-12-23",
+  "scheduled": "2027-01-02 15:30 CET",
+  "autopilot": true,
+  "autopilot_platforms": [
+    "instagram",
+    "facebook",
+    "youtube",
+    "tiktok"
+  ],
+  "series": "kampala-hearts-s3-specials",
+  "caption": "Kampala Hearts • Grace Reviews Kampala ⭐💔\n\"Kampala. One star. Absolutely not.\" 🙄\nRolex, boda, matooke: Grace from London rates them all.\nIs she right? YES or NO? 👇\n#kampalahearts #ugandandrama #kampala #uganda #lovestory #minidrama #aidrama",
+  "runner": "actions",
+  "tiktok": "inbox",
+  "note": "Season 3 (last Kampala Hearts season). Milos 2026-12-23: schedule as made. AI label on everywhere.",
+  "media": {
+    "status": "pending",
+    "release": "media-kh-s3-x14-grace-reviews",
+    "files": {
+      "kh-s3-x14-grace-reviews.mp4": {
+        "sha256": "4bd6e271043ab5a8a540fa97f37f53f238320c87d246071d3ce9c54490f2474e",
+        "size": 19449785
+      }
+    },
+    "handed_over": "2026-12-23 12:20"
+  }
+}
