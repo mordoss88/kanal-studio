@@ -1,0 +1,33 @@
+{
+  "id": "kh-s3e05",
+  "profile": "lovelies",
+  "title": "Kampala Hearts S3 Part 5: The Christening",
+  "status": "scheduled",
+  "file": "ready/lovelies-kampala-hearts/s3/s3e05-the-christening.mp4",
+  "length_s": 62.7,
+  "made": "2026-12-23",
+  "scheduled": "2027-01-07 15:30 CET",
+  "autopilot": true,
+  "autopilot_platforms": [
+    "instagram",
+    "facebook",
+    "youtube",
+    "tiktok"
+  ],
+  "series": "kampala-hearts-s3",
+  "caption": "Kampala Hearts • S3 Part 5: The Christening 💔\nSEASON FINALE ⛪ \"STOP! This grandmother is a criminal!\" 😱\nThe twins finally get their names… and one guest nobody invited.\nHappy ending? YES or NO? 👇\n#kampalahearts #ugandandrama #kampala #uganda #lovestory #minidrama #aidrama",
+  "runner": "actions",
+  "tiktok": "inbox",
+  "note": "Season 3 (last Kampala Hearts season). Milos 2026-12-23: schedule as made. AI label on everywhere.",
+  "media": {
+    "status": "pending",
+    "release": "media-kh-s3e05",
+    "files": {
+      "kh-s3e05.mp4": {
+        "sha256": "727c97ca80aaba961ab6f5a0fe532c8facc65d4d16e0e63a9b673a5b31e46f1d",
+        "size": 28186685
+      }
+    },
+    "handed_over": "2026-12-23 12:25"
+  }
+}
