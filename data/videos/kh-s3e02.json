@@ -1,0 +1,33 @@
+{
+  "id": "kh-s3e02",
+  "profile": "lovelies",
+  "title": "Kampala Hearts S3 Part 2: No Sleep in Kampala",
+  "status": "scheduled",
+  "file": "ready/lovelies-kampala-hearts/s3/s3e02-no-sleep-in-kampala.mp4",
+  "length_s": 59.7,
+  "made": "2026-12-23",
+  "scheduled": "2027-01-01 15:30 CET",
+  "autopilot": true,
+  "autopilot_platforms": [
+    "instagram",
+    "facebook",
+    "youtube",
+    "tiktok"
+  ],
+  "series": "kampala-hearts-s3",
+  "caption": "Kampala Hearts • S3 Part 2: No Sleep in Kampala 💔\n\"Which one is hungry? BOTH?!\" 😩\nDay nine with twins. Zero sleep. Two grandmas \"helping\".\nWho survives the night? 👇\n#kampalahearts #ugandandrama #kampala #uganda #lovestory #minidrama #aidrama",
+  "runner": "actions",
+  "tiktok": "inbox",
+  "note": "Season 3 (last Kampala Hearts season). Milos 2026-12-23: schedule as made. AI label on everywhere.",
+  "media": {
+    "status": "pending",
+    "release": "media-kh-s3e02",
+    "files": {
+      "kh-s3e02.mp4": {
+        "sha256": "dfc3bb80170801b87a5f8bcc32c7d4765a1b022d363d8ba7f03affabad160d62",
+        "size": 26939907
+      }
+    },
+    "handed_over": "2026-12-23 12:19"
+  }
+}
