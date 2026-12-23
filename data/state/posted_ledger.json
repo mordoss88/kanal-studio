@@ -1378,6 +1378,27 @@
    "video": "ktt-morava-mesta",
    "url": null,
    "status": "in-inbox-needs-tap"
+  },
+  {
+   "key": "poljoprivreda:instagram",
+   "sha256": "772b063ddc4fcf82d3043d90770ca9ef55f2870b8c389a29ff9f4948dc850b47",
+   "video": "polj-morava-mesta",
+   "url": "https://www.instagram.com/reel/DhSlysAiXca/",
+   "status": "published"
+  },
+  {
+   "key": "poljoprivreda:facebook",
+   "sha256": "772b063ddc4fcf82d3043d90770ca9ef55f2870b8c389a29ff9f4948dc850b47",
+   "video": "polj-morava-mesta",
+   "url": "https://www.facebook.com/reel/1377295521094124",
+   "status": "published"
+  },
+  {
+   "key": "poljoprivreda:youtube",
+   "sha256": "772b063ddc4fcf82d3043d90770ca9ef55f2870b8c389a29ff9f4948dc850b47",
+   "video": "polj-morava-mesta",
+   "url": "https://youtube.com/shorts/x8EHmbZva84",
+   "status": "published"
   }
  ]
 }

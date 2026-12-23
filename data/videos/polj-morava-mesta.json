@@ -1,7 +1,7 @@
 {
   "title": "Gde je riba na Moravi? 4 mesta za pecanje (3D)",
   "file": "ready/other/morava-gde-je-riba.mp4",
-  "status": "scheduled",
+  "status": "posted",
   "autopilot": true,
   "runner": "actions",
   "scheduled": "2026-12-23 12:00 CET",
@@ -34,5 +34,57 @@
     },
     "handed_over": "2026-12-20 16:18",
     "ingested": "2026-12-20 16:18"
-  }
+  },
+  "publish": {
+    "instagram": {
+      "status": "published",
+      "id": "18000411039061800",
+      "url": "https://www.instagram.com/reel/DhSlysAiXca/",
+      "at": "2026-12-23 13:07",
+      "first_comment": {
+        "status": "posted",
+        "id": "18043049306656373",
+        "text": "Kakva su vaša iskustva? Pišite u komentarima 👇"
+      }
+    },
+    "facebook": {
+      "status": "published",
+      "id": "1377295521094124",
+      "url": "https://www.facebook.com/reel/1377295521094124",
+      "scheduled_for": null,
+      "at": "2026-12-23 13:08",
+      "first_comment": {
+        "status": "posted",
+        "id": "1377295521094124_1159144676899350",
+        "text": "Kakva su vaša iskustva? Pišite u komentarima 👇"
+      }
+    },
+    "youtube": {
+      "status": "published",
+      "id": "x8EHmbZva84",
+      "url": "https://youtube.com/shorts/x8EHmbZva84",
+      "account": "Zanimljiva Poljoprivreda",
+      "playlists": [
+        "nothing to do"
+      ],
+      "at": "2026-12-23 13:08"
+    }
+  },
+  "stories": {
+    "instagram": {
+      "status": "error",
+      "error": "RuntimeError: Instagram story upload failed: Meta API error 400: {'debug_info': {'retriable': False, 'type': 'ProcessingFailedError', 'message': 'Request processing failed'}}",
+      "at": "2026-12-23 13:14"
+    },
+    "facebook": {
+      "status": "published",
+      "id": "946117361827990",
+      "post_id": "4704793729762633",
+      "url": "https://www.facebook.com/stories/1480478261825840",
+      "timeline_unpublish": "200 {\"success\":true}",
+      "note": "cut to 59.5 s (stories max 60 s)",
+      "at": "2026-12-23 13:14"
+    }
+  },
+  "posted": "2026-12-23 13:14 CET"
 }
