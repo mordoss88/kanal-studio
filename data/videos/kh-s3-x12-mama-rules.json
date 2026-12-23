@@ -1,0 +1,33 @@
+{
+  "id": "kh-s3-x12-mama-rules",
+  "profile": "lovelies",
+  "title": "Kampala Hearts Special: Mama's 5 Rules for Dating a Mzungu",
+  "status": "scheduled",
+  "file": "ready/lovelies-kampala-hearts/s3/sa-dec29-mamas-5-rules.mp4",
+  "length_s": 46.9,
+  "made": "2026-12-23",
+  "scheduled": "2026-12-29 15:30 CET",
+  "autopilot": true,
+  "autopilot_platforms": [
+    "instagram",
+    "facebook",
+    "youtube",
+    "tiktok"
+  ],
+  "series": "kampala-hearts-s3-specials",
+  "caption": "Kampala Hearts • Mama's 5 Rules for Dating a Mzungu 💔\n\"You want to date a mzungu? Sit down.\" 😂\nRule one: he eats matooke. Every. Single. Day.\nWhich rule is hardest? 👇\n#kampalahearts #ugandandrama #kampala #uganda #lovestory #minidrama #aidrama",
+  "runner": "actions",
+  "tiktok": "inbox",
+  "note": "Season 3 (last Kampala Hearts season). Milos 2026-12-23: schedule as made. AI label on everywhere.",
+  "media": {
+    "status": "pending",
+    "release": "media-kh-s3-x12-mama-rules",
+    "files": {
+      "kh-s3-x12-mama-rules.mp4": {
+        "sha256": "efbd1045e15bb6d68edfc876c2525b4d46042b8dcc07d3f63c6ae969e3f9633c",
+        "size": 23929007
+      }
+    },
+    "handed_over": "2026-12-23 12:15"
+  }
+}
