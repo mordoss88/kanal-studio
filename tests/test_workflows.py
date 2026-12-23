@@ -41,5 +41,16 @@ class Minutes(unittest.TestCase):
         self.assertNotIn("7 5-23", wf)        # GitHub's hourly cron is gone (Netlify ticks it)
 
 
+class PostSlots(unittest.TestCase):
+    def test_fallback_covers_every_queued_slot_time(self):
+        """2026-12-23: 12:00 posts went out at 13:00 because the fixed slot list lacked 12:00."""
+        import json
+        js = (ROOT / "netlify" / "functions" / "post-run.js").read_text(encoding="utf-8")
+        slots = re.findall(r'"(\d\d:\d\d)"', re.search(r"POST_SLOTS = \[(.*?)\]", js).group(1))
+        for ch, conf in json.loads((ROOT / "channels.json").read_text(encoding="utf-8")).get("channels", {}).items():
+            for t in (conf.get("mix") or {}).get("times", []):
+                self.assertIn(t, slots, f"{ch} {t}")
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -392,6 +392,10 @@ def first_comment(channel, platform, media_id, text):
 #   publishing we read the flag back and DELETE the story if the label did not stick (AI label rule).
 
 STORY_MAX_S = 59.5
+# 2026-12-23: 14 of 26 IG stories since Dec 16 failed with ProcessingFailedError. The story copy is 18-59 MB
+# (1080p, crf 20) and only reels had the small 720p fallback (4-9 MB). Stories now get it too.
+IG_STORY_TRIES = 6
+IG_STORY_SMALL_AFTER = 2
 
 
 def _duration(path):
@@ -468,7 +472,10 @@ def post_instagram_story(channel, video_path, dry_run=False):
     _guard_name(channel, a)
     tok, ig = a["page_token"], a["ig_user_id"]
     cid, last = None, None
-    for attempt in range(4):   # same flaky rupload as reels (see post_instagram)
+    for attempt in range(IG_STORY_TRIES):   # same flaky rupload as reels (see post_instagram)
+        if attempt == IG_STORY_SMALL_AFTER:
+            print("[instagram] story: switching to a small 720p copy")
+            video_path = ig_small_copy(video_path)
         c = _check(requests.post(f"{GRAPH}/{ig}/media", data={
             "access_token": tok, "media_type": "STORIES", "upload_type": "resumable",
             "is_ai_generated": "true"}))
@@ -478,9 +485,11 @@ def post_instagram_story(channel, video_path, dry_run=False):
             break
         except RuntimeError as e:
             last = e
-            time.sleep(15 * (attempt + 1))
+            if attempt + 1 < IG_STORY_TRIES:
+                print(f"[instagram] story upload attempt {attempt + 1} failed, retrying")
+                time.sleep(15 * (attempt + 1))
     if not cid:
-        raise RuntimeError(f"Instagram story upload failed: {last}")
+        raise RuntimeError(f"Instagram story upload failed after {IG_STORY_TRIES} attempts: {last}")
     for _ in range(80):
         try:
             st = _check(requests.get(f"{GRAPH}/{cid}", params={"access_token": tok, "fields": "status_code"}))

@@ -34,6 +34,9 @@ from .publishers import meta, tiktok, youtube
 
 PLATFORMS = ["instagram", "facebook", "youtube", "tiktok"]
 DONE = {"published", "scheduled", "private-needs-tap", "in-inbox-needs-tap", "manual"}
+# Nothing left to do. 2026-12-23: a duplicate skip was never stored, so the video stayed "due" for days:
+# a post run every hour and an overdue alert that never closed.
+SETTLED = DONE | {"skipped-duplicate"}
 # GitHub Actions (post.yml) sets these. AUTOPILOT_RUNNER=actions: only videos marked
 # "runner": "actions" are posted, so the Video generation copy and Actions never post the
 # same video. AUTOPILOT_SKIP=tiktok: platforms this runner leaves alone (post.yml sets it when
@@ -169,6 +172,9 @@ def post(video_id, only=None, dry_run=False, force=False, schedule=False):
         if dup:   # same video file already live on this account under another id (2026-12-08)
             results[p] = {"status": "skipped-duplicate", "url": dup.get("url"),
                           "reason": f"same video file already {dup.get('status')} here as {dup['video']}"}
+            if not dry_run:   # no url: stats must not count the other video's post twice
+                store.record_publish(video_id, p, {"status": "skipped-duplicate", "reason": results[p]["reason"],
+                                                   "at": store.now_local().strftime("%Y-%m-%d %H:%M")})
             continue
         try:
             if p == "instagram":
@@ -284,7 +290,7 @@ def due(window_min=15):
             continue
         pub = v.get("publish", {})
         allowed = v.get("autopilot_platforms") or ch.get("platforms", [])
-        missing = [p for p in allowed if pub.get(p, {}).get("status") not in DONE and p not in _skipped()]
+        missing = [p for p in allowed if pub.get(p, {}).get("status") not in SETTLED and p not in _skipped()]
         if missing and slot > now - timedelta(days=2):
             out.append({"video": v["id"], "slot": v["scheduled"], "missing": missing})
     return out
@@ -399,7 +405,7 @@ def post_now(video_id, dry_run=False):
         raise SystemExit(f"Channel '{name}' is manual: autopilot never posts there")
     pub = v.get("publish", {})
     allowed = v.get("autopilot_platforms") or ch.get("platforms", [])
-    missing = [p for p in allowed if pub.get(p, {}).get("status") not in DONE and p not in _skipped()]
+    missing = [p for p in allowed if pub.get(p, {}).get("status") not in SETTLED and p not in _skipped()]
     extra = {}
     yt = pub.get("youtube") or {}
     if "youtube" in allowed and yt.get("status") == "scheduled" and yt.get("id"):
@@ -439,12 +445,15 @@ def _post_item(item, dry_run=False):
         with open(store.RUNLOG, "a", encoding="utf-8") as f:
             f.write(json.dumps({"at": store.now_local().isoformat(timespec="minutes"),
                                 "video": item["video"], "results": statuses}, ensure_ascii=False) + "\n")
-        if all(s in DONE for s in statuses.values()):
+        if all(s in SETTLED for s in statuses.values()):
             data = store.tracker()
             for v in data["videos"]:
                 if v["id"] == item["video"] and v.get("status") != "posted":
-                    v["status"] = "posted"
-                    v["posted"] = store.now_local().strftime("%Y-%m-%d %H:%M CET")
+                    if any((r or {}).get("status") in DONE for r in (v.get("publish") or {}).values()):
+                        v["status"] = "posted"
+                        v["posted"] = store.now_local().strftime("%Y-%m-%d %H:%M CET")
+                    else:   # only duplicate skips: it never went out under this id
+                        v["status"] = "dropped"
             store.save_tracker(data)
     entry["results"].update(story)   # after the "posted" check: a failed story doesn't re-post the reel
     return entry
@@ -480,7 +489,7 @@ def tiktok_early(dry_run=False, lead_min=90):
             name, ch = store.channel_for_profile(v["profile"])
         except SystemExit:
             continue
-        if v.get("publish", {}).get("tiktok", {}).get("status") in DONE or not tiktok_wanted(v, ch, name) \
+        if v.get("publish", {}).get("tiktok", {}).get("status") in SETTLED or not tiktok_wanted(v, ch, name) \
                 or "tiktok" in _skipped():
             continue
         res = post(v["id"], only={"tiktok"}, dry_run=dry_run)

@@ -15,6 +15,7 @@ import json
 import os
 import subprocess
 import sys
+import time
 
 from . import store
 
@@ -26,7 +27,13 @@ def gh_api(path, method="GET", **fields):
             args += sum([["-f", f"{k}[]={x}"] for x in v], [])
         else:
             args += ["-f", f"{k}={v}"]
-    r = subprocess.run(args, capture_output=True, text=True, check=False)
+    for wait in (5, 20, 60, None):   # 2026-12-22: one GitHub 503 failed a stats and a runway run
+        r = subprocess.run(args, capture_output=True, text=True, check=False)
+        # POST only on 503 (GitHub did not take it): a retry after 500/502/504 could open an issue twice
+        busy = ("HTTP 503",) if method == "POST" else ("HTTP 500", "HTTP 502", "HTTP 503", "HTTP 504")
+        if not r.returncode or wait is None or not any(b in r.stderr for b in busy):
+            break
+        time.sleep(wait)
     if r.returncode:
         raise SystemExit(f"gh api {method} {path} failed: {r.stderr.strip()}")
     return json.loads(r.stdout or "null")
@@ -135,7 +142,7 @@ def overdue_rows(now=None):
             continue
         pub = v.get("publish", {})
         allowed = v.get("autopilot_platforms") or ch.get("platforms", [])
-        missing = [p for p in allowed if p != "tiktok" and pub.get(p, {}).get("status") not in cli.DONE]
+        missing = [p for p in allowed if p != "tiktok" and pub.get(p, {}).get("status") not in cli.SETTLED]
         if missing:
             rows.append({"video": v["id"], "slot": v["scheduled"], "missing": missing})
     return rows

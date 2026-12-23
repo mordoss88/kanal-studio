@@ -52,5 +52,29 @@ class Alerts(unittest.TestCase):
             self.assertEqual(res["count"], 0)
 
 
+
+class GhRetry(unittest.TestCase):
+    """2026-12-22: one GitHub 503 turned a stats run and a runway run red."""
+
+    def run_api(self, method, errors):
+        import types
+        left = list(errors)
+        def run(args, **kw):
+            err = left.pop(0) if left else ""
+            return types.SimpleNamespace(returncode=int(bool(err)), stderr=err, stdout="[]")
+        with mock.patch.object(alerts.subprocess, "run", run), mock.patch.object(alerts.time, "sleep") as slept:
+            try:
+                return alerts.gh_api("x", method), slept.call_count
+            except SystemExit:
+                return "failed", slept.call_count
+
+    def test_retries(self):
+        self.assertEqual(self.run_api("GET", ["gh: (HTTP 503)", "gh: (HTTP 502)"]), ([], 2))
+        self.assertEqual(self.run_api("GET", ["gh: (HTTP 503)"] * 9), ("failed", 3))
+        self.assertEqual(self.run_api("GET", ["gh: Not Found (HTTP 404)"]), ("failed", 0))
+        self.assertEqual(self.run_api("POST", ["gh: (HTTP 503)"]), ([], 1))
+        self.assertEqual(self.run_api("POST", ["gh: (HTTP 502)"]), ("failed", 0))   # could open an issue twice
+
+
 if __name__ == "__main__":
     unittest.main()
