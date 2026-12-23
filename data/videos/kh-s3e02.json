@@ -20,14 +20,20 @@
   "tiktok": "inbox",
   "note": "Season 3 (last Kampala Hearts season). Milos 2026-12-23: schedule as made. AI label on everywhere.",
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-kh-s3e02",
     "files": {
       "kh-s3e02.mp4": {
+        "asset_id": 927583116,
+        "name": "kh-s3e02.mp4",
+        "size": 26939907,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/927583116",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-kh-s3e02/kh-s3e02.mp4",
         "sha256": "dfc3bb80170801b87a5f8bcc32c7d4765a1b022d363d8ba7f03affabad160d62",
-        "size": 26939907
+        "role": "video"
       }
     },
-    "handed_over": "2026-12-23 12:19"
+    "handed_over": "2026-12-23 12:19",
+    "ingested": "2026-12-23 12:19"
   }
 }
