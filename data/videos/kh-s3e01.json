@@ -1,0 +1,33 @@
+{
+  "id": "kh-s3e01",
+  "profile": "lovelies",
+  "title": "Kampala Hearts S3 Part 1: Two Names",
+  "status": "scheduled",
+  "file": "ready/lovelies-kampala-hearts/s3/s3e01-two-names.mp4",
+  "length_s": 61.4,
+  "made": "2026-12-23",
+  "scheduled": "2026-12-30 15:30 CET",
+  "autopilot": true,
+  "autopilot_platforms": [
+    "instagram",
+    "facebook",
+    "youtube",
+    "tiktok"
+  ],
+  "series": "kampala-hearts-s3",
+  "caption": "Kampala Hearts • S3 Part 1: Two Names 💔\nSEASON 3 IS HERE 👶👶 Twins. Two grandmas. One birth form.\nMama wants Kato. Margaret wants Charles… and Kato had the pen 😱\nTeam Mama or Team Margaret? 👇\n#kampalahearts #ugandandrama #kampala #uganda #lovestory #minidrama #aidrama",
+  "runner": "actions",
+  "tiktok": "inbox",
+  "note": "Season 3 (last Kampala Hearts season). Milos 2026-12-23: schedule as made. AI label on everywhere.",
+  "media": {
+    "status": "pending",
+    "release": "media-kh-s3e01",
+    "files": {
+      "kh-s3e01.mp4": {
+        "sha256": "4110f4c783cd9dcea9888368efc9377c304b0faf0e083278f51785ea52eee23d",
+        "size": 24940640
+      }
+    },
+    "handed_over": "2026-12-23 12:16"
+  }
+}
