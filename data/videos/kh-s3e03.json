@@ -1,0 +1,33 @@
+{
+  "id": "kh-s3e03",
+  "profile": "lovelies",
+  "title": "Kampala Hearts S3 Part 3: Brian Is Back",
+  "status": "scheduled",
+  "file": "ready/lovelies-kampala-hearts/s3/s3e03-brian-is-back.mp4",
+  "length_s": 60.6,
+  "made": "2026-12-23",
+  "scheduled": "2027-01-03 15:30 CET",
+  "autopilot": true,
+  "autopilot_platforms": [
+    "instagram",
+    "facebook",
+    "youtube",
+    "tiktok"
+  ],
+  "series": "kampala-hearts-s3",
+  "caption": "Kampala Hearts • S3 Part 3: Brian Is Back 💔\n\"Those are MY babies!\" 😱\nGrace babysat the twins… and Brian is out on bail.\nWhat is Brian planning? 👇\n#kampalahearts #ugandandrama #kampala #uganda #lovestory #minidrama #aidrama",
+  "runner": "actions",
+  "tiktok": "inbox",
+  "note": "Season 3 (last Kampala Hearts season). Milos 2026-12-23: schedule as made. AI label on everywhere.",
+  "media": {
+    "status": "pending",
+    "release": "media-kh-s3e03",
+    "files": {
+      "kh-s3e03.mp4": {
+        "sha256": "21a88a9bd76fb97223be60b34016e7854a12285ef249d2d78b60f692d979a001",
+        "size": 28485476
+      }
+    },
+    "handed_over": "2026-12-23 12:21"
+  }
+}
