@@ -109,6 +109,57 @@ class Flows(unittest.TestCase):
         self.assertIn(f"after {meta.IG_UPLOAD_TRIES} attempts", str(e.exception))
         self.assertEqual(sum(1 for c in calls if "ig-api-upload" in c[1]), meta.IG_UPLOAD_TRIES)
 
+    def run_story_flaky(self, failures):
+        """IG story upload answers ProcessingFailedError `failures` times; returns (result, uploaded file names)."""
+        sent = []
+        def rupload(url, token, path):
+            sent.append(path)
+            if len(sent) <= failures:
+                raise RuntimeError("Meta API error 400: ProcessingFailedError")
+        def get(url, *a, **kw):
+            if url.endswith("/M1"):
+                return R({"is_ai_generated": True, "permalink": "https://instagram.com/stories/abc"})
+            return fake("GET")(url, *a, **kw)
+        from autopilot.publishers import meta
+        with mock.patch("requests.get", get), mock.patch("requests.post", fake("POST")), mock.patch("time.sleep"), \
+             mock.patch.object(meta, "_rupload", rupload), mock.patch.object(meta, "ig_small_copy", lambda p: f"small-{p}"):
+            meta.auth("SHORT")
+            try:
+                return meta.post_instagram_story("istorija", "story.mp4"), sent
+            except RuntimeError as e:
+                return str(e), sent
+
+    def test_ig_story_falls_back_to_small_copy(self):
+        """2026-12-23: 18-59 MB story copies failed 4 times and the run went red."""
+        out, sent = self.run_story_flaky(2)
+        self.assertEqual(out["status"], "published")
+        self.assertEqual(sent, ["story.mp4", "story.mp4", "small-story.mp4"])
+        out, sent = self.run_story_flaky(0)
+        self.assertEqual(sent, ["story.mp4"])   # full quality when it works
+        out, sent = self.run_story_flaky(99)
+        self.assertIn("after 6 attempts", out); self.assertEqual(len(sent), 6)
+
+    def test_duplicate_skip_settles_the_video(self):
+        """2026-12-23: pfb-traktor-do-5000 was skipped as a duplicate on every run for two days."""
+        from autopilot import alerts, due
+        self.run_post(); calls.clear()
+        slot = (store.now_local() - cli.timedelta(hours=2)).strftime("%Y-%m-%d %H:%M CET")
+        store.save_json(TMP / "data" / "videos" / "v1-copy.json", {
+            "id": "v1-copy", "profile": "istorija", "title": "Copy", "file": "ready/v.mp4", "caption": "Drugi opis",
+            "scheduled": slot, "status": "scheduled", "autopilot": True, "runner": "actions",
+            "autopilot_platforms": ["facebook"]})
+        self.addCleanup((TMP / "data" / "videos" / "v1-copy.json").unlink)
+        with mock.patch.dict("os.environ", {"AUTOPILOT_RUNNER": "actions"}), \
+             mock.patch("requests.get", fake("GET")), mock.patch("requests.post", fake("POST")):
+            self.assertEqual([d["video"] for d in cli.due()], ["v1-copy"])
+            entry = cli._post_item(cli.due()[0])
+            self.assertEqual(entry["results"]["facebook"], "skipped-duplicate")
+            self.assertEqual(cli.due(), [])
+        v = store.find_video("v1-copy")
+        self.assertEqual(v["status"], "dropped")   # it never went out under this id
+        self.assertNotIn("url", v["publish"]["facebook"])
+        self.assertEqual(alerts.overdue_rows(), []); self.assertEqual(due.slots(), [])
+
     def test_second_run_skips(self):
         self.run_post(); calls.clear()
         out = self.run_post()["results"]

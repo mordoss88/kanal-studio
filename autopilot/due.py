@@ -10,7 +10,7 @@ from datetime import timedelta, timezone
 
 from . import cli, store
 
-DONE = cli.DONE
+DONE = cli.SETTLED
 BACK = timedelta(days=3)      # same window as alerts.overdue_rows
 AHEAD = timedelta(days=14)
 

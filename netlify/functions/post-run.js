@@ -11,7 +11,7 @@ const MODE = "post";
 // Skips if a post run is already going or started in the last 3 minutes.
 const REPO = "mordoss88/kanal-studio", WF = "post.yml", COOLDOWN = 3 * 60e3;
 const SITE = (process.env.URL || "https://autopilot-istorija.netlify.app") + "/" + (process.env.STATS_PATH || "stats-x7k2");
-const POST_SLOTS = ["08:00", "11:00", "13:00", "15:00", "15:30", "18:00", "19:00", "19:30", "20:00"];  // Belgrade
+const POST_SLOTS = ["08:00", "11:00", "12:00", "13:00", "15:00", "15:30", "16:00", "17:00", "18:00", "18:30", "19:00", "19:30", "20:00"];  // Belgrade
 const EARLY_TIMES = ["14:15", "14:45", "18:15", "18:45"];  // Belgrade: before Kiki Tells 15:30 and Istorija 20:00
 const MIN = 60e3, STALE = 3 * 60 * MIN;
 const H = { "content-type": "application/json", "cache-control": "no-store" };
