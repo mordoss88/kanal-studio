@@ -1,0 +1,33 @@
+{
+  "id": "kh-s3-x16-kwanjula",
+  "profile": "lovelies",
+  "title": "Kampala Hearts Special: How Daniel Survived the Introduction Ceremony",
+  "status": "scheduled",
+  "file": "ready/lovelies-kampala-hearts/s3/sa-jan06-daniel-survived-the-kwanjula.mp4",
+  "length_s": 43.4,
+  "made": "2026-12-23",
+  "scheduled": "2027-01-06 15:30 CET",
+  "autopilot": true,
+  "autopilot_platforms": [
+    "instagram",
+    "facebook",
+    "youtube",
+    "tiktok"
+  ],
+  "series": "kampala-hearts-s3-specials",
+  "caption": "Kampala Hearts • How Daniel Survived the Kwanjula 💔\n\"They hid my bride. And brought out three fake ones!\" 😂\nA mzungu survival guide to the introduction ceremony.\nBeen to a kwanjula? YES or NO? 👇\n#kampalahearts #ugandandrama #kampala #uganda #lovestory #minidrama #aidrama",
+  "runner": "actions",
+  "tiktok": "inbox",
+  "note": "Season 3 (last Kampala Hearts season). Milos 2026-12-23: schedule as made. AI label on everywhere.",
+  "media": {
+    "status": "pending",
+    "release": "media-kh-s3-x16-kwanjula",
+    "files": {
+      "kh-s3-x16-kwanjula.mp4": {
+        "sha256": "0fe2750ed45c74180ab7dfd5416d314c9b0391339dc3d78940ff6e919d97887c",
+        "size": 22889541
+      }
+    },
+    "handed_over": "2026-12-23 12:25"
+  }
+}
