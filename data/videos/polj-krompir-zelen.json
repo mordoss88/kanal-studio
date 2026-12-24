@@ -18,20 +18,14 @@
   "runner": "actions",
   "note_pace": "fast pace (1.25x), 720p, loudnorm; live at slot, no API scheduling",
   "media": {
-    "status": "ready",
+    "status": "pending",
     "release": "media-polj-krompir-zelen",
     "files": {
       "polj-krompir-zelen.mp4": {
-        "asset_id": 892953261,
-        "name": "polj-krompir-zelen.mp4",
-        "size": 3420240,
-        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/892953261",
-        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-polj-krompir-zelen/polj-krompir-zelen.mp4",
-        "sha256": "874450e90fca797bd319df7f597d14824f73ce5689bb9c622241f979b1449386",
-        "role": "video"
+        "sha256": "98f4edf25c3a43f73fc4205baa410deb467806544f61fa763172f4e13ccad89d",
+        "size": 3426115
       }
     },
-    "handed_over": "2026-12-17 00:21",
-    "ingested": "2026-12-17 00:22"
+    "handed_over": "2026-12-24 12:52"
   }
 }
