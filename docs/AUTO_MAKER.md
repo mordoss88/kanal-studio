@@ -37,6 +37,10 @@ Two halves:
    needs-model idea scores more than 2x the best ready one, tell Milos which FS mod zip to drop in
    ~/Downloads (see docs/MODEL_BACKLOG.md) and make the best ready idea anyway if there is one.
    Don't make another IMT vs Rakovica episode while it is in `tired_series`: use a new pair or machine type.
+   Milos 2026-12-24: when an idea doesn't need a specific tractor, use the one viewers like most (3D teardowns, FB+IG+YT
+   views on Dec 24: Tomo Vinković ~912K, IMT 539 ~783K, Rakovica 65 ~411K, IMT 560 ~353K; re-check stats.json). Vary the
+   drivers: a small set of recurring drivers, each tied to one tractor, not the same one on every machine (today only
+   jungle_jim's model exists; new ones = CC BY Sketchfab characters, credited on the end frame, clothed on Poljo).
 3. Read project memory first: `imt-vs-rakovica.md`, `blender-kako-radi.md`, `guides/tractor-3d-realism.md`,
    and the skill `ex-yu-3d-kako-radi`. House rules that always apply: hook in the first 2 s, everything in
    the TikTok safe zone, real specs with sources ("simulacija po fabričkim podacima"), clothed drivers on
