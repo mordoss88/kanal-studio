@@ -1,0 +1,31 @@
+{
+  "title": "Zašto traktor ima dve pedale kočnice? (3D)",
+  "file": "ready/other/traktor-dve-pedale-kocnice.mp4",
+  "status": "ready",
+  "autopilot": false,
+  "runner": "actions",
+  "made": "2026-12-23",
+  "length_s": 41,
+  "auto_idea": "trend-9xRxuRUYJ04",
+  "id": "ktt-kocnice-pedale",
+  "profile": "kombend",
+  "autopilot_platforms": [
+    "tiktok"
+  ],
+  "tiktok": "inbox",
+  "source_video": "polj-kocnice-pedale",
+  "caption": "Jedna kočnica na putu = traktor izleti 😬 Zašto traktor ima dve pedale i čemu služi ona mala kopča? Da li spajaš pedale pre puta? 👇\n3D ilustracija.\n#traktor #imt560 #bezbednost #exyu #poljoprivreda",
+  "platforms": "TikTok inbox, Milos posts from the app with a sound",
+  "note": "TikTok copy of polj-kocnice-pedale.",
+  "media": {
+    "status": "pending",
+    "release": "media-ktt-kocnice-pedale",
+    "files": {
+      "ktt-kocnice-pedale.mp4": {
+        "sha256": "08c761431c9401903d48678987aa4978dcf82bc366dd46b95f7d07de4d177fd3",
+        "size": 6014211
+      }
+    },
+    "handed_over": "2026-12-24 09:28"
+  }
+}
