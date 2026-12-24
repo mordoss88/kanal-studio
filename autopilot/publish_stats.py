@@ -191,7 +191,34 @@ a.chip{text-decoration:none;display:inline-flex;align-items:center}.chip.warn{ba
 #tip{position:fixed;z-index:9;pointer-events:none;background:var(--sf);color:var(--tx);border-radius:10px;padding:8px 10px;font-size:12.5px;box-shadow:0 6px 24px rgba(0,0,0,.45),inset 0 0 0 1px var(--grid);display:none;min-width:140px}
 #tip b{display:block;margin-bottom:4px}#tip div{display:flex;align-items:center;gap:6px;justify-content:space-between}#tip i{width:8px;height:8px;border-radius:50%;background:var(--c);display:inline-block;margin-right:6px}
 [data-theme=light] .cc,[data-theme=light] #tip{border-radius:0}
-.tag.pdone{opacity:.45;text-decoration:line-through}</style>
+.tag.pdone{opacity:.45;text-decoration:line-through}
+/* ---- Records tab (2026-12-24, Milos: "numbers that boost my morale") */
+.rec{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
+.rec .hero{grid-column:1/-1;background:var(--sf);border-radius:22px;padding:22px 22px 18px;box-shadow:var(--neo);position:relative;overflow:hidden}
+.rec .hero:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 100% 0,rgba(217,246,122,.22),transparent 55%),radial-gradient(circle at 0 100%,rgba(196,167,255,.18),transparent 50%);pointer-events:none}
+.rec .hero small{color:var(--mu);font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.8px}
+.rec .big{font-size:clamp(44px,9vw,76px);font-weight:900;line-height:1;margin:6px 0 4px;background:linear-gradient(90deg,var(--lime),var(--grn),var(--lil));-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums}
+.rec .hero p{margin:4px 0 0;color:var(--tx);font-size:15px}.rec .hero p b{color:var(--lime)}
+.rec .hs{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:14px}.rec .hs div{font-size:13px;color:var(--mu)}.rec .hs b{display:block;font-size:22px;color:var(--tx);font-variant-numeric:tabular-nums}
+.rc{background:var(--sf);border-radius:18px;padding:16px;box-shadow:var(--neo);display:flex;flex-direction:column;gap:6px;min-width:0;position:relative}
+.rc .rl{font-size:12.5px;font-weight:800;text-transform:uppercase;letter-spacing:.7px;color:var(--mu);display:flex;align-items:center;gap:8px}.rc .rl i{font-style:normal;font-size:18px}
+.rc .rv{font-size:34px;font-weight:900;color:var(--lime);line-height:1.05;font-variant-numeric:tabular-nums}.rc .rv small{font-size:14px;color:var(--mu);font-weight:700;margin-left:6px}
+.rc .rt{font-size:15px;font-weight:700;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--tx);text-decoration:none}.rc a.rt:hover{color:var(--lime)}
+.rc .rm{font-size:12.5px;color:var(--mu);display:flex;align-items:center;flex-wrap:wrap;gap:4px 6px}.rc .rm .av{width:20px;height:20px;margin:0;flex:none}.rc .rm span:not(.tag){flex:0 1 auto;min-width:0}.rc .rm .tag{margin:0}
+.rsec{grid-column:1/-1;margin:10px 4px 0;font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;color:var(--lime)}
+.mile{display:flex;flex-direction:column;gap:6px}.mile .bar2{height:12px;border-radius:8px;box-shadow:var(--neoin);overflow:hidden}.mile .bar2 b{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,var(--lime),var(--grn))}
+.mile .mt{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mu)}.mile .mt b{color:var(--tx)}
+.tops{grid-column:1/-1;display:flex;flex-direction:column;gap:8px}
+.tr{background:var(--sf);border-radius:14px;padding:10px 14px;box-shadow:var(--neo);display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center}
+.tr .no{font-size:20px;font-weight:900;color:var(--mu);text-align:center}.tr:nth-child(1) .no{color:var(--yel)}.tr:nth-child(2) .no{color:#d7dbe6}.tr:nth-child(3) .no{color:#e0a36b}
+.tr .tt2{font-weight:700;font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tr .pp{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:12px;color:var(--mu);margin-top:3px}.tr .pp a{color:var(--mu);text-decoration:none;display:inline-flex;align-items:center;gap:4px}.tr .pp a:hover{color:var(--lime)}.tr .pp .ic{width:13px;height:13px}
+.tr .vv{font-size:18px;font-weight:900;color:var(--lime);text-align:right;font-variant-numeric:tabular-nums}.tr .vv small{display:block;font-size:11px;color:var(--mu);font-weight:700}
+.paid{font-size:11px;font-weight:800;padding:2px 7px;border-radius:8px;background:var(--yel);color:#101010}
+@media(max-width:520px){.rc .rv{font-size:30px}.tr{grid-template-columns:26px 1fr auto;padding:10px}}
+[data-theme=light] .rec .hero,[data-theme=light] .rc,[data-theme=light] .tr,[data-theme=light] .mile .bar2,[data-theme=light] .mile .bar2 b{border-radius:0}
+[data-theme=light] .rec .big{background:linear-gradient(90deg,#6d6875,#b5838d,#e5989b);-webkit-background-clip:text;background-clip:text}
+[data-theme=light] .rc .rv,[data-theme=light] .tr .vv,[data-theme=light] .rsec{color:#6d6875;font-family:"Courier New",monospace}
+</style>
 <div class=app>
 <aside class=side>
 <div class=logo title="Kanal Studio"><svg width=36 height=36 viewBox="0 0 36 36"><rect width=36 height=36 rx=4 fill="#d9f67a"/><path d="M8 7h6v22H8zM15 18L28 7v22z" fill="#0b0c10"/></svg><span>Kanal<i>.</i></span></div>
@@ -426,14 +453,86 @@ function renderGrowth(){
  const g=k=>all.length>1&&last!=wkAgo?tot(last,k)-tot(wkAgo,k):null,sg=v=>v==null?"–":(v>0?"+":"")+n(v);
  $("kpi").innerHTML=[["Followers",n(fol)],["Followers, "+(last&&wkAgo&&last!=wkAgo?Math.round((new Date(last)-new Date(wkAgo))/864e5)+" days":"7 days"),sg(g(0))],["Likes, same days",sg(g(2))],["Views, same days",sg(g(1))],["Videos posted",n(posts.length)],["Days recorded",n(all.length)]].map(([a,b])=>`<div class=k><b>${b}</b><span>${a}</span></div>`).join("");
 }
+// ---- Records (2026-12-24, Milos: "numbers that boost my morale"): all-time bests. Totals count every
+// view; the per-video records leave out videos boosted with paid promotion (promoted.json -> D.promoted).
+const PAID=new Set((D.promoted||[]).map(x=>x.platform+"|"+x.id)),isPaid=r=>PAID.has(r.p+"|"+r.id);
+const rtitle=r=>(r.title||r.caption||"(no caption)").split("\n")[0].slice(0,110);
+const pnum=t=>{const m=t.match(/(?:part|deo|epizoda|episode)\s*(\d+)|(\d+)\.\s*deo/i);return m?m[1]||m[2]:""};
+const words=r=>new Set(((r.title||"")+" "+(r.caption||"")).toLowerCase().split("#")[0].match(/[\p{L}\d]{4,}/gu)||[]);
+// One story = the same video on several platforms: same channel, posted within 4 days, mostly the same words, same part number.
+function stories(rows){const G=[];
+ for(const r of[...rows].sort((a,b)=>(b.views||0)-(a.views||0))){const T=words(r),t=asDate(r.at).getTime(),pn=pnum(rtitle(r));let best=null,bs=0;
+  for(const g of G){if(g.c!=r.c||g.ps[r.p]||Math.abs(t-g.t)>4*864e5||(pn&&g.pn&&pn!=g.pn))continue;let k=0;for(const w of T)if(g.T.has(w))k++;const s=k/Math.max(1,Math.min(T.size,g.T.size));if(s>bs){bs=s;best=g}}
+  if(best&&bs>=.35){best.ps[r.p]=r;for(const w of T)best.T.add(w);best.views+=r.views||0;best.likes+=r.likes||0;best.pn=best.pn||pn}
+  else G.push({c:r.c,p:r.p,ps:{[r.p]:r},T,t,pn,views:r.views||0,likes:r.likes||0,lead:r})}
+ return G.sort((a,b)=>b.views-a.views)}
+const nextMile=v=>{for(let m=1;;m*=10)for(const k of[1,2,2.5,5])if(k*m>v)return k*m};
+const topBy=(L,f)=>L.reduce((m,r)=>{const v=f(r);return v!=null&&!isNaN(v)&&(!m||v>m.v)?{r,v}:m},null);
+const rlink=r=>r.url?`<a class=rt href="${r.url}" target=_blank rel=noopener>${esc(rtitle(r))}</a>`:`<div class=rt>${esc(rtitle(r))}</div>`;
+const rwho=(c,p,t)=>`<div class=rm>${AV(c,p)}<span>${esc(NAMES[c]||c)}</span>${p?`<span class="tag ${PL[p]}">${PL[p]}</span>`:""}${t?"<span>· "+t+"</span>":""}</div>`;
+const rcard=(icon,label,val,unit,body)=>`<div class=rc><div class=rl><i>${icon}</i>${label}</div><div class=rv>${val}${unit?`<small>${unit}</small>`:""}</div>${body||""}</div>`;
+const vcard=(icon,label,hit,unit,fmtv)=>hit?rcard(icon,label,fmtv?fmtv(hit.v):n(hit.v),unit,rlink(hit.r)+rwho(hit.r.c,hit.r.p,day(asDate(hit.r.at)))):"";
+function renderRecords(){
+ $("chips").innerHTML=$("chips2").innerHTML="";
+ const days=+$("range").value,lim=days?Date.now()-days*864e5:0,span=days?$("range").selectedOptions[0].textContent.toLowerCase():"";
+ const all=[];for(const c of chans)for(const[p,items]of Object.entries(D.channels[c]))for(const r of items)if(r.at&&!isS(r)&&r.views!=null&&(!lim||asDate(r.at)>lim))all.push({...r,c,p});
+ const org=all.filter(r=>!isPaid(r)),S=stories(org),sum=(L,k)=>L.reduce((t,r)=>t+(r[k]||0),0);
+ const views=sum(all,"views"),likes=sum(all,"likes");let fol=0;for(const c of chans)for(const v of Object.values((D.followers||{})[c]||{}))fol+=v||0;
+ const over=k=>all.filter(r=>r.views>=k).length,first=all.reduce((m,r)=>!m||r.at<m?r.at:m,""),since=first?Math.ceil((Date.now()-asDate(first))/864e5):0;
+ // channels and platforms, by views in the chosen time
+ const byC={},byP={};for(const r of all){byC[r.c]=(byC[r.c]||0)+(r.views||0);byP[r.p]=(byP[r.p]||0)+(r.views||0)}
+ const bestC=Object.entries(byC).sort((a,b)=>b[1]-a[1])[0],bestP=Object.entries(byP).sort((a,b)=>b[1]-a[1])[0];
+ const accts=[];for(const c of chans)for(const[p,v]of Object.entries((D.followers||{})[c]||{}))if(v!=null)accts.push({c,p,v});accts.sort((a,b)=>b.v-a.v);
+ // best days from the daily totals (only accounts with numbers on both days, so a new account or a 0 from a glitch is not a jump)
+ const DY=D.daily||{},dd=Object.keys(DY).sort(),best=[null,null,null];
+ for(let i=1;i<dd.length;i++){const a=DY[dd[i-1]],b=DY[dd[i]],g=[0,0,0];
+  for(const c in b)for(const p in b[c]){const x=(a[c]||{})[p],y=b[c][p];if(x&&y)for(const k of[0,1,2])if(x[k]>0&&y[k]!=null)g[k]+=y[k]-x[k]}
+  g.forEach((v,k)=>{if(!best[k]||v>best[k].v)best[k]={v,d:dd[i]}})}
+ const grow=[];if(dd.length>1){const a=DY[dd[0]],b=DY[dd[dd.length-1]];for(const c in b)for(const p in b[c]){const x=(a[c]||{})[p],y=b[c][p];if(x&&y&&x[0]>0&&y[0]!=null)grow.push({c,p,v:y[0]-x[0]})}grow.sort((a,b)=>b.v-a.v)}
+ const dlong=d=>day(new Date(d+"T12:00:00Z"));
+ const mile=(label,v)=>{const m=nextMile(v),pc=Math.min(100,v/m*100);return `<div class="rc mile"><div class=rl>${label}</div><div class=rv>${cnum(v)}<small>of ${cnum(m)}</small></div><div class=bar2><b style="width:${pc.toFixed(1)}%"></b></div><div class=mt><span>${Math.floor(pc)}% there</span><span><b>${n(m-v)}</b> to go</span></div></div>`};
+ const s0=S[0],plats=s=>Object.entries(s.ps).sort((a,b)=>(b[1].views||0)-(a[1].views||0));
+ const H=[];
+ H.push(`<div class=hero><small>${days?"Views on videos posted in the "+span:"Total views, all channels"}</small><div class=big>${n(views)}</div>
+  <p>on <b>${n(all.length)}</b> videos across <b>${Object.keys(byC).length}</b> channels${since&&!days?` in <b>${since}</b> days, that's <b>${n(Math.round(views/Math.max(1,since)))}</b> views a day`:""}.</p>
+  <div class=hs><div><b>${n(likes)}</b>likes</div><div><b>${n(sum(all,"comments"))}</b>comments</div><div><b>${n(sum(all,"shares"))}</b>shares</div><div><b>${n(fol)}</b>followers</div><div><b>${n(over(1e5))}</b>videos over 100K</div><div><b>${n(over(1e4))}</b>videos over 10K</div></div></div>`);
+ H.push(`<div class=rsec>🏅 Video records</div>`);
+ H.push(vcard("👁","Most views on one post",topBy(org,r=>r.views),"views"));
+ if(s0&&Object.keys(s0.ps).length>1)H.push(rcard("🌍","Biggest story, all platforms",n(s0.views),"views",rlink(s0.lead)+`<div class=rm>${AV(s0.c)}<span>${esc(NAMES[s0.c]||s0.c)} · ${plats(s0).map(([p,r])=>`${PL[p]} ${cnum(r.views||0)}`).join(" · ")}</span></div>`));
+ H.push(vcard("♥","Most likes",topBy(org,r=>r.likes),"likes"));
+ H.push(vcard("💬","Most comments",topBy(org,r=>r.comments),"comments"));
+ H.push(vcard("↗️","Most shares",topBy(org,r=>r.shares),"shares"));
+ H.push(vcard("🔖","Most saves",topBy(org,r=>r.saved),"saves"));
+ H.push(vcard("⏱","Longest average watch",topBy(org.filter(r=>r.views>=500),r=>r.avg_watch_s),"seconds",v=>v.toFixed(1)));
+ H.push(vcard("🎯","Best like rate (5K+ views)",topBy(org.filter(r=>r.views>=5000&&r.likes!=null),r=>r.likes/r.views*100),"% liked it",v=>v.toFixed(1)));
+ const wk=topBy(org.filter(r=>asDate(r.at)>Date.now()-7*864e5),r=>r.views);if(!days||days>7)H.push(vcard("⭐","Star of the last 7 days",wk,"views"));
+ H.push(`<div class=rsec>🏆 Channels</div>`);
+ if(bestC)H.push(rcard("🏆","Best channel",n(bestC[1]),"views",rwho(bestC[0],"",`${n(all.filter(r=>r.c==bestC[0]).length)} videos · ${n(Object.values((D.followers||{})[bestC[0]]||{}).reduce((t,v)=>t+(v||0),0))} followers`)));
+ if(bestP)H.push(rcard(ICO(bestP[0]),"Best platform",n(bestP[1]),"views",`<div class=rm>${PL[bestP[0]]||bestP[0]} · ${Math.round(bestP[1]/Math.max(1,views)*100)}% of all views</div>`));
+ if(accts[0])H.push(rcard("👥","Biggest account",n(accts[0].v),"followers",rwho(accts[0].c,accts[0].p)));
+ if(grow[0]&&grow[0].v>0)H.push(rcard("🚀","Fastest growing account","+"+n(grow[0].v),"followers",rwho(grow[0].c,grow[0].p,"since "+dlong(dd[0]))));
+ for(const c of chans){const L=all.filter(r=>r.c==c);if(!L.length||c==(bestC||[])[0])continue;const s=S.find(g=>g.c==c);
+  H.push(rcard("📺",esc(NAMES[c]||c),n(byC[c]||0),"views",(s?rlink(s.lead):"")+rwho(c,"",`${s?"best story · ":""}${n(L.length)} videos`)))}
+ if(dd.length>1){H.push(`<div class=rsec>📅 Best days</div>`);
+  if(best[1])H.push(rcard("📈","Most views in one day","+"+n(best[1].v),"views",`<div class=rm>${dlong(best[1].d)}</div>`));
+  if(best[0])H.push(rcard("🙌","Most new followers in one day","+"+n(best[0].v),"followers",`<div class=rm>${dlong(best[0].d)}</div>`));
+  if(best[2])H.push(rcard("❤️","Most likes in one day","+"+n(best[2].v),"likes",`<div class=rm>${dlong(best[2].d)} · daily totals since ${dlong(dd[0])}</div>`))}
+ if(!days){H.push(`<div class=rsec>🎯 Next milestones</div>`);H.push(mile("Total views",views)+mile("Followers",fol)+mile("Likes",likes))}
+ H.push(`<div class=rsec>🔝 Top 10 stories${days?" · "+span:""}</div><div class=tops>${S.slice(0,10).map((s,i)=>`<div class=tr><div class=no>${i+1}</div><div style="min-width:0"><div class=tt2>${esc(rtitle(s.lead))}</div><div class=pp>${AV(s.c).replace("class=av","class=mini")}${esc(NAMES[s.c]||s.c)}${plats(s).map(([p,r])=>r.url?`<a href="${r.url}" target=_blank rel=noopener>${ICO(p)}${cnum(r.views||0)}</a>`:`<span>${PL[p]} ${cnum(r.views||0)}</span>`).join("")}</div></div><div class=vv>${cnum(s.views)}<small>views</small></div></div>`).join("")||'<div class=empty>No videos in this time</div>'}</div>`);
+ const pd=all.filter(isPaid);if(pd.length)H.push(`<div class=tip2><span class=paid>paid</span> ${pd.length} boosted video${pd.length>1?"s are":" is"} left out of the video records and the top 10 (their views still count in the totals): ${pd.map(r=>esc(rtitle(r).slice(0,40))+" ("+PL[r.p]+")").join(", ")}.</div>`);
+ $("list").innerHTML=`<div class=rec>${H.join("")}</div>`;
+ const tv=topBy(org,r=>r.views);
+ $("kpi").innerHTML=[["Views",cnum(views)],["Likes",cnum(likes)],["Followers",n(fol)],["Best video",tv?cnum(tv.v):"–"],["Videos 100K+",n(over(1e5))],[days?"Videos":"Days posting",n(days?all.length:since)]].map(([a,b])=>`<div class=k><b>${b}</b><span>${a}</span></div>`).join("");
+}
 let rz;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{if(ch=="growth")renderGrowth()},150)});
 function render(){
- $("tabs").innerHTML=["planned","all",...chans,"comments","growth"].map(c=>`<button class="tab ${c==ch?"on":""}" data-c="${c}">${c=="all"||c=="planned"||c=="growth"||c=="comments"?"":AV(c)}${c=="all"?"All channels":c=="comments"?"💬 Top comments":c=="growth"?"📈 Growth charts":c=="planned"?"Planned videos ("+P.filter(isNext).length+")":NAMES[c]||c}</button>`).join("");
- const G=ch=="growth",CM=ch=="comments";$("live").style.display=$("range").style.display=$("sort").style.display=$("seg").style.display=ch=="planned"||G||CM?"none":"";$("psort").style.display="none";$("crange").style.display=CM?"":"none";$("q").placeholder=CM?"Search comments...":"Search videos...";
- $("q").style.display=$("view").style.display=G?"none":"";$("grange").style.display=$("gmode").style.display=G?"":"none";$("list").classList.toggle("gr",G);
+ $("tabs").innerHTML=["planned","all",...chans,"comments","growth","records"].map(c=>`<button class="tab ${c==ch?"on":""}" data-c="${c}">${c=="all"||c=="planned"||c=="growth"||c=="comments"||c=="records"?"":AV(c)}${c=="all"?"All channels":c=="records"?"🏆 Records":c=="comments"?"💬 Top comments":c=="growth"?"📈 Growth charts":c=="planned"?"Planned videos ("+P.filter(isNext).length+")":NAMES[c]||c}</button>`).join("");
+ const G=ch=="growth",CM=ch=="comments",R=ch=="records";$("live").style.display=$("sort").style.display=$("seg").style.display=ch=="planned"||G||CM||R?"none":"";$("range").style.display=ch=="planned"||G||CM?"none":"";$("psort").style.display="none";$("crange").style.display=CM?"":"none";$("q").placeholder=CM?"Search comments...":"Search videos...";
+ $("q").style.display=$("view").style.display=G||R?"none":"";$("grange").style.display=$("gmode").style.display=G?"":"none";$("list").classList.toggle("gr",G||R);
  if(ch=="planned"){return renderPlanned()}
  if(G){return renderGrowth()}
  if(CM){return renderComments()}
+ if(R){return renderRecords()}
  $("chips2").innerHTML="";
  const all=rows();
  const plats=[...new Set(all.map(r=>r.p))];
@@ -746,6 +845,17 @@ def glance(out):
     }
 
 
+PROMOTED = store.TOOL_DIR / "promoted.json"
+
+
+def add_promoted(out):
+    """Videos boosted with paid promotion (promoted.json). The Records tab leaves them out of the
+    per-video records so every record there is organic; their views still count in the totals."""
+    rows = store.load_json(PROMOTED, {}) or {}
+    out["promoted"] = [{"platform": x["platform"], "id": str(x["id"])} for x in rows.get("videos", [])
+                       if x.get("platform") and x.get("id")]
+
+
 def add_costs(out):
     """Cost to make each video on every card (costs.py): posted rows, Planned and TikTok-to-post cards."""
     from . import costs
@@ -904,6 +1014,7 @@ if __name__ == "__main__":
     out["planned"] = build_planned(out=out)
     out["tiktok"] = build_tiktok(out)
     add_costs(out)
+    add_promoted(out)
     hold_last_good(out)
     top_comments(out)
     history = breakouts(out)

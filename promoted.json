@@ -1,0 +1,9 @@
+{
+  "_doc": "Videos boosted with paid promotion. The dashboard's Records tab leaves them out of the per-video records (their views still count in totals). Add one line per boosted post: platform + the post id from stats.json.",
+  "videos": [
+    {"platform": "tiktok", "id": "7713252350663625992", "channel": "istorija", "what": "Druga mladost (Voronov)", "spent": "a few dollars", "date": "2026-12-01"},
+    {"platform": "tiktok", "id": "7715934235139362068", "channel": "istorija", "what": "Kralj na radiju nije bio kralj", "spent": "EUR 5", "date": "2026-12-07"},
+    {"platform": "tiktok", "id": "7717381688770186516", "channel": "istorija", "what": "Prvi Srbin koji je poleteo (Manojlo)", "spent": "1,500 RSD (~EUR 12.80)", "date": "2026-12-10"},
+    {"platform": "tiktok", "id": "7718861804004429076", "channel": "poljoprivreda", "what": "IMT 539 rastavljen do šrafa", "spent": "700 RSD (~EUR 6)", "date": "2026-12-14"}
+  ]
+}
