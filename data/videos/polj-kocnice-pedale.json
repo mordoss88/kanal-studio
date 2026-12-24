@@ -19,14 +19,20 @@
   "platforms": "Poljo IG+FB+YouTube via Actions; TikTok copy = ktt-kocnice-pedale",
   "note": "Auto-made (daily auto video maker, approve mode): waits for Milos's OK, then slot + scheduled + autopilot true.",
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-polj-kocnice-pedale",
     "files": {
       "polj-kocnice-pedale.mp4": {
+        "asset_id": 933287661,
+        "name": "polj-kocnice-pedale.mp4",
+        "size": 6014211,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/933287661",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-polj-kocnice-pedale/polj-kocnice-pedale.mp4",
         "sha256": "08c761431c9401903d48678987aa4978dcf82bc366dd46b95f7d07de4d177fd3",
-        "size": 6014211
+        "role": "video"
       }
     },
-    "handed_over": "2026-12-24 09:26"
+    "handed_over": "2026-12-24 09:26",
+    "ingested": "2026-12-24 09:27"
   }
 }
