@@ -1,0 +1,32 @@
+{
+  "title": "Ursus C-360 vs IMT 560: vuča (3D)",
+  "file": "ready/other/ursus-c360-vs-imt560-vuca.mp4",
+  "status": "ready",
+  "autopilot": false,
+  "runner": "actions",
+  "made": "2026-12-24",
+  "length_s": 50,
+  "auto_idea": "pick-ursus-c360-vs-imt560",
+  "id": "polj-ursus-vs-imt560",
+  "profile": "poljoprivreda",
+  "autopilot_platforms": [
+    "instagram",
+    "facebook",
+    "youtube"
+  ],
+  "tiktok": "no",
+  "caption": "Poljska protiv Jugoslavije: Ursus C-360 i IMT 560, vezani lancem ⛓️🚜 Ko je jači?\n\n🟡 Ursus C-360: 52 KS, 3,1 L, 2.170 kg, zadnje gume 14.9-28 (pravljen po Zetorovoj licenci, 1976-1994)\n🔴 IMT 560: 58 KS, 3,3 L, 2.395 kg, zadnje gume 16.9-28\n💶 Polovni danas: Ursus C-360 oko 4.000-4.600 €, IMT 560 do oko 6.400 €\n🏆 Vuča: pobeđuje IMT 560\n\nU vuči ne odlučuju konji, nego težina na pogonskim točkovima i širina gume. IMT je teži 225 kg i ima šire gume. Simulacija po fabričkim podacima (radionički priručnik IMT 558/560, Wikipedia/TractorData za Ursus), ishod je procena.\n\nA da Ursusu dodamo tegove, ko bi dobio revanš? Koji je bolji? Pišite ispod 👇\n\n3D modeli: FS22 mod \"IMT 560 DeLuxe\" (DiamondModding, objavio Nikolic) i FS25 \"Ursus C355-C360 Pack\" (Miziuu, Driver300, Gracjan26, Prezes, Orzech, ZlotowkaScammer), uz dozvolu autora. Model vozača: jungle_jim (Sketchfab, CC BY).\n#ursus #imt560 #traktor #zanimljivapoljoprivreda #exyu",
+  "platforms": "Poljo IG+FB+YouTube via Actions; TikTok copy = ktt-ursus-vs-imt560",
+  "note": "Auto maker hand-pick 1 (Milos 2026-12-22). Approve mode: waits for Milos's OK, then slot + scheduled + autopilot true.",
+  "media": {
+    "status": "pending",
+    "release": "media-polj-ursus-vs-imt560",
+    "files": {
+      "polj-ursus-vs-imt560.mp4": {
+        "sha256": "138fdb5e3675efc5766519681f57f667a17bb2a68f914dfffafe14fed50919e6",
+        "size": 7960365
+      }
+    },
+    "handed_over": "2026-12-24 10:37"
+  }
+}
