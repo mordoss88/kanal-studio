@@ -1504,6 +1504,27 @@
    "video": "ktt-traktor-nizbrdica",
    "url": null,
    "status": "in-inbox-needs-tap"
+  },
+  {
+   "key": "lovelies:instagram",
+   "sha256": "3c32b8085ec7cd6d848cf5e5e00900276dfb83214972e3c0d4513de26064fff3",
+   "video": "kh-s2-x07-two-mamas-fights",
+   "url": "https://www.instagram.com/reel/DhVZoLuPLt6/",
+   "status": "published"
+  },
+  {
+   "key": "lovelies:facebook",
+   "sha256": "3c32b8085ec7cd6d848cf5e5e00900276dfb83214972e3c0d4513de26064fff3",
+   "video": "kh-s2-x07-two-mamas-fights",
+   "url": "https://www.facebook.com/reel/1089142360857206",
+   "status": "published"
+  },
+  {
+   "key": "lovelies:youtube",
+   "sha256": "3c32b8085ec7cd6d848cf5e5e00900276dfb83214972e3c0d4513de26064fff3",
+   "video": "kh-s2-x07-two-mamas-fights",
+   "url": "https://youtube.com/shorts/febPCMQqXeI",
+   "status": "published"
   }
  ]
 }
