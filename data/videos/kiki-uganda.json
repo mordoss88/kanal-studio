@@ -16,10 +16,11 @@
       "url": "https://www.instagram.com/reel/DgcHW-th1DN/"
     },
     "facebook": {
-      "status": "published",
+      "status": "deleted",
       "id": "1224551603334632",
       "url": "https://www.facebook.com/reel/1224551603334632",
-      "scheduled_for": null
+      "scheduled_for": null,
+      "note": "deleted 2026-12-24 18:16, reposted as kfb-kiki-uganda"
     },
     "youtube": {
       "status": "published",
