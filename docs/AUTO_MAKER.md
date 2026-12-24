@@ -41,6 +41,8 @@ Two halves:
    views on Dec 24: Tomo Vinković ~912K, IMT 539 ~783K, Rakovica 65 ~411K, IMT 560 ~353K; re-check stats.json). Vary the
    drivers: a small set of recurring drivers, each tied to one tractor, not the same one on every machine (today only
    jungle_jim's model exists; new ones = CC BY Sketchfab characters, credited on the end frame, clothed on Poljo).
+   Also test new models now and then (about one video in four): a tractor/machine from MODELS or docs/MODEL_BACKLOG.md
+   that has no video yet, so new favourites can show up. These rules are for new videos only; finished ones stay as made.
 3. Read project memory first: `imt-vs-rakovica.md`, `blender-kako-radi.md`, `guides/tractor-3d-realism.md`,
    and the skill `ex-yu-3d-kako-radi`. House rules that always apply: hook in the first 2 s, everything in
    the TikTok safe zone, real specs with sources ("simulacija po fabričkim podacima"), clothed drivers on
