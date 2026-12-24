@@ -46,5 +46,15 @@
     "ingested": "2026-12-21 09:36"
   },
   "file_tiktok": "ready/istorija-bez-filtera/34-drzavni-udar-decaka-tiktok.mp4",
-  "note_sound": "2026-12-20 Milos: FB/IG/YT get an original Lyria music bed; TikTok gets the voice-only file (no music) for 2 weeks, then reconsider."
+  "note_sound": "2026-12-20 Milos: FB/IG/YT get an original Lyria music bed; TikTok gets the voice-only file (no music) for 2 weeks, then reconsider.",
+  "publish": {
+    "tiktok": {
+      "status": "in-inbox-needs-tap",
+      "publish_id": "v_inbox_file~v2.7722929844432537601",
+      "note": "Open TikTok, tap the inbox notification, paste caption, turn ON the AI label (mandatory, never skip), check Stitch + Duet + Comments are ON, post.",
+      "caption_to_paste": "Kralj Aleksandar Obrenović imao je 16 godina kad je 1. aprila 1893. pozvao namesnike i ministre na večeru u dvor. 🍷\nDok su jeli, vojska je zauzela Beograd, a oni su noć proveli zaključani u trpezariji.\nGenijalan potez ili prvi korak ka tiraniji? 👇\n#istorija #aleksandarobrenovic #obrenovic #srbija #istorijabezfiltera",
+      "chat_message": "TikTok inbox: Kralj od 16 godina zaključao vladu\nOpen TikTok, tap the inbox notification, paste this caption, add a sound, turn the AI label ON (mandatory, never skip it), check Stitch/Duet/Comments are ON, Post.\n\nKralj Aleksandar Obrenović imao je 16 godina kad je 1. aprila 1893. pozvao namesnike i ministre na večeru u dvor. 🍷\nDok su jeli, vojska je zauzela Beograd, a oni su noć proveli zaključani u trpezariji.\nGenijalan potez ili prvi korak ka tiraniji? 👇\n#istorija #aleksandarobrenovic #obrenovic #srbija #istorijabezfiltera",
+      "at": "2026-12-24 18:53"
+    }
+  }
 }
