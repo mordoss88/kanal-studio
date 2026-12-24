@@ -18,20 +18,14 @@
   "runner": "actions",
   "note_pace": "fast pace (1.25x), 720p, loudnorm; live at slot, no API scheduling",
   "media": {
-    "status": "ready",
+    "status": "pending",
     "release": "media-polj-kajsija-rezidba",
     "files": {
       "polj-kajsija-rezidba.mp4": {
-        "asset_id": 892950758,
-        "name": "polj-kajsija-rezidba.mp4",
-        "size": 5656165,
-        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/892950758",
-        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-polj-kajsija-rezidba/polj-kajsija-rezidba.mp4",
-        "sha256": "927659b3285517a02f5b29e41e814e48086cc5bb01802fa5404e5886511ec601",
-        "role": "video"
+        "sha256": "5ee2179b6995eb6b7ff051e317f9bac761d30972f3d3cb280e959fdfd2780e16",
+        "size": 5662040
       }
     },
-    "handed_over": "2026-12-17 00:21",
-    "ingested": "2026-12-17 00:21"
+    "handed_over": "2026-12-24 12:52"
   }
 }
