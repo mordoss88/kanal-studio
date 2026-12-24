@@ -17,15 +17,21 @@
   "caption": "Po jedan traktor sa svakog kontinenta, trka na 200 metara 🚜🏁 Favorit od 830 konja gubi... a IMT nije ni došao na start 😅\n\nKo bi pobedio da je IMT 539 stao na start? 👇\n\n3D simulacija po fabričkim podacima (najveća brzina, masa, snaga), nije pravi snimak. Izvori: John Deere 9RX i OECD testovi, tractordata.com, Guia Sobratema (Valtra A750), khetigaadi (Swaraj 855), tractor-specs.net (MF 165), Nebraska test (Ferguson TE20), nzhistory.govt.nz (Hilari na Južnom polu, 1958).\n3D modeli (CC BY 4.0, Sketchfab): socolouy (Claas Axion), superwortel (John Deere 9RX), Rick_modding_ (Valtra A750), sanjaysinghfazilka (Swaraj 855), heredita-scan (Massey Ferguson), kird3rf (Ferguson TE20). IMT 539: FS22 mod (STEVA; Baltich, Emrah, Xtveki, Rankelja99, Jovan89). Teksture: Poly Haven (CC0).\n\n#traktor #imt #trka #poljoprivreda #exyu",
   "note": "Serbian Poljo version of the Tractor Anatomy continents race (Milos 2026-12-24: 'use tractor race for poljo and add something funny in the end e.g. Imt bi pobedio'). New 7.6 s tail: IMT 539 at the start line, 'NIJE STARTOVAO' stamp, 'da je hteo, pobedio bi. I to sa prikolicom.' Milos 2026-12-24: 'I like it. Schedule it on every platform' -> Tue Dec 29 16:00.",
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-polj-kontinenti-trka",
     "files": {
       "polj-kontinenti-trka.mp4": {
+        "asset_id": 934212749,
+        "name": "polj-kontinenti-trka.mp4",
+        "size": 12642042,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/934212749",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-polj-kontinenti-trka/polj-kontinenti-trka.mp4",
         "sha256": "6ad1bd2bbd6aab1086a95e1885dcaa20c39b209c4e201c76c4ce73fb0c6dfcfe",
-        "size": 12642042
+        "role": "video"
       }
     },
-    "handed_over": "2026-12-24 12:48"
+    "handed_over": "2026-12-24 12:48",
+    "ingested": "2026-12-24 12:49"
   },
   "scheduled": "2026-12-29 16:00 CET",
   "platforms": "Poljo IG+FB+YouTube via Actions; TikTok copy = ktt-kontinenti-trka"
