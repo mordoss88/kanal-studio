@@ -33,5 +33,15 @@
     },
     "handed_over": "2026-12-22 17:04",
     "ingested": "2026-12-22 17:05"
+  },
+  "publish": {
+    "tiktok": {
+      "status": "in-inbox-needs-tap",
+      "publish_id": "v_inbox_file~v2.7722922088391919636",
+      "note": "Open TikTok, tap the inbox notification, paste caption, turn ON the AI label (mandatory, never skip), check Stitch + Duet + Comments are ON, post.",
+      "caption_to_paste": "Traktori sviraju Božićnu pesmu 🎄🚜 Svaka nota je pravi dizel! Koji je najlepše pevao? 👇\n#traktor #bozic #imt #rakovica #exyu",
+      "chat_message": "TikTok inbox: Traktori sviraju Božićnu pesmu\nOpen TikTok, tap the inbox notification, paste this caption, add a sound, turn the AI label ON (mandatory, never skip it), check Stitch/Duet/Comments are ON, Post.\n\nTraktori sviraju Božićnu pesmu 🎄🚜 Svaka nota je pravi dizel! Koji je najlepše pevao? 👇\n#traktor #bozic #imt #rakovica #exyu",
+      "at": "2026-12-24 18:23"
+    }
   }
 }
