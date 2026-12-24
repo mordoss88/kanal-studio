@@ -18,17 +18,6 @@
   "scheduled": "2026-12-26 20:00 CET",
   "caption": "Zaljubila se u Kineza. Porodica ju je zbog toga odvela psihijatru. ❤️\nBeograd, tridesete: Čo Čeng Po, Gabrijela Levi, kum koji nikako da stigne i natpis „mala bašta velikog Kineza“ u Pančevu.\nDa li bi se vaši roditelji danas bunili? 👇\n#istorija #beograd #pancevo #istorijabezfiltera #zanimljivosti",
   "publish": {
-    "youtube": {
-      "status": "scheduled",
-      "id": "KicDWpNvAuY",
-      "url": "https://youtube.com/shorts/KicDWpNvAuY",
-      "account": "Istorija bez filtera TV",
-      "playlists": [
-        "nothing to do"
-      ],
-      "at": "2026-12-03 15:02",
-      "publish_at": "2026-12-14 20:00"
-    },
     "facebook": {
       "status": "scheduled",
       "id": "1928952204755418",
@@ -48,33 +37,23 @@
   },
   "ai_label_meta": true,
   "media": {
-    "status": "ready",
+    "status": "pending",
     "release": "media-ist-udaja-za-kineza",
     "files": {
-      "ist-udaja-za-kineza-tiktok.mp4": {
-        "asset_id": 860401145,
-        "name": "ist-udaja-za-kineza-tiktok.mp4",
-        "size": 26232567,
-        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/860401145",
-        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-ist-udaja-za-kineza/ist-udaja-za-kineza-tiktok.mp4",
-        "sha256": "983cc2ca643c29f5454da6533afbeff2739bd76b5de2173a37adca23ac0aa6e6",
-        "role": "tiktok"
-      },
       "ist-udaja-za-kineza.mp4": {
-        "asset_id": 860401352,
-        "name": "ist-udaja-za-kineza.mp4",
-        "size": 38336978,
-        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/860401352",
-        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-ist-udaja-za-kineza/ist-udaja-za-kineza.mp4",
-        "sha256": "43dae14cd56aa98c6f7999cc3723696e5f562e82092976b7bb7a99314bdf1050",
-        "role": "video"
+        "sha256": "ce73ebf7165e78ff994bac233582a67adf83fe6a916c402fc28318c77fcdc3c5",
+        "size": 14069658
+      },
+      "ist-udaja-za-kineza-tiktok.mp4": {
+        "sha256": "983cc2ca643c29f5454da6533afbeff2739bd76b5de2173a37adca23ac0aa6e6",
+        "size": 26232567
       }
     },
-    "handed_over": "2026-12-10 13:57",
-    "ingested": "2026-12-10 14:02"
+    "handed_over": "2026-12-24 14:24"
   },
   "runner": "actions",
   "notes_fb": "2026-12-13: API-scheduled FB reel 1928952204755418 deleted (scheduled reels get <70 plays); runner posts FB live at the slot.",
   "note_cadence": "2026-12-13: moved from 2026-12-22 20:00 CET (Milos: prioritize better / more controversial videos; scandal stories first, quiet ones last).",
-  "tiktok": "inbox"
+  "tiktok": "inbox",
+  "note_music": "2026-12-24: old synth loop replaced with library track skandal-3 (Milos picked the mood library; narration separated with Demucs, shots/voice files were gone). Old file kept as ready/istorija-bez-filtera/13-udaja-za-kineza-STARI-LOOP-backup.mp4. The old private YouTube upload KicDWpNvAuY (old music) was dropped from publish so the runner uploads the new file at the slot; it stays private on the channel."
 }
