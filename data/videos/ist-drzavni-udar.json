@@ -9,7 +9,7 @@
   "ai_label_meta": true,
   "runner": "actions",
   "profile": "istorija",
-  "status": "scheduled",
+  "status": "posted",
   "made": "2026-12-20",
   "platforms": "IG+FB+YouTube via Actions at the slot; same file to TikTok inbox",
   "id": "ist-drzavni-udar",
@@ -55,6 +55,58 @@
       "caption_to_paste": "Kralj Aleksandar Obrenović imao je 16 godina kad je 1. aprila 1893. pozvao namesnike i ministre na večeru u dvor. 🍷\nDok su jeli, vojska je zauzela Beograd, a oni su noć proveli zaključani u trpezariji.\nGenijalan potez ili prvi korak ka tiraniji? 👇\n#istorija #aleksandarobrenovic #obrenovic #srbija #istorijabezfiltera",
       "chat_message": "TikTok inbox: Kralj od 16 godina zaključao vladu\nOpen TikTok, tap the inbox notification, paste this caption, add a sound, turn the AI label ON (mandatory, never skip it), check Stitch/Duet/Comments are ON, Post.\n\nKralj Aleksandar Obrenović imao je 16 godina kad je 1. aprila 1893. pozvao namesnike i ministre na večeru u dvor. 🍷\nDok su jeli, vojska je zauzela Beograd, a oni su noć proveli zaključani u trpezariji.\nGenijalan potez ili prvi korak ka tiraniji? 👇\n#istorija #aleksandarobrenovic #obrenovic #srbija #istorijabezfiltera",
       "at": "2026-12-24 18:53"
+    },
+    "instagram": {
+      "status": "published",
+      "id": "17888456304533986",
+      "url": "https://www.instagram.com/reel/DhV5AZeys4P/",
+      "at": "2026-12-24 19:53",
+      "first_comment": {
+        "status": "posted",
+        "id": "18116200625223250",
+        "text": "Da li ste znali za ovu priču? Koju priču da ispričamo sledeću? 👇"
+      }
+    },
+    "facebook": {
+      "status": "published",
+      "id": "29752101574442060",
+      "url": "https://www.facebook.com/reel/29752101574442060",
+      "scheduled_for": null,
+      "at": "2026-12-24 19:53",
+      "first_comment": {
+        "status": "posted",
+        "id": "29752101574442060_1936422387730790",
+        "text": "Da li ste znali za ovu priču? Koju priču da ispričamo sledeću? 👇"
+      }
+    },
+    "youtube": {
+      "status": "published",
+      "id": "jXxYhLSTpyM",
+      "url": "https://youtube.com/shorts/jXxYhLSTpyM",
+      "account": "Istorija bez filtera TV",
+      "playlists": [
+        "nothing to do"
+      ],
+      "at": "2026-12-24 19:53"
     }
-  }
+  },
+  "stories": {
+    "instagram": {
+      "status": "published",
+      "id": "18108717992176326",
+      "url": "https://www.instagram.com/stories/istorijabezfiltera/4059403409911543286",
+      "note": "cut to 59.5 s (stories max 60 s)",
+      "at": "2026-12-24 19:57"
+    },
+    "facebook": {
+      "status": "published",
+      "id": "1684989913121287",
+      "post_id": "1080998451680792",
+      "url": "https://www.facebook.com/stories/1478540475350326",
+      "timeline_unpublish": "200 {\"success\":true}",
+      "note": "cut to 59.5 s (stories max 60 s)",
+      "at": "2026-12-24 19:57"
+    }
+  },
+  "posted": "2026-12-24 19:57 CET"
 }

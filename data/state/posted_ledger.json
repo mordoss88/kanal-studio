@@ -1588,6 +1588,27 @@
    "video": "polj-traktor-bozic",
    "url": "https://youtube.com/shorts/fFv50SI_vr8",
    "status": "published"
+  },
+  {
+   "key": "istorija:instagram",
+   "sha256": "8b4ca3ab536d61668f4cafa241fbe5cd18e85785c6c7077d67ec27c12eb882f8",
+   "video": "ist-drzavni-udar",
+   "url": "https://www.instagram.com/reel/DhV5AZeys4P/",
+   "status": "published"
+  },
+  {
+   "key": "istorija:facebook",
+   "sha256": "8b4ca3ab536d61668f4cafa241fbe5cd18e85785c6c7077d67ec27c12eb882f8",
+   "video": "ist-drzavni-udar",
+   "url": "https://www.facebook.com/reel/29752101574442060",
+   "status": "published"
+  },
+  {
+   "key": "istorija:youtube",
+   "sha256": "8b4ca3ab536d61668f4cafa241fbe5cd18e85785c6c7077d67ec27c12eb882f8",
+   "video": "ist-drzavni-udar",
+   "url": "https://youtube.com/shorts/jXxYhLSTpyM",
+   "status": "published"
   }
  ]
 }
