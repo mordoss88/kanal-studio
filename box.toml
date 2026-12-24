@@ -1,0 +1,54 @@
+# Jobs of this project on the own server (server/README.md). Each run starts in a fresh checkout of main.
+# DRY RUN until the server secret KANAL_LIVE is "1": nothing is posted, pushed or deployed (server/jobs/common.sh).
+# watchdog.yml stays on GitHub on purpose: it must notice when this server is the thing that is down.
+timezone = "Europe/Belgrade"
+notify = "bash server/jobs/notify.sh"
+
+# Jobs that use the TikTok logins share the lock "logins": TikTok hands out a new token when one is used.
+[jobs.post]
+cron = "1,16,31,46 * * * *"
+run = "bash server/jobs/post.sh"
+lock = "logins"
+timeout = 60
+
+[jobs.early]          # TikTok inbox, 60-90 min before the slot
+cron = "8,23,38,53 * * * *"
+run = "bash server/jobs/post.sh early"
+lock = "logins"
+timeout = 60
+
+[jobs.post-now]       # the dashboard's Post it button
+run = "bash server/jobs/post.sh now"
+lock = "logins"
+timeout = 60
+inputs = ["video"]
+
+[jobs.stats]
+cron = "7 6-23,0 * * *"
+run = "bash server/jobs/stats.sh"
+lock = "logins"
+timeout = 20
+
+[jobs.ingest]
+cron = "*/10 * * * *"
+run = "bash server/jobs/ingest.sh"
+
+[jobs.comments]
+cron = "47 19 * * *"
+run = "bash server/jobs/daily.sh comments"
+
+[jobs.runway]
+cron = "47 8 * * *"
+run = "bash server/jobs/daily.sh runway"
+
+[jobs.trends]
+cron = "10 7 * * *"
+run = "bash server/jobs/daily.sh trends"
+
+[jobs.ideas]
+cron = "30 8 * * *"
+run = "bash server/jobs/daily.sh ideas"
+
+[jobs.picks]
+cron = "20 9 * * 5"
+run = "bash server/jobs/daily.sh picks"

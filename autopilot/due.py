@@ -6,7 +6,8 @@ to stats.json each hour; netlify/functions/post-run.js and post-early.js read it
 when a queued Actions video's slot is near (or overdue). When the file is missing or older than
 3 h they fall back to the fixed Belgrade slots, computed in Belgrade time, so DST no longer matters.
 """
-from datetime import timedelta, timezone
+import sys
+from datetime import datetime, timedelta, timezone
 
 from . import cli, store
 
@@ -48,3 +49,24 @@ def slots(now=None):
 def build(now=None):
     now = now or store.now_local()
     return {"generated": now.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "slots": slots(now)}
+
+
+def why_run(mode, rows, now):
+    """Same rule as decide() in netlify/functions/post-run.js, for the own server (server/jobs/post.sh), called
+    every 15 min: post = a slot 0-20 min ago (two tries), or 20 min - 6 h ago once an hour; early = a slot that
+    still needs TikTok 60-90 min ahead. -> reason, or "" when nothing is due."""
+    for s in rows:
+        ago = (now - datetime.fromisoformat(s["at"].replace("Z", "+00:00"))).total_seconds() / 60
+        if mode == "early":
+            if s["tiktok"] and -90 <= ago < -60:
+                return f"early {s['id']}"
+        elif s["post"]:
+            if 0 <= ago < 20:
+                return f"slot {s['id']}"
+            if 20 <= ago < 360 and now.minute < 15:
+                return f"retry {s['id']}"
+    return ""
+
+
+if __name__ == "__main__":   # python3 -m autopilot.due post|early
+    print(why_run(sys.argv[1], slots(), datetime.now(timezone.utc)))

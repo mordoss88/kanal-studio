@@ -61,6 +61,14 @@ def save(dry_run=False):
     now, diff = changed()
     if not diff:
         return {"saved": False, "reason": "no TikTok login changed"}
+    path = os.environ.get("TIKTOK_TOKENS_FILE")   # own server (server/jobs): a private file instead of the GitHub secret
+    if path and not dry_run:
+        tmp = f"{path}.new"
+        with open(os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600), "w", encoding="utf-8") as f:
+            json.dump(now, f)
+        os.replace(tmp, path)
+        SNAP.write_text(_digest(now))
+        return {"saved": True, "channels": sorted(now)}
     if dry_run or not os.environ.get("GITHUB_REPOSITORY"):
         return {"saved": False, "reason": "dry run", "channels": sorted(now)}
     r = subprocess.run(["gh", "secret", "set", SECRET, "--repo", os.environ["GITHUB_REPOSITORY"]],
