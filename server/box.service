@@ -1,0 +1,24 @@
+[Unit]
+Description=box: scheduled jobs and small web API
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=box
+Group=box
+ExecStart=/usr/bin/python3 /opt/box/box.py serve
+Restart=always
+RestartSec=5
+# Stopping waits for running jobs, so a post is never cut off halfway
+KillMode=mixed
+TimeoutStopSec=3700
+UMask=0077
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ReadWritePaths=/srv/box
+
+[Install]
+WantedBy=multi-user.target
