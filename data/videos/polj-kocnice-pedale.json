@@ -1,0 +1,32 @@
+{
+  "title": "Zašto traktor ima dve pedale kočnice? (3D)",
+  "file": "ready/other/traktor-dve-pedale-kocnice.mp4",
+  "status": "ready",
+  "autopilot": false,
+  "runner": "actions",
+  "made": "2026-12-23",
+  "length_s": 41,
+  "auto_idea": "trend-9xRxuRUYJ04",
+  "id": "polj-kocnice-pedale",
+  "profile": "poljoprivreda",
+  "autopilot_platforms": [
+    "instagram",
+    "facebook",
+    "youtube"
+  ],
+  "tiktok": "no",
+  "caption": "Šta se desi ako na putu nagaziš samo jednu kočnicu? 🚜⚠️\n\nTraktor ima DVE pedale kočnice: leva koči levi zadnji točak, desna desni. Na njivi je to korisno, zakočiš unutrašnji točak i okreneš se skoro u mestu na uvratini.\n\nAli na putu, ako pedale nisu spojene, jedna kočnica naglo povuče traktor na svoju stranu. Pri većoj brzini može da izleti s puta ili da se prevrne.\n\n✅ Zato postoji kopča (zabravica) koja spaja pedale. Pre izlaska na put spoji ih, i obe kočnice rade zajedno. To piše u uputstvu svakog proizvođača.\n\nA ti, da li spajaš pedale pre puta? Piši ispod 👇\n\nIzvori: uputstvo za rukovanje traktorom (Kubota, poglavlje kočnice: \"spojite pedale pre vožnje po putu\"), patent US8670901B2 (sistem kočenja pojedinačnih točkova). 3D ilustracija, ne snimak stvarnog događaja.\n3D model: FS22 mod \"IMT 560 DeLuxe\" (DiamondModding, objavio Nikolic), uz dozvolu autora. Model vozača: jungle_jim (Sketchfab, CC BY).\n#traktor #imt560 #bezbednost #zanimljivapoljoprivreda #exyu",
+  "platforms": "Poljo IG+FB+YouTube via Actions; TikTok copy = ktt-kocnice-pedale",
+  "note": "Auto-made (daily auto video maker, approve mode): waits for Milos's OK, then slot + scheduled + autopilot true.",
+  "media": {
+    "status": "pending",
+    "release": "media-polj-kocnice-pedale",
+    "files": {
+      "polj-kocnice-pedale.mp4": {
+        "sha256": "08c761431c9401903d48678987aa4978dcf82bc366dd46b95f7d07de4d177fd3",
+        "size": 6014211
+      }
+    },
+    "handed_over": "2026-12-24 09:26"
+  }
+}
