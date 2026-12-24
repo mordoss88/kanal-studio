@@ -1525,6 +1525,27 @@
    "video": "kh-s2-x07-two-mamas-fights",
    "url": "https://youtube.com/shorts/febPCMQqXeI",
    "status": "published"
+  },
+  {
+   "key": "poljoprivreda:instagram",
+   "sha256": "33c5f82d5a782f8a21c156d429799f7def4081e7b7aec46994838c04bb87d344",
+   "video": "polj-traktor-nizbrdica",
+   "url": "https://www.instagram.com/reel/DhVdvsgyj1p/",
+   "status": "published"
+  },
+  {
+   "key": "poljoprivreda:facebook",
+   "sha256": "33c5f82d5a782f8a21c156d429799f7def4081e7b7aec46994838c04bb87d344",
+   "video": "polj-traktor-nizbrdica",
+   "url": "https://www.facebook.com/reel/4789876181241719",
+   "status": "published"
+  },
+  {
+   "key": "poljoprivreda:youtube",
+   "sha256": "33c5f82d5a782f8a21c156d429799f7def4081e7b7aec46994838c04bb87d344",
+   "video": "polj-traktor-nizbrdica",
+   "url": "https://youtube.com/shorts/5TbqmAtf9KI",
+   "status": "published"
   }
  ]
 }

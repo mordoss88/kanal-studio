@@ -2,7 +2,7 @@
   "id": "polj-traktor-nizbrdica",
   "title": "Šta raditi kada te prikolica gura nizbrdo? (3D, Rakovica 65)",
   "file": "ready/other/traktor-nizbrdica-vozac.mp4",
-  "status": "scheduled",
+  "status": "posted",
   "autopilot": true,
   "runner": "actions",
   "scheduled": "2026-12-24 16:00 CET",
@@ -34,5 +34,57 @@
     },
     "handed_over": "2026-12-22 13:51",
     "ingested": "2026-12-22 13:51"
-  }
+  },
+  "publish": {
+    "instagram": {
+      "status": "published",
+      "id": "18038765099685817",
+      "url": "https://www.instagram.com/reel/DhVdvsgyj1p/",
+      "at": "2026-12-24 15:55",
+      "first_comment": {
+        "status": "posted",
+        "id": "18011985890789418",
+        "text": "Da li ste vozili ovaj traktor? Šta mu je najveća mana? 👇"
+      }
+    },
+    "facebook": {
+      "status": "published",
+      "id": "4789876181241719",
+      "url": "https://www.facebook.com/reel/4789876181241719",
+      "scheduled_for": null,
+      "at": "2026-12-24 15:55",
+      "first_comment": {
+        "status": "posted",
+        "id": "4789876181241719_1715656626843718",
+        "text": "Da li ste vozili ovaj traktor? Šta mu je najveća mana? 👇"
+      }
+    },
+    "youtube": {
+      "status": "published",
+      "id": "5TbqmAtf9KI",
+      "url": "https://youtube.com/shorts/5TbqmAtf9KI",
+      "account": "Zanimljiva Poljoprivreda",
+      "playlists": [
+        "nothing to do"
+      ],
+      "at": "2026-12-24 15:55"
+    }
+  },
+  "stories": {
+    "instagram": {
+      "status": "published",
+      "id": "18153041251600087",
+      "url": "https://www.instagram.com/stories/zanimljivapoljoprivreda/4059284251354040905",
+      "at": "2026-12-24 16:00"
+    },
+    "facebook": {
+      "status": "published",
+      "id": "1107686705618650",
+      "post_id": "30051868767730798",
+      "url": "https://www.facebook.com/stories/1480478261825840",
+      "timeline_unpublish": "200 {\"success\":true}",
+      "at": "2026-12-24 16:00"
+    }
+  },
+  "posted": "2026-12-24 16:00 CET"
 }
