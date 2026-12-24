@@ -33,5 +33,15 @@
     },
     "handed_over": "2026-12-22 13:52",
     "ingested": "2026-12-22 13:52"
+  },
+  "publish": {
+    "tiktok": {
+      "status": "in-inbox-needs-tap",
+      "publish_id": "v_inbox_file~v2.7722867965208856597",
+      "note": "Open TikTok, tap the inbox notification, paste caption, turn ON the AI label (mandatory, never skip), check Stitch + Duet + Comments are ON, post.",
+      "caption_to_paste": "Šta raditi kada te prikolica gura nizbrdo? 😳 Imaš 2 sekunde: šta radiš prvo? 👇 3D modeli: Jovan89, Nikolic, Dorcolac94; vozač jungle_jim (CC BY)\n#traktor #rakovica #prikolica #poljoprivreda #bezbednost",
+      "chat_message": "TikTok inbox: Šta raditi kada te prikolica gura nizbrdo? (3D, Rakovica 65)\nOpen TikTok, tap the inbox notification, paste this caption, add a sound, turn the AI label ON (mandatory, never skip it), check Stitch/Duet/Comments are ON, Post.\n\nŠta raditi kada te prikolica gura nizbrdo? 😳 Imaš 2 sekunde: šta radiš prvo? 👇 3D modeli: Jovan89, Nikolic, Dorcolac94; vozač jungle_jim (CC BY)\n#traktor #rakovica #prikolica #poljoprivreda #bezbednost",
+      "at": "2026-12-24 14:53"
+    }
   }
 }
