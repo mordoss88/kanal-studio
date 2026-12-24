@@ -19,14 +19,20 @@
   "platforms": "Poljo IG+FB+YouTube via Actions; TikTok copy = ktt-yugo-45-3d",
   "note": "Blender 3D Yugo 45. Milos 2026-12-22: ok to schedule on Poljo Dec 27 16:00. 9 MB copy of yugo-45-3d.mp4 (Instagram refuses files over ~10 MB).",
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-polj-yugo-45-3d",
     "files": {
       "polj-yugo-45-3d.mp4": {
+        "asset_id": 934237656,
+        "name": "polj-yugo-45-3d.mp4",
+        "size": 9291171,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/934237656",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-polj-yugo-45-3d/polj-yugo-45-3d.mp4",
         "sha256": "025839da34276a7ded03dda678bbd2d5db7765cb62b1a1b43ffdb52d2aa2731e",
-        "size": 9291171
+        "role": "video"
       }
     },
-    "handed_over": "2026-12-24 12:52"
+    "handed_over": "2026-12-24 12:52",
+    "ingested": "2026-12-24 12:54"
   }
 }
