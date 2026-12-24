@@ -1,7 +1,7 @@
 {
   "title": "Traktori sviraju Božićnu pesmu",
   "file": "ready/zanimljiva-poljoprivreda/traktori-bozic.mp4",
-  "status": "scheduled",
+  "status": "posted",
   "autopilot": true,
   "runner": "actions",
   "scheduled": "2026-12-24 19:30 CET",
@@ -34,5 +34,57 @@
     },
     "handed_over": "2026-12-22 17:03",
     "ingested": "2026-12-22 17:03"
-  }
+  },
+  "publish": {
+    "instagram": {
+      "status": "published",
+      "id": "18110085224457951",
+      "url": "https://www.instagram.com/reel/DhV051xP1vB/",
+      "at": "2026-12-24 19:17",
+      "first_comment": {
+        "status": "posted",
+        "id": "18133902131299488",
+        "text": "Da li ste vozili ovaj traktor? Šta mu je najveća mana? 👇"
+      }
+    },
+    "facebook": {
+      "status": "published",
+      "id": "1908478190917142",
+      "url": "https://www.facebook.com/reel/1908478190917142",
+      "scheduled_for": null,
+      "at": "2026-12-24 19:17",
+      "first_comment": {
+        "status": "posted",
+        "id": "1908478190917142_1001414639436436",
+        "text": "Da li ste vozili ovaj traktor? Šta mu je najveća mana? 👇"
+      }
+    },
+    "youtube": {
+      "status": "published",
+      "id": "fFv50SI_vr8",
+      "url": "https://youtube.com/shorts/fFv50SI_vr8",
+      "account": "Zanimljiva Poljoprivreda",
+      "playlists": [
+        "nothing to do"
+      ],
+      "at": "2026-12-24 19:17"
+    }
+  },
+  "stories": {
+    "instagram": {
+      "status": "published",
+      "id": "18114479225368026",
+      "url": "https://www.instagram.com/stories/zanimljivapoljoprivreda/4059384279501997637",
+      "at": "2026-12-24 19:19"
+    },
+    "facebook": {
+      "status": "published",
+      "id": "3260045677525572",
+      "post_id": "2176290269697508",
+      "url": "https://www.facebook.com/stories/1480478261825840",
+      "timeline_unpublish": "200 {\"success\":true}",
+      "at": "2026-12-24 19:19"
+    }
+  },
+  "posted": "2026-12-24 19:19 CET"
 }

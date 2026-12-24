@@ -1567,6 +1567,27 @@
    "video": "ist-drzavni-udar",
    "url": null,
    "status": "in-inbox-needs-tap"
+  },
+  {
+   "key": "poljoprivreda:instagram",
+   "sha256": "1d7e3fb878777a839bf748e941d996b9bc9481661d718f7695b9ecc303a9ce88",
+   "video": "polj-traktor-bozic",
+   "url": "https://www.instagram.com/reel/DhV051xP1vB/",
+   "status": "published"
+  },
+  {
+   "key": "poljoprivreda:facebook",
+   "sha256": "1d7e3fb878777a839bf748e941d996b9bc9481661d718f7695b9ecc303a9ce88",
+   "video": "polj-traktor-bozic",
+   "url": "https://www.facebook.com/reel/1908478190917142",
+   "status": "published"
+  },
+  {
+   "key": "poljoprivreda:youtube",
+   "sha256": "1d7e3fb878777a839bf748e941d996b9bc9481661d718f7695b9ecc303a9ce88",
+   "video": "polj-traktor-bozic",
+   "url": "https://youtube.com/shorts/fFv50SI_vr8",
+   "status": "published"
   }
  ]
 }
