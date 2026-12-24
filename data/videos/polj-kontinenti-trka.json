@@ -1,0 +1,30 @@
+{
+  "id": "polj-kontinenti-trka",
+  "profile": "poljoprivreda",
+  "status": "ready",
+  "made": "2026-12-24",
+  "title": "Trka traktora sa svih kontinenata + IMT 539 nije startovao (3D)",
+  "file": "ready/other/kontinenti-trka-poljo.mp4",
+  "length_s": 69,
+  "autopilot": false,
+  "autopilot_platforms": [
+    "instagram",
+    "facebook",
+    "youtube"
+  ],
+  "tiktok": "no",
+  "runner": "actions",
+  "caption": "Po jedan traktor sa svakog kontinenta, trka na 200 metara 🚜🏁 Favorit od 830 konja gubi... a IMT nije ni došao na start 😅\n\nKo bi pobedio da je IMT 539 stao na start? 👇\n\n3D simulacija po fabričkim podacima (najveća brzina, masa, snaga), nije pravi snimak. Izvori: John Deere 9RX i OECD testovi, tractordata.com, Guia Sobratema (Valtra A750), khetigaadi (Swaraj 855), tractor-specs.net (MF 165), Nebraska test (Ferguson TE20), nzhistory.govt.nz (Hilari na Južnom polu, 1958).\n3D modeli (CC BY 4.0, Sketchfab): socolouy (Claas Axion), superwortel (John Deere 9RX), Rick_modding_ (Valtra A750), sanjaysinghfazilka (Swaraj 855), heredita-scan (Massey Ferguson), kird3rf (Ferguson TE20). IMT 539: FS22 mod (STEVA; Baltich, Emrah, Xtveki, Rankelja99, Jovan89). Teksture: Poly Haven (CC0).\n\n#traktor #imt #trka #poljoprivreda #exyu",
+  "note": "Serbian Poljo version of the Tractor Anatomy continents race (Milos 2026-12-24: 'use tractor race for poljo and add something funny in the end e.g. Imt bi pobedio'). New 7.6 s tail: IMT 539 at the start line, 'NIJE STARTOVAO' stamp, 'da je hteo, pobedio bi. I to sa prikolicom.' No date yet: waiting for Milos to pick a slot (TikTok twin ktt- to add when scheduled).",
+  "media": {
+    "status": "pending",
+    "release": "media-polj-kontinenti-trka",
+    "files": {
+      "polj-kontinenti-trka.mp4": {
+        "sha256": "f3c6670ffe2c1e1036d8c4baf48e841a0147539b31a59a170d7df30f8a62c27f",
+        "size": 12636167
+      }
+    },
+    "handed_over": "2026-12-24 09:24"
+  }
+}
