@@ -1,0 +1,31 @@
+{
+  "title": "Ursus C-360 vs IMT 560: vuča (3D)",
+  "file": "ready/other/ursus-c360-vs-imt560-vuca.mp4",
+  "status": "ready",
+  "autopilot": false,
+  "runner": "actions",
+  "made": "2026-12-24",
+  "length_s": 50,
+  "auto_idea": "pick-ursus-c360-vs-imt560",
+  "id": "ktt-ursus-vs-imt560",
+  "profile": "kombend",
+  "autopilot_platforms": [
+    "tiktok"
+  ],
+  "tiktok": "inbox",
+  "source_video": "polj-ursus-vs-imt560",
+  "caption": "Poljska vs Jugoslavija: Ursus C-360 protiv IMT 560, lancem ⛓️🚜 Ko je jači? A sa tegovima na Ursusu? 👇\n3D simulacija po fabričkim podacima.\n#ursus #imt560 #traktor #exyu #poljoprivreda",
+  "platforms": "TikTok inbox, Milos posts from the app with a sound",
+  "note": "TikTok copy of polj-ursus-vs-imt560.",
+  "media": {
+    "status": "pending",
+    "release": "media-ktt-ursus-vs-imt560",
+    "files": {
+      "ktt-ursus-vs-imt560.mp4": {
+        "sha256": "138fdb5e3675efc5766519681f57f667a17bb2a68f914dfffafe14fed50919e6",
+        "size": 7960365
+      }
+    },
+    "handed_over": "2026-12-24 10:39"
+  }
+}
