@@ -1483,6 +1483,13 @@
    "video": "ist-kralj-milan-2",
    "url": "https://youtube.com/shorts/2I-nq3ynZ6I",
    "status": "published"
+  },
+  {
+   "key": "poljoprivreda:facebook",
+   "sha256": "cd3bed8ce6cb34a4ca806d1ae67176e39a6c306257a8d07ec53694b57734aabf",
+   "video": "pfb-traktor-do-20000",
+   "url": "https://www.facebook.com/reel/2220756048831726",
+   "status": "published"
   }
  ]
 }
