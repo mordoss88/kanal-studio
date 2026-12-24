@@ -93,7 +93,7 @@ input,select{background:var(--sf);border:0;color:var(--tx);border-radius:12px;pa
 
 /* spacing + responsive */
 .side{scrollbar-width:none}.side::-webkit-scrollbar{display:none}
-@media(max-width:899px){.side{display:flex;flex-direction:column}.side>*{order:2}.side>.logo{order:0}.side>.tabs{order:1;margin:0 -24px 8px;padding:6px 24px 14px}}
+@media(max-width:899px){.side{display:flex;flex-direction:column}.side>*{order:2}.side>.logo{order:0}.side>.tabs{order:1;margin:0 0 8px;padding:6px 0 14px;flex-wrap:wrap;overflow:visible}.side>.tabs .tab{flex:1 1 auto;justify-content:center;padding:9px 12px}}
 /* big, easy scrollbars (2026-12-17): page + tab strip + tables, lime thumb you can grab */
 html{scrollbar-width:auto;scrollbar-color:var(--lime) var(--sf)}
 ::-webkit-scrollbar{width:16px;height:12px}
@@ -179,14 +179,14 @@ a.chip{text-decoration:none;display:inline-flex;align-items:center}.chip.warn{ba
 .list.one .pcard .pt{-webkit-line-clamp:2}
 :root{--v-facebook:#338ced;--v-youtube:#eb6263;--v-instagram:#9887ef;--v-tiktok:#00a888;--grid:rgba(255,255,255,.09)}
 [data-theme=light]{--v-facebook:#1f6fd0;--v-youtube:#d63a3b;--v-instagram:#6a4ce2;--v-tiktok:#00866a;--grid:rgba(0,0,0,.12)}
-.list.gr{display:block;columns:auto}.charts{display:grid;gap:14px}@media(min-width:1200px){.charts{grid-template-columns:1fr 1fr}}
+.list.gr{display:block;columns:auto}.charts>.cc:first-child{grid-column:1/-1}.charts{display:grid;gap:14px}@media(min-width:1200px){.charts{grid-template-columns:1fr 1fr}}
 .cc{background:var(--sf);border-radius:18px;padding:14px 16px 10px;box-shadow:var(--neo);min-width:0;position:relative}
 .cc h3{margin:0;font-size:16px}.cc .sub{color:var(--mu);font-size:12.5px;margin:2px 0 8px}
 .cc svg.ch{display:block;width:100%;overflow:visible}.cc svg text{fill:var(--mu);font-size:11px}.cc svg text.el{fill:var(--tx);font-weight:700}
 .lg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--tx);margin:0 0 6px}.lg span{display:inline-flex;align-items:center;gap:6px}.lg i{width:10px;height:10px;border-radius:50%;background:var(--c)}
 .cc details{margin-top:6px;font-size:12.5px;color:var(--mu)}.cc summary{cursor:pointer}
 .cc table{border-collapse:collapse;width:100%;margin-top:6px;font-variant-numeric:tabular-nums}.cc td,.cc th{padding:3px 6px;text-align:right;border-bottom:1px solid var(--grid)}.cc td:first-child,.cc th:first-child{text-align:left}
-.cc .tw{max-height:220px;overflow:auto}
+.cc .tw{overflow:visible}.cc table{table-layout:fixed}.cc td,.cc th{overflow-wrap:anywhere}@media(max-width:600px){.cc table{font-size:11.5px}.cc td,.cc th{padding:3px 3px}}
 .cnote{color:var(--mu);font-size:13px;padding:26px 8px;text-align:center}
 #tip{position:fixed;z-index:9;pointer-events:none;background:var(--sf);color:var(--tx);border-radius:10px;padding:8px 10px;font-size:12.5px;box-shadow:0 6px 24px rgba(0,0,0,.45),inset 0 0 0 1px var(--grid);display:none;min-width:140px}
 #tip b{display:block;margin-bottom:4px}#tip div{display:flex;align-items:center;gap:6px;justify-content:space-between}#tip i{width:8px;height:8px;border-radius:50%;background:var(--c);display:inline-block;margin-right:6px}
@@ -429,6 +429,11 @@ function renderGrowth(){
  const DY=D.daily||{},xs=Object.keys(DY).sort().filter(d=>d>=from);
  const ser=k=>PS.map(p=>{let v=xs.map(d=>{let t=null;for(const c of CH){const a=((DY[d]||{})[c]||{})[p];if(a&&a[k]!=null)t=(t||0)+a[k]}return t});
   if(gmode=="gain"){const b=v.find(x=>x!=null);v=v.map(x=>x==null?null:x-b)}return{p,v}}).filter(s=>s.v.some(x=>x!=null));
+ // views gained each day: today's total minus the day before's, per channel+platform (only for back-to-back days;
+ // a drop, e.g. an old video leaving YouTube's 50-upload window or a Meta glitch, counts as 0, never negative)
+ const allD=Object.keys(DY).sort(),dx=allD.filter((d,i)=>i&&d>=from&&(new Date(d)-new Date(allD[i-1]))/864e5==1);
+ const perDay=k=>PS.map(p=>({p,v:dx.map(d=>{const pv=allD[allD.indexOf(d)-1];let t=0;for(const c of CH){const a=((DY[d]||{})[c]||{})[p],b=((DY[pv]||{})[c]||{})[p];if(a&&b&&a[k]!=null&&b[k]!=null)t+=Math.max(0,a[k]-b[k])}return t})})).filter(s=>s.v.some(x=>x));
+ const vday=perDay(1),dlong=(d,long)=>long?day(new Date(d+"T12:00:00Z")):dlab(d);
  // weekly (or monthly over half a year) totals by the date each video was posted
  const posts=[];for(const c of CH)for(const p of PS)for(const r of(D.channels[c]||{})[p]||[])if(r.at&&!isS(r)&&r.views!=null){const d=bgDay(asDate(r.at));if(d>=from)posts.push({...r,p,d})}
  const first=posts.reduce((m,r)=>r.d<m?r.d:m,"9999"),span=(Date.now()-new Date(first))/864e5,monthly=span>200;
@@ -441,10 +446,12 @@ function renderGrowth(){
  const lines=C.map(([id,t,,k,sub])=>{const S=ser(k);return{id,t,S,sub:sub+(gmode=="gain"?" · gained since "+(xs[0]?dlab(xs[0]):"start"):"")}});
  const bars=[["bv","Views by "+(monthly?"month":"week")+" posted","views"],["bl","Likes by "+(monthly?"month":"week")+" posted","likes"]].map(([id,t,k])=>({id,t,k,S:wk(k)}));
  const card=(id,t,sub,ps,body,tb)=>`<div class=cc><h3>${t}</h3><div class=sub>${sub}</div>${ps.length>1?legend(ps):""}<div id=${id}>${body||""}</div>${tb||""}</div>`;
- $("list").innerHTML=`<div class=charts>${lines.slice(0,2).map(l=>card(l.id,l.t,l.sub,l.S.map(s=>s.p),xs.length<2?noteD:"",xs.length<2?"":table(["Day",...l.S.map(s=>PL[s.p])],xs.map((d,i)=>[d,...l.S.map(s=>s.v[i])]).reverse()))).join("")}
+ $("list").innerHTML=`<div class=charts>${card("bd","Views per day","New views each day, all videos together"+(dx.length?" · "+n(vday.reduce((t,s)=>t+s.v.reduce((a,b)=>a+b,0),0))+" in "+dx.length+" days":""),vday.map(s=>s.p),dx.length?"":`<div class=cnote>Needs two days of totals in this range. Daily totals started on ${since?dlab(since):"the next update"}.</div>`,dx.length?table(["Day",...vday.map(s=>PL[s.p]),"Total"],dx.map((d,i)=>[d,...vday.map(s=>s.v[i]),vday.reduce((t,s)=>t+s.v[i],0)]).reverse()):"")}
+ ${lines.slice(0,2).map(l=>card(l.id,l.t,l.sub,l.S.map(s=>s.p),xs.length<2?noteD:"",xs.length<2?"":table(["Day",...l.S.map(s=>PL[s.p])],xs.map((d,i)=>[d,...l.S.map(s=>s.v[i])]).reverse()))).join("")}
  ${bars.map(b=>card(b.id,b.t,`Total ${b.k} so far on videos posted in each ${monthly?"month":"week"} · ${posts.length} videos`,b.S.map(s=>s.p),bx.length?"":'<div class=cnote>No posted videos in this range</div>',bx.length?table([monthly?"Month":"Week of",...b.S.map(s=>PL[s.p]),"Total"],bx.map((x,i)=>[x,...b.S.map(s=>s.v[i]),b.S.reduce((t,s)=>t+s.v[i],0)]).reverse()):"")).join("")}
  ${card(lines[2].id,lines[2].t,lines[2].sub,lines[2].S.map(s=>s.p),xs.length<2?noteD:"",xs.length<2?"":table(["Day",...lines[2].S.map(s=>PL[s.p])],xs.map((d,i)=>[d,...lines[2].S.map(s=>s.v[i])]).reverse()))}</div>`;
  if(xs.length>=2)lines.forEach(l=>l.S.length?lineChart(l.id,xs,l.S):$(l.id).innerHTML='<div class=cnote>No numbers for this selection yet</div>');
+ if(dx.length)vday.length?barChart("bd",dx,dlong,vday):$("bd").innerHTML='<div class=cnote>No new views for this selection</div>';
  if(bx.length)bars.forEach(b=>b.S.length?barChart(b.id,bx,blab,b.S):$(b.id).innerHTML='<div class=cnote>No numbers for this selection</div>');
  // sidebar: now + last 7 days
  const tot=(d,k)=>{let t=0;for(const c of CH)for(const p of PS){const a=(((DY[d]||{})[c]||{})[p]);if(a&&a[k]!=null)t+=a[k]}return t};
