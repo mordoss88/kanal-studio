@@ -10,14 +10,6 @@
   "picks": [
     {
       "machines": [
-        "IMT 539",
-        "MiG-21"
-      ],
-      "title": "Koliko MiG-ova 21 može da vuče IMT 539",
-      "reuse": "Serbian version of ta-imt-vs-mig21: scene, models and script in shorts/imt-vs-mig; new Serbian voice, labels and render"
-    },
-    {
-      "machines": [
         "Tomo Vinković 420",
         "IMT 533"
       ],
