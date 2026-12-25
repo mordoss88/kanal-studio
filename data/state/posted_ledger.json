@@ -1700,6 +1700,27 @@
    "video": "polj-kokoske-vlaga",
    "url": "https://youtube.com/shorts/c6Kpa0EuxMQ",
    "status": "published"
+  },
+  {
+   "key": "istorija:instagram",
+   "sha256": "c57a9e912939192d807f755a32e339b5472389f1061eebdceb696b3395272f39",
+   "video": "ist-vanbracna-cerka",
+   "url": "https://www.instagram.com/reel/DhYd3LovZ1d/",
+   "status": "published"
+  },
+  {
+   "key": "istorija:facebook",
+   "sha256": "c57a9e912939192d807f755a32e339b5472389f1061eebdceb696b3395272f39",
+   "video": "ist-vanbracna-cerka",
+   "url": "https://www.facebook.com/reel/1138938899105502",
+   "status": "published"
+  },
+  {
+   "key": "istorija:youtube",
+   "sha256": "c57a9e912939192d807f755a32e339b5472389f1061eebdceb696b3395272f39",
+   "video": "ist-vanbracna-cerka",
+   "url": "https://youtube.com/shorts/khMA8g_Dwq0",
+   "status": "published"
   }
  ]
 }

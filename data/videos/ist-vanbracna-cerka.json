@@ -9,7 +9,7 @@
   "ai_label_meta": true,
   "runner": "actions",
   "profile": "istorija",
-  "status": "scheduled",
+  "status": "posted",
   "made": "2026-12-20",
   "platforms": "IG+FB+YouTube via Actions at the slot; same file to TikTok inbox",
   "id": "ist-vanbracna-cerka",
@@ -56,6 +56,58 @@
       "caption_to_paste": "Kralj Aleksandar Karađorđević imao je vanbračnu ćerku Jelenu, rođenu poslednjeg dana 1920. u Beogradu. 👑\nPošto se sumnjalo u njegovu muškost, regentu su dovođene strane dame „da se oproba“. Jedna od njih bila je francuska lekarka.\nDržavna briga ili skandal koji je trebalo sakriti? 👇\n#istorija #kraljaleksandar #karadjordjevic #srbija #istorijabezfiltera",
       "chat_message": "TikTok inbox: Tajna ćerka kralja Aleksandra\nOpen TikTok, tap the inbox notification, paste this caption, add a sound, turn the AI label ON (mandatory, never skip it), check Stitch/Duet/Comments are ON, Post.\n\nKralj Aleksandar Karađorđević imao je vanbračnu ćerku Jelenu, rođenu poslednjeg dana 1920. u Beogradu. 👑\nPošto se sumnjalo u njegovu muškost, regentu su dovođene strane dame „da se oproba“. Jedna od njih bila je francuska lekarka.\nDržavna briga ili skandal koji je trebalo sakriti? 👇\n#istorija #kraljaleksandar #karadjordjevic #srbija #istorijabezfiltera",
       "at": "2026-12-25 18:38"
+    },
+    "instagram": {
+      "status": "published",
+      "id": "17939690211144634",
+      "url": "https://www.instagram.com/reel/DhYd3LovZ1d/",
+      "at": "2026-12-25 19:53",
+      "first_comment": {
+        "status": "posted",
+        "id": "18135045908483396",
+        "text": "Da li ste znali za ovu priču? Koju priču da ispričamo sledeću? 👇"
+      }
+    },
+    "facebook": {
+      "status": "published",
+      "id": "1138938899105502",
+      "url": "https://www.facebook.com/reel/1138938899105502",
+      "scheduled_for": null,
+      "at": "2026-12-25 19:54",
+      "first_comment": {
+        "status": "posted",
+        "id": "1138938899105502_1958054688495398",
+        "text": "Da li ste znali za ovu priču? Koju priču da ispričamo sledeću? 👇"
+      }
+    },
+    "youtube": {
+      "status": "published",
+      "id": "khMA8g_Dwq0",
+      "url": "https://youtube.com/shorts/khMA8g_Dwq0",
+      "account": "Istorija bez filtera TV",
+      "playlists": [
+        "nothing to do"
+      ],
+      "at": "2026-12-25 19:54"
     }
-  }
+  },
+  "stories": {
+    "instagram": {
+      "status": "published",
+      "id": "18101608442693659",
+      "url": "https://www.instagram.com/stories/istorijabezfiltera/4060128460041662409",
+      "note": "cut to 59.5 s (stories max 60 s)",
+      "at": "2026-12-25 19:58"
+    },
+    "facebook": {
+      "status": "published",
+      "id": "1479043247165107",
+      "post_id": "1669481210813818",
+      "url": "https://www.facebook.com/stories/1478540475350326",
+      "timeline_unpublish": "200 {\"success\":true}",
+      "note": "cut to 59.5 s (stories max 60 s)",
+      "at": "2026-12-25 19:58"
+    }
+  },
+  "posted": "2026-12-25 19:58 CET"
 }
