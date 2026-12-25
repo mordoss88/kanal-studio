@@ -31,6 +31,12 @@ class People(unittest.TestCase):
         self.assertEqual(lists["1"], [])
         self.assertEqual(nameless, {"istorija": 2})
 
+    def test_own_pages_are_not_fans(self):
+        cache = {"poljoprivreda|facebook|1": fans.tally([c("1", "Istorija bez filtera"), c("2", "Istorija bez filtera"),
+                                                         c("3", "ana"), c("4", "ana")])}
+        self.assertIn("istorija bez filtera", fans.own_ids())
+        self.assertEqual([f["by"] for f in fans.people(cache, NOW)[0]["0"]], ["ana"])
+
 
 class Cache(unittest.TestCase):
     def test_build_fills_cache_and_reads_only_what_is_missing(self):
