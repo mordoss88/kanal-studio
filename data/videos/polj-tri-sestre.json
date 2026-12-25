@@ -19,14 +19,20 @@
   "note_pace": "fast pace (1.25x), 720p, loudnorm; live at slot, no API scheduling",
   "tiktok": "no",
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-polj-tri-sestre",
     "files": {
       "polj-tri-sestre.mp4": {
+        "asset_id": 939494107,
+        "name": "polj-tri-sestre.mp4",
+        "size": 5049180,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/939494107",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-polj-tri-sestre/polj-tri-sestre.mp4",
         "sha256": "3d34169991133b3b0bab4247cee3d652cf482a9d91e5a8eba84ff9285d7accf6",
-        "size": 5049180
+        "role": "video"
       }
     },
-    "handed_over": "2026-12-25 09:31"
+    "handed_over": "2026-12-25 09:31",
+    "ingested": "2026-12-25 09:31"
   }
 }
