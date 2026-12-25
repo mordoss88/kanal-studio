@@ -33,5 +33,15 @@
     },
     "handed_over": "2026-12-21 23:50",
     "ingested": "2026-12-21 23:50"
+  },
+  "publish": {
+    "tiktok": {
+      "status": "in-inbox-needs-tap",
+      "publish_id": "v_inbox_file~v2.7723239205728241671",
+      "note": "Open TikTok, tap the inbox notification, paste caption, turn ON the AI label (mandatory, never skip), check Stitch + Duet + Comments are ON, post.",
+      "caption_to_paste": "Ursus C-360 može da pukne na pola 😳 Ursus ili IMT 560, ko pobeđuje u vuči? 👇 (3D model: FS25 Ursus pack, Miziuu i dr.)\n#ursus #traktor #imt #poljoprivreda #exyu",
+      "chat_message": "TikTok inbox: Ursus C-360 može da pukne na pola (3D)\nOpen TikTok, tap the inbox notification, paste this caption, add a sound, turn the AI label ON (mandatory, never skip it), check Stitch/Duet/Comments are ON, Post.\n\nUrsus C-360 može da pukne na pola 😳 Ursus ili IMT 560, ko pobeđuje u vuči? 👇 (3D model: FS25 Ursus pack, Miziuu i dr.)\n#ursus #traktor #imt #poljoprivreda #exyu",
+      "at": "2026-12-25 14:53"
+    }
   }
 }
