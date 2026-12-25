@@ -1,0 +1,32 @@
+{
+  "title": "Koliko MiG-ova 21 može da vuče IMT 539? (3D)",
+  "file": "ready/other/imt539-vs-mig21-sr.mp4",
+  "status": "ready",
+  "autopilot": false,
+  "runner": "actions",
+  "made": "2026-12-25",
+  "length_s": 67,
+  "auto_idea": "pick-imt539-vs-mig21",
+  "id": "polj-imt539-vs-mig21",
+  "profile": "poljoprivreda",
+  "autopilot_platforms": [
+    "instagram",
+    "facebook",
+    "youtube"
+  ],
+  "tiktok": "no",
+  "caption": "Može li IMT 539 od 39 konja da vuče nadzvučni lovac MiG-21? ✈️🚜 Izračunali smo.\n\n🚜 IMT 539: 1.630 kg, 39 KS, pravljen u Beogradu\n✈️ MiG-21: 4.871 kg prazan, preko 7 tona sa gorivom. JRV je imalo 261 komad, a napravljeno je 11.496, više od bilo kog nadzvučnog aviona\n🔧 Trik: avion se ne podiže nego kotrlja. Na betonu otpor kotrljanja je oko 2% težine, pa jednom MiG-u treba ~150 kg sile, a IMT na zemlju prenese ~740 kg pre nego što točkovi proklizaju\n🏆 Granica: oko 5 MiG-ova sa gorivom (36 tona). Prvo nestane prianjanja, ne snage motora\n\nSimulacija po objavljenim podacima (Engineering ToolBox, Eagle Tugs, MILAVIA, TractorData), ishod je procena.\n\nKoliko bi MiG-ova povukla Rakovica? Pišite ispod 👇\n\n3D modeli: FS22 mod \"IMT 539\" (STEVA; Baltich, Emrah, Xtveki, Rankelja99, Jovan89), uz dozvolu autora. MiG-21 Fishbed F: diablomj (Sketchfab, CC BY 4.0).\n#imt539 #mig21 #traktor #zanimljivapoljoprivreda #exyu",
+  "platforms": "Poljo IG+FB+YouTube via Actions; TikTok copy = ktt-imt539-vs-mig21",
+  "note": "Auto maker hand-pick (Serbian version of ta-imt-vs-mig21). Approve mode: waits for Milos's OK.",
+  "media": {
+    "status": "pending",
+    "release": "media-polj-imt539-vs-mig21",
+    "files": {
+      "polj-imt539-vs-mig21.mp4": {
+        "sha256": "0912abd5ffe19c59cfce96eafc1fd18942cc0e8cc0a5ebe482ccc532a7b2a46e",
+        "size": 6779181
+      }
+    },
+    "handed_over": "2026-12-25 21:32"
+  }
+}
