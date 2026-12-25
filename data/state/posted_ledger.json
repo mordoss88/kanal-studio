@@ -1679,6 +1679,27 @@
    "video": "ist-vanbracna-cerka",
    "url": null,
    "status": "in-inbox-needs-tap"
+  },
+  {
+   "key": "poljoprivreda:instagram",
+   "sha256": "84741ba7e747c1dbd16ca00daec92dc124d966401e705cf3c17190a916a0a8be",
+   "video": "polj-kokoske-vlaga",
+   "url": "https://www.instagram.com/reel/DhYZwqZBLRS/",
+   "status": "published"
+  },
+  {
+   "key": "poljoprivreda:facebook",
+   "sha256": "84741ba7e747c1dbd16ca00daec92dc124d966401e705cf3c17190a916a0a8be",
+   "video": "polj-kokoske-vlaga",
+   "url": "https://www.facebook.com/reel/2955408758167872",
+   "status": "published"
+  },
+  {
+   "key": "poljoprivreda:youtube",
+   "sha256": "84741ba7e747c1dbd16ca00daec92dc124d966401e705cf3c17190a916a0a8be",
+   "video": "polj-kokoske-vlaga",
+   "url": "https://youtube.com/shorts/c6Kpa0EuxMQ",
+   "status": "published"
   }
  ]
 }
