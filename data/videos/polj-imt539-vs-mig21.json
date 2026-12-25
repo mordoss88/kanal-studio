@@ -19,14 +19,20 @@
   "platforms": "Poljo IG+FB+YouTube via Actions; TikTok copy = ktt-imt539-vs-mig21",
   "note": "Auto maker hand-pick (Serbian version of ta-imt-vs-mig21). Approve mode: waits for Milos's OK.",
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-polj-imt539-vs-mig21",
     "files": {
       "polj-imt539-vs-mig21.mp4": {
+        "asset_id": 942638058,
+        "name": "polj-imt539-vs-mig21.mp4",
+        "size": 6779181,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/942638058",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-polj-imt539-vs-mig21/polj-imt539-vs-mig21.mp4",
         "sha256": "0912abd5ffe19c59cfce96eafc1fd18942cc0e8cc0a5ebe482ccc532a7b2a46e",
-        "size": 6779181
+        "role": "video"
       }
     },
-    "handed_over": "2026-12-25 21:32"
+    "handed_over": "2026-12-25 21:32",
+    "ingested": "2026-12-25 21:32"
   }
 }
