@@ -129,3 +129,10 @@ No date yet) is built from these files plus the platforms' live data at every st
 ## Breakout alerts (2026-12-09)
 
 `autopilot/breakout.py` runs inside every stats run. A live post up to 7 days old is compared only with the last 20 posts of the **same account on the same platform**: views at the same age (from `history.json`, which is deployed next to `stats.json` and read back next run), or, while that history is still thin, their median lifetime views. 🔥 breakout = 2x usual (1.5x the lifetime median), 🚀 viral = 5x, 💜 loved = likes+comments+shares per view at 2x usual. Each level is alerted once per post as a comment on the open GitHub issue labelled `alert-breakout`; the dashboard shows the badge and has a "Doing better than usual" sort. Tune with env `BREAKOUT_X`, `BREAKOUT_VIRAL_X`, `BREAKOUT_MIN_VIEWS` (default 100).
+
+## Top fans (2026-12-25)
+
+Dashboard tab "Top fans" (`autopilot/fans.py`): people with 2+ comments (Instagram, YouTube, and Facebook when it gives a
+name) and the newest YouTube subscribers whose subscriptions are public. No official API tells who liked a post, or who
+follows on Facebook, Instagram or TikTok. Every commenter's name sits only in the site's private Netlify Blobs
+(store `live`, key `fans`), never in git; `stats.json` gets just the lists the page shows.
