@@ -1609,6 +1609,13 @@
    "video": "ist-drzavni-udar",
    "url": "https://youtube.com/shorts/jXxYhLSTpyM",
    "status": "published"
+  },
+  {
+   "key": "poljoprivreda:facebook",
+   "sha256": "4dfb7c0affdd085a5e052ff96cad2516f42147cc5da20cb1f87e83bffcae22d6",
+   "video": "pfb-traktor-do-5000",
+   "url": "https://www.facebook.com/reel/1557127626235246",
+   "status": "published"
   }
  ]
 }
