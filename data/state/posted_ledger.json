@@ -1630,6 +1630,27 @@
    "video": "ktt-ursus-c360",
    "url": null,
    "status": "in-inbox-needs-tap"
+  },
+  {
+   "key": "lovelies:instagram",
+   "sha256": "36956aadf3b0a75c2b4d2f021bae3fb797f56fe488b463cc2fabb42493c269e4",
+   "video": "kh-s2-x08-love-story",
+   "url": "https://www.instagram.com/reel/DhX-uT3i6-P/",
+   "status": "published"
+  },
+  {
+   "key": "lovelies:facebook",
+   "sha256": "36956aadf3b0a75c2b4d2f021bae3fb797f56fe488b463cc2fabb42493c269e4",
+   "video": "kh-s2-x08-love-story",
+   "url": "https://www.facebook.com/reel/1267810905625762",
+   "status": "published"
+  },
+  {
+   "key": "lovelies:youtube",
+   "sha256": "36956aadf3b0a75c2b4d2f021bae3fb797f56fe488b463cc2fabb42493c269e4",
+   "video": "kh-s2-x08-love-story",
+   "url": "https://youtube.com/shorts/zPe9pSMaha8",
+   "status": "published"
   }
  ]
 }
