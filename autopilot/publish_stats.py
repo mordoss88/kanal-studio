@@ -213,6 +213,7 @@ a.chip{text-decoration:none;display:inline-flex;align-items:center}.chip.warn{ba
 .tr .no{font-size:20px;font-weight:900;color:var(--mu);text-align:center}.tr:nth-child(1) .no{color:var(--yel)}.tr:nth-child(2) .no{color:#d7dbe6}.tr:nth-child(3) .no{color:#e0a36b}
 .tr .tt2{font-weight:700;font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tr .pp{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:12px;color:var(--mu);margin-top:3px}.tr .pp a{color:var(--mu);text-decoration:none;display:inline-flex;align-items:center;gap:4px}.tr .pp a:hover{color:var(--lime)}.tr .pp .ic{width:13px;height:13px}
 .tr .vv{font-size:18px;font-weight:900;color:var(--lime);text-align:right;font-variant-numeric:tabular-nums}.tr .vv small{display:block;font-size:11px;color:var(--mu);font-weight:700}
+.fan a{color:var(--tx);text-decoration:none}.fan a:hover{color:var(--lime)}
 .paid{font-size:11px;font-weight:800;padding:2px 7px;border-radius:8px;background:var(--yel);color:#101010}
 @media(max-width:520px){.rc .rv{font-size:30px}.tr{grid-template-columns:26px 1fr auto;padding:10px}}
 [data-theme=light] .rec .hero,[data-theme=light] .rc,[data-theme=light] .tr,[data-theme=light] .mile .bar2,[data-theme=light] .mile .bar2 b{border-radius:0}
@@ -379,6 +380,26 @@ function renderComments(){
    <div class=pn>on ${r.url?`<a href="${r.url}" target=_blank rel=noopener>${pt}</a>`:pt}</div></div>`}).join("")
    :`<div class=empty>${TC.length?"No liked comments "+(days?"in the "+span:"yet")+". Try a longer time.":"Top comments show up after the next stats update (↻)."}</div>`);
 }
+// ---- Top fans (2026-12-25): who comments most + newest public YouTube subscribers (D.fans, autopilot/fans.py).
+function renderFans(){
+ const F=D.fans||{},days=$("crange").value,q=$("q").value.toLowerCase(),A=(F.people||{})[days]||[],lim=+days?Date.now()-days*864e5:0;
+ const S=(F.subs||[]).filter(x=>!lim||(asDate(x.at)||0)>lim).map(x=>({...x,p:"youtube"}));
+ const every=[...((F.people||{})[0]||[]),...(F.subs||[]).map(x=>({c:x.c,p:"youtube"}))];
+ const cs=chans.filter(c=>every.some(x=>x.c==c));if(cmc!="all"&&!cs.includes(cmc))cmc="all";
+ const ps=[...new Set(every.filter(x=>cmc=="all"||x.c==cmc).map(x=>x.p))];if(pl!="all"&&!ps.includes(pl))pl="all";
+ $("chips").innerHTML=["all",...ps].map(p=>pchip(p,p==pl,"p")).join(" ");
+ $("chips2").innerHTML=cs.length>1?["all",...cs].map(c=>`<button class="chip ${c==cmc?"on":""}" data-cmc="${c}">${c=="all"?"All channels":AV(c)+esc(NAMES[c]||c)}</button>`).join(" "):"";
+ const ok=x=>(cmc=="all"||x.c==cmc)&&(pl=="all"||x.p==pl)&&(!q||x.by.toLowerCase().includes(q));
+ const L=A.filter(ok).sort((a,b)=>b.n-a.n||b.likes-a.likes),N=S.filter(ok),span=+days?"in the "+$("crange").selectedOptions[0].textContent.toLowerCase():"all time";
+ const who=x=>/^https:\/\//.test(x.url||"")?`<a href="${esc(x.url)}" target=_blank rel=noopener>${esc(x.by)}</a>`:esc(x.by);
+ const row=(x,i,meta,val)=>`<div class=tr><span class=no>${i+1}</span><div style="min-width:0"><div class="tt2 fan">${who(x)}</div><div class=pp><span>${ICO(x.p)}</span><span>${esc(NAMES[x.c]||x.c)}</span>${meta}</div></div><div class=vv>${val}</div></div>`;
+ const t=x=>asDate(x.at)?ago(asDate(x.at)):"";
+ $("kpi").innerHTML=[["Top commenters",n(L.length)],["Their comments",n(L.reduce((s,x)=>s+x.n,0))],["New subscribers shown",n(N.length)]].map(([a,b])=>`<div class=k><b>${b}</b><span>${a}</span></div>`).join("");
+ const nl=Object.entries(F.nameless||{}).reduce((s,[c,v])=>s+(cmc=="all"||c==cmc?v:0),0);
+ $("list").innerHTML=`<div class=tip2>No platform tells who liked a post. Only YouTube names new followers, and only people who keep their subscriptions public. TikTok shares no comments.${nl?` Facebook hides the names on ${n(nl)} comments, so those people can't be ranked.`:""}</div>
+ <div class=rsec>💬 Comment the most · ${span}</div>`+(L.length?`<div class=tops>${L.slice(0,50).map((x,i)=>row(x,i,`<span>♥ ${n(x.likes)} on their comments</span><span>last ${t(x)}</span>`,n(x.n)+"<small>comments</small>")).join("")}</div>`:`<div class=empty>${D.fans?"Nobody with 2 or more comments here. Try a longer time.":"Top fans show up after the next stats update (↻)."}</div>`)
+ +`<div class=rsec>🔔 Newest YouTube subscribers · ${span}</div>`+(N.length?`<div class=tops>${N.slice(0,50).map((x,i)=>row(x,i,"",`<small>${t(x)}</small>`)).join("")}</div>`:`<div class=empty>No public subscribers here.</div>`);
+}
 // ---- Growth charts: followers & totals per day (D.daily, grows run by run) + views/likes by week posted (from posts)
 const GP=["facebook","youtube","instagram","tiktok"],VC=p=>`var(--v-${p})`;let gc="all",gmode=localStorage.gmode||"gain";
 const tip=document.createElement("div");tip.id="tip";document.body.appendChild(tip);
@@ -533,11 +554,12 @@ function renderRecords(){
 }
 let rz;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{if(ch=="growth")renderGrowth()},150)});
 function render(){
- $("tabs").innerHTML=["planned","all",...chans,"comments","growth","records"].map(c=>`<button class="tab ${c==ch?"on":""}" data-c="${c}">${c=="all"||c=="planned"||c=="growth"||c=="comments"||c=="records"?"":AV(c)}${c=="all"?"All channels":c=="records"?"🏆 Records":c=="comments"?"💬 Top comments":c=="growth"?"📈 Growth charts":c=="planned"?"Planned videos ("+P.filter(isNext).length+")":NAMES[c]||c}</button>`).join("");
- const G=ch=="growth",CM=ch=="comments",R=ch=="records";$("live").style.display=$("sort").style.display=$("seg").style.display=ch=="planned"||G||CM||R?"none":"";$("range").style.display=ch=="planned"||G||CM?"none":"";$("psort").style.display="none";$("crange").style.display=CM?"":"none";$("q").placeholder=CM?"Search comments...":"Search videos...";
- $("q").style.display=$("view").style.display=G||R?"none":"";$("grange").style.display=$("gmode").style.display=G?"":"none";$("list").classList.toggle("gr",G||R);
+ $("tabs").innerHTML=["planned","all",...chans,"comments","fans","growth","records"].map(c=>`<button class="tab ${c==ch?"on":""}" data-c="${c}">${c=="all"||c=="planned"||c=="growth"||c=="comments"||c=="fans"||c=="records"?"":AV(c)}${c=="all"?"All channels":c=="records"?"🏆 Records":c=="comments"?"💬 Top comments":c=="fans"?"⭐ Top fans":c=="growth"?"📈 Growth charts":c=="planned"?"Planned videos ("+P.filter(isNext).length+")":NAMES[c]||c}</button>`).join("");
+ const G=ch=="growth",FN2=ch=="fans",CM=ch=="comments"||FN2,R=ch=="records";$("live").style.display=$("sort").style.display=$("seg").style.display=ch=="planned"||G||CM||R?"none":"";$("range").style.display=ch=="planned"||G||CM?"none":"";$("psort").style.display="none";$("crange").style.display=CM?"":"none";$("q").placeholder=FN2?"Search people...":CM?"Search comments...":"Search videos...";
+ $("q").style.display=$("view").style.display=G||R?"none":"";if(FN2)$("view").style.display="none";$("grange").style.display=$("gmode").style.display=G?"":"none";$("list").classList.toggle("gr",G||R);
  if(ch=="planned"){return renderPlanned()}
  if(G){return renderGrowth()}
+ if(FN2){return renderFans()}
  if(CM){return renderComments()}
  if(R){return renderRecords()}
  $("chips2").innerHTML="";
@@ -567,7 +589,7 @@ let busy=false;const say=t=>$("rmsg").textContent=t;const HINT="Numbers update b
 // ---- Live numbers (2026-12-17). Function "live" (netlify/functions/live.js) reads YouTube, Meta and TikTok
 // itself and keeps the answers in Netlify Blobs. The page opens on the last full build (D) and lays the live
 // numbers over it: views/likes/comments never go below the build's (Meta sometimes answers lower), new posts
-// are added, followers and today's Growth point are replaced. Planned, Top comments, breakouts and watch time
+// are added, followers and today's Growth point are replaced. Planned, Top comments, Top fans, breakouts and watch time
 // still come from the full build (stats.yml), which the page reloads into as before when it is newer.
 const LF="/.netlify/functions/live",BASE_AT=D.at,NUMS=["views","likes","comments","shares","reach","saved"];let liveAt=null;
 function applyLive(L){if(!L||!L.parts||!Object.keys(L.parts).length)return false;const touched=new Set();
@@ -1006,14 +1028,33 @@ def breakouts(out):
 
 
 def top_comments(out):
-    """Most liked comments for the dashboard (top_comments.py), reusing last run's where nothing changed."""
-    from . import breakout, top_comments as tc
+    """Most liked comments (top_comments.py) and top fans (fans.py) for the dashboard, reusing last run's
+    comments where nothing changed."""
+    from . import breakout, fans, top_comments as tc
+    prev = breakout.fetch_stats(PATH) or {}
+    notes, old = out.setdefault("notes", []), prev.get("fans") or {}
+    cache = None
     try:
-        prev = (breakout.fetch_stats(PATH) or {}).get("top_comments")
-        out["top_comments"] = tc.build(out, prev)
+        cache = fans.load()
+    except Exception as e:  # noqa: BLE001  last run's lists stay
+        notes.append(f"top fans: {type(e).__name__}, showing the last list")
+    try:
+        out["top_comments"] = tc.build(out, prev.get("top_comments"), cache=cache)
         print(f"Top comments: {len(out['top_comments']['items'])} kept, {out['top_comments']['fetched']} posts read")
     except Exception as e:  # noqa: BLE001  the dashboard deploys anyway
-        out.setdefault("notes", []).append(f"top comments: {e}")
+        notes.append(f"top comments: {e}")
+    out["fans"] = {"people": old.get("people") or {}, "nameless": old.get("nameless") or {}, "subs": old.get("subs") or []}
+    try:
+        if cache is not None:
+            out["fans"]["people"], out["fans"]["nameless"] = fans.people(cache)
+            fans.save(cache)
+    except Exception as e:  # noqa: BLE001  the type only: a request error's text can hold a signed URL
+        notes.append(f"top fans: {type(e).__name__}")
+    try:
+        out["fans"]["subs"] = fans.subscribers(old.get("subs"), notes)
+    except Exception as e:  # noqa: BLE001
+        notes.append(f"youtube subscribers: {type(e).__name__}")
+    print(f"Top fans: {len(out['fans']['people'].get('0', []))} commenters, {len(out['fans']['subs'])} subscribers")
 
 
 if __name__ == "__main__":

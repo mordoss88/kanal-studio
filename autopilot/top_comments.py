@@ -24,6 +24,7 @@ YT = "https://www.googleapis.com/youtube/v3/"
 PLATFORMS = ("facebook", "instagram", "youtube")
 PER_POST = 20
 TEXT = 400
+PAGES = 10   # at most this many pages of comments per post
 RECENT, FRESH, STALE = timedelta(days=7), timedelta(hours=3), timedelta(hours=24)
 
 
@@ -42,6 +43,20 @@ def _item(text, likes, at, by, reply=False):
             "reply": reply}
 
 
+def _more(r):
+    """All rows of a Graph answer, following paging.next (a full URL that carries the token)."""
+    rows = list(r.get("data", []))
+    for _ in range(PAGES - 1):
+        url = (r.get("paging") or {}).get("next")
+        if not url:
+            break
+        r = requests.get(url, timeout=30).json()
+        if "error" in r:
+            raise RuntimeError(r["error"].get("message", "graph error"))
+        rows += r.get("data", [])
+    return rows
+
+
 def fb_comments(acct, post_id):
     p = {"filter": "stream", "limit": 200, "access_token": acct["page_token"],
          "fields": "id,message,created_time,like_count,is_hidden,parent{id},from{id,name}"}
@@ -52,12 +67,13 @@ def fb_comments(acct, post_id):
     if "error" in r:
         raise RuntimeError(r["error"].get("message", "facebook error"))
     out = []
-    for c in r.get("data", []):
+    for c in _more(r):
         who = c.get("from") or {}
         if c.get("is_hidden") or who.get("id") == acct.get("page_id"):
             continue
         out.append(dict(_item(c.get("message"), c.get("like_count"), c.get("created_time"), who.get("name"),
-                              bool(c.get("parent"))), id=c["id"]))
+                              bool(c.get("parent"))), id=c["id"], uid=who.get("id"),
+                        url=f"https://www.facebook.com/{who['id']}" if who.get("id") else ""))
     return out
 
 
@@ -69,31 +85,40 @@ def ig_comments(acct, media_id):
     if "error" in r:
         raise RuntimeError(r["error"].get("message", "instagram error"))
     out = []
-    for c in r.get("data", []):
+    for c in _more(r):
         for x, rep in [(c, False)] + [(y, True) for y in (c.get("replies") or {}).get("data", [])]:
             if x.get("hidden") or x.get("username") == acct.get("ig_username"):
                 continue
             out.append(dict(_item(x.get("text"), x.get("like_count"), x.get("timestamp"), x.get("username"), rep),
-                            id=x["id"]))
+                            id=x["id"], uid=x.get("username"),
+                            url=f"https://www.instagram.com/{x['username']}/" if x.get("username") else ""))
     return out
 
 
 def yt_comments(token, video_id):
-    r = requests.get(YT + "commentThreads", params={
-        "part": "snippet,replies", "videoId": video_id, "maxResults": 100, "order": "relevance",
-        "textFormat": "plainText"}, headers={"Authorization": f"Bearer {token}"}, timeout=30).json()
-    if "error" in r:
-        raise RuntimeError((r["error"].get("message") or "youtube error")[:160])
+    p = {"part": "snippet,replies", "videoId": video_id, "maxResults": 100, "order": "relevance",
+         "textFormat": "plainText"}
+    items = []
+    for _ in range(PAGES):
+        r = requests.get(YT + "commentThreads", params=p, headers={"Authorization": f"Bearer {token}"}, timeout=30).json()
+        if "error" in r:
+            raise RuntimeError((r["error"].get("message") or "youtube error")[:160])
+        items += r.get("items", [])
+        if not r.get("nextPageToken"):
+            break
+        p["pageToken"] = r["nextPageToken"]
     out = []
-    for t in r.get("items", []):
+    for t in items:
         own = t["snippet"].get("channelId")
         tops = [(t["snippet"]["topLevelComment"], False)] + [(c, True) for c in (t.get("replies") or {}).get("comments", [])]
         for c, rep in tops:
             s = c["snippet"]
-            if (s.get("authorChannelId") or {}).get("value") == own:
+            uid = (s.get("authorChannelId") or {}).get("value")
+            if uid == own:
                 continue
             out.append(dict(_item(s.get("textDisplay"), s.get("likeCount"), s.get("publishedAt"),
-                                  s.get("authorDisplayName"), rep), id=c["id"]))
+                                  s.get("authorDisplayName"), rep), id=c["id"],
+                            uid=uid, url=f"https://www.youtube.com/channel/{uid}" if uid else ""))
     return out
 
 
@@ -127,8 +152,10 @@ def due(row, last, now):
     return age > STALE or (posted is not None and now - posted < RECENT and age > FRESH)
 
 
-def build(out, prev=None, now=None, readers=None):
-    """Top comments for out (stats.pull's result). prev = last run's out["top_comments"] (or None)."""
+def build(out, prev=None, now=None, readers=None, cache=None):
+    """Top comments for out (stats.pull's result). prev = last run's out["top_comments"] (or None).
+    cache (fans.py) = who commented per post: every post read here updates it, and a post missing from it is read."""
+    from . import fans
     now = now or datetime.now(timezone.utc)
     prev = prev or {}
     old_items, old_read = {}, prev.get("read") or {}
@@ -146,7 +173,7 @@ def build(out, prev=None, now=None, readers=None):
                 if r.get("publish_at") or not r.get("comments"):
                     continue
                 key = f"{c}|{p}|{r['id']}"
-                if due(r, old_read.get(key), now):
+                if due(r, old_read.get(key), now) or (cache is not None and key not in cache):
                     jobs.append((key, c, p, r))
                 else:
                     keep += old_items.get(key, [])
@@ -158,8 +185,11 @@ def build(out, prev=None, now=None, readers=None):
             got = readers[c][p](r["id"])
         except Exception as e:  # noqa: BLE001  keep last run's comments for this post
             return key, None, f"{c} {p}: {e}"
+        if cache is not None:
+            cache[key] = fans.tally(got)
         top = sorted((x for x in got if x["likes"] > 0), key=lambda x: -x["likes"])[:PER_POST]
-        return key, [dict(x, c=c, p=p, post=r["id"]) for x in top], [r.get("comments"), now.isoformat(timespec="minutes")]
+        items = [dict({k: v for k, v in x.items() if k not in ("uid", "url")}, c=c, p=p, post=r["id"]) for x in top]
+        return key, items, [r.get("comments"), now.isoformat(timespec="minutes")]
 
     with ThreadPoolExecutor(8) as ex:
         for key, items, info in ex.map(run, jobs):
