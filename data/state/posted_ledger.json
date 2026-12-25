@@ -1651,6 +1651,27 @@
    "video": "kh-s2-x08-love-story",
    "url": "https://youtube.com/shorts/zPe9pSMaha8",
    "status": "published"
+  },
+  {
+   "key": "poljoprivreda:instagram",
+   "sha256": "9423902145937d2834798745053c69532ae09e005a1c09da0c96cabc11a7be36",
+   "video": "polj-ursus-c360",
+   "url": "https://www.instagram.com/reel/DhYCJPotsLD/",
+   "status": "published"
+  },
+  {
+   "key": "poljoprivreda:facebook",
+   "sha256": "9423902145937d2834798745053c69532ae09e005a1c09da0c96cabc11a7be36",
+   "video": "polj-ursus-c360",
+   "url": "https://www.facebook.com/reel/1700539048141600",
+   "status": "published"
+  },
+  {
+   "key": "poljoprivreda:youtube",
+   "sha256": "9423902145937d2834798745053c69532ae09e005a1c09da0c96cabc11a7be36",
+   "video": "polj-ursus-c360",
+   "url": "https://youtube.com/shorts/ZQvAdDGc-VE",
+   "status": "published"
   }
  ]
 }
