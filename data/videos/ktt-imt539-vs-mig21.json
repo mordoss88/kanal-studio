@@ -1,0 +1,31 @@
+{
+  "title": "Koliko MiG-ova 21 može da vuče IMT 539? (3D)",
+  "file": "ready/other/imt539-vs-mig21-sr.mp4",
+  "status": "ready",
+  "autopilot": false,
+  "runner": "actions",
+  "made": "2026-12-25",
+  "length_s": 67,
+  "auto_idea": "pick-imt539-vs-mig21",
+  "id": "ktt-imt539-vs-mig21",
+  "profile": "kombend",
+  "autopilot_platforms": [
+    "tiktok"
+  ],
+  "tiktok": "inbox",
+  "source_video": "polj-imt539-vs-mig21",
+  "caption": "IMT 539 od 39 konja protiv MiG-a 21 ✈️🚜 Koliko lovaca može da povuče pre nego što gume prokližu? Koliko bi povukla Rakovica? 👇\n3D simulacija po objavljenim podacima.\n#imt539 #mig21 #traktor #exyu #poljoprivreda",
+  "platforms": "TikTok inbox, Milos posts from the app with a sound",
+  "note": "TikTok copy of polj-imt539-vs-mig21.",
+  "media": {
+    "status": "pending",
+    "release": "media-ktt-imt539-vs-mig21",
+    "files": {
+      "ktt-imt539-vs-mig21.mp4": {
+        "sha256": "0912abd5ffe19c59cfce96eafc1fd18942cc0e8cc0a5ebe482ccc532a7b2a46e",
+        "size": 6779181
+      }
+    },
+    "handed_over": "2026-12-25 21:33"
+  }
+}
