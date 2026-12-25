@@ -15,14 +15,20 @@
   "caption": "A Loaded Trailer Is Pushing Your Tractor Downhill. What Do You Do? #shorts\n\nRakovica 65, a full trailer with no brakes of its own, a 10% hill, and the driver started down in third gear, high range. Five tonnes are pushing a 2.3-tonne tractor, and only its two rear wheels are braking. Stamp on the brake, the wheels lock, and the trailer swings you around.\n\nIf it happens:\n1. Release the brake. A sliding wheel holds nothing, a rolling wheel holds the road.\n2. Keep the wheel straight and leave the clutch alone. Never coast in neutral.\n3. Brake short and gentle, with both pedals locked together. Press, release.\n\nSo it never happens: pick a low gear BEFORE the hill and use a trailer with working brakes. Go down a hill in the gear you would climb it in.\n\nWhich gear would you pick?\n\n3D simulation; figures are estimates and depend on load, tyres and surface. Sources: HSE UK (tractor and trailer jackknifing), HowStuffWorks (releasing the brake to stop a jackknife), MAFES and WorkSafe Victoria (low gear on slopes), Honda H6522 operator's manual (never coast).\n3D tractor: Farming Simulator 25 mod Rakovica 60/65/76 (Jovan89, Nikolic, Dorcolac94). Driver: \"Realistic Old Russian Guy\" by jungle_jim, Sketchfab (CC BY). Background and trees: Poly Haven (CC0). Narration is an AI voice.\n#tractor #farmsafety #trailer #rakovica #farming",
   "note": "English copy of polj-traktor-nizbrdica (driver POV, Rakovica 65): same render, English voice (Gemini Charon) and text, work in shorts/nizbrdica-vozac/en/. Milos 2026-12-25: 'make anatomy video from this... and post it'. Dec 25 15:00 slot already has the Christmas song, so Fri Dec 26 15:00. YouTube natively scheduled (publishAt).",
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-ta-downhill-trailer",
     "files": {
       "ta-downhill-trailer.mp4": {
+        "asset_id": 938684133,
+        "name": "ta-downhill-trailer.mp4",
+        "size": 18658910,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/938684133",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-ta-downhill-trailer/ta-downhill-trailer.mp4",
         "sha256": "263a9cbb34b800e2b725c9b490b3b1fd92c6f768e8acfc19eb97d17fe41e9e45",
-        "size": 18658910
+        "role": "video"
       }
     },
-    "handed_over": "2026-12-25 06:13"
+    "handed_over": "2026-12-25 06:13",
+    "ingested": "2026-12-25 06:14"
   }
 }
