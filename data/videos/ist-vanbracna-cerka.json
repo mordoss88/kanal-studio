@@ -47,5 +47,15 @@
   },
   "file_tiktok": "ready/istorija-bez-filtera/35-vanbracna-cerka-kralja-tiktok.mp4",
   "note_sound": "2026-12-20 Milos: FB/IG/YT get an original Lyria music bed; TikTok gets the voice-only file (no music) for 2 weeks, then reconsider.",
-  "note_slot": "2026-12-21 Milos: Princ Đorđe tonight, Vanbračna ćerka Dec 25."
+  "note_slot": "2026-12-21 Milos: Princ Đorđe tonight, Vanbračna ćerka Dec 25.",
+  "publish": {
+    "tiktok": {
+      "status": "in-inbox-needs-tap",
+      "publish_id": "v_inbox_file~v2.7723296944357165074",
+      "note": "Open TikTok, tap the inbox notification, paste caption, turn ON the AI label (mandatory, never skip), check Stitch + Duet + Comments are ON, post.",
+      "caption_to_paste": "Kralj Aleksandar Karađorđević imao je vanbračnu ćerku Jelenu, rođenu poslednjeg dana 1920. u Beogradu. 👑\nPošto se sumnjalo u njegovu muškost, regentu su dovođene strane dame „da se oproba“. Jedna od njih bila je francuska lekarka.\nDržavna briga ili skandal koji je trebalo sakriti? 👇\n#istorija #kraljaleksandar #karadjordjevic #srbija #istorijabezfiltera",
+      "chat_message": "TikTok inbox: Tajna ćerka kralja Aleksandra\nOpen TikTok, tap the inbox notification, paste this caption, add a sound, turn the AI label ON (mandatory, never skip it), check Stitch/Duet/Comments are ON, Post.\n\nKralj Aleksandar Karađorđević imao je vanbračnu ćerku Jelenu, rođenu poslednjeg dana 1920. u Beogradu. 👑\nPošto se sumnjalo u njegovu muškost, regentu su dovođene strane dame „da se oproba“. Jedna od njih bila je francuska lekarka.\nDržavna briga ili skandal koji je trebalo sakriti? 👇\n#istorija #kraljaleksandar #karadjordjevic #srbija #istorijabezfiltera",
+      "at": "2026-12-25 18:38"
+    }
+  }
 }
