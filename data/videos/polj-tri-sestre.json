@@ -1,0 +1,32 @@
+{
+  "profile": "poljoprivreda",
+  "status": "scheduled",
+  "made": "2026-12-25",
+  "autopilot": true,
+  "autopilot_platforms": [
+    "instagram",
+    "facebook",
+    "youtube"
+  ],
+  "platforms": "IG+FB+YT via autopilot (Actions) live at the slot",
+  "id": "polj-tri-sestre",
+  "title": "Tri sestre: kukuruz, pasulj i bundeva",
+  "file": "ready/zanimljiva-poljoprivreda/25-tri-sestre.mp4",
+  "length_s": 43.1,
+  "scheduled": "2027-01-06 19:30 CET",
+  "caption": "Kukuruz, pasulj i bundeva na istom mestu: Indijanci su ih zvali tri sestre. 🌽🫘🎃\nKukuruz je pritka, pasulj obogaćuje zemlju azotom, a bundeva čuva vlagu i guši korov. Za ovo ide pasulj pritkaš, ne niski.\nDa li se kod vas još seje pasulj u kukuruz? 👇\n#kukuruz #pasulj #bundeva #bašta #zanimljivapoljoprivreda",
+  "runner": "actions",
+  "note_pace": "fast pace (1.25x), 720p, loudnorm; live at slot, no API scheduling",
+  "tiktok": "no",
+  "media": {
+    "status": "pending",
+    "release": "media-polj-tri-sestre",
+    "files": {
+      "polj-tri-sestre.mp4": {
+        "sha256": "3187f2bcc7314caabf90df4ae13acea85cf1500bbd3dccb765f7c55cee708f17",
+        "size": 5582231
+      }
+    },
+    "handed_over": "2026-12-25 06:39"
+  }
+}
