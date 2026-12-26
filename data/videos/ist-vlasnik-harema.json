@@ -21,18 +21,29 @@
   "caption": "Prvi srpski ustanak i vojvoda sa haremom: Milenko Stojković, krojač iz Smedereva, postao je gospodar Krajine i u Poreču držao harem od 42 devojke i žene. 🏰\nPre bekstva u Rusiju sve ih je isplatio, a poveo samo Katinku, kojom se oženio.\nJunak ustanka ili samovoljni gospodar? 👇\n#istorija #prvisrpskiustanak #srbija #vojvoda #istorijabezfiltera",
   "note": "Book 2 p.105-107 scans 2026-12-26 (thread 'Make parliament brawl Istorija video'). Work files shorts/srpska-istorija/vlasnik-harema/. No hook clip. Music dvor. Waiting for Milos's look.",
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-ist-vlasnik-harema",
     "files": {
-      "ist-vlasnik-harema.mp4": {
-        "sha256": "2b6b9981c636e768a13d931ffd9cccfaa6645ac59a4e9f150eda86231abdd680",
-        "size": 32191879
-      },
       "ist-vlasnik-harema-tiktok.mp4": {
+        "asset_id": 946479041,
+        "name": "ist-vlasnik-harema-tiktok.mp4",
+        "size": 35359519,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/946479041",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-ist-vlasnik-harema/ist-vlasnik-harema-tiktok.mp4",
         "sha256": "5c9a08d2ea44e2f71250a602ef7372670a2d925da3008a941ae9310dc5f567f7",
-        "size": 35359519
+        "role": "tiktok"
+      },
+      "ist-vlasnik-harema.mp4": {
+        "asset_id": 946479483,
+        "name": "ist-vlasnik-harema.mp4",
+        "size": 32191879,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/946479483",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-ist-vlasnik-harema/ist-vlasnik-harema.mp4",
+        "sha256": "2b6b9981c636e768a13d931ffd9cccfaa6645ac59a4e9f150eda86231abdd680",
+        "role": "video"
       }
     },
-    "handed_over": "2026-12-26 13:58"
+    "handed_over": "2026-12-26 13:58",
+    "ingested": "2026-12-26 13:59"
   }
 }
