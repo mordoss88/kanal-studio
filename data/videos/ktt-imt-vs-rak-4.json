@@ -34,5 +34,15 @@
     },
     "handed_over": "2026-12-22 09:27",
     "ingested": "2026-12-22 09:28"
+  },
+  "publish": {
+    "tiktok": {
+      "status": "in-inbox-needs-tap",
+      "publish_id": "v_inbox_file~v2.7723610358090336274",
+      "note": "Open TikTok, tap the inbox notification, paste caption, turn ON the AI label (mandatory, never skip), check Stitch + Duet + Comments are ON, post.",
+      "caption_to_paste": "Epizoda 4: revanš! IMT 560 protiv Rakovice 65, lancem ⛓️🚜 Razlika na zadnjim točkovima samo 40 kg. Ko je jači? Koji traktor da dovedemo sledeći? 👇\n3D simulacija po fabričkim podacima.\n#imt560 #rakovica #traktor #exyu #poljoprivreda",
+      "chat_message": "TikTok inbox: IMT vs Rakovica · Epizoda 4: vuča (revanš)\nOpen TikTok, tap the inbox notification, paste this caption, add a sound, turn the AI label ON (mandatory, never skip it), check Stitch/Duet/Comments are ON, Post.\n\nEpizoda 4: revanš! IMT 560 protiv Rakovice 65, lancem ⛓️🚜 Razlika na zadnjim točkovima samo 40 kg. Ko je jači? Koji traktor da dovedemo sledeći? 👇\n3D simulacija po fabričkim podacima.\n#imt560 #rakovica #traktor #exyu #poljoprivreda",
+      "at": "2026-12-26 14:53"
+    }
   }
 }
