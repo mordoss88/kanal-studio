@@ -1833,6 +1833,20 @@
    "video": "polj-zec-kora",
    "url": "https://youtube.com/shorts/PMbN77Y1IuY",
    "status": "published"
+  },
+  {
+   "key": "istorija:instagram",
+   "sha256": "ce73ebf7165e78ff994bac233582a67adf83fe6a916c402fc28318c77fcdc3c5",
+   "video": "ist-udaja-za-kineza",
+   "url": "https://www.instagram.com/reel/DhbCA1MhNHY/",
+   "status": "published"
+  },
+  {
+   "key": "istorija:youtube",
+   "sha256": "ce73ebf7165e78ff994bac233582a67adf83fe6a916c402fc28318c77fcdc3c5",
+   "video": "ist-udaja-za-kineza",
+   "url": "https://youtube.com/shorts/8TksnmFx4GM",
+   "status": "published"
   }
  ]
 }

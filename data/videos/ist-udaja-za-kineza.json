@@ -1,6 +1,6 @@
 {
   "profile": "istorija",
-  "status": "scheduled",
+  "status": "posted",
   "made": "2026-12-02",
   "autopilot": true,
   "autopilot_platforms": [
@@ -32,6 +32,27 @@
       "caption_to_paste": "Zaljubila se u Kineza. Porodica ju je zbog toga odvela psihijatru. ❤️\nBeograd, tridesete: Čo Čeng Po, Gabrijela Levi, kum koji nikako da stigne i natpis „mala bašta velikog Kineza“ u Pančevu.\nDa li bi se vaši roditelji danas bunili? 👇\n#istorija #beograd #pancevo #istorijabezfiltera #zanimljivosti",
       "chat_message": "TikTok inbox: Zbog udaje za Kineza u ludnicu (Čo Čeng Po)\nOpen TikTok, tap the inbox notification, paste this caption, add a sound, turn the AI label ON (mandatory, never skip it), check Stitch/Duet/Comments are ON, Post.\n\nZaljubila se u Kineza. Porodica ju je zbog toga odvela psihijatru. ❤️\nBeograd, tridesete: Čo Čeng Po, Gabrijela Levi, kum koji nikako da stigne i natpis „mala bašta velikog Kineza“ u Pančevu.\nDa li bi se vaši roditelji danas bunili? 👇\n#istorija #beograd #pancevo #istorijabezfiltera #zanimljivosti",
       "at": "2026-12-26 18:38"
+    },
+    "instagram": {
+      "status": "published",
+      "id": "18122688163819207",
+      "url": "https://www.instagram.com/reel/DhbCA1MhNHY/",
+      "at": "2026-12-26 19:48",
+      "first_comment": {
+        "status": "posted",
+        "id": "17934650142182332",
+        "text": "Da li ste znali za ovu priču? Koju priču da ispričamo sledeću? 👇"
+      }
+    },
+    "youtube": {
+      "status": "published",
+      "id": "8TksnmFx4GM",
+      "url": "https://youtube.com/shorts/8TksnmFx4GM",
+      "account": "Istorija bez filtera TV",
+      "playlists": [
+        "nothing to do"
+      ],
+      "at": "2026-12-26 19:48"
     }
   },
   "stats": {
@@ -74,5 +95,14 @@
   "notes_fb": "2026-12-13: API-scheduled FB reel 1928952204755418 deleted (scheduled reels get <70 plays); runner posts FB live at the slot.",
   "note_cadence": "2026-12-13: moved from 2026-12-22 20:00 CET (Milos: prioritize better / more controversial videos; scandal stories first, quiet ones last).",
   "tiktok": "inbox",
-  "note_music": "2026-12-24: old synth loop replaced with library track skandal-3 (Milos picked the mood library; narration separated with Demucs, shots/voice files were gone). Old file kept as ready/istorija-bez-filtera/13-udaja-za-kineza-STARI-LOOP-backup.mp4. The old private YouTube upload KicDWpNvAuY (old music) was dropped from publish so the runner uploads the new file at the slot; it stays private on the channel."
+  "note_music": "2026-12-24: old synth loop replaced with library track skandal-3 (Milos picked the mood library; narration separated with Demucs, shots/voice files were gone). Old file kept as ready/istorija-bez-filtera/13-udaja-za-kineza-STARI-LOOP-backup.mp4. The old private YouTube upload KicDWpNvAuY (old music) was dropped from publish so the runner uploads the new file at the slot; it stays private on the channel.",
+  "stories": {
+    "instagram": {
+      "status": "published",
+      "id": "18086026997379776",
+      "url": "https://www.instagram.com/stories/istorijabezfiltera/4060849097543068217",
+      "at": "2026-12-26 19:49"
+    }
+  },
+  "posted": "2026-12-26 19:49 CET"
 }
