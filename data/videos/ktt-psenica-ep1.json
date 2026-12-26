@@ -1,0 +1,31 @@
+{
+  "title": "Seme, zemlja ili mašina? Ep.1: setva pšenice, 4 traktora i 4 semena (3D)",
+  "file": "ready/other/psenica-ep1-setva-4-traktora.mp4",
+  "status": "scheduled",
+  "autopilot": true,
+  "runner": "actions",
+  "scheduled": "2026-12-27 12:00 CET",
+  "made": "2026-12-26",
+  "length_s": 45,
+  "id": "ktt-psenica-ep1",
+  "profile": "kombend",
+  "autopilot_platforms": [
+    "tiktok"
+  ],
+  "tiktok": "inbox",
+  "caption": "4 traktora, 4 semena, jedna njiva. Ko pobeđuje u julu? 🌾 (3D animacija) #pšenica #setva #imt #traktori #poljoprivreda",
+  "source_video": "polj-psenica-ep1",
+  "platforms": "TikTok inbox, Milos posts from the app with a sound",
+  "note": "TikTok copy of polj-psenica-ep1.",
+  "media": {
+    "status": "pending",
+    "release": "media-ktt-psenica-ep1",
+    "files": {
+      "ktt-psenica-ep1.mp4": {
+        "sha256": "f858ce14e0f62ab636a38d73b73a34f9cd7897c10955207cf42c3855ce09e592",
+        "size": 6770735
+      }
+    },
+    "handed_over": "2026-12-26 14:52"
+  }
+}
