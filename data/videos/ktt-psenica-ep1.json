@@ -18,14 +18,20 @@
   "platforms": "TikTok inbox, Milos posts from the app with a sound",
   "note": "TikTok copy of polj-psenica-ep1.",
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-ktt-psenica-ep1",
     "files": {
       "ktt-psenica-ep1.mp4": {
+        "asset_id": 946788938,
+        "name": "ktt-psenica-ep1.mp4",
+        "size": 24798833,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/946788938",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-ktt-psenica-ep1/ktt-psenica-ep1.mp4",
         "sha256": "c9a01e7d7392fa19af92b86024707cd112a227b45ffd21ee0f0600c554bbe9c2",
-        "size": 24798833
+        "role": "video"
       }
     },
-    "handed_over": "2026-12-26 15:06"
+    "handed_over": "2026-12-26 15:06",
+    "ingested": "2026-12-26 15:07"
   }
 }
