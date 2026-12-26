@@ -1812,6 +1812,27 @@
    "video": "ist-udaja-za-kineza",
    "url": null,
    "status": "in-inbox-needs-tap"
+  },
+  {
+   "key": "poljoprivreda:instagram",
+   "sha256": "5295113e3d1f1417f9645839870635c81c1db916842eb154dde27a0ca3751b75",
+   "video": "polj-zec-kora",
+   "url": "https://www.instagram.com/reel/Dha-lpytNzX/",
+   "status": "published"
+  },
+  {
+   "key": "poljoprivreda:facebook",
+   "sha256": "5295113e3d1f1417f9645839870635c81c1db916842eb154dde27a0ca3751b75",
+   "video": "polj-zec-kora",
+   "url": "https://www.facebook.com/reel/1127564073634241",
+   "status": "published"
+  },
+  {
+   "key": "poljoprivreda:youtube",
+   "sha256": "5295113e3d1f1417f9645839870635c81c1db916842eb154dde27a0ca3751b75",
+   "video": "polj-zec-kora",
+   "url": "https://youtube.com/shorts/PMbN77Y1IuY",
+   "status": "published"
   }
  ]
 }
