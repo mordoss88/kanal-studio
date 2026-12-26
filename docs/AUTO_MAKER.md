@@ -48,6 +48,9 @@ Two halves:
    the TikTok safe zone, real specs with sources ("simulacija po fabričkim podacima"), clothed drivers on
    Poljo, mod creators credited on the end frame, vehicle prices in EUR only, caption = specs + real price
    + a "koji je bolji?" question, at most 5 hashtags on TikTok, AI label on, delivered file 720p under 20 MB.
+   FACTS (Milos 2026-12-26): check every on-screen and spoken claim against its source before rendering (years,
+   names, specs, prices for the exact model). Something invented on purpose for fun is allowed only if the caption
+   says it is a joke.
 4. Voice: `python3 /mnt/project-files/tools/video/voice.py <video dir>`. It batches lines (2-4 of the 100 daily Gemini
    requests per video) and, when the daily quota is gone (Milos 2026-12-22), re-voices the whole script with ElevenLabs:
    the account's own credits first, then through fal.ai (~0.10 EUR per video). It stops with an error if a line is
