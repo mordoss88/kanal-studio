@@ -22,19 +22,30 @@
   "note": "Book 2 Dec 14 scans batch (thread 'Make five Istorija videos from Book 2 scans'). Work files shorts/srpska-istorija/mito-zeleznica/.",
   "note_sound": "2026-12-20 Milos: FB/IG/YT get an original Lyria music bed; TikTok gets the voice-only file (no music) for 2 weeks, then reconsider.",
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-ist-mito-zeleznica",
     "files": {
-      "ist-mito-zeleznica.mp4": {
-        "sha256": "21b73aff8018921b0470e69cc83be8fdfa378d604102d3198f39a221fb01104a",
-        "size": 25177608
-      },
       "ist-mito-zeleznica-tiktok.mp4": {
+        "asset_id": 945872224,
+        "name": "ist-mito-zeleznica-tiktok.mp4",
+        "size": 24586835,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/945872224",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-ist-mito-zeleznica/ist-mito-zeleznica-tiktok.mp4",
         "sha256": "98bf4396f44a23584a5cd8bb073d1160b4e2a68d5406797f4f23d5c61a33a9e0",
-        "size": 24586835
+        "role": "tiktok"
+      },
+      "ist-mito-zeleznica.mp4": {
+        "asset_id": 945873354,
+        "name": "ist-mito-zeleznica.mp4",
+        "size": 25177608,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/945873354",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-ist-mito-zeleznica/ist-mito-zeleznica.mp4",
+        "sha256": "21b73aff8018921b0470e69cc83be8fdfa378d604102d3198f39a221fb01104a",
+        "role": "video"
       }
     },
-    "handed_over": "2026-12-26 11:39"
+    "handed_over": "2026-12-26 11:39",
+    "ingested": "2026-12-26 11:40"
   },
   "note_light": "2026-12-26 Milos: 'good video, schedule it' after the lighting test. Files re-rendered with the new lighting (tools/video/light_fx.py); FB/IG/YT music bed = library track skandal-1 (music_bed.py). Old files in ready/istorija-bez-filtera/old/."
 }
