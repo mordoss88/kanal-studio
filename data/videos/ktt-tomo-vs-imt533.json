@@ -1,0 +1,31 @@
+{
+  "title": "Tomo Vinković 420 ili IMT 533: koji za malo imanje? (3D)",
+  "file": "ready/other/tomo-vinkovic-vs-imt533.mp4",
+  "status": "ready",
+  "autopilot": false,
+  "runner": "actions",
+  "made": "2026-12-26",
+  "length_s": 58,
+  "auto_idea": "pick-tomo420-vs-imt533",
+  "id": "ktt-tomo-vs-imt533",
+  "profile": "kombend",
+  "autopilot_platforms": [
+    "tiktok"
+  ],
+  "tiktok": "inbox",
+  "source_video": "polj-tomo-vs-imt533",
+  "caption": "Tomo Vinković 420 ili IMT 533 za malo imanje? 🚜 Snaga, težina, teren, hidraulika... Koji bi ti izabrao? 👇\n3D ilustracija.\n#tomovinkovic #imt533 #traktor #exyu #poljoprivreda",
+  "platforms": "TikTok inbox, Milos posts from the app with a sound",
+  "note": "TikTok copy of polj-tomo-vs-imt533.",
+  "media": {
+    "status": "pending",
+    "release": "media-ktt-tomo-vs-imt533",
+    "files": {
+      "ktt-tomo-vs-imt533.mp4": {
+        "sha256": "7bc889855789b6d928960c2864b1c541adba7a2fb8cbc2c5ebf6391f4445fd91",
+        "size": 8222282
+      }
+    },
+    "handed_over": "2026-12-26 10:48"
+  }
+}
