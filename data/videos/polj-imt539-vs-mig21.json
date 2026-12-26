@@ -15,24 +15,18 @@
     "youtube"
   ],
   "tiktok": "no",
-  "caption": "Može li IMT 539 od 39 konja da vuče nadzvučni lovac MiG-21? ✈️🚜 Izračunali smo.\n\n🚜 IMT 539: 1.630 kg, 39 KS, pravljen u Beogradu\n✈️ MiG-21: 4.871 kg prazan, preko 7 tona sa gorivom. JRV je imalo 261 komad, a napravljeno je 11.496, više od bilo kog nadzvučnog aviona\n🔧 Trik: avion se ne podiže nego kotrlja. Na betonu otpor kotrljanja je oko 2% težine, pa jednom MiG-u treba ~150 kg sile, a IMT na zemlju prenese ~740 kg pre nego što točkovi proklizaju\n🏆 Granica: oko 5 MiG-ova sa gorivom (36 tona). Prvo nestane prianjanja, ne snage motora\n\nSimulacija po objavljenim podacima (Engineering ToolBox, Eagle Tugs, MILAVIA, TractorData), ishod je procena.\n\nKoliko bi MiG-ova povukla Rakovica? Pišite ispod 👇\n\n3D modeli: FS22 mod \"IMT 539\" (STEVA; Baltich, Emrah, Xtveki, Rankelja99, Jovan89), uz dozvolu autora. MiG-21 Fishbed F: diablomj (Sketchfab, CC BY 4.0).\n#imt539 #mig21 #traktor #zanimljivapoljoprivreda #exyu",
+  "caption": "Može li IMT 539 od 39 konja da vuče nadzvučni lovac MiG-21? ✈️🚜 Izračunali smo.\n\n🚜 IMT 539: 1.630 kg, 39 KS, pravljen u Beogradu od 1980.\n✈️ MiG-21: 4.871 kg prazan, preko 7 tona sa gorivom. Vazduhoplovstvo SFRJ (RV i PVO) imalo je 261 komad, a napravljeno je 11.496, više od bilo kog nadzvučnog aviona\n🔧 Trik: avion se ne podiže nego kotrlja. Na betonu otpor kotrljanja je oko 2% težine, pa jednom MiG-u treba ~150 kg sile, a IMT na zemlju prenese ~740 kg pre nego što točkovi proklizaju\n🏆 Granica: oko 5 MiG-ova sa gorivom (36 tona). Prvo nestane prianjanja, ne snage motora\n\nSimulacija po objavljenim podacima (Engineering ToolBox, Eagle Tugs, MILAVIA, TractorData), ishod je procena.\n\nKoliko bi MiG-ova povukla Rakovica? Pišite ispod 👇\n\n3D modeli: FS22 mod \"IMT 539\" (STEVA; Baltich, Emrah, Xtveki, Rankelja99, Jovan89), uz dozvolu autora. MiG-21 Fishbed F: diablomj (Sketchfab, CC BY 4.0).\n#imt539 #mig21 #traktor #zanimljivapoljoprivreda #exyu",
   "platforms": "Poljo IG+FB+YouTube via Actions; TikTok copy = ktt-imt539-vs-mig21",
-  "note": "Auto maker hand-pick (Serbian version of ta-imt-vs-mig21). Approve mode: waits for Milos's OK.",
+  "note": "Auto maker hand-pick (Serbian version of ta-imt-vs-mig21). Approve mode: waits for Milos's OK. Fact check 2026-12-26 (Milos rule: facts first, jokes marked in the caption).",
   "media": {
-    "status": "ready",
+    "status": "pending",
     "release": "media-polj-imt539-vs-mig21",
     "files": {
       "polj-imt539-vs-mig21.mp4": {
-        "asset_id": 942638058,
-        "name": "polj-imt539-vs-mig21.mp4",
-        "size": 6779181,
-        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/942638058",
-        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-polj-imt539-vs-mig21/polj-imt539-vs-mig21.mp4",
-        "sha256": "0912abd5ffe19c59cfce96eafc1fd18942cc0e8cc0a5ebe482ccc532a7b2a46e",
-        "role": "video"
+        "sha256": "feb324a22d1036ff3fbe0a9c2784f2ef7080db116e5595ca78ce5dde02d9291d",
+        "size": 6782786
       }
     },
-    "handed_over": "2026-12-25 21:32",
-    "ingested": "2026-12-25 21:32"
+    "handed_over": "2026-12-26 11:50"
   }
 }
