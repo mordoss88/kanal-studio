@@ -21,18 +21,29 @@
   "caption": "Tuča u skupštini, februar 1924: radikal Mihailo Srećković optužio je demokratu Agatonovića da mu ćerka o državnom trošku uči klavir. Usledilo je „Ne diraj mi dete!“, guranje, pretres za revolver i let sa govornice. 🎹👊\nŠta je gore, stipendija za klavir ili tuča u skupštini? 👇\n#istorija #skupstina #srbija #1924 #istorijabezfiltera",
   "note": "Book 1 p.232-234 scans 2026-12-26 (thread 'Make parliament brawl Istorija video'). Work files shorts/srpska-istorija/tuca-skupstina/. Veo 3.1 Lite hook clip ($0.30), lighting, music bed apsurd-1. Waiting for Milos's look before Dec 29.",
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-ist-tuca-skupstina",
     "files": {
-      "ist-tuca-skupstina.mp4": {
-        "sha256": "355cca4c6447ebbcc135ea1f3ba39d413f0e7c857cb41bd03c5dbc80f54e7b66",
-        "size": 24025115
-      },
       "ist-tuca-skupstina-tiktok.mp4": {
+        "asset_id": 946205895,
+        "name": "ist-tuca-skupstina-tiktok.mp4",
+        "size": 26237992,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/946205895",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-ist-tuca-skupstina/ist-tuca-skupstina-tiktok.mp4",
         "sha256": "b16dbb2c4a03f2341a5d4c1a029f87aa73c70df9aa5439dda937192a43784424",
-        "size": 26237992
+        "role": "tiktok"
+      },
+      "ist-tuca-skupstina.mp4": {
+        "asset_id": 946206088,
+        "name": "ist-tuca-skupstina.mp4",
+        "size": 24025115,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/946206088",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-ist-tuca-skupstina/ist-tuca-skupstina.mp4",
+        "sha256": "355cca4c6447ebbcc135ea1f3ba39d413f0e7c857cb41bd03c5dbc80f54e7b66",
+        "role": "video"
       }
     },
-    "handed_over": "2026-12-26 12:57"
+    "handed_over": "2026-12-26 12:57",
+    "ingested": "2026-12-26 12:57"
   }
 }
