@@ -1,0 +1,38 @@
+{
+  "autopilot": true,
+  "autopilot_platforms": [
+    "instagram",
+    "facebook",
+    "youtube",
+    "tiktok"
+  ],
+  "ai_label_meta": true,
+  "runner": "actions",
+  "profile": "istorija",
+  "status": "scheduled",
+  "made": "2026-12-26",
+  "platforms": "IG+FB+YouTube via Actions at the slot; TikTok inbox gets the voice-only file",
+  "id": "ist-blud-u-kafani",
+  "title": "Knez Miloš: prostitutke u Savu (Blud u kafani)",
+  "file": "ready/istorija-bez-filtera/41-prostitutke-u-savu.mp4",
+  "file_tiktok": "ready/istorija-bez-filtera/41-prostitutke-u-savu-tiktok.mp4",
+  "length_s": 111.4,
+  "scheduled": "2027-01-01 20:00 CET",
+  "caption": "Stari Beograd i najstariji zanat: knez Miloš je naredio da se prostitutke bacaju u Savu, a pola veka kasnije dame su utorkom i petkom išle kod lekara u pratnji žandarma. 🏮\nZa jedan groš dobijao si litar rakije ili deset jaja, a usluga je koštala 5-15 groša.\nDa li bi stari Beograđani preživeli današnji Beograd? 👇\n#istorija #starbeograd #beograd #kafana #istorijabezfiltera",
+  "note": "Book 2 p.173-175 scans 2026-12-26 (thread 'Make parliament brawl Istorija video'). Work files shorts/srpska-istorija/blud-kafana/. No hook clip (static opening). Music skandal. Waiting for Milos's look.",
+  "media": {
+    "status": "pending",
+    "release": "media-ist-blud-u-kafani",
+    "files": {
+      "ist-blud-u-kafani.mp4": {
+        "sha256": "37e4654235c0fb973d25b4bbcb8208f2db3827a64cd62c0371ead83791c09782",
+        "size": 29178885
+      },
+      "ist-blud-u-kafani-tiktok.mp4": {
+        "sha256": "c0db15897ca81c8ba2a6d8548f7167f8a90b531c9520e5840588eea1ac66b390",
+        "size": 31991401
+      }
+    },
+    "handed_over": "2026-12-26 13:35"
+  }
+}
