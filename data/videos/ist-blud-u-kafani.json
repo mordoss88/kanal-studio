@@ -21,18 +21,29 @@
   "caption": "Stari Beograd i najstariji zanat: knez Miloš je naredio da se prostitutke bacaju u Savu, a pola veka kasnije dame su utorkom i petkom išle kod lekara u pratnji žandarma. 🏮\nZa jedan groš dobijao si litar rakije ili deset jaja, a usluga je koštala 5-15 groša.\nDa li bi stari Beograđani preživeli današnji Beograd? 👇\n#istorija #starbeograd #beograd #kafana #istorijabezfiltera",
   "note": "Book 2 p.173-175 scans 2026-12-26 (thread 'Make parliament brawl Istorija video'). Work files shorts/srpska-istorija/blud-kafana/. No hook clip (static opening). Music skandal. Waiting for Milos's look.",
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-ist-blud-u-kafani",
     "files": {
-      "ist-blud-u-kafani.mp4": {
-        "sha256": "37e4654235c0fb973d25b4bbcb8208f2db3827a64cd62c0371ead83791c09782",
-        "size": 29178885
-      },
       "ist-blud-u-kafani-tiktok.mp4": {
+        "asset_id": 946376302,
+        "name": "ist-blud-u-kafani-tiktok.mp4",
+        "size": 31991401,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/946376302",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-ist-blud-u-kafani/ist-blud-u-kafani-tiktok.mp4",
         "sha256": "c0db15897ca81c8ba2a6d8548f7167f8a90b531c9520e5840588eea1ac66b390",
-        "size": 31991401
+        "role": "tiktok"
+      },
+      "ist-blud-u-kafani.mp4": {
+        "asset_id": 946376551,
+        "name": "ist-blud-u-kafani.mp4",
+        "size": 29178885,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/946376551",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-ist-blud-u-kafani/ist-blud-u-kafani.mp4",
+        "sha256": "37e4654235c0fb973d25b4bbcb8208f2db3827a64cd62c0371ead83791c09782",
+        "role": "video"
       }
     },
-    "handed_over": "2026-12-26 13:35"
+    "handed_over": "2026-12-26 13:35",
+    "ingested": "2026-12-26 13:36"
   }
 }
