@@ -21,18 +21,29 @@
   "caption": "„Trst je naš!“ U krizi oko Trsta Beograd je ključao, a Moša Pijade je američkoj ambasadorki Kler But Lus poručio da „nudi samo ono što je njeno“. 🕵️\nIza prostačke aluzije stajala je istinita priča: tokom rata britanska služba poslala joj je mladog agenta. Taj agent je kasnije napisao Čarlija i fabriku čokolade. 🍫\nDa li bi ovo mogla da bude scena iz filma o Džejmsu Bondu? 👇\n#istorija #trst #jugoslavija #roalddal #istorijabezfiltera",
   "note": "Book 2 p.422-424 scans 2026-12-26 (thread 'Make parliament brawl Istorija video'). Work files shorts/srpska-istorija/ambasadorka/. Facts checked outside the book (protests Oct 1953, not 1954). Veo hook ($0.30), lighting, music skandal-2. Waiting for Milos's look.",
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-ist-ambasadorka-dal",
     "files": {
-      "ist-ambasadorka-dal.mp4": {
-        "sha256": "7b3e2a23c71f3c8c738c2b37029e1b000125657732e912c6a1dc9bc93a32be6b",
-        "size": 27543349
-      },
       "ist-ambasadorka-dal-tiktok.mp4": {
+        "asset_id": 946272556,
+        "name": "ist-ambasadorka-dal-tiktok.mp4",
+        "size": 30290170,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/946272556",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-ist-ambasadorka-dal/ist-ambasadorka-dal-tiktok.mp4",
         "sha256": "f3c03d58d946bff5331f5c24ce60f9f928182b6fec58209b14ec1cf7a3ce16aa",
-        "size": 30290170
+        "role": "tiktok"
+      },
+      "ist-ambasadorka-dal.mp4": {
+        "asset_id": 946272764,
+        "name": "ist-ambasadorka-dal.mp4",
+        "size": 27543349,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/946272764",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-ist-ambasadorka-dal/ist-ambasadorka-dal.mp4",
+        "sha256": "7b3e2a23c71f3c8c738c2b37029e1b000125657732e912c6a1dc9bc93a32be6b",
+        "role": "video"
       }
     },
-    "handed_over": "2026-12-26 13:12"
+    "handed_over": "2026-12-26 13:12",
+    "ingested": "2026-12-26 13:13"
   }
 }
