@@ -1,6 +1,6 @@
 {
   "title": "Seme, zemlja ili mašina? Ep.1: setva pšenice, 4 traktora i 4 semena (3D)",
-  "file": "ready/other/psenica-ep1-setva-4-traktora.mp4",
+  "file": "ready/other/psenica-ep1-setva-4-traktora-1080.mp4",
   "status": "scheduled",
   "autopilot": true,
   "runner": "actions",
@@ -18,20 +18,14 @@
   "platforms": "TikTok inbox, Milos posts from the app with a sound",
   "note": "TikTok copy of polj-psenica-ep1.",
   "media": {
-    "status": "ready",
+    "status": "pending",
     "release": "media-ktt-psenica-ep1",
     "files": {
       "ktt-psenica-ep1.mp4": {
-        "asset_id": 946718174,
-        "name": "ktt-psenica-ep1.mp4",
-        "size": 6770735,
-        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/946718174",
-        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-ktt-psenica-ep1/ktt-psenica-ep1.mp4",
-        "sha256": "f858ce14e0f62ab636a38d73b73a34f9cd7897c10955207cf42c3855ce09e592",
-        "role": "video"
+        "sha256": "c9a01e7d7392fa19af92b86024707cd112a227b45ffd21ee0f0600c554bbe9c2",
+        "size": 24798833
       }
     },
-    "handed_over": "2026-12-26 14:52",
-    "ingested": "2026-12-26 14:53"
+    "handed_over": "2026-12-26 15:06"
   }
 }
