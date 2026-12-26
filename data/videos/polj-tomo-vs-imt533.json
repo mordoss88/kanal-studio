@@ -19,14 +19,20 @@
   "platforms": "Poljo IG+FB+YouTube via Actions; TikTok copy = ktt-tomo-vs-imt533",
   "note": "Auto maker hand-pick 3. Approve mode: waits for Milos's OK.",
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-polj-tomo-vs-imt533",
     "files": {
       "polj-tomo-vs-imt533.mp4": {
+        "asset_id": 945653277,
+        "name": "polj-tomo-vs-imt533.mp4",
+        "size": 8222282,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/945653277",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-polj-tomo-vs-imt533/polj-tomo-vs-imt533.mp4",
         "sha256": "7bc889855789b6d928960c2864b1c541adba7a2fb8cbc2c5ebf6391f4445fd91",
-        "size": 8222282
+        "role": "video"
       }
     },
-    "handed_over": "2026-12-26 10:47"
+    "handed_over": "2026-12-26 10:47",
+    "ingested": "2026-12-26 10:48"
   }
 }
