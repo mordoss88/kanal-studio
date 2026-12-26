@@ -1,7 +1,7 @@
 {
   "title": "Ursus C-360 vs IMT 560: vuča (3D)",
   "file": "ready/other/ursus-c360-vs-imt560-vuca.mp4",
-  "status": "scheduled",
+  "status": "posted",
   "autopilot": true,
   "runner": "actions",
   "made": "2026-12-24",
@@ -35,5 +35,56 @@
     "handed_over": "2026-12-24 10:37",
     "ingested": "2026-12-24 10:38"
   },
-  "scheduled": "2026-12-26 12:00 CET"
+  "scheduled": "2026-12-26 12:00 CET",
+  "publish": {
+    "instagram": {
+      "status": "published",
+      "id": "18110682017206361",
+      "url": "https://www.instagram.com/reel/DhaNQMthRE6/",
+      "at": "2026-12-26 12:07",
+      "first_comment": {
+        "status": "posted",
+        "id": "17886368577630639",
+        "text": "Da li ste vozili ovaj traktor? Šta mu je najveća mana? 👇"
+      }
+    },
+    "facebook": {
+      "status": "published",
+      "id": "4388195298138366",
+      "url": "https://www.facebook.com/reel/4388195298138366",
+      "scheduled_for": null,
+      "at": "2026-12-26 12:07",
+      "first_comment": {
+        "status": "error",
+        "error": "RuntimeError: Meta API error 400: {'message': \"Unsupported get request. Object with ID '4388195298138366' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api\", 'type"
+      }
+    },
+    "youtube": {
+      "status": "published",
+      "id": "NGuPIxyDdV8",
+      "url": "https://youtube.com/shorts/NGuPIxyDdV8",
+      "account": "Zanimljiva Poljoprivreda",
+      "playlists": [
+        "nothing to do"
+      ],
+      "at": "2026-12-26 12:07"
+    }
+  },
+  "stories": {
+    "instagram": {
+      "status": "published",
+      "id": "17919854724487272",
+      "url": "https://www.instagram.com/stories/zanimljivapoljoprivreda/4060617237617482999",
+      "at": "2026-12-26 12:09"
+    },
+    "facebook": {
+      "status": "published",
+      "id": "1203432958695331",
+      "post_id": "1054443967702317",
+      "url": "https://www.facebook.com/stories/1480478261825840",
+      "timeline_unpublish": "200 {\"success\":true}",
+      "at": "2026-12-26 12:09"
+    }
+  },
+  "posted": "2026-12-26 12:09 CET"
 }
