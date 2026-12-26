@@ -1,7 +1,7 @@
 {
   "title": "IMT vs Rakovica · Epizoda 4: vuča (revanš)",
   "file": "ready/other/imt-vs-rakovica-4-vuca-revans.mp4",
-  "status": "scheduled",
+  "status": "posted",
   "autopilot": true,
   "runner": "actions",
   "scheduled": "2026-12-26 16:00 CET",
@@ -39,5 +39,57 @@
     },
     "handed_over": "2026-12-22 09:26",
     "ingested": "2026-12-22 09:26"
-  }
+  },
+  "publish": {
+    "instagram": {
+      "status": "published",
+      "id": "18152750725565708",
+      "url": "https://www.instagram.com/reel/DhamjTLMuau/",
+      "at": "2026-12-26 15:48",
+      "first_comment": {
+        "status": "posted",
+        "id": "18202285402393742",
+        "text": "Da li ste vozili ovaj traktor? Šta mu je najveća mana? 👇"
+      }
+    },
+    "facebook": {
+      "status": "published",
+      "id": "996624876864469",
+      "url": "https://www.facebook.com/reel/996624876864469",
+      "scheduled_for": null,
+      "at": "2026-12-26 15:48",
+      "first_comment": {
+        "status": "posted",
+        "id": "996624876864469_1617892197025431",
+        "text": "Da li ste vozili ovaj traktor? Šta mu je najveća mana? 👇"
+      }
+    },
+    "youtube": {
+      "status": "published",
+      "id": "oy2Rq3vD1Rs",
+      "url": "https://youtube.com/shorts/oy2Rq3vD1Rs",
+      "account": "Zanimljiva Poljoprivreda",
+      "playlists": [
+        "nothing to do"
+      ],
+      "at": "2026-12-26 15:48"
+    }
+  },
+  "stories": {
+    "instagram": {
+      "status": "published",
+      "id": "18213111361373720",
+      "url": "https://www.instagram.com/stories/zanimljivapoljoprivreda/4060728962235669323",
+      "at": "2026-12-26 15:51"
+    },
+    "facebook": {
+      "status": "published",
+      "id": "1125486087188699",
+      "post_id": "1887381495622830",
+      "url": "https://www.facebook.com/stories/1480478261825840",
+      "timeline_unpublish": "200 {\"success\":true}",
+      "at": "2026-12-26 15:51"
+    }
+  },
+  "posted": "2026-12-26 15:51 CET"
 }
