@@ -1,6 +1,6 @@
 {
   "title": "Seme, zemlja ili mašina? Ep.1: setva pšenice, 4 traktora i 4 semena (3D)",
-  "file": "ready/other/psenica-ep1-setva-4-traktora.mp4",
+  "file": "ready/other/psenica-ep1-setva-4-traktora-1080.mp4",
   "status": "scheduled",
   "autopilot": true,
   "runner": "actions",
@@ -17,22 +17,16 @@
   "tiktok": "no",
   "platforms": "Poljo IG+FB+YouTube via Actions; TikTok copy = ktt-psenica-ep1",
   "caption": "Četiri traktora, četiri semena pšenice, jedna njiva. 🚜🌾\nIMT 533 seje NS seme, Ursus C-360 Syngentu, Rakovica 65 KWS, a IMT 577 Limagrain.\nŠta pravi veću razliku: seme, zemlja ili mašina? Ovo je 1. deo serije, rezultat u julu posle žetve.\n\nNapomena: setva u videu je 3D animacija, nije naš stvarni ogled. Rezultat u julu objavljujemo iz zvaničnih ogleda sorti (PSS), uz izvor.\n3D modeli traktora: FS modovi (Rakovica 65: Milos_98; Ursus C-360: Miziuu, Driver300, Gracjan26, Prezes, Orzech, ZlotowkaScammer; IMT 577: SPL MODDING), IMT 533 sken: nkilstrup (Sketchfab).\n\nNa koje seme ti stavljaš? A na koji traktor? 👇\n\n#pšenica #setva #traktori #imt #poljoprivreda",
-  "note": "Series 'seme, zemlja ili mašina' ep1. RunPod GPU render (3x4090, ~EUR 2.3) + Trellis drivers. Slot Sun Dec 27 12:00 approved by Milos 2026-12-26. 720p file (IG refuses >10 MB); 1080p master in shorts/psenica-ep1/final/.",
+  "note": "Series 'seme, zemlja ili mašina' ep1. RunPod GPU render (3x4090, ~EUR 2.3) + Trellis drivers. Slot Sun Dec 27 12:00 approved by Milos 2026-12-26. 1080p file (25 MB); meta.py falls back to a small 720p copy for IG if rupload fails.",
   "media": {
-    "status": "ready",
+    "status": "pending",
     "release": "media-polj-psenica-ep1",
     "files": {
       "polj-psenica-ep1.mp4": {
-        "asset_id": 946711746,
-        "name": "polj-psenica-ep1.mp4",
-        "size": 6770735,
-        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/946711746",
-        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-polj-psenica-ep1/polj-psenica-ep1.mp4",
-        "sha256": "f858ce14e0f62ab636a38d73b73a34f9cd7897c10955207cf42c3855ce09e592",
-        "role": "video"
+        "sha256": "c9a01e7d7392fa19af92b86024707cd112a227b45ffd21ee0f0600c554bbe9c2",
+        "size": 24798833
       }
     },
-    "handed_over": "2026-12-26 14:50",
-    "ingested": "2026-12-26 14:51"
+    "handed_over": "2026-12-26 15:05"
   }
 }
