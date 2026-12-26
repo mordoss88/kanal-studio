@@ -9,13 +9,6 @@
   "picks_about": "Hand-picked videos that go before the idea queue, in order (Milos 2026-12-22: a machine reel every day, Ursus C-360 vs IMT 560 first). The run makes the first one, then removes it from this list.",
   "picks": [
     {
-      "machines": [
-        "Tomo Vinković 420",
-        "IMT 533"
-      ],
-      "title": "Tomo Vinković 420 vs IMT 533: which one for a small farm"
-    },
-    {
       "machines": [],
       "title": "Trka traktora: po jedan sa svakog kontinenta",
       "reuse": "Serbian version of ta-continents-race: scene and script in shorts/continents-race; new Serbian voice, overlays and render"
