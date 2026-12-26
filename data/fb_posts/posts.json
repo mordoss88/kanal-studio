@@ -84,6 +84,42 @@
       "image_kind": "real-photo",
       "image_credit": "rom@nski photo (CC BY 2.0) i Mihailo Jovanović (CC BY-SA 4.0), Wikimedia Commons",
       "approved": "Milos 2026-12-15"
+    },
+    {
+      "id": "polj-z-najteza",
+      "channel": "poljoprivreda",
+      "at": "2026-12-26 10:40",
+      "status": "published",
+      "message": "Tri ista IMT-a, tri iste prikolice, natovarene do vrha. 🚜\n\nKoja je najteža: 1, 2 ili 3? Odgovor sutra u komentarima. 👇\n\n3D: FS modovi IMT 539 (STEVA, Baltich, Emrah, Xtveki, Rankelja99, Jovan89) i Rakovica 65 (Jovan89, Nikolic, Dorcolac94), uz dozvolu autora.",
+      "image": "polj-z-najteza.jpg",
+      "image_kind": "own-render",
+      "approved": "Milos 2026-12-26 (\"post this\")",
+      "result": {
+        "status": "published",
+        "id": "1480478261825840_122108615895582350",
+        "url": "https://www.facebook.com/1480478261825840_122108615895582350",
+        "at": "2026-12-26 10:38"
+      }
+    },
+    {
+      "id": "polj-z-prevrtanje",
+      "channel": "poljoprivreda",
+      "at": "2026-12-27 11:00",
+      "status": "approved",
+      "message": "Ista Rakovica, ista brzina, ista krivina. 🚜\n\nKoja prikolica će se prva prevrnuti: 1, 2 ili 3? Ko vozi prikolicu, zna odgovor. 👇\n\n3D: FS modovi IMT 539 (STEVA, Baltich, Emrah, Xtveki, Rankelja99, Jovan89) i Rakovica 65 (Jovan89, Nikolic, Dorcolac94), uz dozvolu autora.",
+      "image": "polj-z-prevrtanje.jpg",
+      "image_kind": "own-render",
+      "approved": "Milos 2026-12-26 (\"post this\")"
+    },
+    {
+      "id": "polj-z-tocak",
+      "channel": "poljoprivreda",
+      "at": "2026-12-28 11:00",
+      "status": "approved",
+      "message": "IMT 539 vozi pravo. 🚜\n\nKoji točak se okreće brže: prednji (1), zadnji (2), ili se okreću isto (3)? Ovde se i majstori svađaju. 👇\n\n3D: FS modovi IMT 539 (STEVA, Baltich, Emrah, Xtveki, Rankelja99, Jovan89) i Rakovica 65 (Jovan89, Nikolic, Dorcolac94), uz dozvolu autora.",
+      "image": "polj-z-tocak.jpg",
+      "image_kind": "own-render",
+      "approved": "Milos 2026-12-26 (\"post this\")"
     }
   ]
 }
