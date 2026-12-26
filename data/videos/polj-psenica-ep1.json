@@ -19,14 +19,20 @@
   "caption": "Četiri traktora, četiri semena pšenice, jedna njiva. 🚜🌾\nIMT 533 seje NS seme, Ursus C-360 Syngentu, Rakovica 65 KWS, a IMT 577 Limagrain.\nŠta pravi veću razliku: seme, zemlja ili mašina? Ovo je 1. deo serije, rezultat u julu posle žetve.\n\nNapomena: setva u videu je 3D animacija, nije naš stvarni ogled. Rezultat u julu objavljujemo iz zvaničnih ogleda sorti (PSS), uz izvor.\n3D modeli traktora: FS modovi (Rakovica 65: Milos_98; Ursus C-360: Miziuu, Driver300, Gracjan26, Prezes, Orzech, ZlotowkaScammer; IMT 577: SPL MODDING), IMT 533 sken: nkilstrup (Sketchfab).\n\nNa koje seme ti stavljaš? A na koji traktor? 👇\n\n#pšenica #setva #traktori #imt #poljoprivreda",
   "note": "Series 'seme, zemlja ili mašina' ep1. RunPod GPU render (3x4090, ~EUR 2.3) + Trellis drivers. Slot Sun Dec 27 12:00 approved by Milos 2026-12-26. 1080p file (25 MB); meta.py falls back to a small 720p copy for IG if rupload fails.",
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-polj-psenica-ep1",
     "files": {
       "polj-psenica-ep1.mp4": {
+        "asset_id": 946779853,
+        "name": "polj-psenica-ep1.mp4",
+        "size": 24798833,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/946779853",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-polj-psenica-ep1/polj-psenica-ep1.mp4",
         "sha256": "c9a01e7d7392fa19af92b86024707cd112a227b45ffd21ee0f0600c554bbe9c2",
-        "size": 24798833
+        "role": "video"
       }
     },
-    "handed_over": "2026-12-26 15:05"
+    "handed_over": "2026-12-26 15:05",
+    "ingested": "2026-12-26 15:06"
   }
 }
