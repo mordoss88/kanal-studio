@@ -16,22 +16,16 @@
   "source_video": "polj-imt539-vs-mig21",
   "caption": "IMT 539 od 39 konja protiv MiG-a 21 ✈️🚜 Koliko lovaca može da povuče pre nego što gume prokližu? Koliko bi povukla Rakovica? 👇\n3D simulacija po objavljenim podacima.\n#imt539 #mig21 #traktor #exyu #poljoprivreda",
   "platforms": "TikTok inbox, Milos posts from the app with a sound",
-  "note": "TikTok copy of polj-imt539-vs-mig21.",
+  "note": "TikTok copy of polj-imt539-vs-mig21. Fact check 2026-12-26 (Milos rule: facts first, jokes marked in the caption).",
   "media": {
-    "status": "ready",
+    "status": "pending",
     "release": "media-ktt-imt539-vs-mig21",
     "files": {
       "ktt-imt539-vs-mig21.mp4": {
-        "asset_id": 942645458,
-        "name": "ktt-imt539-vs-mig21.mp4",
-        "size": 6779181,
-        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/942645458",
-        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-ktt-imt539-vs-mig21/ktt-imt539-vs-mig21.mp4",
-        "sha256": "0912abd5ffe19c59cfce96eafc1fd18942cc0e8cc0a5ebe482ccc532a7b2a46e",
-        "role": "video"
+        "sha256": "feb324a22d1036ff3fbe0a9c2784f2ef7080db116e5595ca78ce5dde02d9291d",
+        "size": 6782786
       }
     },
-    "handed_over": "2026-12-25 21:33",
-    "ingested": "2026-12-25 21:34"
+    "handed_over": "2026-12-26 11:51"
   }
 }
