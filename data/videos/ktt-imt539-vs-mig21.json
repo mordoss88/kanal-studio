@@ -18,14 +18,20 @@
   "platforms": "TikTok inbox, Milos posts from the app with a sound",
   "note": "TikTok copy of polj-imt539-vs-mig21. Fact check 2026-12-26 (Milos rule: facts first, jokes marked in the caption).",
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-ktt-imt539-vs-mig21",
     "files": {
       "ktt-imt539-vs-mig21.mp4": {
+        "asset_id": 945923903,
+        "name": "ktt-imt539-vs-mig21.mp4",
+        "size": 6782786,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/945923903",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-ktt-imt539-vs-mig21/ktt-imt539-vs-mig21.mp4",
         "sha256": "feb324a22d1036ff3fbe0a9c2784f2ef7080db116e5595ca78ce5dde02d9291d",
-        "size": 6782786
+        "role": "video"
       }
     },
-    "handed_over": "2026-12-26 11:51"
+    "handed_over": "2026-12-26 11:51",
+    "ingested": "2026-12-26 11:52"
   }
 }
