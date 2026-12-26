@@ -1,0 +1,38 @@
+{
+  "autopilot": true,
+  "autopilot_platforms": [
+    "instagram",
+    "facebook",
+    "youtube",
+    "tiktok"
+  ],
+  "ai_label_meta": true,
+  "runner": "actions",
+  "profile": "istorija",
+  "status": "scheduled",
+  "made": "2026-12-26",
+  "platforms": "IG+FB+YouTube via Actions at the slot; TikTok inbox gets the voice-only file",
+  "id": "ist-tuca-skupstina",
+  "title": "Tuča u skupštini zbog klavira (1924)",
+  "file": "ready/istorija-bez-filtera/39-tuca-u-skupstini.mp4",
+  "file_tiktok": "ready/istorija-bez-filtera/39-tuca-u-skupstini-tiktok.mp4",
+  "length_s": 102.2,
+  "scheduled": "2026-12-29 20:00 CET",
+  "caption": "Tuča u skupštini, februar 1924: radikal Mihailo Srećković optužio je demokratu Agatonovića da mu ćerka o državnom trošku uči klavir. Usledilo je „Ne diraj mi dete!“, guranje, pretres za revolver i let sa govornice. 🎹👊\nŠta je gore, stipendija za klavir ili tuča u skupštini? 👇\n#istorija #skupstina #srbija #1924 #istorijabezfiltera",
+  "note": "Book 1 p.232-234 scans 2026-12-26 (thread 'Make parliament brawl Istorija video'). Work files shorts/srpska-istorija/tuca-skupstina/. Veo 3.1 Lite hook clip ($0.30), lighting, music bed apsurd-1. Waiting for Milos's look before Dec 29.",
+  "media": {
+    "status": "pending",
+    "release": "media-ist-tuca-skupstina",
+    "files": {
+      "ist-tuca-skupstina.mp4": {
+        "sha256": "355cca4c6447ebbcc135ea1f3ba39d413f0e7c857cb41bd03c5dbc80f54e7b66",
+        "size": 24025115
+      },
+      "ist-tuca-skupstina-tiktok.mp4": {
+        "sha256": "b16dbb2c4a03f2341a5d4c1a029f87aa73c70df9aa5439dda937192a43784424",
+        "size": 26237992
+      }
+    },
+    "handed_over": "2026-12-26 12:57"
+  }
+}
