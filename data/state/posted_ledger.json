@@ -1763,6 +1763,27 @@
    "video": "ktt-imt-vs-rak-4",
    "url": null,
    "status": "in-inbox-needs-tap"
+  },
+  {
+   "key": "lovelies:instagram",
+   "sha256": "5ebeeff58f5bd506d1b87097aa6334cb37c992b8396f4d04d1591211961dc493",
+   "video": "kh-s2-x09-grace-redemption",
+   "url": "https://www.instagram.com/reel/DhajvoMKUzV/",
+   "status": "published"
+  },
+  {
+   "key": "lovelies:facebook",
+   "sha256": "5ebeeff58f5bd506d1b87097aa6334cb37c992b8396f4d04d1591211961dc493",
+   "video": "kh-s2-x09-grace-redemption",
+   "url": "https://www.facebook.com/reel/1908451263517547",
+   "status": "published"
+  },
+  {
+   "key": "lovelies:youtube",
+   "sha256": "5ebeeff58f5bd506d1b87097aa6334cb37c992b8396f4d04d1591211961dc493",
+   "video": "kh-s2-x09-grace-redemption",
+   "url": "https://youtube.com/shorts/RnXVdfBbAmQ",
+   "status": "published"
   }
  ]
 }
