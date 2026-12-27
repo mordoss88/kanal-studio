@@ -37,7 +37,7 @@ def slots(now=None):
             continue
         pub = v.get("publish", {})
         allowed = v.get("autopilot_platforms") or ch.get("platforms", [])
-        post = any(p != "tiktok" and pub.get(p, {}).get("status") not in DONE for p in allowed)
+        post = any(p != "tiktok" and not cli.settled(v, p) for p in allowed)
         tiktok = (cli.tiktok_mode(v, ch) == "inbox" and "tiktok" in ch.get("platforms", [])
                   and pub.get("tiktok", {}).get("status") not in DONE)
         if post or tiktok:
