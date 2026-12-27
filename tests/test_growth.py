@@ -120,6 +120,19 @@ class FirstComment(unittest.TestCase):
         pool = {"first_comment": ["1", "2", "3"]}
         self.assertEqual(meta.first_comment_text({"id": "x"}, pool), meta.first_comment_text({"id": "x"}, pool))
 
+    def test_whole_words_and_caption_question(self):
+        ch = {"first_comment": {"traktor|tomo": ["T?"], "*": ["D?"]}}
+        # "tomo" inside "automobil" must not pick the tractor question (Yugo, 2026-12-27)
+        self.assertEqual(meta.first_comment_text({"id": "a", "caption": "najgori automobil"}, ch), "D?")
+        cap = "Hook pitanje?\nTekst.\nKoliko bi ti dao za jednog Jugu? 👇\nIzvori: Wiki?\n#yugo #a?"
+        self.assertEqual(meta.caption_question(cap), "Koliko bi ti dao za jednog Jugu? 👇")
+        self.assertEqual(meta.caption_question("Niva ili Doblo?"), "Niva ili Doblo? 👇")
+        self.assertIsNone(meta.caption_question("bez pitanja\n#tag?"))
+        ch2 = dict(ch, first_comment_from_caption=True)
+        self.assertEqual(meta.first_comment_text({"id": "a", "caption": cap}, ch2), "Koliko bi ti dao za jednog Jugu? 👇")
+        self.assertEqual(meta.first_comment_text({"id": "a", "caption": cap, "first_comment": "Own?"}, ch2), "Own?")
+        self.assertEqual(meta.first_comment_text({"id": "a", "caption": "tomo bez pitanja"}, ch2), "T?")
+
     def test_skips_when_already_commented_and_never_raises(self):
         acct = {"page_id": "P", "page_token": "t", "ig_username": "me"}
 
