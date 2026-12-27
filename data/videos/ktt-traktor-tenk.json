@@ -1,0 +1,31 @@
+{
+  "id": "ktt-traktor-tenk",
+  "profile": "kombend",
+  "status": "scheduled",
+  "title": "Može li IMT da postane tenk? (3D)",
+  "file": "ready/other/traktor-u-tenk-9mb.mp4",
+  "scheduled": "2026-12-30 16:00 CET",
+  "autopilot_platforms": [
+    "tiktok"
+  ],
+  "tiktok": "inbox",
+  "caption": "Može li IMT da postane tenk? 😅 Odesa 1941. su to stvarno uradili. Oklopljeni IMT je šala. Da li bi IMT bio bolji tenk?\n#traktor #tenk #istorija #imt #exyu",
+  "source_video": "polj-traktor-tenk",
+  "platforms": "TikTok inbox, Milos posts from the app with a sound",
+  "note": "TikTok copy of polj-traktor-tenk.",
+  "made": "2026-12-27",
+  "length_s": 42,
+  "runner": "actions",
+  "autopilot": true,
+  "media": {
+    "status": "pending",
+    "release": "media-ktt-traktor-tenk",
+    "files": {
+      "ktt-traktor-tenk.mp4": {
+        "sha256": "39c00da1780161800d67e295d72920571deebefcea3affbea5e51cfa71fb6716",
+        "size": 7090946
+      }
+    },
+    "handed_over": "2026-12-27 19:54"
+  }
+}
