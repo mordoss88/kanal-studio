@@ -338,19 +338,41 @@ def _post_facebook_photo_disabled(channel, image_path, message, publish_at=None,
 
 # ---------- first comment (growth plan 2026-12-15) ----------
 
+def caption_question(caption):
+    """The call-to-comment question already in a caption: the last line with a "?" that is not a
+    hashtag or sources line. Written for this exact video, so it always fits (2026-12-27)."""
+    for line in reversed(str(caption or "").splitlines()):
+        t = line.strip()
+        if "?" not in t or t.startswith("#") or t.lower().startswith(("izvor", "podaci", "3d model", "source")):
+            continue
+        if len(t) > 200:
+            continue
+        return t if "👇" in t else t + " 👇"
+    return None
+
+
 def first_comment_text(v, ch):
     """The question to put under a fresh reel, or None. v["first_comment"] (text, or False to skip)
-    wins; otherwise one of channels.json first_comment questions, picked by video id so a retry
-    picks the same one."""
+    wins; then, where the channel sets first_comment_from_caption, the caption's own question;
+    otherwise one of channels.json first_comment questions, picked by video id so a retry
+    picks the same one.
+    2026-12-27: keyword pools matched inside words ("tomo" in "automobil"), so the Yugo video got a
+    tractor-price question. Keywords now match whole words only."""
     own = v.get("first_comment")
     if own is False:
         return None
     if isinstance(own, str) and own.strip():
         return own.strip()
+    if ch.get("first_comment_from_caption"):
+        q = caption_question(v.get("caption"))
+        if q:
+            return q
     pool = ch.get("first_comment") or []
     if isinstance(pool, dict):   # {"keyword|keyword": [...], "*": [...]}: first keyword found in title/caption wins
+        import re
         hay = (str(v.get("title", "")) + " " + str(v.get("caption", ""))).lower()
-        pool = next((q for k, q in pool.items() if k != "*" and any(w in hay for w in k.lower().split("|"))),
+        words = set(re.findall(r"\w+", hay))
+        pool = next((q for k, q in pool.items() if k != "*" and any(w in words for w in k.lower().split("|"))),
                     pool.get("*") or [])
     if not pool:
         return None
