@@ -9,7 +9,7 @@
   "ai_label_meta": true,
   "runner": "actions",
   "profile": "istorija",
-  "status": "scheduled",
+  "status": "posted",
   "made": "2026-12-22",
   "platforms": "IG+FB+YouTube via Actions at the slot; TikTok inbox gets the voice-only file",
   "id": "ist-kralj-se-zeni",
@@ -55,6 +55,58 @@
       "caption_to_paste": "Kralj Petar Drugi Karađorđević oženio se u Londonu 1944. grčkom princezom Aleksandrom. 💍\nNjen otac je umro od ujeda majmuna, kraljica majka nije došla na venčanje „zbog zubobolje“, a Crnjanski piše da je mladoženja sedeo na jastučetu.\nLjubav ili politika? 👇\n#istorija #kraljpetar #karadjordjevic #jugoslavija #istorijabezfiltera",
       "chat_message": "TikTok inbox: Kralj Petar Drugi na venčanju sedeo na jastučetu\nOpen TikTok, tap the inbox notification, paste this caption, add a sound, turn the AI label ON (mandatory, never skip it), check Stitch/Duet/Comments are ON, Post.\n\nKralj Petar Drugi Karađorđević oženio se u Londonu 1944. grčkom princezom Aleksandrom. 💍\nNjen otac je umro od ujeda majmuna, kraljica majka nije došla na venčanje „zbog zubobolje“, a Crnjanski piše da je mladoženja sedeo na jastučetu.\nLjubav ili politika? 👇\n#istorija #kraljpetar #karadjordjevic #jugoslavija #istorijabezfiltera",
       "at": "2026-12-27 18:39"
+    },
+    "instagram": {
+      "status": "published",
+      "id": "18108107156180804",
+      "url": "https://www.instagram.com/reel/Dhdne_hiAFW/",
+      "at": "2026-12-27 19:54",
+      "first_comment": {
+        "status": "posted",
+        "id": "18028405046722265",
+        "text": "Da li ste znali za ovu priču? Koju priču da ispričamo sledeću? 👇"
+      }
+    },
+    "facebook": {
+      "status": "published",
+      "id": "2431168767289410",
+      "url": "https://www.facebook.com/reel/2431168767289410",
+      "scheduled_for": null,
+      "at": "2026-12-27 19:54",
+      "first_comment": {
+        "status": "posted",
+        "id": "2431168767289410_1749502463395837",
+        "text": "Da li ste znali za ovu priču? Koju priču da ispričamo sledeću? 👇"
+      }
+    },
+    "youtube": {
+      "status": "published",
+      "id": "8omCoGfR1Yc",
+      "url": "https://youtube.com/shorts/8omCoGfR1Yc",
+      "account": "Istorija bez filtera TV",
+      "playlists": [
+        "nothing to do"
+      ],
+      "at": "2026-12-27 19:54"
     }
-  }
+  },
+  "stories": {
+    "instagram": {
+      "status": "published",
+      "id": "18113839190324252",
+      "url": "https://www.instagram.com/stories/istorijabezfiltera/4061578396688842112",
+      "note": "cut to 59.5 s (stories max 60 s)",
+      "at": "2026-12-27 19:58"
+    },
+    "facebook": {
+      "status": "published",
+      "id": "1841941267026677",
+      "post_id": "2409325493220763",
+      "url": "https://www.facebook.com/stories/1478540475350326",
+      "timeline_unpublish": "400 {\"error\":{\"message\":\"Unsupported post request. Object with ID '1841941267026677' does not exist, cannot be loaded due to",
+      "note": "cut to 59.5 s (stories max 60 s)",
+      "at": "2026-12-27 19:59"
+    }
+  },
+  "posted": "2026-12-27 19:59 CET"
 }

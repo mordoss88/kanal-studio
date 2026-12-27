@@ -1945,6 +1945,27 @@
    "video": "ist-kralj-se-zeni",
    "url": null,
    "status": "in-inbox-needs-tap"
+  },
+  {
+   "key": "istorija:instagram",
+   "sha256": "a04c3f514bb8943176f439710c9aeb423e7239adbbbac1c79737a37f998c187b",
+   "video": "ist-kralj-se-zeni",
+   "url": "https://www.instagram.com/reel/Dhdne_hiAFW/",
+   "status": "published"
+  },
+  {
+   "key": "istorija:facebook",
+   "sha256": "a04c3f514bb8943176f439710c9aeb423e7239adbbbac1c79737a37f998c187b",
+   "video": "ist-kralj-se-zeni",
+   "url": "https://www.facebook.com/reel/2431168767289410",
+   "status": "published"
+  },
+  {
+   "key": "istorija:youtube",
+   "sha256": "a04c3f514bb8943176f439710c9aeb423e7239adbbbac1c79737a37f998c187b",
+   "video": "ist-kralj-se-zeni",
+   "url": "https://youtube.com/shorts/8omCoGfR1Yc",
+   "status": "published"
   }
  ]
 }
