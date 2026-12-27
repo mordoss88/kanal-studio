@@ -2,11 +2,35 @@
   "id": "kiki-busoga-fun",
   "profile": "kiki",
   "title": "Where the Nile starts (Busoga fun)",
-  "status": "ready",
+  "status": "scheduled",
   "file": "ready/kiki/busoga-where-the-nile-starts.mp4",
   "length_s": 74.8,
   "made": "2026-11-27",
   "caption_file": "shorts/busoga-fun/caption.md",
-  "caption": "The Nile starts HERE 🌊🇺🇬 Rafting, bungee, the giant embaire xylophone, rolex on the go and the warmest greetings in Uganda. Kodheyo? 😄 Basoga, what did I miss? Drop it in the comments 👇 And you… when are you coming to Busoga? ✈️",
-  "tags": "#Busoga #Basoga #Jinja #Uganda #SourceOfTheNile #VisitUganda #PearlOfAfrica #ExploreUganda #UgandaTikTok #Lusoga #AfricaTravel #TravelTikTok #EastAfrica #LearnOnTikTok #FYP"
+  "caption": "The Nile starts HERE 🌊🇺🇬\nRafting, bungee, the giant embaire xylophone, rolex on the go and the warmest greetings in Uganda. Kodheyo? 😄\n\nBasoga, what did I miss? Drop it in the comments 👇\nAnd you… when are you coming to Busoga? ✈️\n\nAI-generated images, real places.\n#Busoga #Jinja #Uganda #SourceOfTheNile #VisitUganda",
+  "tags": "#Busoga #Jinja #Uganda #SourceOfTheNile #VisitUganda",
+  "scheduled": "2026-12-29 19:00 CET",
+  "autopilot": true,
+  "autopilot_platforms": [
+    "instagram",
+    "facebook",
+    "youtube",
+    "tiktok"
+  ],
+  "tiktok": "inbox",
+  "runner": "actions",
+  "ai_label_meta": true,
+  "first_comment": "Basoga 👋 teach us one more Lusoga word in the comments!",
+  "note": "Milos 2026-12-27: post it 'tomorrow in a different slot' (read as Tue Dec 29, 19:00 Belgrade = 21:00 Kampala; 15:30 has kh-s3-x12). Different angle from kiki-busoga (travel/fun vs history; that one was YouTube only). AI label on.",
+  "media": {
+    "status": "pending",
+    "release": "media-kiki-busoga-fun",
+    "files": {
+      "kiki-busoga-fun.mp4": {
+        "sha256": "0c271a4039a6d31454495e8f71e70e14245d919cf0f147a612e433c030eeed94",
+        "size": 13836992
+      }
+    },
+    "handed_over": "2026-12-28 00:21"
+  }
 }
