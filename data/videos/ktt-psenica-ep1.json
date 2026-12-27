@@ -33,5 +33,15 @@
     },
     "handed_over": "2026-12-26 15:06",
     "ingested": "2026-12-26 15:07"
+  },
+  "publish": {
+    "tiktok": {
+      "status": "in-inbox-needs-tap",
+      "publish_id": "v_inbox_file~v2.7723915580054767622",
+      "note": "Open TikTok, tap the inbox notification, paste caption, turn ON the AI label (mandatory, never skip), check Stitch + Duet + Comments are ON, post.",
+      "caption_to_paste": "4 traktora, 4 semena, jedna njiva. Ko pobeđuje u julu? 🌾 (3D animacija) #pšenica #setva #imt #traktori #poljoprivreda",
+      "chat_message": "TikTok inbox: Seme, zemlja ili mašina? Ep.1: setva pšenice, 4 traktora i 4 semena (3D)\nOpen TikTok, tap the inbox notification, paste this caption, add a sound, turn the AI label ON (mandatory, never skip it), check Stitch/Duet/Comments are ON, Post.\n\n4 traktora, 4 semena, jedna njiva. Ko pobeđuje u julu? 🌾 (3D animacija) #pšenica #setva #imt #traktori #poljoprivreda",
+      "at": "2026-12-27 10:38"
+    }
   }
 }
