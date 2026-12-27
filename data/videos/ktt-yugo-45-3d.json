@@ -33,5 +33,15 @@
     },
     "handed_over": "2026-12-22 14:55",
     "ingested": "2026-12-22 14:55"
+  },
+  "publish": {
+    "tiktok": {
+      "status": "in-inbox-needs-tap",
+      "publish_id": "v_inbox_file~v2.7723977656974215176",
+      "note": "Open TikTok, tap the inbox notification, paste caption, turn ON the AI label (mandatory, never skip), check Stitch + Duet + Comments are ON, post.",
+      "caption_to_paste": "Najgori auto milenijuma? Mi ga i dalje vozimo 😅 Koliko bi ti dao za Jugu? 👇\n3D model: Yugo Koral 55 by 3DDomino (CC BY 4.0)\n#yugo #jugo #zastava #exyu #3d",
+      "chat_message": "TikTok inbox: Yugo 45 rastavljen do poslednjeg šrafa (3D)\nOpen TikTok, tap the inbox notification, paste this caption, add a sound, turn the AI label ON (mandatory, never skip it), check Stitch/Duet/Comments are ON, Post.\n\nNajgori auto milenijuma? Mi ga i dalje vozimo 😅 Koliko bi ti dao za Jugu? 👇\n3D model: Yugo Koral 55 by 3DDomino (CC BY 4.0)\n#yugo #jugo #zastava #exyu #3d",
+      "at": "2026-12-27 14:38"
+    }
   }
 }
