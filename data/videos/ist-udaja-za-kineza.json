@@ -1,6 +1,6 @@
 {
   "profile": "istorija",
-  "status": "posted",
+  "status": "scheduled",
   "made": "2026-12-02",
   "autopilot": true,
   "autopilot_platforms": [
@@ -18,13 +18,6 @@
   "scheduled": "2026-12-26 20:00 CET",
   "caption": "Zaljubila se u Kineza. Porodica ju je zbog toga odvela psihijatru. ❤️\nBeograd, tridesete: Čo Čeng Po, Gabrijela Levi, kum koji nikako da stigne i natpis „mala bašta velikog Kineza“ u Pančevu.\nDa li bi se vaši roditelji danas bunili? 👇\n#istorija #beograd #pancevo #istorijabezfiltera #zanimljivosti",
   "publish": {
-    "facebook": {
-      "status": "scheduled",
-      "id": "1928952204755418",
-      "url": "https://www.facebook.com/reel/1928952204755418",
-      "scheduled_for": "2026-12-09T20:00:00+01:00",
-      "at": "2026-12-02 14:12"
-    },
     "tiktok": {
       "status": "in-inbox-needs-tap",
       "publish_id": "v_inbox_file~v2.7723667851328112661",
@@ -60,7 +53,7 @@
       "views": 0,
       "likes": 0,
       "comments": 0,
-      "url": "https://youtube.com/shorts/KicDWpNvAuY"
+      "url": "https://youtube.com/shorts/8TksnmFx4GM"
     },
     "updated": "2026-12-08T09:31+01:00"
   },
@@ -104,5 +97,5 @@
       "at": "2026-12-26 19:49"
     }
   },
-  "posted": "2026-12-26 19:49 CET"
+  "note_double_post": "2026-12-27: Dec 26 slot went out twice on YouTube (old private upload KicDWpNvAuY still had a publishAt) and never on Facebook (stale Dec 9 schedule record for deleted reel 1928952204755418). Milos OK'd: KicDWpNvAuY deleted, FB reel posted late via Post it. PR #163."
 }
