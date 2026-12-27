@@ -1896,6 +1896,27 @@
    "video": "ktt-yugo-45-3d",
    "url": null,
    "status": "in-inbox-needs-tap"
+  },
+  {
+   "key": "lovelies:instagram",
+   "sha256": "4fd8f15c0a4c0fa6770f9511a17e6b838a819718883cf7f48b7df4153fb45a2f",
+   "video": "kh-s2-x10-name-the-twins",
+   "url": "https://www.instagram.com/reel/DhdISfVBUGO/",
+   "status": "published"
+  },
+  {
+   "key": "lovelies:facebook",
+   "sha256": "4fd8f15c0a4c0fa6770f9511a17e6b838a819718883cf7f48b7df4153fb45a2f",
+   "video": "kh-s2-x10-name-the-twins",
+   "url": "https://www.facebook.com/reel/1210295058000488",
+   "status": "published"
+  },
+  {
+   "key": "lovelies:youtube",
+   "sha256": "4fd8f15c0a4c0fa6770f9511a17e6b838a819718883cf7f48b7df4153fb45a2f",
+   "video": "kh-s2-x10-name-the-twins",
+   "url": "https://youtube.com/shorts/JScOy0lFTUk",
+   "status": "published"
   }
  ]
 }
