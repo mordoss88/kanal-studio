@@ -37,6 +37,27 @@ DONE = {"published", "scheduled", "private-needs-tap", "in-inbox-needs-tap", "ma
 # Nothing left to do. 2026-12-23: a duplicate skip was never stored, so the video stayed "due" for days:
 # a post run every hour and an overdue alert that never closed.
 SETTLED = DONE | {"skipped-duplicate"}
+
+
+def settled(v, p, statuses=SETTLED):
+    """True when platform p of video v needs no post. 2026-12-27 (Zaljubila se u Kineza): a Facebook reel
+    scheduled for an OLD slot (Dec 9) was deleted on Dec 13 and the video moved to Dec 26, but its
+    "scheduled" record stayed, so the runner skipped Facebook and the reel never went out. A Meta
+    "scheduled" record whose time is more than 30 min off the video's current slot belongs to an
+    old slot: treat it as not done (the FB/IG duplicate guard still checks for a live copy)."""
+    prev = (v.get("publish") or {}).get(p) or {}
+    if prev.get("status") not in statuses:
+        return False
+    if p in ("facebook", "instagram") and prev.get("status") == "scheduled" and prev.get("scheduled_for"):
+        from datetime import datetime
+        slot = store.parse_slot(v.get("scheduled"))
+        try:
+            when = datetime.fromisoformat(prev["scheduled_for"])
+        except ValueError:
+            return True
+        if slot and abs((when - slot).total_seconds()) > 30 * 60:
+            return False
+    return True
 # GitHub Actions (post.yml) sets these. AUTOPILOT_RUNNER=actions: only videos marked
 # "runner": "actions" are posted, so the Video generation copy and Actions never post the
 # same video. AUTOPILOT_SKIP=tiktok: platforms this runner leaves alone (post.yml sets it when
@@ -163,7 +184,7 @@ def post(video_id, only=None, dry_run=False, force=False, schedule=False):
     results = {}
     for p in targets:
         prev = already.get(p, {})
-        if prev.get("status") in DONE and not force:
+        if settled(v, p, DONE) and not force:
             results[p] = {"status": "skipped", "reason": f"already {prev['status']}", "url": prev.get("url")}
             continue
         if p == "facebook" and v.get("replaces_fb") and not dry_run and not future:
@@ -290,7 +311,7 @@ def due(window_min=15):
             continue
         pub = v.get("publish", {})
         allowed = v.get("autopilot_platforms") or ch.get("platforms", [])
-        missing = [p for p in allowed if pub.get(p, {}).get("status") not in SETTLED and p not in _skipped()]
+        missing = [p for p in allowed if not settled(v, p) and p not in _skipped()]
         if missing and slot > now - timedelta(days=2):
             out.append({"video": v["id"], "slot": v["scheduled"], "missing": missing})
     return out
@@ -405,7 +426,7 @@ def post_now(video_id, dry_run=False):
         raise SystemExit(f"Channel '{name}' is manual: autopilot never posts there")
     pub = v.get("publish", {})
     allowed = v.get("autopilot_platforms") or ch.get("platforms", [])
-    missing = [p for p in allowed if pub.get(p, {}).get("status") not in SETTLED and p not in _skipped()]
+    missing = [p for p in allowed if not settled(v, p) and p not in _skipped()]
     extra = {}
     yt = pub.get("youtube") or {}
     if "youtube" in allowed and yt.get("status") == "scheduled" and yt.get("id"):

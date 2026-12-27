@@ -150,6 +150,50 @@ def find_recent(token, title, hours=36):
     return None
 
 
+def unschedule_old_copies(token, title, keep=None):
+    """2026-12-27 (Zaljubila se u Kineza): an old upload of the same video (old music, Dec 2) was dropped
+    from the list and "stays private", but it still had a YouTube publishAt for the slot. The runner
+    uploaded the new file at 19:49 and YouTube itself published the old copy at 20:00: the Short went
+    out twice. find_recent misses it (only 36 h back). Before a new upload, take the publishAt off every
+    private copy with the same title among the channel's latest 50 uploads, so it simply stays private.
+    Returns the ids it changed. Never raises."""
+    changed = []
+    try:
+        h = {"Authorization": f"Bearer {token}"}
+        ch = requests.get("https://www.googleapis.com/youtube/v3/channels", params={
+            "part": "contentDetails", "mine": "true"}, headers=h, timeout=60).json()
+        up = ch["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
+        rows = requests.get("https://www.googleapis.com/youtube/v3/playlistItems", params={
+            "part": "snippet", "playlistId": up, "maxResults": 50}, headers=h, timeout=60).json()["items"]
+        want = " ".join(title.split()).lower()
+        ids = [r["snippet"]["resourceId"]["videoId"] for r in rows
+               if " ".join(r["snippet"]["title"].split()).lower() == want]
+        ids = [i for i in ids if i != keep]
+        if not ids:
+            return changed
+        vids = requests.get("https://www.googleapis.com/youtube/v3/videos", params={
+            "part": "status", "id": ",".join(ids)}, headers=h, timeout=60).json().get("items", [])
+        for v in vids:
+            st = v.get("status", {})
+            if st.get("privacyStatus") != "private" or not st.get("publishAt"):
+                continue
+            r = requests.put("https://www.googleapis.com/youtube/v3/videos", params={"part": "status"},
+                             headers={**h, "Content-Type": "application/json"}, timeout=60,
+                             data=json.dumps({"id": v["id"], "status": {
+                                 "privacyStatus": "private", "selfDeclaredMadeForKids": False,
+                                 "embeddable": st.get("embeddable", True), "license": st.get("license", "youtube"),
+                                 "publicStatsViewable": st.get("publicStatsViewable", True),
+                                 "containsSyntheticMedia": True}}))
+            if r.status_code < 400 and not r.json().get("status", {}).get("publishAt"):
+                changed.append(v["id"])
+                print(f"[youtube] old copy {v['id']} had publishAt {st['publishAt']}: schedule removed, stays private")
+            else:
+                print(f"[youtube] could not unschedule old copy {v['id']}: {r.status_code} {r.text[:200]}")
+    except Exception as e:  # noqa: BLE001
+        print(f"[youtube] old-copy schedule check skipped: {e}")
+    return changed
+
+
 def make_public(token, vid):
     """Flip an uploaded video to public (2026-12-15). Our unaudited Google project gets every
     videos.insert locked to private, but videos.update with the full youtube scope can make it
@@ -189,6 +233,7 @@ def post(channel, ch_conf, video_path, caption, title,
         live = privacy == "public" or (not publish_at and make_public(token, dup["id"]))
         return {"status": "published" if live else "private-needs-tap", **dup, "account": who,
                 "note": "found already uploaded (duplicate guard)"}
+    unscheduled = unschedule_old_copies(token, title)
     size = os.path.getsize(video_path)
     headers = {"Authorization": f"Bearer {token}",
                "Content-Type": "application/json; charset=UTF-8",
@@ -211,4 +256,6 @@ def post(channel, ch_conf, video_path, caption, title,
     added = playlists.add_new(channel, vid)
     if added:
         out["playlists"] = added
+    if unscheduled:
+        out["unscheduled_old_copies"] = unscheduled
     return out
