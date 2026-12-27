@@ -1,0 +1,33 @@
+{
+  "id": "polj-traktor-tenk",
+  "profile": "poljoprivreda",
+  "status": "scheduled",
+  "title": "Može li IMT da postane tenk? (Odesa 1941, 3D)",
+  "file": "ready/other/traktor-u-tenk-9mb.mp4",
+  "scheduled": "2026-12-30 16:00 CET",
+  "autopilot_platforms": [
+    "instagram",
+    "facebook",
+    "youtube"
+  ],
+  "tiktok": "no",
+  "caption": "Može li IMT da postane TENK? (Odesa 1941)\nMože li IMT da postane tenk? 😅 U Odesi 1941. od traktora su stvarno pravili tenkove: grad je opkoljen, tenkova nema, pa radnici uzimaju guseničare STZ-5 i oblažu ih brodskim limom u slojevima, sa drvetom i gumom između. Napravili su ih oko 60 i zvali ih NI, \"na ispug\" (da uplaše).\nPriča o noćnom napadu sa farovima i sirenama možda je legenda. Odesa je pala 16. oktobra 1941.\n⚠️ Oklopljeni IMT 560 u videu je ŠALA, takav traktor-tenk nikad nije postojao.\nDa li bi IMT bio bolji tenk? 👇\n3D rekonstrukcija. IMT 560: FS mod, autor Nikolic.\n#traktor #tenk #istorija #imt #exyu",
+  "first_comment": "Šta mislite, od kog našeg traktora bi ispao najbolji tenk: IMT 560, Rakovica 65 ili IMT 533? 🚜",
+  "platforms": "Poljo IG+FB+YouTube via Actions; TikTok copy = ktt-traktor-tenk",
+  "note": "Blender 3D NI 'Na ispug' tank (Odessa 1941) built from an STZ-5, hook = armoured IMT 560 (joke, said in caption). Milos 2026-12-27 'Schedule it' on the coordinator's proposal: Wed Dec 30, TA 15:00 + Poljo 16:00 + TikTok inbox; pumpkin tip moved off that day. 9 MB copy for Instagram.",
+  "made": "2026-12-27",
+  "length_s": 42,
+  "runner": "actions",
+  "autopilot": true,
+  "media": {
+    "status": "pending",
+    "release": "media-polj-traktor-tenk",
+    "files": {
+      "polj-traktor-tenk.mp4": {
+        "sha256": "39c00da1780161800d67e295d72920571deebefcea3affbea5e51cfa71fb6716",
+        "size": 7090946
+      }
+    },
+    "handed_over": "2026-12-27 19:52"
+  }
+}
