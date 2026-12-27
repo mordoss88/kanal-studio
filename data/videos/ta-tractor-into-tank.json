@@ -15,14 +15,20 @@
   "caption": "Can a Farm Tractor Become a Tank? In 1941 It Did #shorts\n\nOdessa, 1941. The city was surrounded and out of tanks, so factory workers took STZ-5 crawler tractors and wrapped them in layers of ship steel with wood or rubber in between. Around 60 were built (sources say 55 to 70). Most carried a single machine gun. They were slow and loud, but they looked scary, so people called them NI: \"Na Ispug\", \"for fright\".\n\nThe story of a night attack with headlights blazing and sirens wailing is told often but can't be fully confirmed. Odessa fell on 16 October 1941.\n\nThe armoured Yugoslav IMT in the video is a joke. No such tractor-tank ever existed.\n\nWould an IMT make a better tank?\n\n3D reconstruction, not real footage. Sources: Tanks Encyclopedia (NI \"Odessa tank\"), Wikipedia (NI tank, Bob Semple tank).\n3D: own Blender reconstruction of the STZ-5 / NI. IMT 560: Farming Simulator mod by Nikolic. Background: Poly Haven (CC0). Narration is an AI voice.\n#tractor #tank #ww2 #history #odessa",
   "note": "English copy of polj-traktor-tenk (same render, Charon voice). Milos 2026-12-27 'Schedule it': Wed Dec 30 15:00. YouTube natively scheduled (publishAt) like the other Tractor Anatomy videos.",
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-ta-tractor-into-tank",
     "files": {
       "ta-tractor-into-tank.mp4": {
+        "asset_id": 953889183,
+        "name": "ta-tractor-into-tank.mp4",
+        "size": 32313215,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/953889183",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-ta-tractor-into-tank/ta-tractor-into-tank.mp4",
         "sha256": "f2ab2c6d00554b899495f9ec49651b64f8f7d38f6c7e1ebd30fb91dea1ae000a",
-        "size": 32313215
+        "role": "video"
       }
     },
-    "handed_over": "2026-12-27 19:57"
+    "handed_over": "2026-12-27 19:57",
+    "ingested": "2026-12-27 19:57"
   }
 }
