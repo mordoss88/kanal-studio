@@ -46,5 +46,15 @@
     },
     "handed_over": "2026-12-22 09:14",
     "ingested": "2026-12-22 09:15"
+  },
+  "publish": {
+    "tiktok": {
+      "status": "in-inbox-needs-tap",
+      "publish_id": "v_inbox_file~v2.7724038876134574100",
+      "note": "Open TikTok, tap the inbox notification, paste caption, turn ON the AI label (mandatory, never skip), check Stitch + Duet + Comments are ON, post.",
+      "caption_to_paste": "Kralj Petar Drugi Karađorđević oženio se u Londonu 1944. grčkom princezom Aleksandrom. 💍\nNjen otac je umro od ujeda majmuna, kraljica majka nije došla na venčanje „zbog zubobolje“, a Crnjanski piše da je mladoženja sedeo na jastučetu.\nLjubav ili politika? 👇\n#istorija #kraljpetar #karadjordjevic #jugoslavija #istorijabezfiltera",
+      "chat_message": "TikTok inbox: Kralj Petar Drugi na venčanju sedeo na jastučetu\nOpen TikTok, tap the inbox notification, paste this caption, add a sound, turn the AI label ON (mandatory, never skip it), check Stitch/Duet/Comments are ON, Post.\n\nKralj Petar Drugi Karađorđević oženio se u Londonu 1944. grčkom princezom Aleksandrom. 💍\nNjen otac je umro od ujeda majmuna, kraljica majka nije došla na venčanje „zbog zubobolje“, a Crnjanski piše da je mladoženja sedeo na jastučetu.\nLjubav ili politika? 👇\n#istorija #kraljpetar #karadjordjevic #jugoslavija #istorijabezfiltera",
+      "at": "2026-12-27 18:39"
+    }
   }
 }
