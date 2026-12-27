@@ -1917,6 +1917,27 @@
    "video": "kh-s2-x10-name-the-twins",
    "url": "https://youtube.com/shorts/JScOy0lFTUk",
    "status": "published"
+  },
+  {
+   "key": "poljoprivreda:instagram",
+   "sha256": "025839da34276a7ded03dda678bbd2d5db7765cb62b1a1b43ffdb52d2aa2731e",
+   "video": "polj-yugo-45-3d",
+   "url": "https://www.instagram.com/reel/DhdLZgvRvc_/",
+   "status": "published"
+  },
+  {
+   "key": "poljoprivreda:facebook",
+   "sha256": "025839da34276a7ded03dda678bbd2d5db7765cb62b1a1b43ffdb52d2aa2731e",
+   "video": "polj-yugo-45-3d",
+   "url": "https://www.facebook.com/reel/1054655740256933",
+   "status": "published"
+  },
+  {
+   "key": "poljoprivreda:youtube",
+   "sha256": "025839da34276a7ded03dda678bbd2d5db7765cb62b1a1b43ffdb52d2aa2731e",
+   "video": "polj-yugo-45-3d",
+   "url": "https://youtube.com/shorts/XtekVMuLEOk",
+   "status": "published"
   }
  ]
 }

@@ -2,7 +2,7 @@
   "id": "polj-yugo-45-3d",
   "title": "Yugo 45 rastavljen do poslednjeg šrafa (3D)",
   "file": "ready/other/yugo-45-3d-9mb.mp4",
-  "status": "scheduled",
+  "status": "posted",
   "autopilot": true,
   "runner": "actions",
   "scheduled": "2026-12-27 16:00 CET",
@@ -34,5 +34,57 @@
     },
     "handed_over": "2026-12-24 12:52",
     "ingested": "2026-12-24 12:54"
-  }
+  },
+  "publish": {
+    "instagram": {
+      "status": "published",
+      "id": "18039767168856932",
+      "url": "https://www.instagram.com/reel/DhdLZgvRvc_/",
+      "at": "2026-12-27 15:48",
+      "first_comment": {
+        "status": "posted",
+        "id": "18122209097017146",
+        "text": "Koliko danas košta ovakav traktor kod vas? Napišite cenu i mesto 👇"
+      }
+    },
+    "facebook": {
+      "status": "published",
+      "id": "1054655740256933",
+      "url": "https://www.facebook.com/reel/1054655740256933",
+      "scheduled_for": null,
+      "at": "2026-12-27 15:48",
+      "first_comment": {
+        "status": "posted",
+        "id": "1054655740256933_3498278680473474",
+        "text": "Koliko danas košta ovakav traktor kod vas? Napišite cenu i mesto 👇"
+      }
+    },
+    "youtube": {
+      "status": "published",
+      "id": "XtekVMuLEOk",
+      "url": "https://youtube.com/shorts/XtekVMuLEOk",
+      "account": "Zanimljiva Poljoprivreda",
+      "playlists": [
+        "nothing to do"
+      ],
+      "at": "2026-12-27 15:49"
+    }
+  },
+  "stories": {
+    "instagram": {
+      "status": "published",
+      "id": "18158103892578110",
+      "url": "https://www.instagram.com/stories/zanimljivapoljoprivreda/4061453361403564150",
+      "at": "2026-12-27 15:50"
+    },
+    "facebook": {
+      "status": "published",
+      "id": "1746555246861370",
+      "post_id": "1795432834874667",
+      "url": "https://www.facebook.com/stories/1480478261825840",
+      "timeline_unpublish": "200 {\"success\":true}",
+      "at": "2026-12-27 15:50"
+    }
+  },
+  "posted": "2026-12-27 15:50 CET"
 }
