@@ -1,6 +1,6 @@
 {
   "profile": "istorija",
-  "status": "scheduled",
+  "status": "posted",
   "made": "2026-12-02",
   "autopilot": true,
   "autopilot_platforms": [
@@ -46,6 +46,18 @@
         "nothing to do"
       ],
       "at": "2026-12-26 19:48"
+    },
+    "facebook": {
+      "status": "published",
+      "id": "3033217463698457",
+      "url": "https://www.facebook.com/reel/3033217463698457",
+      "scheduled_for": null,
+      "at": "2026-12-27 10:55",
+      "first_comment": {
+        "status": "posted",
+        "id": "3033217463698457_1203993995438986",
+        "text": "Da li ste znali za ovu priču? Koju priču da ispričamo sledeću? 👇"
+      }
     }
   },
   "stats": {
@@ -95,7 +107,16 @@
       "id": "18086026997379776",
       "url": "https://www.instagram.com/stories/istorijabezfiltera/4060849097543068217",
       "at": "2026-12-26 19:49"
+    },
+    "facebook": {
+      "status": "published",
+      "id": "1523893672987794",
+      "post_id": "1892377382011641",
+      "url": "https://www.facebook.com/stories/1478540475350326",
+      "timeline_unpublish": "200 {\"success\":true}",
+      "at": "2026-12-27 10:56"
     }
   },
-  "note_double_post": "2026-12-27: Dec 26 slot went out twice on YouTube (old private upload KicDWpNvAuY still had a publishAt) and never on Facebook (stale Dec 9 schedule record for deleted reel 1928952204755418). Milos OK'd: KicDWpNvAuY deleted, FB reel posted late via Post it. PR #163."
+  "note_double_post": "2026-12-27: Dec 26 slot went out twice on YouTube (old private upload KicDWpNvAuY still had a publishAt) and never on Facebook (stale Dec 9 schedule record for deleted reel 1928952204755418). Milos OK'd: KicDWpNvAuY deleted, FB reel posted late via Post it. PR #163.",
+  "posted": "2026-12-27 10:56 CET"
 }

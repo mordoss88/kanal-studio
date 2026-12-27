@@ -1854,6 +1854,13 @@
    "video": "ktt-psenica-ep1",
    "url": null,
    "status": "in-inbox-needs-tap"
+  },
+  {
+   "key": "istorija:facebook",
+   "sha256": "ce73ebf7165e78ff994bac233582a67adf83fe6a916c402fc28318c77fcdc3c5",
+   "video": "ist-udaja-za-kineza",
+   "url": "https://www.facebook.com/reel/3033217463698457",
+   "status": "published"
   }
  ]
 }
