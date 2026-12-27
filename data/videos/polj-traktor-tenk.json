@@ -20,14 +20,20 @@
   "runner": "actions",
   "autopilot": true,
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-polj-traktor-tenk",
     "files": {
       "polj-traktor-tenk.mp4": {
+        "asset_id": 953873405,
+        "name": "polj-traktor-tenk.mp4",
+        "size": 7090946,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/953873405",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-polj-traktor-tenk/polj-traktor-tenk.mp4",
         "sha256": "39c00da1780161800d67e295d72920571deebefcea3affbea5e51cfa71fb6716",
-        "size": 7090946
+        "role": "video"
       }
     },
-    "handed_over": "2026-12-27 19:52"
+    "handed_over": "2026-12-27 19:52",
+    "ingested": "2026-12-27 19:53"
   }
 }
