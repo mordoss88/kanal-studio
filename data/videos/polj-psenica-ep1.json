@@ -1,7 +1,7 @@
 {
   "title": "Seme, zemlja ili mašina? Ep.1: setva pšenice, 4 traktora i 4 semena (3D)",
   "file": "ready/other/psenica-ep1-setva-4-traktora-1080.mp4",
-  "status": "scheduled",
+  "status": "posted",
   "autopilot": true,
   "runner": "actions",
   "scheduled": "2026-12-27 12:00 CET",
@@ -34,5 +34,57 @@
     },
     "handed_over": "2026-12-26 15:05",
     "ingested": "2026-12-26 15:06"
-  }
+  },
+  "publish": {
+    "instagram": {
+      "status": "published",
+      "id": "18120381070852338",
+      "url": "https://www.instagram.com/reel/DhcxpqGOrgy/",
+      "at": "2026-12-27 12:03",
+      "first_comment": {
+        "status": "posted",
+        "id": "18049477913684787",
+        "text": "Koji traktor da rastavimo sledeći? Napišite model u komentaru 👇"
+      }
+    },
+    "facebook": {
+      "status": "published",
+      "id": "1631167835721048",
+      "url": "https://www.facebook.com/reel/1631167835721048",
+      "scheduled_for": null,
+      "at": "2026-12-27 12:03",
+      "first_comment": {
+        "status": "posted",
+        "id": "1631167835721048_1273349035263349",
+        "text": "Koji traktor da rastavimo sledeći? Napišite model u komentaru 👇"
+      }
+    },
+    "youtube": {
+      "status": "published",
+      "id": "qnPFosXM_vM",
+      "url": "https://youtube.com/shorts/qnPFosXM_vM",
+      "account": "Zanimljiva Poljoprivreda",
+      "playlists": [
+        "nothing to do"
+      ],
+      "at": "2026-12-27 12:04"
+    }
+  },
+  "stories": {
+    "instagram": {
+      "status": "published",
+      "id": "18183551860431667",
+      "url": "https://www.instagram.com/stories/zanimljivapoljoprivreda/4061340070483340826",
+      "at": "2026-12-27 12:05"
+    },
+    "facebook": {
+      "status": "published",
+      "id": "2416735222420672",
+      "post_id": "1197011639928754",
+      "url": "https://www.facebook.com/stories/1480478261825840",
+      "timeline_unpublish": "200 {\"success\":true}",
+      "at": "2026-12-27 12:05"
+    }
+  },
+  "posted": "2026-12-27 12:05 CET"
 }
