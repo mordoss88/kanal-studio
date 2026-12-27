@@ -23,14 +23,20 @@
   "first_comment": "Basoga 👋 teach us one more Lusoga word in the comments!",
   "note": "Milos 2026-12-27: post it 'tomorrow in a different slot' (read as Tue Dec 29, 19:00 Belgrade = 21:00 Kampala; 15:30 has kh-s3-x12). Different angle from kiki-busoga (travel/fun vs history; that one was YouTube only). AI label on.",
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-kiki-busoga-fun",
     "files": {
       "kiki-busoga-fun.mp4": {
+        "asset_id": 954991499,
+        "name": "kiki-busoga-fun.mp4",
+        "size": 13836992,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/954991499",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-kiki-busoga-fun/kiki-busoga-fun.mp4",
         "sha256": "0c271a4039a6d31454495e8f71e70e14245d919cf0f147a612e433c030eeed94",
-        "size": 13836992
+        "role": "video"
       }
     },
-    "handed_over": "2026-12-28 00:21"
+    "handed_over": "2026-12-28 00:21",
+    "ingested": "2026-12-28 00:22"
   }
 }
