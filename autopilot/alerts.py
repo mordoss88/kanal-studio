@@ -5,9 +5,9 @@
   python3 -m autopilot.alerts overdue    # watchdog.yml: a queued post is 45+ min past its slot
   python3 -m autopilot.alerts tokens     # watchdog.yml (weekly): Meta/YouTube logins still work?
 
-Each check keeps one open issue per label (alert-runway, alert-comments). A problem
-opens the issue or adds a comment to it, which notifies Milos through the GitHub app;
-when the runway is fine again its issue is closed. Comments are only listed, never
+Each check keeps one issue per label. Overdue posts, failed runs and dead logins open the issue or
+comment on it, which emails Milos at once, and close it when fine again. Runway and comments only
+edit their issue's text and reach him in the daily summary (digest.py). Comments are only listed, never
 liked, answered or hidden here (rules in comments.py). Without GITHUB_REPOSITORY
 (e.g. locally) it prints the issue text instead.
 """
@@ -17,7 +17,7 @@ import subprocess
 import sys
 import time
 
-from . import store
+from . import digest, store
 
 
 def gh_api(path, method="GET", **fields):
@@ -40,11 +40,14 @@ def gh_api(path, method="GET", **fields):
 
 
 def report(label, title, body, open_it):
-    """Open/comment (open_it) or close the single open issue with this label."""
+    """Open/comment (open_it) or close the single open issue with this label. Labels in digest.QUIET
+    only get their issue text edited, which emails nobody; the daily summary picks it up."""
     slug = os.environ.get("GITHUB_REPOSITORY")
     if not slug:
         print(f"[{label}] {'OPEN' if open_it else 'ok'}: {title}\n{body}")
         return {"label": label, "open": open_it, "dry": True}
+    if label in digest.QUIET:
+        return quiet(slug, label, title, body, open_it)
     found = gh_api(f"repos/{slug}/issues?labels={label}&state=open&per_page=1")
     issue = found[0]["number"] if found else None
     if open_it and issue:
@@ -57,6 +60,19 @@ def report(label, title, body, open_it):
         gh_api(f"repos/{slug}/issues/{issue}/comments", "POST", body="All good again, closing.")
         gh_api(f"repos/{slug}/issues/{issue}", "PATCH", state="closed")
     return {"label": label, "open": open_it, "issue": issue}
+
+
+def quiet(slug, label, title, body, open_it):
+    """Write the alert into its issue's text. Never comments, closes or assigns: those send emails."""
+    found = gh_api(f"repos/{slug}/issues?labels={label}&state=all&per_page=1")   # also if Milos closed it
+    issue = found[0]["number"] if found else None
+    if open_it and issue:
+        gh_api(f"repos/{slug}/issues/{issue}", "PATCH", title=title, body=digest.add(found[0].get("body"), body))
+    elif open_it:
+        issue = gh_api(f"repos/{slug}/issues", "POST", title=title, body=digest.add("", body), labels=[label])["number"]
+    elif issue:
+        gh_api(f"repos/{slug}/issues/{issue}", "PATCH", title=f"All good ({label})")
+    return {"label": label, "open": open_it, "issue": issue, "email": "daily summary"}
 
 
 def runway_text(r):
@@ -90,7 +106,7 @@ def comments():
     res = C.new()
     rows = res["new"]
     if not rows:
-        return {"label": "alert-comments", "new": 0}, res   # keep the issue open until Milos closes it
+        return {"label": "alert-comments", "new": 0}, res
     lines = [f"{len(rows)} new comment(s) {store.now_local():%Y-%m-%d %H:%M}. Rules: like genuine ones, reply only "
              "to factual questions, never political ones, hide only with Milos's OK.", ""]
     for r in sorted(rows, key=lambda r: r.get("time") or "")[:60]:

@@ -26,13 +26,13 @@ class Alerts(unittest.TestCase):
         e = mock.patch.dict(os.environ, {"GITHUB_REPOSITORY": "o/r"}); e.start(); self.addCleanup(e.stop)
 
     def test_open_comment_close(self):
-        alerts.report("alert-runway", "Runway low", "x", True)
-        self.assertEqual(self.calls[-1][2]["labels"], ["alert-runway"])
-        alerts.report("alert-runway", "Runway low", "y", True)
+        alerts.report("alert-overdue", "Overdue", "x", True)
+        self.assertEqual(self.calls[-1][2]["labels"], ["alert-overdue"])
+        alerts.report("alert-overdue", "Overdue", "y", True)
         self.assertTrue(any(c[1].endswith("/issues/7/comments") for c in self.calls))
-        alerts.report("alert-runway", "", "", False)
+        alerts.report("alert-overdue", "", "", False)
         self.assertEqual(self.calls[-1][2], {"state": "closed"})
-        n = len(self.calls); alerts.report("alert-runway", "", "", False)
+        n = len(self.calls); alerts.report("alert-overdue", "", "", False)
         self.assertEqual(len(self.calls), n + 1)   # only the lookup, nothing to close
 
     def test_runway_text(self):

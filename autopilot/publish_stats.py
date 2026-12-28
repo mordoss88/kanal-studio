@@ -1076,3 +1076,9 @@ if __name__ == "__main__":
                   "; ".join(f"{(r.get('at') or '')[:16]} {(r.get('title') or r.get('caption') or '')[:30]!r}" for r in new))
     if "--no-deploy" not in sys.argv:
         print("Deployed:", deploy(draft="--draft" in sys.argv), "-> /" + PATH + "/")
+        if "--draft" not in sys.argv:
+            from . import digest
+            try:
+                print("Daily summary:", digest.send_if_due())
+            except (Exception, SystemExit) as e:  # noqa: BLE001  the next hourly run tries again
+                print("Daily summary failed:", e, file=sys.stderr)
