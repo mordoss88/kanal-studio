@@ -1973,6 +1973,13 @@
    "video": "kh-s2-x11-best-lines",
    "url": null,
    "status": "in-inbox-needs-tap"
+  },
+  {
+   "key": "kombend:tiktok",
+   "sha256": "30210a82f6dfacb277336120c932e16e1f62d4d521a07bc6126ff718ef3a67dd",
+   "video": "ktt-auto-za-selo",
+   "url": null,
+   "status": "in-inbox-needs-tap"
   }
  ]
 }
