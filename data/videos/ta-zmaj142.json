@@ -19,10 +19,10 @@
     "release": "media-ta-zmaj142",
     "files": {
       "ta-zmaj142.mp4": {
-        "sha256": "551acd17365c7e683732ec648643c4ec9cdbe32fe24fbd99902c8f56b27e0a30",
-        "size": 21621905
+        "sha256": "075f8e061f620c6c5425a1e9587027076415473c47ff79015da2038b81997d61",
+        "size": 17941359
       }
     },
-    "handed_over": "2026-12-28 23:19"
+    "handed_over": "2026-12-28 23:20"
   }
 }
