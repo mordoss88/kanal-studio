@@ -13,11 +13,12 @@ import json
 import os
 import subprocess
 import tempfile
+import time
 from pathlib import Path
 
 from . import store
 from .gitops import INBOX, build_tree, commit_tree, fetch_inbox, git, inbox_files
-from .handoff import push_main, sha256
+from .handoff import sha256
 
 
 def gh(*args, check=True):
@@ -54,6 +55,49 @@ def upload(tag, local, assets):
             "download_url": a["browser_download_url"]}
 
 
+def handed_over_again(v, files):
+    """True if the entry on main names other content for a file we just ingested: the video was
+    handed over again meanwhile (or its json is still on the way), so our copy is not the one wanted."""
+    listed = (v.get("media") or {}).get("files") or {}
+    return any((listed.get(n) or {}).get("sha256", f["sha256"]) != f["sha256"] for n, f in files.items())
+
+
+def record_media(repo, media, remote="origin", branch="main", tries=8):
+    """Write {id: media fields} into data/videos/<id>.json on main, in one commit. Returns (recorded, superseded) ids.
+    Every try starts from the newest main and only sets "media", so an edit made meanwhile is kept and there is
+    nothing to rebase. 2026-12-28: ta-zmaj142 was handed over twice in 33 s; rebasing our json onto the second
+    handover conflicted 8 times and the run failed. Now such a video is left to the run its second handover started."""
+    ref = f"refs/remotes/{remote}/{branch}"
+    for i in range(tries):
+        git(repo, "fetch", remote, f"+refs/heads/{branch}:{ref}")
+        tip = git(repo, "rev-parse", ref)
+        recorded, superseded = [], []
+        with tempfile.TemporaryDirectory() as tmp:
+            add = {}
+            for vid, m in media.items():
+                rel = store.video_file(vid).relative_to(repo).as_posix()
+                text = git(repo, "show", f"{tip}:{rel}", check=False)
+                v = json.loads(text) if text else None
+                if v is None or handed_over_again(v, m["files"]):
+                    superseded.append(vid)
+                    continue
+                v["media"] = {**(v.get("media") or {}), **m}
+                local = Path(tmp) / f"{vid}.json"
+                store.save_json(local, v)
+                add[rel] = local
+                recorded.append(vid)
+            if not recorded:
+                return recorded, superseded
+            msg = f"ingest {recorded[0]}: media in release" if len(recorded) == 1 else \
+                f"ingest {len(recorded)} videos: media in release\n\n" + "\n".join(recorded)
+            c = commit_tree(repo, build_tree(repo, tip, add=add), msg, parent=tip)
+        if git(repo, "push", remote, f"{c}:refs/heads/{branch}", check=False) is not None:
+            return recorded, superseded
+        if i + 1 < tries:
+            time.sleep(2 * (i + 1))
+    raise SystemExit(f"Could not push {', '.join(media)} to {branch} after {tries} tries")
+
+
 def ingest(dry_run=False, remote="origin", branch="main"):
     repo = store.DATA.parent
     tip = fetch_inbox(repo, remote)
@@ -61,7 +105,7 @@ def ingest(dry_run=False, remote="origin", branch="main"):
     out = {"inbox": tip, "done": [], "waiting": []}
     if not pending:
         return out
-    done_paths = []
+    media = {}
     with tempfile.TemporaryDirectory() as tmp:
         for vid, paths in sorted(pending.items()):
             jpath = store.video_file(vid) if store.VIDEO_ID.match(vid) else None
@@ -72,32 +116,39 @@ def ingest(dry_run=False, remote="origin", branch="main"):
             if dry_run:
                 out["done"].append({"video": vid, "files": paths})
                 continue
-            tag = (v.get("media") or {}).get("release") or f"media-{vid}"
-            rel = release(tag, f"media {vid}")
-            assets = {a["name"]: a for a in rel["assets"]}
-            files = {}
+            locals_ = {}
             for p in paths:
                 local = Path(tmp) / vid / Path(p).name
                 local.parent.mkdir(parents=True, exist_ok=True)
                 with open(local, "wb") as f:
                     subprocess.run(["git", "-C", str(repo), "cat-file", "blob", f"{tip}:{p}"], stdout=f, check=True)
+                locals_[local.name] = (local, sha256(local))
+            # The file is pushed before its json: don't replace the Release asset main still points at.
+            if handed_over_again(v, {n: {"sha256": s} for n, (_, s) in locals_.items()}):
+                out["waiting"].append({"video": vid, "reason": "its json on main is for another file; the next run takes it"})
+                continue
+            tag = (v.get("media") or {}).get("release") or f"media-{vid}"
+            rel = release(tag, f"media {vid}")
+            assets = {a["name"]: a for a in rel["assets"]}
+            files = {}
+            for local, digest in locals_.values():
                 info = upload(tag, local, assets)
-                info["sha256"] = sha256(local)
-                info["role"] = "tiktok" if Path(p).stem.endswith("-tiktok") else "video"
+                info["sha256"] = digest
+                info["role"] = "tiktok" if local.stem.endswith("-tiktok") else "video"
                 files[local.name] = info
-            v = store.load_json(jpath)  # re-read: keep anything written meanwhile
-            v["media"] = {**(v.get("media") or {}), "status": "ready", "release": tag, "files": files,
+            media[vid] = {"status": "ready", "release": tag, "files": files,
                           "ingested": store.now_local().strftime("%Y-%m-%d %H:%M")}
-            store.save_json(jpath, v)
-            done_paths += paths
             out["done"].append({"video": vid, "release": tag, "files": sorted(files)})
-    if dry_run or not done_paths:
+    if dry_run or not media:
         return out
     # One commit and one push for all videos (2026-12-13): fewer pushes, fewer races with a batch handoff.
-    vids = [item["video"] for item in out["done"]]
-    msg = f"ingest {vids[0]}: media in release" if len(vids) == 1 else \
-        f"ingest {len(vids)} videos: media in release\n\n" + "\n".join(vids)
-    push_main(repo, [store.video_file(v) for v in vids], msg, remote, branch)
+    _, superseded = record_media(repo, media, remote, branch)
+    out["done"] = [d for d in out["done"] if d["video"] not in superseded]
+    out["waiting"] += [{"video": vid, "reason": "handed over again meanwhile; the next run takes the new file"}
+                       for vid in superseded]
+    done_paths = [p for d in out["done"] for p in pending[d["video"]]]
+    if not done_paths:
+        return out
     # Reset the inbox: a parentless commit with only the files not handled yet.
     tree = build_tree(repo, tip, remove=done_paths)
     c = commit_tree(repo, tree, "media-inbox (emptied by ingest)")

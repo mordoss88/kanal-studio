@@ -150,6 +150,45 @@ class Backend(unittest.TestCase):
         self.assertFalse(out["media_moves"])
         self.assertEqual(store.load_json(self.work / "data/videos/v1.json")["media"]["status"], "ready")
 
+    def test_ingest_leaves_a_video_handed_over_again_to_the_next_run(self):
+        """2026-12-28: ta-zmaj142 was handed over again while its first copy was being ingested; the run failed
+        with "Could not push". Now it leaves that video alone, still records the others, and the next run finishes."""
+        handoff.handoff("v1", entry=self.entries["v1"])
+        handoff.handoff("v2", entry=self.entries["v2"])
+        runner = self.clone("runner")
+        releases, again = {}, []
+        def fake_gh(*args, check=True):
+            if args[0] == "api":
+                tag = args[1].rsplit("/", 1)[1]
+                return json.dumps({"assets": releases[tag]}) if tag in releases else None
+            if args[:2] == ("release", "create"):
+                releases[args[2]] = []; return ""
+            p, lst = Path(args[3]), releases[args[2]]
+            lst[:] = [a for a in lst if a["name"] != p.name] + [{"id": 1, "name": p.name, "size": p.stat().st_size,
+                     "url": "u", "browser_download_url": "d"}]
+            if not again:   # the second handover lands during our first upload
+                again.append(1)
+                (self.root / "ready" / "v1.mp4").write_bytes(b"re-render" * 99)
+                self.use(self.work)
+                handoff.handoff("v1", entry={"title": "V1 new"})
+                self.use(runner)
+            return ""
+        self.use(runner)
+        with mock.patch.object(ingest, "gh", fake_gh), mock.patch.dict(os.environ, {"GITHUB_REPOSITORY": "o/r"}), \
+             mock.patch("time.sleep"):
+            res = ingest.ingest()
+            self.assertEqual([d["video"] for d in res["done"]], ["v2"])
+            self.assertEqual([w["video"] for w in res["waiting"]], ["v1"])
+            v1 = json.loads(sh(self.origin, "git", "show", "main:data/videos/v1.json"))
+            self.assertEqual((v1["title"], v1["media"]["status"]), ("V1 new", "pending"))
+            self.use(self.clone("runner2"))
+            res = ingest.ingest()
+        self.assertIn("v1", [d["video"] for d in res["done"]])
+        self.assertTrue(res["inbox_reset"])
+        v1 = json.loads(sh(self.origin, "git", "show", "main:data/videos/v1.json"))
+        self.assertEqual(v1["media"]["status"], "ready")
+        self.assertEqual(v1["media"]["files"]["v1.mp4"]["sha256"], handoff.sha256(self.root / "ready/v1.mp4"))
+
     def test_dry_run_and_size_limit(self):
         out = handoff.handoff("v1", dry_run=True, entry=self.entries["v1"])
         self.assertFalse((self.work / "data/videos/v1.json").exists())
