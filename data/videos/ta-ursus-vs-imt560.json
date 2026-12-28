@@ -1,7 +1,7 @@
 {
   "id": "ta-ursus-vs-imt560",
   "profile": "tractoranatomy-yt",
-  "status": "ready",
+  "status": "scheduled",
   "made": "2026-12-28",
   "title": "Poland vs Yugoslavia: Ursus C-360 vs IMT 560 tug of war (Tractor Anatomy #11)",
   "file": "ready/tractor-anatomy/11-ursus-vs-imt560-tug.mp4",
@@ -13,7 +13,7 @@
   "tiktok": "no",
   "scheduled": "2027-01-02 15:00 CET",
   "caption": "Poland vs Yugoslavia: Ursus C-360 vs IMT 560 Tug of War (3D) #shorts\n\nTwo Cold War farm tractors, chained hitch to hitch. Who drags whom over the line?\n\n🇵🇱 Ursus C-360: 52 hp, 3.1 L, 2,170 kg, rear tyres 14.9-28. Built in Poland under a Czech Zetor licence (1976-1994).\n🇷🇸 IMT 560: 58 hp, 3.3 L, 2,395 kg, rear tyres 16.9-28. Built in Belgrade, Yugoslavia, on Massey Ferguson designs.\n🏆 Winner: IMT 560\n\nIn a tug of war horsepower barely matters. What counts is the weight on the driven wheels and how wide the tyres are. The IMT is 225 kg heavier and runs wider rear tyres.\n\n3D simulation from factory specs (IMT 558/560 workshop manual, Wikipedia and TractorData for the Ursus). The outcome is an estimate, not a real test.\n\nBolt weights on the Ursus: who wins the rematch?\n\n3D models: Farming Simulator mods \"IMT 560 DeLuxe\" (DiamondModding, published by Nikolic) and \"Ursus C355-C360 Pack\" (Miziuu, Driver300, Gracjan26, Prezes, Orzech, ZlotowkaScammer), used with the authors' permission. Driver model: jungle_jim (Sketchfab, CC BY). Background: Poly Haven (CC0). Narration is an AI voice.\n#tractor #ursus #imt #tugofwar #farming",
-  "note": "English copy of the Poljo Ursus C-360 vs IMT 560 tug (same render, English cards + Charon voice). Planned Fri Jan 2 15:00; waits for Milos's OK before YouTube scheduling.",
+  "note": "English copy of the Poljo Ursus C-360 vs IMT 560 tug (same render, English cards + Charon voice). Milos OK 2026-12-28 21:11: YouTube natively scheduled Fri Jan 2 15:00.",
   "media": {
     "status": "ready",
     "release": "media-ta-ursus-vs-imt560",
@@ -30,5 +30,15 @@
     },
     "handed_over": "2026-12-28 22:00",
     "ingested": "2026-12-28 22:01"
+  },
+  "publish": {
+    "youtube": {
+      "status": "scheduled",
+      "id": "YcXeZNMZAO8",
+      "url": "https://youtube.com/shorts/YcXeZNMZAO8",
+      "account": "Tractor Anatomy",
+      "at": "2026-12-28 22:13",
+      "publish_at": "2027-01-02 15:00"
+    }
   }
 }
