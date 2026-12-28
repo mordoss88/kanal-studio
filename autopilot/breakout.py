@@ -13,8 +13,9 @@ Levels (each alerted once per post, again when it climbs): breakout = 2x usual a
 rate with at least half the usual views: a format people like even before reach catches up.
 
 history.json is deployed next to stats.json on the Netlify site and fetched back at the start of the
-next run, so no repo commits are needed. Alerts go to the single open GitHub issue labelled
-alert-breakout (alerts.report), which notifies Milos through the GitHub app.
+next run, so no repo commits are needed. Alerts go into the text of the GitHub issue labelled
+alert-breakout (alerts.report) and reach Milos in the daily summary email (digest.py); the
+dashboard badge shows at once.
 Tunable by env: BREAKOUT_X, BREAKOUT_VIRAL_X, BREAKOUT_MIN_VIEWS.
 """
 import os

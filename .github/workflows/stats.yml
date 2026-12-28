@@ -20,7 +20,7 @@ on:
     - cron: "7 11 * * *"
 permissions:
   contents: read
-  issues: write   # breakout alerts (autopilot/breakout.py) go to the issue labelled alert-breakout
+  issues: write   # breakout alerts (autopilot/breakout.py) + the daily summary email (autopilot/digest.py)
 concurrency:
   # PC runs wait in the queue while the PC is off: keep only the newest one. GitHub runs never wait on them.
   group: stats-${{ inputs.runner || 'github' }}
