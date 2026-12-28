@@ -15,14 +15,20 @@
   "caption": "Why One Tractor Wheel Spins and the Other Won't Move | How a Differential Works #shorts\n\nOne wheel spins at full speed in the mud, the other doesn't move at all, and the part doing it was built to help you. Inside every drive axle sits the differential: a pinion, a ring gear, a cage and two little spider gears that let the outer wheel run faster in a turn. Its catch is that it always pushes both wheels equally hard, so a wheel in mud sets the limit for both. That's what the diff lock pedal is for.\n\nStop the spinning wheel before you engage the diff lock, and release it before you turn.\n\nWhich tractor part should we open next: the PTO, the three-point hitch or the hydraulic lift?\n\nSources: Onésiphore Pecqueur's 1827 differential (Wikipedia; University of Houston \"Engines of Our Ingenuity\" ep. 3358); diff lock use and overturn warning from tractor operator's manuals (Honda H6522, John Deere 2615/3215). Gear ratios are illustrative.\n\nAll 3D models made procedurally in Blender for this channel. HDRI and textures: Poly Haven (CC0). Narration is AI voice.\n\n#tractor #differential #howitworks #difflock #farming",
   "note": "Mechanism explainer #1 (v2). Milos OK 2026-12-28 22:52 ('they are ok'): YouTube natively scheduled Thu Dec 31 15:00.",
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-ta-differential",
     "files": {
       "ta-differential.mp4": {
+        "asset_id": 961349931,
+        "name": "ta-differential.mp4",
+        "size": 16397109,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/961349931",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-ta-differential/ta-differential.mp4",
         "sha256": "ae66f28a990b55e5960b2c8cc40e814e9ad12f0709b77639a5c43d3e23ae03cb",
-        "size": 16397109
+        "role": "video"
       }
     },
-    "handed_over": "2026-12-28 23:52"
+    "handed_over": "2026-12-28 23:52",
+    "ingested": "2026-12-28 23:53"
   }
 }
