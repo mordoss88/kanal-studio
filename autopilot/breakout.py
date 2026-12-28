@@ -36,7 +36,8 @@ KEEP_H = 30 * 24
 PEERS, MIN_PEERS = 20, 5
 RANK = {"breakout": 1, "viral": 2}
 PL = {"facebook": "Facebook", "instagram": "Instagram", "youtube": "YouTube", "tiktok": "TikTok"}
-NAMES = {"istorija": "Istorija bez filtera", "lovelies": "Kiki Tells", "poljoprivreda": "Zanimljiva poljoprivreda"}
+NAMES = {"istorija": "Istorija bez filtera", "lovelies": "Kiki Tells", "poljoprivreda": "Zanimljiva poljoprivreda",
+         "jugolab": "Jugo Lab"}
 
 
 def fold(data):
