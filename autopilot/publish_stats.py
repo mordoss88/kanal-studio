@@ -24,7 +24,7 @@ from . import stats, store
 BUILD = store.TOOL_DIR / "build"
 PATH = os.environ.get("STATS_PATH", "stats-x7k2")
 NAMES = {"istorija": "Istorija bez filtera", "lovelies": "Kiki Tells", "poljoprivreda": "Zanimljiva poljoprivreda",
-         "tractoranatomy": "Tractor Anatomy"}
+         "tractoranatomy": "Tractor Anatomy", "jugolab": "Jugo Lab"}
 # kombend (ex Koma TikTok) shows inside poljoprivreda since 2026-12-21: channels.json "shown_as".
 
 
@@ -659,6 +659,7 @@ TT_SOUNDS = {
     "istorija": "Trending zvuk iz aplikacije, tiho (10-15%) ispod naracije; za dramu nešto mračno, za smešne priče šaljivo.",
     "lovelies": "Trending ugandski zvuk (pretraga: Uganda, Ugandan afrobeat) ili naša tema serije; uvek iz aplikacije.",
     "kombend": "Stara domaća pesma ili trending zvuk o selu i traktorima, tiho ispod glasa.",
+    "jugolab": "Trending zvuk iz aplikacije koji se slaže uz temu videa, tiho ispod glasa.",
 }
 
 
