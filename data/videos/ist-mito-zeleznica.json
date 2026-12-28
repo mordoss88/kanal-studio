@@ -47,5 +47,15 @@
     "handed_over": "2026-12-26 11:39",
     "ingested": "2026-12-26 11:40"
   },
-  "note_light": "2026-12-26 Milos: 'good video, schedule it' after the lighting test. Files re-rendered with the new lighting (tools/video/light_fx.py); FB/IG/YT music bed = library track skandal-1 (music_bed.py). Old files in ready/istorija-bez-filtera/old/."
+  "note_light": "2026-12-26 Milos: 'good video, schedule it' after the lighting test. Files re-rendered with the new lighting (tools/video/light_fx.py); FB/IG/YT music bed = library track skandal-1 (music_bed.py). Old files in ready/istorija-bez-filtera/old/.",
+  "publish": {
+    "tiktok": {
+      "status": "in-inbox-needs-tap",
+      "publish_id": "v_inbox_file~v2.7724414341000251398",
+      "note": "Open TikTok, tap the inbox notification, paste caption, turn ON the AI label (mandatory, never skip), check Stitch + Duet + Comments are ON, post.",
+      "caption_to_paste": "Milan Piroćanac, premijer Srbije, potpisao je ugovor o pruzi Beograd–Niš bez tendera, a kredit je bio oko današnjih 17 milijardi evra (2 biliona dinara). 🚂\nBanka je propala, sud je odbio njegovu tužbu za klevetu, a vila koju je sagradio danas je Klub književnika u Francuskoj 7.\nMito ili loša sreća? 👇\n#istorija #beograd #zeleznica #srbija #istorijabezfiltera",
+      "chat_message": "TikTok inbox: Klub književnika, vila premijera i afera sa mitom\nOpen TikTok, tap the inbox notification, paste this caption, add a sound, turn the AI label ON (mandatory, never skip it), check Stitch/Duet/Comments are ON, Post.\n\nMilan Piroćanac, premijer Srbije, potpisao je ugovor o pruzi Beograd–Niš bez tendera, a kredit je bio oko današnjih 17 milijardi evra (2 biliona dinara). 🚂\nBanka je propala, sud je odbio njegovu tužbu za klevetu, a vila koju je sagradio danas je Klub književnika u Francuskoj 7.\nMito ili loša sreća? 👇\n#istorija #beograd #zeleznica #srbija #istorijabezfiltera",
+      "at": "2026-12-28 18:54"
+    }
+  }
 }
