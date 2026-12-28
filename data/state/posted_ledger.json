@@ -1980,6 +1980,27 @@
    "video": "ktt-auto-za-selo",
    "url": null,
    "status": "in-inbox-needs-tap"
+  },
+  {
+   "key": "lovelies:instagram",
+   "sha256": "cb616731322fdea348c3a7363be028a14116907fffa89ace67118e13eddf8d88",
+   "video": "kh-s2-x11-best-lines",
+   "url": "https://www.instagram.com/reel/DhftF-SK62o/",
+   "status": "published"
+  },
+  {
+   "key": "lovelies:facebook",
+   "sha256": "cb616731322fdea348c3a7363be028a14116907fffa89ace67118e13eddf8d88",
+   "video": "kh-s2-x11-best-lines",
+   "url": "https://www.facebook.com/reel/1502604635273522",
+   "status": "published"
+  },
+  {
+   "key": "lovelies:youtube",
+   "sha256": "cb616731322fdea348c3a7363be028a14116907fffa89ace67118e13eddf8d88",
+   "video": "kh-s2-x11-best-lines",
+   "url": "https://youtube.com/shorts/LGKrJp-Gd_o",
+   "status": "published"
   }
  ]
 }
