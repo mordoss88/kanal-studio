@@ -9,7 +9,7 @@
   "ai_label_meta": true,
   "runner": "actions",
   "profile": "istorija",
-  "status": "scheduled",
+  "status": "posted",
   "made": "2026-12-22",
   "platforms": "IG+FB+YouTube via Actions at the slot; TikTok inbox gets the voice-only file",
   "id": "ist-mito-zeleznica",
@@ -56,6 +56,58 @@
       "caption_to_paste": "Milan Piroćanac, premijer Srbije, potpisao je ugovor o pruzi Beograd–Niš bez tendera, a kredit je bio oko današnjih 17 milijardi evra (2 biliona dinara). 🚂\nBanka je propala, sud je odbio njegovu tužbu za klevetu, a vila koju je sagradio danas je Klub književnika u Francuskoj 7.\nMito ili loša sreća? 👇\n#istorija #beograd #zeleznica #srbija #istorijabezfiltera",
       "chat_message": "TikTok inbox: Klub književnika, vila premijera i afera sa mitom\nOpen TikTok, tap the inbox notification, paste this caption, add a sound, turn the AI label ON (mandatory, never skip it), check Stitch/Duet/Comments are ON, Post.\n\nMilan Piroćanac, premijer Srbije, potpisao je ugovor o pruzi Beograd–Niš bez tendera, a kredit je bio oko današnjih 17 milijardi evra (2 biliona dinara). 🚂\nBanka je propala, sud je odbio njegovu tužbu za klevetu, a vila koju je sagradio danas je Klub književnika u Francuskoj 7.\nMito ili loša sreća? 👇\n#istorija #beograd #zeleznica #srbija #istorijabezfiltera",
       "at": "2026-12-28 18:54"
+    },
+    "instagram": {
+      "status": "published",
+      "id": "18125083321961811",
+      "url": "https://www.instagram.com/reel/DhgMR4NBv3H/",
+      "at": "2026-12-28 19:54",
+      "first_comment": {
+        "status": "posted",
+        "id": "17928636276223291",
+        "text": "Da li ste znali za ovu priču? Koju priču da ispričamo sledeću? 👇"
+      }
+    },
+    "facebook": {
+      "status": "published",
+      "id": "1532477822398545",
+      "url": "https://www.facebook.com/reel/1532477822398545",
+      "scheduled_for": null,
+      "at": "2026-12-28 19:54",
+      "first_comment": {
+        "status": "posted",
+        "id": "1532477822398545_1158878670273784",
+        "text": "Da li ste znali za ovu priču? Koju priču da ispričamo sledeću? 👇"
+      }
+    },
+    "youtube": {
+      "status": "published",
+      "id": "xNBoB3ggLA8",
+      "url": "https://youtube.com/shorts/xNBoB3ggLA8",
+      "account": "Istorija bez filtera TV",
+      "playlists": [
+        "nothing to do"
+      ],
+      "at": "2026-12-28 19:54"
     }
-  }
+  },
+  "stories": {
+    "instagram": {
+      "status": "published",
+      "id": "17919529164280870",
+      "url": "https://www.instagram.com/stories/istorijabezfiltera/4062302838497964240",
+      "note": "cut to 59.5 s (stories max 60 s)",
+      "at": "2026-12-28 19:58"
+    },
+    "facebook": {
+      "status": "published",
+      "id": "1868843584379982",
+      "post_id": "1193144183260424",
+      "url": "https://www.facebook.com/stories/1478540475350326",
+      "timeline_unpublish": "200 {\"success\":true}",
+      "note": "cut to 59.5 s (stories max 60 s)",
+      "at": "2026-12-28 19:58"
+    }
+  },
+  "posted": "2026-12-28 19:58 CET"
 }
