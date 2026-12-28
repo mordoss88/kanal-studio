@@ -15,14 +15,20 @@
   "caption": "This Tractor Can Literally Snap in Half (Ursus C-360) #shorts\n\nThe Polish Ursus C-360 has no real frame: the engine and gearbox are bolted together and carry the whole tractor, so overloading it can break it right at that joint.\n\nA Zetor cousin from a Polish-Czechoslovak deal: 4 cylinders, 3.1 L, 52 hp, about 282,000 built from 1976 to 1994. The Ursus company was declared bankrupt in 2021, yet a used C-360 still sells for around €4,000.\n\nUrsus or IMT 560: who wins the tug of war? 👇\n\n3D model: FS25 Ursus C355-C360 Pack by Miziuu, Driver300, Gracjan26, Prezes, Orzech, ZlotowkaScammer, used with permission. Background: Poly Haven (CC0). 3D simulation, not real footage. Narration is an AI voice.\nSources: pl.wikipedia.org/wiki/Ursus_C-360, tractordata.com, auto-swiat.pl, farmersjournal.ie (Ursus insolvency 2021)\n#tractor #ursus #howitworks #farming #shorts",
   "note": "English cut of the Poljo Ursus C-360 kako radi (Dec 17 EN render + trivia; s3/s4 lines re-voiced: unverified 'first sprung seat/heater' claim removed, bankruptcy 2021). Planned Mon Jan 4 15:00; waits for Milos's OK.",
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-ta-ursus-c360",
     "files": {
       "ta-ursus-c360.mp4": {
+        "asset_id": 960950134,
+        "name": "ta-ursus-c360.mp4",
+        "size": 14877382,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/960950134",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-ta-ursus-c360/ta-ursus-c360.mp4",
         "sha256": "eed01d034ca62d8f8133b37e39f4dd0871d16fb5c63ef55768f8cc796ea0f9f8",
-        "size": 14877382
+        "role": "video"
       }
     },
-    "handed_over": "2026-12-28 22:20"
+    "handed_over": "2026-12-28 22:20",
+    "ingested": "2026-12-28 22:20"
   }
 }
