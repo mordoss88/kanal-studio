@@ -15,14 +15,20 @@
   "caption": "Poland vs Yugoslavia: Ursus C-360 vs IMT 560 Tug of War (3D) #shorts\n\nTwo Cold War farm tractors, chained hitch to hitch. Who drags whom over the line?\n\n🇵🇱 Ursus C-360: 52 hp, 3.1 L, 2,170 kg, rear tyres 14.9-28. Built in Poland under a Czech Zetor licence (1976-1994).\n🇷🇸 IMT 560: 58 hp, 3.3 L, 2,395 kg, rear tyres 16.9-28. Built in Belgrade, Yugoslavia, on Massey Ferguson designs.\n🏆 Winner: IMT 560\n\nIn a tug of war horsepower barely matters. What counts is the weight on the driven wheels and how wide the tyres are. The IMT is 225 kg heavier and runs wider rear tyres.\n\n3D simulation from factory specs (IMT 558/560 workshop manual, Wikipedia and TractorData for the Ursus). The outcome is an estimate, not a real test.\n\nBolt weights on the Ursus: who wins the rematch?\n\n3D models: Farming Simulator mods \"IMT 560 DeLuxe\" (DiamondModding, published by Nikolic) and \"Ursus C355-C360 Pack\" (Miziuu, Driver300, Gracjan26, Prezes, Orzech, ZlotowkaScammer), used with the authors' permission. Driver model: jungle_jim (Sketchfab, CC BY). Background: Poly Haven (CC0). Narration is an AI voice.\n#tractor #ursus #imt #tugofwar #farming",
   "note": "English copy of the Poljo Ursus C-360 vs IMT 560 tug (same render, English cards + Charon voice). Planned Fri Jan 2 15:00; waits for Milos's OK before YouTube scheduling.",
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-ta-ursus-vs-imt560",
     "files": {
       "ta-ursus-vs-imt560.mp4": {
+        "asset_id": 960863278,
+        "name": "ta-ursus-vs-imt560.mp4",
+        "size": 9748047,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/960863278",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-ta-ursus-vs-imt560/ta-ursus-vs-imt560.mp4",
         "sha256": "6040c264783ec0a3c76f1000c49a76ab6bf86e650de6c0d777a27020230b9079",
-        "size": 9748047
+        "role": "video"
       }
     },
-    "handed_over": "2026-12-28 22:00"
+    "handed_over": "2026-12-28 22:00",
+    "ingested": "2026-12-28 22:01"
   }
 }
