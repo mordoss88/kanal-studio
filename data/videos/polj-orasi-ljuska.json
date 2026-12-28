@@ -1,6 +1,6 @@
 {
   "profile": "poljoprivreda",
-  "status": "scheduled",
+  "status": "posted",
   "made": "2026-12-16",
   "autopilot": true,
   "autopilot_platforms": [
@@ -34,5 +34,57 @@
     },
     "handed_over": "2026-12-24 12:52",
     "ingested": "2026-12-24 12:54"
-  }
+  },
+  "publish": {
+    "instagram": {
+      "status": "published",
+      "id": "18111747092354613",
+      "url": "https://www.instagram.com/reel/DhgIIq6BGCT/",
+      "at": "2026-12-28 19:18",
+      "first_comment": {
+        "status": "posted",
+        "id": "18096021500699935",
+        "text": "Koliko vam traju orasi u ljusci? 👇"
+      }
+    },
+    "facebook": {
+      "status": "published",
+      "id": "29645238498476245",
+      "url": "https://www.facebook.com/reel/29645238498476245",
+      "scheduled_for": null,
+      "at": "2026-12-28 19:18",
+      "first_comment": {
+        "status": "posted",
+        "id": "29645238498476245_1916188429390726",
+        "text": "Koliko vam traju orasi u ljusci? 👇"
+      }
+    },
+    "youtube": {
+      "status": "published",
+      "id": "7JWXvwIZmhY",
+      "url": "https://youtube.com/shorts/7JWXvwIZmhY",
+      "account": "Zanimljiva Poljoprivreda",
+      "playlists": [
+        "nothing to do"
+      ],
+      "at": "2026-12-28 19:18"
+    }
+  },
+  "stories": {
+    "instagram": {
+      "status": "published",
+      "id": "18142257754638105",
+      "url": "https://www.instagram.com/stories/zanimljivapoljoprivreda/4062283359370637597",
+      "at": "2026-12-28 19:19"
+    },
+    "facebook": {
+      "status": "published",
+      "id": "1909347006862827",
+      "post_id": "1660017815257982",
+      "url": "https://www.facebook.com/stories/1480478261825840",
+      "timeline_unpublish": "200 {\"success\":true}",
+      "at": "2026-12-28 19:19"
+    }
+  },
+  "posted": "2026-12-28 19:19 CET"
 }
