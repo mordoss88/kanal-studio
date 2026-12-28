@@ -1,0 +1,28 @@
+{
+  "id": "ta-zmaj142",
+  "profile": "tractoranatomy-yt",
+  "status": "ready",
+  "made": "2026-12-28",
+  "title": "How a combine harvester works inside: Zmaj 142 (Tractor Anatomy #14)",
+  "file": "ready/tractor-anatomy/14-zmaj-142-combine.mp4",
+  "length_s": 59,
+  "autopilot": false,
+  "autopilot_platforms": [
+    "youtube"
+  ],
+  "tiktok": "no",
+  "scheduled": "2027-01-08 15:00 CET",
+  "caption": "How a Combine Harvester Works Inside (Zmaj 142) #shorts\n\nZmaj combines once harvested almost all of Yugoslavia's grain. Here is what happens inside a Zmaj 142: header, feeder house, threshing drum, straw walkers, sieves and fan, grain tank.\n\nFun facts:\n• The Zmaj (\"dragon\") factory in Zemun, Belgrade, founded in 1927, built 359 aircraft by 1946, including licence-built Hawker Hurricane fighters (Wikipedia, Zmaj Aircraft).\n• After 1946 it became IPM Zmaj and switched to farm machinery.\n• Its older brother, the Zmaj 133, once harvested about 95% of Yugoslavia's grain (Agronews).\n\nHave you ever seen one still working? Tell me where 👇\n\n3D model: FS22 mod \"Zmaj 142\" (UzveceFS, Dovlaa31, converted by KoKi), used with the authors' permission. The inner parts are a 3D simulation, not real footage. Background: Poly Haven (CC0). Music: AI-generated (Lyria). Narration is an AI voice.\n#combine #harvest #howitworks #farming #yugoslavia",
+  "note": "English re-render of the Poljo Zmaj 142 (zanim.py v2: rotor directions fixed after the Poljo viewer complaints), Charon, English captions. Planned Fri Jan 8 15:00; waits for Milos's OK.",
+  "media": {
+    "status": "pending",
+    "release": "media-ta-zmaj142",
+    "files": {
+      "ta-zmaj142.mp4": {
+        "sha256": "551acd17365c7e683732ec648643c4ec9cdbe32fe24fbd99902c8f56b27e0a30",
+        "size": 21621905
+      }
+    },
+    "handed_over": "2026-12-28 23:19"
+  }
+}
