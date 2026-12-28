@@ -1,7 +1,7 @@
 {
   "title": "5 jeftinih auta za selo (top lista)",
   "file": "ready/zanimljiva-poljoprivreda/auto-za-selo-top5.mp4",
-  "status": "scheduled",
+  "status": "posted",
   "autopilot": true,
   "runner": "actions",
   "made": "2026-12-20",
@@ -35,5 +35,59 @@
     "handed_over": "2026-12-22 18:16",
     "ingested": "2026-12-22 18:16"
   },
-  "scheduled": "2026-12-28 16:00 CET"
+  "scheduled": "2026-12-28 16:00 CET",
+  "publish": {
+    "instagram": {
+      "status": "published",
+      "id": "17984540829140203",
+      "url": "https://www.instagram.com/reel/Dhfwg6fuOrs/",
+      "at": "2026-12-28 15:51",
+      "first_comment": {
+        "status": "posted",
+        "id": "18426173647082439",
+        "text": "Koji auto bi ti dodao na ovu listu? 👇"
+      }
+    },
+    "facebook": {
+      "status": "published",
+      "id": "30288271847529684",
+      "url": "https://www.facebook.com/reel/30288271847529684",
+      "scheduled_for": null,
+      "at": "2026-12-28 15:51",
+      "first_comment": {
+        "status": "posted",
+        "id": "30288271847529684_1505675074851597",
+        "text": "Koji auto bi ti dodao na ovu listu? 👇"
+      }
+    },
+    "youtube": {
+      "status": "published",
+      "id": "qL9Sx-ibGhI",
+      "url": "https://youtube.com/shorts/qL9Sx-ibGhI",
+      "account": "Zanimljiva Poljoprivreda",
+      "playlists": [
+        "nothing to do"
+      ],
+      "at": "2026-12-28 15:51"
+    }
+  },
+  "stories": {
+    "instagram": {
+      "status": "published",
+      "id": "18124882753990902",
+      "url": "https://www.instagram.com/stories/zanimljivapoljoprivreda/4062180568437782513",
+      "note": "cut to 59.5 s (stories max 60 s)",
+      "at": "2026-12-28 15:55"
+    },
+    "facebook": {
+      "status": "published",
+      "id": "1084697291322304",
+      "post_id": "1351703737103623",
+      "url": "https://www.facebook.com/stories/1480478261825840",
+      "timeline_unpublish": "200 {\"success\":true}",
+      "note": "cut to 59.5 s (stories max 60 s)",
+      "at": "2026-12-28 15:55"
+    }
+  },
+  "posted": "2026-12-28 15:55 CET"
 }

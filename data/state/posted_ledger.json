@@ -2001,6 +2001,27 @@
    "video": "kh-s2-x11-best-lines",
    "url": "https://youtube.com/shorts/LGKrJp-Gd_o",
    "status": "published"
+  },
+  {
+   "key": "poljoprivreda:instagram",
+   "sha256": "30210a82f6dfacb277336120c932e16e1f62d4d521a07bc6126ff718ef3a67dd",
+   "video": "polj-auto-za-selo",
+   "url": "https://www.instagram.com/reel/Dhfwg6fuOrs/",
+   "status": "published"
+  },
+  {
+   "key": "poljoprivreda:facebook",
+   "sha256": "30210a82f6dfacb277336120c932e16e1f62d4d521a07bc6126ff718ef3a67dd",
+   "video": "polj-auto-za-selo",
+   "url": "https://www.facebook.com/reel/30288271847529684",
+   "status": "published"
+  },
+  {
+   "key": "poljoprivreda:youtube",
+   "sha256": "30210a82f6dfacb277336120c932e16e1f62d4d521a07bc6126ff718ef3a67dd",
+   "video": "polj-auto-za-selo",
+   "url": "https://youtube.com/shorts/qL9Sx-ibGhI",
+   "status": "published"
   }
  ]
 }
