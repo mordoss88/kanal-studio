@@ -45,5 +45,15 @@
     },
     "handed_over": "2026-12-26 12:57",
     "ingested": "2026-12-26 12:57"
+  },
+  "publish": {
+    "tiktok": {
+      "status": "in-inbox-needs-tap",
+      "publish_id": "v_inbox_file~v2.7724796798825416712",
+      "note": "Open TikTok, tap the inbox notification, paste caption, turn ON the AI label (mandatory, never skip), check Stitch + Duet + Comments are ON, post.",
+      "caption_to_paste": "Tuča u skupštini, februar 1924: radikal Mihailo Srećković optužio je demokratu Agatonovića da mu ćerka o državnom trošku uči klavir. Usledilo je „Ne diraj mi dete!“, guranje, pretres za revolver i let sa govornice. 🎹👊\nŠta je gore, stipendija za klavir ili tuča u skupštini? 👇\n#istorija #skupstina #srbija #1924 #istorijabezfiltera",
+      "chat_message": "TikTok inbox: Tuča u skupštini zbog klavira (1924)\nOpen TikTok, tap the inbox notification, paste this caption, add a sound, turn the AI label ON (mandatory, never skip it), check Stitch/Duet/Comments are ON, Post.\n\nTuča u skupštini, februar 1924: radikal Mihailo Srećković optužio je demokratu Agatonovića da mu ćerka o državnom trošku uči klavir. Usledilo je „Ne diraj mi dete!“, guranje, pretres za revolver i let sa govornice. 🎹👊\nŠta je gore, stipendija za klavir ili tuča u skupštini? 👇\n#istorija #skupstina #srbija #1924 #istorijabezfiltera",
+      "at": "2026-12-29 19:39"
+    }
   }
 }
