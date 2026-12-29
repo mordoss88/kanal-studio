@@ -1,0 +1,38 @@
+{
+  "autopilot": true,
+  "autopilot_platforms": [
+    "instagram",
+    "facebook",
+    "youtube",
+    "tiktok"
+  ],
+  "ai_label_meta": true,
+  "runner": "actions",
+  "profile": "istorija",
+  "status": "scheduled",
+  "made": "2026-12-29",
+  "platforms": "IG+FB+YouTube via Actions at the slot; TikTok inbox gets the voice-only file",
+  "id": "ist-kraljica-natalija",
+  "title": "Policija proteruje kraljicu Nataliju, narod je otima nazad (1891)",
+  "file": "ready/istorija-bez-filtera/43-kraljica-natalija-proterana.mp4",
+  "file_tiktok": "ready/istorija-bez-filtera/43-kraljica-natalija-proterana-tiktok.mp4",
+  "length_s": 118.0,
+  "scheduled": "2027-01-05 20:00 CET",
+  "caption": "Kraljica Natalija Obrenović, maj 1891: vlada je šalje iz Beograda, žandarmi je guraju u kočije, a narod kamenicama zaustavlja kolonu kod Saborne crkve i vraća je kući na rukama. Iste noći vojska puca. 👑\nKo je kraljici naneo više zla: vlada koja ju je proterala ili sin koji joj je posle zabranio povratak? 👇\n\nInspiracija za ovaj video: priča „Nekoliko sekundi do mračnog beskraja“ našeg pratioca Nenada Nicovića. Hvala, Nenade! 🙏\nIzvori: Vreme (Istorijski muzej Srbije), „Male novine“ maj 1891.\n#istorija #kraljicanatalija #obrenovici #beograd #istorijabezfiltera",
+  "note": "Outside the books. Inspired by follower Nenad Nicović's story (credited on screen at start and in caption). Sources: Vreme/Istorijski muzej Srbije, Male novine 1891. Work files shorts/srpska-istorija/natalija-proterivanje/. Veo hook clip $0.30. Milos approved v2 2026-12-29.",
+  "media": {
+    "status": "pending",
+    "release": "media-ist-kraljica-natalija",
+    "files": {
+      "ist-kraljica-natalija.mp4": {
+        "sha256": "9d14685383248492321b78fe1eebb375865ff05de07e33e0a3603cfea48f18e2",
+        "size": 29521599
+      },
+      "ist-kraljica-natalija-tiktok.mp4": {
+        "sha256": "232be632caf5b12c67a8150bb0f6136e9df975747be91833d6805e08c939d900",
+        "size": 32140784
+      }
+    },
+    "handed_over": "2026-12-29 09:57"
+  }
+}
