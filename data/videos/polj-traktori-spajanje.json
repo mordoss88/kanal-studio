@@ -3,7 +3,7 @@
   "title": "Traktori spajanje: od 18 do 830 konja (merge igra)",
   "file": "ready/other/traktori-spajanje-720.mp4",
   "length_s": 52,
-  "status": "scheduled",
+  "status": "posted",
   "autopilot": true,
   "runner": "actions",
   "scheduled": "2026-12-29 21:00 CET",
@@ -34,5 +34,57 @@
     },
     "handed_over": "2026-12-29 19:54",
     "ingested": "2026-12-29 19:54"
-  }
+  },
+  "publish": {
+    "instagram": {
+      "status": "published",
+      "id": "18152353957585744",
+      "url": "https://www.instagram.com/reel/Dhi5YkJIA2B/",
+      "at": "2026-12-29 21:06",
+      "first_comment": {
+        "status": "posted",
+        "id": "17984870676159343",
+        "text": "Koji traktor fali u igri? 👇"
+      }
+    },
+    "facebook": {
+      "status": "published",
+      "id": "1486719236964401",
+      "url": "https://www.facebook.com/reel/1486719236964401",
+      "scheduled_for": null,
+      "at": "2026-12-29 21:07",
+      "first_comment": {
+        "status": "posted",
+        "id": "1486719236964401_1002267882710252",
+        "text": "Koji traktor fali u igri? 👇"
+      }
+    },
+    "youtube": {
+      "status": "published",
+      "id": "JZbsE6u0jxI",
+      "url": "https://youtube.com/shorts/JZbsE6u0jxI",
+      "account": "Zanimljiva Poljoprivreda",
+      "playlists": [
+        "nothing to do"
+      ],
+      "at": "2026-12-29 21:07"
+    }
+  },
+  "stories": {
+    "instagram": {
+      "status": "published",
+      "id": "18104204147106815",
+      "url": "https://www.instagram.com/stories/zanimljivapoljoprivreda/4063062852244859631",
+      "at": "2026-12-29 21:08"
+    },
+    "facebook": {
+      "status": "published",
+      "id": "1962979584597546",
+      "post_id": "29875773225389691",
+      "url": "https://www.facebook.com/stories/1480478261825840",
+      "timeline_unpublish": "200 {\"success\":true}",
+      "at": "2026-12-29 21:08"
+    }
+  },
+  "posted": "2026-12-29 21:08 CET"
 }

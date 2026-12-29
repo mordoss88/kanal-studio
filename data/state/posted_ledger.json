@@ -2197,6 +2197,27 @@
    "video": "ktt-traktori-spajanje",
    "url": null,
    "status": "in-inbox-needs-tap"
+  },
+  {
+   "key": "poljoprivreda:instagram",
+   "sha256": "0b3f85cfd8787122628781e2f3bc086a897e5dcbe37df7995863a1be2edcffa7",
+   "video": "polj-traktori-spajanje",
+   "url": "https://www.instagram.com/reel/Dhi5YkJIA2B/",
+   "status": "published"
+  },
+  {
+   "key": "poljoprivreda:facebook",
+   "sha256": "0b3f85cfd8787122628781e2f3bc086a897e5dcbe37df7995863a1be2edcffa7",
+   "video": "polj-traktori-spajanje",
+   "url": "https://www.facebook.com/reel/1486719236964401",
+   "status": "published"
+  },
+  {
+   "key": "poljoprivreda:youtube",
+   "sha256": "0b3f85cfd8787122628781e2f3bc086a897e5dcbe37df7995863a1be2edcffa7",
+   "video": "polj-traktori-spajanje",
+   "url": "https://youtube.com/shorts/JZbsE6u0jxI",
+   "status": "published"
   }
  ]
 }
