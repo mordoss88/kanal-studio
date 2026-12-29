@@ -4,7 +4,7 @@ What the official APIs give (checked 2026-12-29), always totals, never a named p
 - Instagram: followers by country, city, age, gender (follower_demographics; needs instagram_manage_insights
   and 100+ followers; only the top 45 of each list come back).
 - Facebook: followers by country and city (page_follows_country / page_follows_city; needs read_insights and
-  100+ followers). Meta has no age or gender for Pages.
+  100+ followers). Meta's API has no age or gender for Pages (its own site shows them).
 - YouTube: viewers of the last 90 days: views by country and city, age and gender in percent. Needs the
   YouTube Analytics API switched on in the Google Cloud project.
 - TikTok: nothing with our login; it is only in the TikTok app.
@@ -24,7 +24,8 @@ YTA = "https://youtubeanalytics.googleapis.com/v2/reports"
 KEEP_HOURS = 12     # these numbers move slowly (Meta updates them about once a day)
 MIN_FOLLOWERS = 100
 DAYS, TOP = 90, 15
-GENDER = {"F": "Women", "M": "Men", "U": "Not given", "female": "Women", "male": "Men", "user_specified": "Other"}
+GENDER = {"F": "Women", "M": "Men", "U": "Not given", "female": "Women", "male": "Men", "user_specified": "Other",
+          "genderUserSpecified": "Other"}
 
 
 class Refused(Exception):

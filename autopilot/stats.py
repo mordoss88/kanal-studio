@@ -103,13 +103,13 @@ def yt_watch(token, start="2026-11-01"):
     import datetime as _dt
     r = requests.get("https://youtubeanalytics.googleapis.com/v2/reports", params={
         "ids": "channel==MINE", "startDate": start, "endDate": _dt.date.today().isoformat(),
-        "metrics": "averageViewDuration,averageViewPercentage", "dimensions": "video",
-        "sort": "-averageViewDuration", "maxResults": 200}, headers={"Authorization": f"Bearer {token}"})
+        "metrics": "views,averageViewDuration,averageViewPercentage", "dimensions": "video",
+        "sort": "-views", "maxResults": 200}, headers={"Authorization": f"Bearer {token}"})
     data = r.json()
     if r.status_code >= 400:
         msg = (data.get("error") or {}).get("message", r.text)[:160]
         raise RuntimeError(f"YouTube Analytics {r.status_code}: {msg}")
-    return {row[0]: {"avg_watch_s": round(float(row[1]), 1), "watched_pct": round(float(row[2]), 1)}
+    return {row[0]: {"avg_watch_s": round(float(row[2]), 1), "watched_pct": round(float(row[3]), 1)}
             for row in data.get("rows") or []}
 
 
@@ -303,7 +303,8 @@ def pull(write_tracker=True):
     errs = out.pop("_yt_watch_errors", [])
     if errs:
         notes.append("YouTube watch time unavailable (" + errs[0] + (f", +{len(errs) - 1} more" if len(errs) > 1 else "")
-                     + "). Switch on the YouTube Analytics API in the Google Cloud project to get it.")
+                     + ")." + (" Switch on the YouTube Analytics API in the Google Cloud project to get it."
+                               if "has not been used" in errs[0] or "is disabled" in errs[0] else ""))
     out["notes"] = notes
     store.save_json(OUT, out)
     if write_tracker:

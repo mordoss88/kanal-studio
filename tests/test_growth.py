@@ -99,6 +99,12 @@ class Watch(unittest.TestCase):
         self.assertEqual(out["hold_3s"], 92)
         self.assertEqual(stats.fb_watch({"data": []}, 40), {})
 
+    def test_yt_watch_reads_rows_with_a_supported_sort(self):
+        r = mock.Mock(status_code=200, json=lambda: {"rows": [["v1", 900, 12.34, 61.25]]})
+        with mock.patch.object(stats.requests, "get", return_value=r) as g:
+            self.assertEqual(stats.yt_watch("tok"), {"v1": {"avg_watch_s": 12.3, "watched_pct": 61.2}})
+        self.assertEqual(g.call_args.kwargs["params"]["sort"], "-views")   # sorting by watch time is refused
+
     def test_yt_watch_error_is_raised(self):
         class R:
             status_code = 403
