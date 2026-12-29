@@ -1,8 +1,8 @@
 {
   "title": "Tomo Vinković 420 ili IMT 533: koji za malo imanje? (3D)",
   "file": "ready/other/tomo-vinkovic-vs-imt533.mp4",
-  "status": "ready",
-  "autopilot": false,
+  "status": "scheduled",
+  "autopilot": true,
   "runner": "actions",
   "made": "2026-12-26",
   "length_s": 58,
@@ -33,5 +33,6 @@
     },
     "handed_over": "2026-12-26 10:48",
     "ingested": "2026-12-26 10:49"
-  }
+  },
+  "scheduled": "2026-12-31 16:00 CET"
 }

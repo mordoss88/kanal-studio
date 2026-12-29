@@ -1,8 +1,8 @@
 {
   "title": "Koliko MiG-ova 21 može da vuče IMT 539? (3D)",
   "file": "ready/other/imt539-vs-mig21-sr.mp4",
-  "status": "ready",
-  "autopilot": false,
+  "status": "scheduled",
+  "autopilot": true,
   "runner": "actions",
   "made": "2026-12-25",
   "length_s": 67,
@@ -33,5 +33,6 @@
     },
     "handed_over": "2026-12-26 11:51",
     "ingested": "2026-12-26 11:52"
-  }
+  },
+  "scheduled": "2027-01-01 16:00 CET"
 }
