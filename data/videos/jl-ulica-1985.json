@@ -13,14 +13,20 @@
   "note": "Silent cartoon 3D street at sunset; Milos adds a nostalgic YU song in the TikTok app. Captions ready/other/ulica-1985-opis.txt. AI label on.",
   "caption": "Jedno predvečerje 1985. Fića, Stojadin, Jugo, Katrca, Niva i APN ispred trafike. Koji je bio vaš? 👇\n\n3D animacija napravljena uz pomoć AI. Modeli (CC BY 4.0): Stojadin i Yugo 45 – Tomislav_Tomljenovic, Fiat 600 – niev, Renault 4 – yugengen, Lada Niva – mckechniegreg6 (Sketchfab).\n#jugonostalgija #yugoslavia #fica #stojadin #yugo",
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-jl-ulica-1985",
     "files": {
       "jl-ulica-1985.mp4": {
+        "asset_id": 966378690,
+        "name": "jl-ulica-1985.mp4",
+        "size": 7305824,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/966378690",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-jl-ulica-1985/jl-ulica-1985.mp4",
         "sha256": "1de21267749e4304a148e878c5e76d52024fed33550dc0d5ed5a3e4825842a89",
-        "size": 7305824
+        "role": "video"
       }
     },
-    "handed_over": "2026-12-29 18:10"
+    "handed_over": "2026-12-29 18:10",
+    "ingested": "2026-12-29 18:10"
   }
 }
