@@ -9,7 +9,7 @@
   "ai_label_meta": true,
   "runner": "actions",
   "profile": "istorija",
-  "status": "scheduled",
+  "status": "posted",
   "made": "2026-12-26",
   "platforms": "IG+FB+YouTube via Actions at the slot; TikTok inbox gets the voice-only file",
   "id": "ist-tuca-skupstina",
@@ -54,6 +54,58 @@
       "caption_to_paste": "Tuča u skupštini, februar 1924: radikal Mihailo Srećković optužio je demokratu Agatonovića da mu ćerka o državnom trošku uči klavir. Usledilo je „Ne diraj mi dete!“, guranje, pretres za revolver i let sa govornice. 🎹👊\nŠta je gore, stipendija za klavir ili tuča u skupštini? 👇\n#istorija #skupstina #srbija #1924 #istorijabezfiltera",
       "chat_message": "TikTok inbox: Tuča u skupštini zbog klavira (1924)\nOpen TikTok, tap the inbox notification, paste this caption, add a sound, turn the AI label ON (mandatory, never skip it), check Stitch/Duet/Comments are ON, Post.\n\nTuča u skupštini, februar 1924: radikal Mihailo Srećković optužio je demokratu Agatonovića da mu ćerka o državnom trošku uči klavir. Usledilo je „Ne diraj mi dete!“, guranje, pretres za revolver i let sa govornice. 🎹👊\nŠta je gore, stipendija za klavir ili tuča u skupštini? 👇\n#istorija #skupstina #srbija #1924 #istorijabezfiltera",
       "at": "2026-12-29 19:39"
+    },
+    "instagram": {
+      "status": "published",
+      "id": "18349817062273768",
+      "url": "https://www.instagram.com/reel/DhixT7SSxI-/",
+      "at": "2026-12-29 19:56",
+      "first_comment": {
+        "status": "posted",
+        "id": "18146769184617200",
+        "text": "Da li ste znali za ovu priču? Koju priču da ispričamo sledeću? 👇"
+      }
+    },
+    "facebook": {
+      "status": "published",
+      "id": "1803478958003290",
+      "url": "https://www.facebook.com/reel/1803478958003290",
+      "scheduled_for": null,
+      "at": "2026-12-29 19:56",
+      "first_comment": {
+        "status": "posted",
+        "id": "1803478958003290_29443583242008907",
+        "text": "Da li ste znali za ovu priču? Koju priču da ispričamo sledeću? 👇"
+      }
+    },
+    "youtube": {
+      "status": "published",
+      "id": "piMsqOHvS8s",
+      "url": "https://youtube.com/shorts/piMsqOHvS8s",
+      "account": "Istorija bez filtera TV",
+      "playlists": [
+        "nothing to do"
+      ],
+      "at": "2026-12-29 19:56"
     }
-  }
+  },
+  "stories": {
+    "instagram": {
+      "status": "published",
+      "id": "18383268250214984",
+      "url": "https://www.instagram.com/stories/istorijabezfiltera/4063028703734084859",
+      "note": "cut to 59.5 s (stories max 60 s)",
+      "at": "2026-12-29 20:00"
+    },
+    "facebook": {
+      "status": "published",
+      "id": "2320279758704564",
+      "post_id": "1834023071195232",
+      "url": "https://www.facebook.com/stories/1478540475350326",
+      "timeline_unpublish": "200 {\"success\":true}",
+      "note": "cut to 59.5 s (stories max 60 s)",
+      "at": "2026-12-29 20:00"
+    }
+  },
+  "posted": "2026-12-29 20:00 CET"
 }

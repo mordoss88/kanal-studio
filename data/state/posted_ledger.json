@@ -2169,6 +2169,27 @@
    "video": "ktt-traktori-spajanje",
    "url": null,
    "status": "in-inbox-needs-tap"
+  },
+  {
+   "key": "istorija:instagram",
+   "sha256": "355cca4c6447ebbcc135ea1f3ba39d413f0e7c857cb41bd03c5dbc80f54e7b66",
+   "video": "ist-tuca-skupstina",
+   "url": "https://www.instagram.com/reel/DhixT7SSxI-/",
+   "status": "published"
+  },
+  {
+   "key": "istorija:facebook",
+   "sha256": "355cca4c6447ebbcc135ea1f3ba39d413f0e7c857cb41bd03c5dbc80f54e7b66",
+   "video": "ist-tuca-skupstina",
+   "url": "https://www.facebook.com/reel/1803478958003290",
+   "status": "published"
+  },
+  {
+   "key": "istorija:youtube",
+   "sha256": "355cca4c6447ebbcc135ea1f3ba39d413f0e7c857cb41bd03c5dbc80f54e7b66",
+   "video": "ist-tuca-skupstina",
+   "url": "https://youtube.com/shorts/piMsqOHvS8s",
+   "status": "published"
   }
  ]
 }
