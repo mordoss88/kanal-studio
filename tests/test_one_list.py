@@ -104,6 +104,40 @@ class OneList(unittest.TestCase):
         self.assertEqual(ps._tiktok_score(v, self.live("Nešto sasvim drugo o kralju Milanu i kraljici Nataliji.", -21),
                                           store.parse_slot(v["scheduled"])), 0)
 
+    def inbox(self, vid, hours, caption=None, **extra):
+        at = (self.now + timedelta(hours=hours)).strftime("%Y-%m-%d %H:%M")
+        return self.video(vid, hours + 1, status="posted", publish={"tiktok": {"status": "in-inbox-needs-tap", "at": at}},
+                          **({"caption": caption} if caption else {}), **extra)
+
+    def test_inbox_videos_wait_longer_than_three_days(self):
+        """2026-12-29: the S2 finale, sent to the inbox 10 days before and never published, was not on the list."""
+        media = {"status": "ready", "files": {"a.mp4": {"asset_id": 7, "name": "a.mp4", "size": 2e6, "role": "video"},
+                                              "a-tiktok.mp4": {"asset_id": 8, "name": "a-tiktok.mp4", "size": 1e6, "role": "tiktok"}}}
+        self.inbox("finale", -24 * 10, media=media)
+        self.inbox("ages", -24 * 40)
+        self.video("unsent", -24 * 10, status="posted")
+        out = {"channels": {"istorija": {"tiktok": [self.live("Nešto sasvim drugo o kralju Milanu.", -24 * 60)]}}}
+        rows = ps.build_tiktok(out, self.now)
+        self.assertEqual([r["id"] for r in rows], ["finale"])
+        self.assertTrue(rows[0]["inbox"]); self.assertEqual(rows[0]["dl"]["asset"], 8); self.assertNotIn("maybe", rows[0])
+        # the pulled posts do not reach back to it, or there are none: it can't be checked, so it is not claimed
+        out["channels"]["istorija"]["tiktok"][0]["at"] = self.live("", -24 * 5)["at"]
+        self.assertEqual(ps.build_tiktok(out, self.now), [])
+        self.assertEqual(ps.build_tiktok({"channels": {}}, self.now), [])
+
+    def test_post_with_the_wrong_caption_is_flagged_not_hidden(self):
+        """S2 Part 8 went out with Part 9's caption, and Part 9 later with its own."""
+        cap = "Kampala Hearts S2 Part {}. {}"
+        self.inbox("p8", -24 * 6, cap.format(8, "Her dresses, his label: Brian stole the whole collection."), profile="lovelies")
+        p9 = self.inbox("p9", -24 * 5, cap.format(9, "Fashion Week, and the doctor finds two heartbeats."), profile="lovelies")
+        self.inbox("p10", -24 * 4 - 12, cap.format(10, "Kato marries Grace at last, and the water breaks."), profile="lovelies")
+        posts = [self.live(p9["caption"], -24 * 6 + 1, "first"), self.live(p9["caption"], -24 * 4, "second"),
+                 self.live("Something old and unrelated to all of this.", -24 * 20, "old")]
+        rows = {r["id"]: r for r in ps.build_tiktok({"channels": {"lovelies": {"tiktok": posts}}}, self.now)}
+        self.assertEqual(sorted(rows), ["p10", "p8"])
+        self.assertEqual(rows["p8"]["maybe"]["at"], posts[0]["at"])
+        self.assertNotIn("maybe", rows["p10"])      # one spare post explains one video only
+
 
 if __name__ == "__main__":
     unittest.main()

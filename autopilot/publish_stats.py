@@ -14,6 +14,7 @@ import os
 import re
 import shutil
 import sys
+import textwrap
 import zipfile
 from pathlib import Path
 
@@ -160,11 +161,11 @@ html{scrollbar-width:auto;scrollbar-color:var(--lime) var(--sf)}
 .chip .av{width:18px;height:18px;margin-right:6px;box-shadow:none}
 .sep{display:inline-block;width:12px}
 .dh{grid-column:1/-1;margin:14px 4px 0;font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;color:var(--lime)}.dh:first-child{margin-top:0}
-.pvb{font-size:14px;padding:10px 15px}.pvb b{margin-left:4px;opacity:.8}.pvb .ic{width:15px;height:15px;vertical-align:-2px}
+.pvb{font-size:14px;padding:10px 15px}.pvb b{margin-left:4px;opacity:.8}.pvb .ic{display:inline-block;width:15px;height:15px;vertical-align:-2px}
 .cap{white-space:pre-wrap;font-size:14px;line-height:1.45;padding:12px;border-radius:12px;box-shadow:var(--neoin);overflow-wrap:anywhere;user-select:all}
 a.chip{text-decoration:none;display:inline-flex;align-items:center}.chip.warn{background:var(--pink);color:#fff;border-color:var(--pink)}.pcard .bts .chip[disabled]{opacity:.7}
 .snd{font-size:13px;color:var(--mu)}.snd b{color:var(--tx);display:inline;margin:0}.bts{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
-.tt.dn{opacity:.45}.tip2{grid-column:1/-1;font-size:12.5px;color:var(--mu);padding:0 4px}.s-Onhold,.s-Overdue{background:var(--pink)}.s-Idea{background:#aab3c5}
+.tt.dn{opacity:.45}.pn.mb{display:block;color:var(--tx);border-left:3px solid var(--yel);padding-left:10px}.pn.mb a{display:inline;color:var(--lime);text-decoration:underline}.tip2{grid-column:1/-1;font-size:12.5px;color:var(--mu);padding:0 4px}.s-Onhold,.s-Overdue{background:var(--pink)}.s-Idea{background:#aab3c5}
 [data-theme=light] .dh{color:#6d6875}
 .cm .ctx{font-size:15px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
 .cm .lk{margin-left:8px;font-weight:800;color:var(--pink);white-space:nowrap}.cm .ph .tag{margin:0 0 0 8px}.cm .pn a{color:var(--mu);display:inline;-webkit-line-clamp:unset;font-weight:600}.cm .pn a:hover{color:var(--lime)}
@@ -282,9 +283,10 @@ function rows(){const out=[];for(const c of chans){if(ch!="all"&&ch!=c)continue;
 const chanId=n=>chans.find(c=>NAMES[c]==n)||"";
 // ---- Planned tab (2026-12-16): three views. next = only what is still to go out, by day; tiktok = the
 // TikTok posts Milos finishes by hand (caption to paste, sound, copy buttons); nodate = made/idea/on hold.
-const TT=D.tiktok||[];// Page opens on All channels (latest videos); Planned opens on TikTok to post (2026-12-17, Milos). #next / #nodate open those views.
-let pv="tiktok",ttShow=false,TL=[];
-if(["#tiktok","#next","#nodate"].includes(location.hash)){ch="planned";pv=location.hash.slice(1)}
+const TT=D.tiktok||[];// Page opens on All channels (latest videos); Planned opens on Waiting on TikTok, or TikTok to post when nothing waits. #waiting / #tiktok / #next / #nodate open those views.
+// Waiting on TikTok (2026-12-29, Milos): already in his TikTok inbox but not public; it opens first while it has videos.
+let pv="",ttShow=false,TL=[];
+if(["#waiting","#tiktok","#next","#nodate"].includes(location.hash)){ch="planned";pv=location.hash.slice(1)}
 let ttDone={};try{ttDone=JSON.parse(localStorage.tt_done||"{}")}catch(e){}
 // Videos sent with Post it on this device (2026-12-16): hide them from Next up at once, until a page
 // built after the post (D.at newer) shows the real state. Kept 2 days at most.
@@ -327,29 +329,31 @@ async function postNow(id){const st=PN[id]||{};if(st.busy)return;
  setTimeout(tick,4000)}
 function renderPlanned(){
  const now=Date.now(),NX=P.filter(x=>isNext(x)&&(x.status=="Overdue"||asDate(x.when)>now-6*36e5)),ND=P.filter(x=>!isNext(x));
- const open=TT.filter(x=>!ttDone[x.id]);
- const base={next:NX,tiktok:TT,nodate:ND}[pv]||NX;
- $("chips").innerHTML=[["tiktok","TikTok to post",open.length],["next","Next up",NX.length],["nodate","No date yet",ND.length]].map(([k,l,c])=>`<button class="chip pvb ${k==pv?"on":""}" data-pv="${k}">${k=="tiktok"?ICO("tiktok")+" ":""}${l} <b>${c}</b></button>`).join(" ");
+ const WT=TT.filter(x=>x.inbox),TP=TT.filter(x=>!x.inbox),left=L=>L.filter(x=>!ttDone[x.id]).length;
+ if(!pv)pv=left(WT)?"waiting":"tiktok";
+ const base={waiting:WT,next:NX,tiktok:TP,nodate:ND}[pv]||NX;
+ $("chips").innerHTML=[["waiting","Waiting on TikTok",left(WT)],["tiktok","TikTok to post",left(TP)],["next","Next up",NX.length],["nodate","No date yet",ND.length]].map(([k,l,c])=>`<button class="chip pvb ${k==pv?"on":""}" data-pv="${k}">${k=="tiktok"||k=="waiting"?ICO("tiktok")+" ":""}${l} <b>${c}</b></button>`).join(" ");
  const chs=[...new Set(base.map(x=>x.channel))];if(pc!="all"&&!chs.includes(pc))pc="all";
  $("chips2").innerHTML=["all",...chs].map(c=>`<button class="chip ${c==pc?"on":""}" data-pc="${c}">${c=="all"?"All channels":AV(chanId(c))+c}</button>`).join(" ")
   +(pv=="next"?'<span class=sep></span>'+["all",...new Set(base.flatMap(x=>x.platforms||[]))].map(p=>pchip(p,p==pp,"pp")).join(" "):"")
-  +(pv=="tiktok"&&TT.length>open.length?`<span class=sep></span><button class="chip ${ttShow?"on":""}" data-tts=1>Show ticked (${TT.length-open.length})</button>`:"");
+  +((pv=="tiktok"||pv=="waiting")&&base.length>left(base)?`<span class=sep></span><button class="chip ${ttShow?"on":""}" data-tts=1>Show ticked (${base.length-left(base)})</button>`:"");
  const q=$("q").value.toLowerCase();
  let L=base.filter(x=>(pc=="all"||x.channel==pc)&&(pv!="next"||pp=="all"||(x.platforms||[]).includes(pp))&&(!q||(x.title+" "+x.channel+" "+(x.note||"")+" "+(x.caption||"")).toLowerCase().includes(q)));
  const cmp=(a,b)=>a<b?-1:a>b?1:0;L.sort((a,b)=>cmp(a.when||"9999",b.when||"9999")||cmp(a.channel,b.channel));
  const td=ymd(new Date()),cnt=f=>L.filter(f).length;
- if(pv=="tiktok"){
+ if(pv=="tiktok"||pv=="waiting"){const W=pv=="waiting";
   L=L.filter(x=>ttShow||!ttDone[x.id]);TL=L;
-  $("kpi").innerHTML=[["To post",cnt(x=>!ttDone[x.id])],["Today",cnt(x=>x.when.slice(0,10)==td&&!ttDone[x.id])],["In your inbox",cnt(x=>x.inbox&&!ttDone[x.id])]].map(([a,b])=>`<div class=k><b>${b}</b><span>${a}</span></div>`).join("");
-  $("list").innerHTML=L.length?`<div class=tip2>Posted videos leave this list by themselves at the next update (↻). Tick one to hide it right away. Always: AI label ON · Stitch, Duet, Comments ON · sound from the app · 5 hashtags at most.</div>`+byDay(L,(x)=>{const i=TL.indexOf(x),dn=ttDone[x.id];
+  $("kpi").innerHTML=(W?[["Waiting",cnt(x=>!ttDone[x.id])],["Older than 1 day",cnt(x=>now-asDate(x.sent||x.when)>864e5&&!ttDone[x.id])],["Maybe posted",cnt(x=>x.maybe&&!ttDone[x.id])]]:[["To post",cnt(x=>!ttDone[x.id])],["Today",cnt(x=>x.when.slice(0,10)==td&&!ttDone[x.id])],["By hand",cnt(x=>x.mode=="hand"&&!ttDone[x.id])]]).map(([a,b])=>`<div class=k><b>${b}</b><span>${a}</span></div>`).join("");
+  $("list").innerHTML=L.length?`<div class=tip2>${W?"These are in your TikTok inbox but not public yet. If the inbox notification is gone, download the video and upload it from your phone. ":""}Posted videos leave this list by themselves at the next update (↻). Tick one to hide it right away. Always: AI label ON · Stitch, Duet, Comments ON · sound from the app · 5 hashtags at most.</div>`+byDay(L,(x)=>{const i=TL.indexOf(x),dn=ttDone[x.id];
    return `<div class="row pcard tt ${dn?"dn":""}" style="--c:var(--lime)">
-   <div class=ph>${AV(x.cid,"tiktok")||AV(x.cid)}<span class=pch>${esc(x.channel)}</span><span class="st s-${x.inbox?"Scheduled":x.mode=="hand"?"Made":"Planned"}">${x.inbox?"in your inbox":x.mode=="hand"?"post by hand":"inbox ~1 h before"}</span></div>
+   <div class=ph>${AV(x.cid,"tiktok")||AV(x.cid)}<span class=pch>${esc(x.channel)}</span><span class="st s-${x.inbox?"Scheduled":x.mode=="hand"?"Made":"Planned"}">${x.inbox?"not public yet":x.mode=="hand"?"post by hand":"inbox ~1 h before"}</span></div>
    <b class=pt>${esc(x.title)}</b>
-   <div class=pw><b>${hm(asDate(x.when))}</b> · ${ago(asDate(x.when))}${x.len?" · "+Math.round(x.len)+" s":""}${x.cost?" · "+COST(x.cost):""}</div>
+   <div class=pw>${W&&x.sent?`Sent to your inbox <b>${ago(asDate(x.sent))}</b>`:`<b>${hm(asDate(x.when))}</b> · ${ago(asDate(x.when))}`}${x.len?" · "+Math.round(x.len)+" s":""}${x.cost?" · "+COST(x.cost):""}</div>
+   ${x.maybe?`<div class="pn mb">⚠ May already be up with the wrong caption: ${/^https:\/\//.test(x.maybe.url||"")?`<a href="${esc(x.maybe.url).replace(/"/g,"&quot;")}" target=_blank rel=noopener>check this post</a>`:"check the post"} “${esc(x.maybe.caption)}”. If it is this video, tap ✓ Posted.</div>`:""}
    <div class=cap>${esc(x.caption)}</div>
    ${x.tags_cut?`<div class=pn>Cut to 5 hashtags for TikTok (${x.tags_cut} removed).</div>`:""}
    <div class=snd>🎵 ${x.sound?"<b>"+esc(x.sound)+"</b>":"<span>"+esc(x.sound_hint||"Pick a trending sound in the app.")+"</span>"}</div>
-   <div class=bts><button class="chip on" data-cc="${i}">Copy caption</button>${x.sound?`<button class=chip data-cs="${i}">Copy sound name</button>`:""}<button class=chip data-td="${x.id}">${dn?"↩ Not posted":"✓ Posted"}</button></div></div>`}):'<div class=empty>Nothing to post on TikTok 🎉</div>';
+   <div class=bts><button class="chip on" data-cc="${i}">Copy caption</button>${x.sound?`<button class=chip data-cs="${i}">Copy sound name</button>`:""}${x.dl?`<a class=chip href="/.netlify/functions/video?for=tiktok&id=${encodeURIComponent(x.id)}" rel=noopener>⬇ Download${x.dl.mb?" ("+x.dl.mb+" MB)":""}</a>`:""}<button class=chip data-td="${x.id}">${dn?"↩ Not posted":"✓ Posted"}</button></div></div>`}):`<div class=empty>${W?"Nothing is waiting in your TikTok inbox 🎉":"Nothing to post on TikTok 🎉"}</div>`;
   return}
  const C={Idea:"mu","On hold":"pink",Made:"yel",Overdue:"pink",Scheduled:"grn"};
  $("kpi").innerHTML=(pv=="next"?[["Coming up",L.length],["Today",cnt(x=>x.when.slice(0,10)==td)],["Overdue",cnt(x=>x.status=="Overdue")]]:[["Made",cnt(x=>x.status=="Made")],["Ideas",cnt(x=>x.status=="Idea")],["On hold",cnt(x=>x.status=="On hold")]]).map(([a,b])=>`<div class=k><b>${b}</b><span>${a}</span></div>`).join("");
@@ -678,7 +682,8 @@ def render(out):
 STATUS = {"idea": "Idea", "script": "Idea", "ready": "Made", "scheduled": "Scheduled", "hold": "On hold",
           "on-hold": "On hold"}
 TT_DONE = ("published", "manual", "posted-by-hand", "private", "deleted")
-TT_BACK = timedelta(days=3)     # a TikTok not posted 3 days after its slot leaves the list
+TT_BACK = timedelta(days=3)     # a TikTok not sent or hand-posted 3 days after its slot leaves the list
+TT_WAIT = timedelta(days=30)    # ... but one that sits in the TikTok inbox stays on "Waiting on TikTok" this long
 # Default sound hints per TikTok account (a video's own "sound" field wins). Milos picks the sound in
 # the app: sounds added from the web or API get no reach (2026-12-02).
 TT_SOUNDS = {
@@ -760,15 +765,22 @@ def build_planned(now=None, out=None):
     return items
 
 
+def _asset(v, *roles):
+    """{"asset", "name", "mb"} of the video's Release file with the first of these roles; None without one."""
+    media = v.get("media") or {}
+    files = [f for f in (media.get("files") or {}).values() if f.get("asset_id")] if media.get("status") == "ready" else []
+    f = next((f for role in roles for f in files if f.get("role", "video") == role), None)
+    return f and {"asset": f["asset_id"], "name": f.get("name"), "mb": round((f.get("size") or 0) / 1e6, 1)}
+
+
 def _buttons(v):
     """Planned card buttons (2026-12-16): "dl" = the video's Release asset for Download (Netlify function
     video.js turns it into a short-lived GitHub link), "can_post" = Post it may start post.yml for it
     (queued for the Actions runner, which is the only one post_now accepts)."""
     out = {}
-    media = v.get("media") or {}
-    f = next((f for f in (media.get("files") or {}).values() if f.get("role", "video") == "video"), None)
-    if media.get("status") == "ready" and f and f.get("asset_id"):
-        out["dl"] = {"asset": f["asset_id"], "name": f.get("name"), "mb": round((f.get("size") or 0) / 1e6, 1)}
+    dl = _asset(v, "video")
+    if dl:
+        out["dl"] = dl
     if v.get("autopilot") and v.get("runner") == "actions" and out.get("dl"):
         out["can_post"] = True
     return out
@@ -848,10 +860,44 @@ def _tiktok_state(out):
         acc = v.get("tiktok_account") or cid
         if mode != "no" and acc:
             cands.append((v, acc, store.parse_slot(v.get("scheduled")), mode))
+    return cands, tiktok_matches([c[:3] for c in cands], _tiktok_rows(out, {c[1] for c in cands}))
+
+
+def _tiktok_rows(out, accounts):
+    """{account: its live TikTok posts}, also for an account whose posts show inside another channel."""
     shown = {c: (p or {}).get("tiktok") for c, p in ((out or {}).get("channels") or {}).items()}
-    live = tiktok_matches([c[:3] for c in cands],
-                          {acc: shown.get(acc) or shown.get(store.shown_as(acc)) for acc in {c[1] for c in cands}})
-    return cands, live
+    return {acc: shown.get(acc) or shown.get(store.shown_as(acc)) for acc in accounts}
+
+
+def _maybe_posted(cands, live, rows_by_account):
+    """{video id: live post} for inbox videos that may be up under another video's caption (Dec 2026:
+    S2 Part 8 went out with Part 9's caption). The sign: more live posts carry one video's caption than
+    that video needs. The spare post goes to the inbox video sent last before it, at most 3 days before."""
+    taken = {(acc, live[v["id"]].get("id")) for v, acc, _s, _m in cands if v["id"] in live}
+    sent = {}
+    for v, acc, _slot, _mode in cands:
+        res = (v.get("publish") or {}).get("tiktok") or {}
+        if v["id"] not in live and res.get("status") == "in-inbox-needs-tap":
+            sent.setdefault(acc, []).append((v["id"], store.parse_slot(res.get("at"))))
+    out, used = {}, set()
+    for v, acc, slot, _mode in cands:
+        own = live.get(v["id"])
+        if not own:
+            continue
+        spare = [r for r in rows_by_account.get(acc) or []
+                 if (acc, r.get("id")) not in taken | used and _tiktok_score(v, r, slot) >= 2]
+        group, pairs = spare + [own], []
+        for r in group:
+            at = stats_time(r.get("at"))
+            pairs += [(at - t, vid, r) for vid, t in sent.get(acc, [])
+                      if at and t and timedelta(0) <= at - t <= TT_BACK]
+        for _gap, vid, r in sorted(pairs, key=lambda p: p[:2]):
+            if len([x for x in group if (acc, x.get("id")) in used]) >= len(spare):
+                break
+            if vid not in out and (acc, r.get("id")) not in used:
+                out[vid] = r
+                used.add((acc, r.get("id")))
+    return out
 
 
 def build_tiktok(out, now=None):
@@ -859,14 +905,23 @@ def build_tiktok(out, now=None):
     video that still has to go out on TikTok, soonest first, with the caption to paste (5 hashtags at
     most) and a sound. A video leaves the list by itself once it shows up among the account's live
     TikTok posts (out["channels"][account]["tiktok"], pulled by stats), which was the bug in the old
-    page: it could not know what was already posted."""
+    page: it could not know what was already posted.
+    "inbox" rows are the page's "Waiting on TikTok" view (2026-12-29, Milos: the S2 finale was missing):
+    sent to the TikTok inbox but not public. They stay TT_WAIT, as long as the pulled posts reach back
+    that far; without pulled posts nothing can be checked, so then the short TT_BACK counts."""
     from .cli import tiktok_caption
     now = now or store.now_local()
     cands, live = _tiktok_state(out)
+    posts = _tiktok_rows(out, {c[1] for c in cands})
+    oldest = {acc: min((t for t in (stats_time(r.get("at")) for r in rs or []) if t), default=None)
+              for acc, rs in posts.items()}
+    maybe = _maybe_posted(cands, live, posts)
     rows = []
     for v, acc, slot, mode in cands:
         res = (v.get("publish") or {}).get("tiktok") or {}
-        if v.get("status") in ("hold", "on-hold") or not slot or slot < now - TT_BACK:
+        inbox = res.get("status") == "in-inbox-needs-tap"
+        first = max(oldest[acc], now - TT_WAIT) if inbox and oldest.get(acc) else now - TT_BACK
+        if v.get("status") in ("hold", "on-hold") or not slot or slot < min(first, now - TT_BACK):
             continue
         if v["id"] in live or res.get("status") in TT_DONE:
             continue
@@ -876,8 +931,17 @@ def build_tiktok(out, now=None):
                      "when": slot.strftime("%Y-%m-%d %H:%M"), "caption": tiktok_caption(caption),
                      "tags_cut": max(0, len(re.findall(r"#\w+", caption)) - 5),
                      "sound": v.get("sound") or "", "sound_hint": "" if v.get("sound") else TT_SOUNDS.get(acc, ""),
-                     "mode": mode, "inbox": res.get("status") == "in-inbox-needs-tap",
+                     "mode": mode, "inbox": inbox,
                      "len": v.get("length_tiktok_s") or v.get("length_s")})
+        dl = _asset(v, "tiktok", "video")
+        if dl:
+            rows[-1]["dl"] = dl
+        if inbox and res.get("at"):
+            rows[-1]["sent"] = res["at"]
+        if v["id"] in maybe:
+            r = maybe[v["id"]]
+            rows[-1]["maybe"] = {"url": r.get("url"), "at": r.get("at"),
+                                 "caption": textwrap.shorten((r.get("caption") or "").split("\n")[0], 60, placeholder="…")}
     return sorted(rows, key=lambda r: r["when"])
 
 

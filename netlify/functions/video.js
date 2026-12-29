@@ -1,6 +1,7 @@
 // Netlify Function "video": the dashboard's Download button on a planned video (2026-12-16).
 // GET ?id=<video id> -> 302 to a short-lived GitHub download link for that video's mp4 (Release asset).
-// Only videos listed in this site's stats.json "planned" with a "dl" asset can be fetched.
+// Only videos listed in this site's stats.json "planned" or "tiktok" with a "dl" asset can be fetched.
+// &for=tiktok (Waiting on TikTok, 2026-12-29) takes the "tiktok" row, whose file is the TikTok cut if there is one.
 // The repo is private, so it needs GITHUB_DISPATCH_TOKEN with "Contents: Read-only" (besides Actions).
 // Netlify functions can't send a whole video (6 MB limit), so GitHub serves the file itself.
 const REPO = "mordoss88/kanal-studio";
@@ -16,9 +17,10 @@ exports.handler = async (event) => {
   let item;
   try {
     const r = await fetch(SITE + "/stats.json", { headers: { "cache-control": "no-cache" } });
-    item = ((await r.json()).planned || []).find((x) => x.id === id);
+    const d = await r.json(), tt = (event.queryStringParameters || {}).for === "tiktok";
+    item = ((tt ? d.tiktok : d.planned) || []).find((x) => x.id === id);
   } catch (e) { return page(502, "Couldn't read the dashboard data. Try again in a minute."); }
-  if (!item || !item.dl || !/^\d+$/.test(String(item.dl.asset))) return page(404, "This video has no file to download yet (not handed over, or no longer planned).");
+  if (!item || !item.dl || !/^\d+$/.test(String(item.dl.asset))) return page(404, "This video has no file to download yet (not handed over, or no longer on the list).");
   const r = await fetch(`https://api.github.com/repos/${REPO}/releases/assets/${item.dl.asset}`, {
     redirect: "manual", headers: { authorization: "Bearer " + tok, accept: "application/octet-stream",
       "x-github-api-version": "2022-11-28", "user-agent": "kanal-studio-video" } });
