@@ -21,18 +21,29 @@
   "caption": "Kraljica Natalija Obrenović, maj 1891: vlada je šalje iz Beograda, žandarmi je guraju u kočije, a narod kamenicama zaustavlja kolonu kod Saborne crkve i vraća je kući na rukama. Iste noći vojska puca. 👑\nKo je kraljici naneo više zla: vlada koja ju je proterala ili sin koji joj je posle zabranio povratak? 👇\n\nInspiracija za ovaj video: priča „Nekoliko sekundi do mračnog beskraja“ našeg pratioca Nenada Nicovića. Hvala, Nenade! 🙏\nIzvori: Vreme (Istorijski muzej Srbije), „Male novine“ maj 1891.\n#istorija #kraljicanatalija #obrenovici #beograd #istorijabezfiltera",
   "note": "Outside the books. Inspired by follower Nenad Nicović's story (credited on screen at start and in caption). Sources: Vreme/Istorijski muzej Srbije, Male novine 1891. Work files shorts/srpska-istorija/natalija-proterivanje/. Veo hook clip $0.30. Milos approved v2 2026-12-29.",
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-ist-kraljica-natalija",
     "files": {
-      "ist-kraljica-natalija.mp4": {
-        "sha256": "9d14685383248492321b78fe1eebb375865ff05de07e33e0a3603cfea48f18e2",
-        "size": 29521599
-      },
       "ist-kraljica-natalija-tiktok.mp4": {
+        "asset_id": 963969308,
+        "name": "ist-kraljica-natalija-tiktok.mp4",
+        "size": 32140784,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/963969308",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-ist-kraljica-natalija/ist-kraljica-natalija-tiktok.mp4",
         "sha256": "232be632caf5b12c67a8150bb0f6136e9df975747be91833d6805e08c939d900",
-        "size": 32140784
+        "role": "tiktok"
+      },
+      "ist-kraljica-natalija.mp4": {
+        "asset_id": 963969522,
+        "name": "ist-kraljica-natalija.mp4",
+        "size": 29521599,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/963969522",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-ist-kraljica-natalija/ist-kraljica-natalija.mp4",
+        "sha256": "9d14685383248492321b78fe1eebb375865ff05de07e33e0a3603cfea48f18e2",
+        "role": "video"
       }
     },
-    "handed_over": "2026-12-29 09:57"
+    "handed_over": "2026-12-29 09:57",
+    "ingested": "2026-12-29 09:58"
   }
 }
