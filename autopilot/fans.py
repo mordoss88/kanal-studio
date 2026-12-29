@@ -68,9 +68,21 @@ def tally(comments):
     return out
 
 
-def people(cache, now=None):
-    """({days: ranked commenters}, {channel: comments without a name})."""
+def own_ids():
+    """Ids and lower-case names of Milos's own pages and channels: one commenting on another is not a fan."""
+    out = set()
+    for a in (store.secrets().get("accounts") or {}).values():
+        out |= {a.get("page_id"), a.get("ig_username"), a.get("page_name")}
+    for c in store.channels().values():
+        m, y = c.get("meta") or {}, c.get("youtube") or {}
+        out |= {m.get("page_id"), m.get("page_name"), *(m.get("page_aliases") or []), y.get("channel_id"), y.get("handle")}
+    return {str(x).lower() for x in out if x}
+
+
+def people(cache, now=None, own=None):
+    """({days: ranked commenters}, {channel: comments without a name}). own: see own_ids()."""
     from .top_comments import _when
+    own = own_ids() if own is None else own
     now = now or datetime.now(timezone.utc)
     lists, nameless = {}, {}
     for days in WINDOWS:
@@ -81,6 +93,8 @@ def people(cache, now=None):
                 if not who:
                     if not days:
                         nameless[c] = nameless.get(c, 0) + len(marks)
+                    continue
+                if who.lower() in own or name.lower() in own:
                     continue
                 for at, likes in marks:
                     if since and (_when(at) or since) <= since:
@@ -128,4 +142,6 @@ def subscribers(prev=None, notes=None):
             out += [s for s in prev or [] if s.get("c") == c]
             if notes is not None:
                 notes.append(f"{name} youtube subscribers: {e}")
+    own = own_ids()
+    out = [s for s in out if s["by"].lower() not in own and (s.get("url") or "").rsplit("/", 1)[-1].lower() not in own]
     return sorted(out, key=lambda s: s.get("at") or "", reverse=True)
