@@ -35,5 +35,15 @@
     },
     "handed_over": "2026-12-23 12:15",
     "ingested": "2026-12-23 12:15"
+  },
+  "publish": {
+    "tiktok": {
+      "status": "in-inbox-needs-tap",
+      "publish_id": "v_inbox_file~v2.7724715877560518657",
+      "note": "Open TikTok, tap the inbox notification, paste caption, turn ON the AI label (mandatory, never skip), check Stitch + Duet + Comments are ON, post.",
+      "caption_to_paste": "Kampala Hearts • Mama's 5 Rules for Dating a Mzungu 💔\n\"You want to date a mzungu? Sit down.\" 😂\nRule one: he eats matooke. Every. Single. Day.\nWhich rule is hardest? 👇\n#kampalahearts #ugandandrama #kampala #uganda #lovestory",
+      "chat_message": "TikTok inbox: Kampala Hearts Special: Mama's 5 Rules for Dating a Mzungu\nOpen TikTok, tap the inbox notification, paste this caption, add a sound, turn the AI label ON (mandatory, never skip it), check Stitch/Duet/Comments are ON, Post.\n\nKampala Hearts • Mama's 5 Rules for Dating a Mzungu 💔\n\"You want to date a mzungu? Sit down.\" 😂\nRule one: he eats matooke. Every. Single. Day.\nWhich rule is hardest? 👇\n#kampalahearts #ugandandrama #kampala #uganda #lovestory",
+      "at": "2026-12-29 14:23"
+    }
   }
 }
