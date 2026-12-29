@@ -85,11 +85,53 @@ def push_inbox(repo, vid, files, remote="origin", tries=4):
     raise SystemExit("Could not push to media-inbox (kept changing); try again")
 
 
+def merge_entry(base, theirs, ours):
+    """Three-way merge of one entry by field: a field we changed is ours, the rest is what main has now.
+    "publish" and "stats" are merged per platform."""
+    missing, out = object(), {}
+    for k in [*theirs, *(k for k in ours if k not in theirs)]:
+        b, t, o = (d.get(k, missing) for d in (base, theirs, ours))
+        if k in ("publish", "stats") and isinstance(t, dict) and isinstance(o, dict):
+            val = merge_entry(b if isinstance(b, dict) else {}, t, o)
+        elif k == "media" and isinstance(t, dict) and isinstance(o, dict) and t.get("status") == "ready" and \
+                {n: f.get("sha256") for n, f in (t.get("files") or {}).items()} == \
+                {n: f.get("sha256") for n, f in (o.get("files") or {}).items()}:
+            val = t   # ingest already moved these same files
+        else:
+            val = t if o == b else o
+        if val is not missing:
+            out[k] = val
+    return out
+
+
+def resolve_entries(repo):
+    """Finish a stopped rebase when only data/videos/*.json conflict. False: somebody has to look (caller aborts).
+    2026-12-28: a video handed over again while ingest wrote its first copy conflicts on every try."""
+    for _ in range(20):   # one round per replayed commit
+        paths = (git(repo, "diff", "--name-only", "--diff-filter=U", check=False) or "").splitlines()
+        if not paths:
+            return False
+        for p in paths:
+            sides = [git(repo, "show", f":{n}:{p}", check=False) for n in (1, 2, 3)]   # base, main, ours
+            if not (p.startswith("data/videos/") and p.endswith(".json") and all(sides)):
+                return False
+            store.save_json(repo / p, merge_entry(*map(json.loads, sides)))
+            git(repo, "add", "--", p)
+        if git(repo, "diff", "--cached", "--quiet", check=False) is not None:
+            step = "--skip"       # main already says the same
+        else:
+            step = "--continue"
+        if git(repo, "-c", "user.name=kanal-studio", "-c", "user.email=kanal-studio@users.noreply.github.com",
+               "rebase", step, env={"GIT_EDITOR": "true"}, check=False) is not None:
+            return True
+    return False
+
+
 def push_main(repo, paths, message, remote="origin", branch="main", tries=8):
     """Commit paths (one path or a list) in one commit and push it to branch.
     2026-12-13: a batch handoff pushes main every ~5 s, so the push can lose the race again and again.
     Each try rebases onto the newest main; the waits grow (2, 4 ... 14 s, ~1 min in all).
-    A failed rebase is aborted, so the next try starts clean."""
+    Conflicts inside video entries are merged by field; any other failed rebase is aborted, so the next try starts clean."""
     paths = [paths] if not isinstance(paths, (list, tuple)) else list(paths)
     rels = [str(p.relative_to(repo)) for p in paths]
     git(repo, "add", "--", *rels)
@@ -98,7 +140,7 @@ def push_main(repo, paths, message, remote="origin", branch="main", tries=8):
     git(repo, "-c", "user.name=kanal-studio", "-c", "user.email=kanal-studio@users.noreply.github.com",
         "commit", "-m", message, "--", *rels)
     for i in range(tries):
-        if git(repo, "pull", "--rebase", remote, branch, check=False) is None:
+        if git(repo, "pull", "--rebase", remote, branch, check=False) is None and not resolve_entries(repo):
             git(repo, "rebase", "--abort", check=False)
         elif git(repo, "-c", "push.negotiate=true", "push", remote, f"HEAD:{branch}", check=False) is not None:
             return True
