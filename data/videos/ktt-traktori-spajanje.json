@@ -17,14 +17,20 @@
   "source_video": "polj-traktori-spajanje",
   "platforms": "TikTok inbox, Milos posts from the app with a sound",
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-ktt-traktori-spajanje",
     "files": {
       "ktt-traktori-spajanje.mp4": {
+        "asset_id": 966102410,
+        "name": "ktt-traktori-spajanje.mp4",
+        "size": 5645309,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/966102410",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-ktt-traktori-spajanje/ktt-traktori-spajanje.mp4",
         "sha256": "d9ec67795d221e43beade4ea8b71176e943465ca38d1994335b80948ffb33105",
-        "size": 5645309
+        "role": "video"
       }
     },
-    "handed_over": "2026-12-29 17:12"
+    "handed_over": "2026-12-29 17:12",
+    "ingested": "2026-12-29 17:13"
   }
 }
