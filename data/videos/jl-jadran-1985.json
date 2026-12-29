@@ -1,0 +1,27 @@
+{
+  "profile": "jugolab",
+  "status": "ready",
+  "made": "2026-12-29",
+  "id": "jl-jadran-1985",
+  "title": "Jadran, 1985. (comic coast road, ex-YU cars, own ballad)",
+  "file": "ready/other/jadran-1985.mp4",
+  "length_s": 50,
+  "autopilot": false,
+  "autopilot_platforms": [],
+  "tiktok": "hand",
+  "sound": "Own song baked in (add no sound)",
+  "scheduled": "2026-12-31 13:00 CET",
+  "note": "Comic 2D coast road, fal-drawn pieces composited in code, our Lyria ballad in the file. Post as is, AI label on.",
+  "caption": "Jadran, 1985. Fića sa koferima na krovu, Stojadin sa Adria prikolicom, Jugo 45 i Katrca na magistrali u zalazak sunca. Pesma je naša, originalna. Crtež napravljen uz pomoć AI. Ko se seća ovih letovanja? 🌅\n\n#jugonostalgija #jadran #fica #yugo #retro",
+  "media": {
+    "status": "pending",
+    "release": "media-jl-jadran-1985",
+    "files": {
+      "jl-jadran-1985.mp4": {
+        "sha256": "68bc4e2c56608cd3758cec4043af085596f060222cf17e5e469e4fc7976036eb",
+        "size": 18364257
+      }
+    },
+    "handed_over": "2026-12-29 19:47"
+  }
+}
