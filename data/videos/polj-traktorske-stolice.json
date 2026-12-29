@@ -1,0 +1,31 @@
+{
+  "made": "2026-12-29",
+  "title": "Traktorske stolice (muzičke stolice sa traktorima i balama)",
+  "file": "ready/other/traktorske-stolice-720.mp4",
+  "length_s": 51,
+  "status": "ready",
+  "autopilot": false,
+  "runner": "actions",
+  "id": "polj-traktorske-stolice",
+  "profile": "poljoprivreda",
+  "caption": "Traktorske stolice 🚜🌾 Šest traktora, pet bala. Kad zatrubi, svako na svoju balu!\n\nKo bi dobio revanš: IMT ili Tomo? 👇\n\nIgra je izmišljena i namerno smešna (šala, nije test traktora). Tomo Vinković 420 je stvarno zglobni traktor, pa se savija na pola.\n3D modeli traktora napravljeni od fotografija: Nenad Stojkovic (CC BY 2.0), rom@nski photo (CC BY 2.0), Petar Milošević, SuperTank17, Andy Mabbett (CC BY-SA 3.0) i Dibko (CC BY-SA 4.0), Wikimedia Commons / Flickr. Napravljeno uz pomoć AI.\n\n#traktor #imt #rakovica #tomovinkovic #poljoprivreda",
+  "autopilot_platforms": [
+    "instagram",
+    "facebook",
+    "youtube"
+  ],
+  "tiktok": "no",
+  "platforms": "Poljo IG+FB+YouTube via Actions; TikTok copy = ktt-traktorske-stolice",
+  "first_comment": "Ko je trebalo da pobedi? IMT, Rakovica ili Ursus? 👇",
+  "media": {
+    "status": "pending",
+    "release": "media-polj-traktorske-stolice",
+    "files": {
+      "polj-traktorske-stolice.mp4": {
+        "sha256": "f602bc0a45386d9cbeec8645d47ef35edddeb1d96203fdcc76778143a4861b34",
+        "size": 8843321
+      }
+    },
+    "handed_over": "2026-12-29 21:58"
+  }
+}
