@@ -9,7 +9,7 @@
   "autopilot": false,
   "autopilot_platforms": [],
   "tiktok": "hand",
-  "sound": "Plavi orkestar – Goodbye Teens (or Suada)",
+  "sound": "Plavi orkestar – Suada",
   "note": "Silent cartoon 3D street at sunset; Milos adds a nostalgic YU song in the TikTok app. Captions ready/other/ulica-1985-opis.txt. AI label on.",
   "caption": "Jedno predvečerje 1985. Fića, Stojadin, Jugo, Katrca, Niva i APN ispred trafike. Koji je bio vaš? 👇\n\n3D animacija napravljena uz pomoć AI. Modeli (CC BY 4.0): Stojadin i Yugo 45 – Tomislav_Tomljenovic, Fiat 600 – niev, Renault 4 – yugengen, Lada Niva – mckechniegreg6 (Sketchfab).\n#jugonostalgija #yugoslavia #fica #stojadin #yugo",
   "media": {
@@ -28,5 +28,6 @@
     },
     "handed_over": "2026-12-29 18:10",
     "ingested": "2026-12-29 18:10"
-  }
+  },
+  "scheduled": "2026-12-30 18:00 CET"
 }
