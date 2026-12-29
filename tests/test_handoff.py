@@ -189,6 +189,34 @@ class Backend(unittest.TestCase):
         self.assertEqual(v1["media"]["status"], "ready")
         self.assertEqual(v1["media"]["files"]["v1.mp4"]["sha256"], handoff.sha256(self.root / "ready/v1.mp4"))
 
+    def test_handover_again_from_a_clone_that_has_not_pulled(self):
+        """The sending side of the same clash: main got the ingest and a post result, our clone still has "pending"."""
+        handoff.handoff("v1", entry=self.entries["v1"])
+        def ingested():   # what ingest and the robot write on main meanwhile
+            d = self.clone(f"robot{len(list(self.tmp.iterdir()))}")
+            p = d / "data/videos/v1.json"; v = store.load_json(p)
+            v["media"] = {**v["media"], "status": "ready", "ingested": "x"}
+            v["publish"] = {"facebook": {"status": "published"}}
+            store.save_json(p, v); sh(d, "git", "commit", "-qam", "ingest v1"); sh(d, "git", "push", "-q", "origin", "main")
+        ingested()
+        with mock.patch("time.sleep"):
+            handoff.handoff("v1", entry={"title": "same file, new title", "status": "scheduled",
+                                         "publish": {"youtube": {"status": "scheduled"}}})
+        v1 = json.loads(sh(self.origin, "git", "show", "main:data/videos/v1.json"))
+        self.assertEqual((v1["title"], v1["status"]), ("same file, new title", "scheduled"))
+        self.assertEqual(v1["media"]["status"], "ready")
+        self.assertEqual(v1["publish"], {"facebook": {"status": "published"}, "youtube": {"status": "scheduled"}})
+        # a different file: ours must win, so ingest takes the new one
+        ingested()
+        (self.root / "ready" / "v1.mp4").write_bytes(b"re-render" * 99)
+        with mock.patch("time.sleep"):
+            handoff.handoff("v1")
+        v1 = json.loads(sh(self.origin, "git", "show", "main:data/videos/v1.json"))
+        self.assertEqual(v1["media"]["status"], "pending")
+        self.assertEqual(v1["media"]["files"]["v1.mp4"]["sha256"], handoff.sha256(self.root / "ready/v1.mp4"))
+        self.assertEqual(v1["publish"]["facebook"]["status"], "published")
+        self.assertEqual(sh(self.work, "git", "status", "--porcelain"), "")
+
     def test_dry_run_and_size_limit(self):
         out = handoff.handoff("v1", dry_run=True, entry=self.entries["v1"])
         self.assertFalse((self.work / "data/videos/v1.json").exists())
