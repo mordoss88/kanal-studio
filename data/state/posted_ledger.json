@@ -2106,6 +2106,27 @@
    "video": "kh-s3-x12-mama-rules",
    "url": "https://youtube.com/shorts/gM-1FLdGogg",
    "status": "published"
+  },
+  {
+   "key": "poljoprivreda:instagram",
+   "sha256": "6ad1bd2bbd6aab1086a95e1885dcaa20c39b209c4e201c76c4ce73fb0c6dfcfe",
+   "video": "polj-kontinenti-trka",
+   "url": "https://www.instagram.com/reel/DhiWDDLhEal/",
+   "status": "published"
+  },
+  {
+   "key": "poljoprivreda:facebook",
+   "sha256": "6ad1bd2bbd6aab1086a95e1885dcaa20c39b209c4e201c76c4ce73fb0c6dfcfe",
+   "video": "polj-kontinenti-trka",
+   "url": "https://www.facebook.com/reel/926832677188685",
+   "status": "published"
+  },
+  {
+   "key": "poljoprivreda:youtube",
+   "sha256": "6ad1bd2bbd6aab1086a95e1885dcaa20c39b209c4e201c76c4ce73fb0c6dfcfe",
+   "video": "polj-kontinenti-trka",
+   "url": "https://youtube.com/shorts/vOA4wanrh-U",
+   "status": "published"
   }
  ]
 }

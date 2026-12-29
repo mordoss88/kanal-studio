@@ -1,7 +1,7 @@
 {
   "id": "polj-kontinenti-trka",
   "profile": "poljoprivreda",
-  "status": "scheduled",
+  "status": "posted",
   "made": "2026-12-24",
   "title": "Trka traktora sa svih kontinenata + IMT 539 nije startovao (3D)",
   "file": "ready/other/kontinenti-trka-poljo.mp4",
@@ -35,5 +35,59 @@
     "ingested": "2026-12-24 12:49"
   },
   "scheduled": "2026-12-29 16:00 CET",
-  "platforms": "Poljo IG+FB+YouTube via Actions; TikTok copy = ktt-kontinenti-trka"
+  "platforms": "Poljo IG+FB+YouTube via Actions; TikTok copy = ktt-kontinenti-trka",
+  "publish": {
+    "instagram": {
+      "status": "published",
+      "id": "18671385619061301",
+      "url": "https://www.instagram.com/reel/DhiWDDLhEal/",
+      "at": "2026-12-29 15:58",
+      "first_comment": {
+        "status": "posted",
+        "id": "18125087101759068",
+        "text": "Koji traktor da dodamo u sledeću trku? 👇"
+      }
+    },
+    "facebook": {
+      "status": "published",
+      "id": "926832677188685",
+      "url": "https://www.facebook.com/reel/926832677188685",
+      "scheduled_for": null,
+      "at": "2026-12-29 15:58",
+      "first_comment": {
+        "status": "posted",
+        "id": "926832677188685_1690992675858459",
+        "text": "Koji traktor da dodamo u sledeću trku? 👇"
+      }
+    },
+    "youtube": {
+      "status": "published",
+      "id": "vOA4wanrh-U",
+      "url": "https://youtube.com/shorts/vOA4wanrh-U",
+      "account": "Zanimljiva Poljoprivreda",
+      "playlists": [
+        "nothing to do"
+      ],
+      "at": "2026-12-29 15:58"
+    }
+  },
+  "stories": {
+    "instagram": {
+      "status": "published",
+      "id": "18362115409268717",
+      "url": "https://www.instagram.com/stories/zanimljivapoljoprivreda/4062909084419309566",
+      "note": "cut to 59.5 s (stories max 60 s)",
+      "at": "2026-12-29 16:02"
+    },
+    "facebook": {
+      "status": "published",
+      "id": "2384188162394326",
+      "post_id": "1196424952832722",
+      "url": "https://www.facebook.com/stories/1480478261825840",
+      "timeline_unpublish": "400 {\"error\":{\"message\":\"Unsupported post request. Object with ID '2384188162394326' does not exist, cannot be loaded due to",
+      "note": "cut to 59.5 s (stories max 60 s)",
+      "at": "2026-12-29 16:02"
+    }
+  },
+  "posted": "2026-12-29 16:02 CET"
 }
