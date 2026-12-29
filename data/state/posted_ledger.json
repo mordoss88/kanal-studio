@@ -2134,6 +2134,27 @@
    "video": "kiki-busoga-fun",
    "url": null,
    "status": "in-inbox-needs-tap"
+  },
+  {
+   "key": "lovelies:instagram",
+   "sha256": "0c271a4039a6d31454495e8f71e70e14245d919cf0f147a612e433c030eeed94",
+   "video": "kiki-busoga-fun",
+   "url": "https://www.instagram.com/reel/DhiqItNPYfw/",
+   "status": "published"
+  },
+  {
+   "key": "lovelies:facebook",
+   "sha256": "0c271a4039a6d31454495e8f71e70e14245d919cf0f147a612e433c030eeed94",
+   "video": "kiki-busoga-fun",
+   "url": "https://www.facebook.com/reel/1221187503791324",
+   "status": "published"
+  },
+  {
+   "key": "lovelies:youtube",
+   "sha256": "0c271a4039a6d31454495e8f71e70e14245d919cf0f147a612e433c030eeed94",
+   "video": "kiki-busoga-fun",
+   "url": "https://youtube.com/shorts/teSLoaYy6bk",
+   "status": "published"
   }
  ]
 }

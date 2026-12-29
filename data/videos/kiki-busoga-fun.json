@@ -2,7 +2,7 @@
   "id": "kiki-busoga-fun",
   "profile": "kiki",
   "title": "Where the Nile starts (Busoga fun)",
-  "status": "scheduled",
+  "status": "posted",
   "file": "ready/kiki/busoga-where-the-nile-starts.mp4",
   "length_s": 74.8,
   "made": "2026-11-27",
@@ -47,6 +47,58 @@
       "caption_to_paste": "The Nile starts HERE 🌊🇺🇬\nRafting, bungee, the giant embaire xylophone, rolex on the go and the warmest greetings in Uganda. Kodheyo? 😄\n\nBasoga, what did I miss? Drop it in the comments 👇\nAnd you… when are you coming to Busoga? ✈️\n\nAI-generated images, real places.\n#Busoga #Jinja #Uganda #SourceOfTheNile #VisitUganda",
       "chat_message": "TikTok inbox: Where the Nile starts (Busoga fun)\nOpen TikTok, tap the inbox notification, paste this caption, add a sound, turn the AI label ON (mandatory, never skip it), check Stitch/Duet/Comments are ON, Post.\n\nThe Nile starts HERE 🌊🇺🇬\nRafting, bungee, the giant embaire xylophone, rolex on the go and the warmest greetings in Uganda. Kodheyo? 😄\n\nBasoga, what did I miss? Drop it in the comments 👇\nAnd you… when are you coming to Busoga? ✈️\n\nAI-generated images, real places.\n#Busoga #Jinja #Uganda #SourceOfTheNile #VisitUganda",
       "at": "2026-12-29 18:23"
+    },
+    "instagram": {
+      "status": "published",
+      "id": "18224557798358438",
+      "url": "https://www.instagram.com/reel/DhiqItNPYfw/",
+      "at": "2026-12-29 18:53",
+      "first_comment": {
+        "status": "posted",
+        "id": "18237084175333021",
+        "text": "Basoga 👋 teach us one more Lusoga word in the comments!"
+      }
+    },
+    "facebook": {
+      "status": "published",
+      "id": "1221187503791324",
+      "url": "https://www.facebook.com/reel/1221187503791324",
+      "scheduled_for": null,
+      "at": "2026-12-29 18:53",
+      "first_comment": {
+        "status": "posted",
+        "id": "1221187503791324_1963520551298353",
+        "text": "Basoga 👋 teach us one more Lusoga word in the comments!"
+      }
+    },
+    "youtube": {
+      "status": "published",
+      "id": "teSLoaYy6bk",
+      "url": "https://youtube.com/shorts/teSLoaYy6bk",
+      "account": "Kiki Tells",
+      "playlists": [
+        "nothing to do"
+      ],
+      "at": "2026-12-29 18:54"
     }
-  }
+  },
+  "stories": {
+    "instagram": {
+      "status": "published",
+      "id": "18105490046436980",
+      "url": "https://www.instagram.com/stories/dramalovelies/4062997263067599893",
+      "note": "cut to 59.5 s (stories max 60 s)",
+      "at": "2026-12-29 18:57"
+    },
+    "facebook": {
+      "status": "published",
+      "id": "2198798700768050",
+      "post_id": "3015416788856879",
+      "url": "https://www.facebook.com/stories/1491062974088781",
+      "timeline_unpublish": "200 {\"success\":true}",
+      "note": "cut to 59.5 s (stories max 60 s)",
+      "at": "2026-12-29 18:58"
+    }
+  },
+  "posted": "2026-12-29 18:58 CET"
 }
