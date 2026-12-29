@@ -139,3 +139,10 @@ Dashboard tab "Top fans" (`autopilot/fans.py`): people with 2+ comments (Instagr
 name) and the newest YouTube subscribers whose subscriptions are public. No official API tells who liked a post, or who
 follows on Facebook, Instagram or TikTok. Every commenter's name sits only in the site's private Netlify Blobs
 (store `live`, key `fans`), never in git; `stats.json` gets just the lists the page shows.
+
+## Audience (2026-12-29)
+
+Dashboard tab "Audience" (`autopilot/audience.py`): top countries, cities, age and gender per account, in percent.
+Instagram and Facebook describe followers (100+ needed; Facebook has no age or gender), YouTube describes viewers of the
+last 90 days and needs the YouTube Analytics API switched on in the Google Cloud project. TikTok gives none of it to our
+login. Read again every 12 h; when an API refuses, the last good lists stay and the tab says why.
