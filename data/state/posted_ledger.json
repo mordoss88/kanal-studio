@@ -2078,6 +2078,13 @@
    "video": "kh-s3-x12-mama-rules",
    "url": null,
    "status": "in-inbox-needs-tap"
+  },
+  {
+   "key": "kombend:tiktok",
+   "sha256": "6ad1bd2bbd6aab1086a95e1885dcaa20c39b209c4e201c76c4ce73fb0c6dfcfe",
+   "video": "ktt-kontinenti-trka",
+   "url": null,
+   "status": "in-inbox-needs-tap"
   }
  ]
 }

@@ -32,5 +32,15 @@
     },
     "handed_over": "2026-12-24 12:49",
     "ingested": "2026-12-24 12:50"
+  },
+  "publish": {
+    "tiktok": {
+      "status": "in-inbox-needs-tap",
+      "publish_id": "v_inbox_file~v2.7724723519837456436",
+      "note": "Open TikTok, tap the inbox notification, paste caption, turn ON the AI label (mandatory, never skip), check Stitch + Duet + Comments are ON, post.",
+      "caption_to_paste": "Po jedan traktor sa svakog kontinenta, trka na 200 metara 🚜🏁 Favorit od 830 konja gubi... a IMT nije ni došao na start 😅\n\nKo bi pobedio da je IMT 539 stao na start? 👇\n\n3D simulacija po fabričkim podacima (najveća brzina, masa, snaga), nije pravi snimak. Izvori: John Deere 9RX i OECD testovi, tractordata.com, Guia Sobratema (Valtra A750), khetigaadi (Swaraj 855), tractor-specs.net (MF 165), Nebraska test (Ferguson TE20), nzhistory.govt.nz (Hilari na Južnom polu, 1958).\n3D modeli (CC BY 4.0, Sketchfab): socolouy (Claas Axion), superwortel (John Deere 9RX), Rick_modding_ (Valtra A750), sanjaysinghfazilka (Swaraj 855), heredita-scan (Massey Ferguson), kird3rf (Ferguson TE20). IMT 539: FS22 mod (STEVA; Baltich, Emrah, Xtveki, Rankelja99, Jovan89). Teksture: Poly Haven (CC0).\n\n#traktor #imt #trka #poljoprivreda #exyu",
+      "chat_message": "TikTok inbox: Trka traktora sa svih kontinenata + IMT 539 (3D)\nOpen TikTok, tap the inbox notification, paste this caption, add a sound, turn the AI label ON (mandatory, never skip it), check Stitch/Duet/Comments are ON, Post.\n\nPo jedan traktor sa svakog kontinenta, trka na 200 metara 🚜🏁 Favorit od 830 konja gubi... a IMT nije ni došao na start 😅\n\nKo bi pobedio da je IMT 539 stao na start? 👇\n\n3D simulacija po fabričkim podacima (najveća brzina, masa, snaga), nije pravi snimak. Izvori: John Deere 9RX i OECD testovi, tractordata.com, Guia Sobratema (Valtra A750), khetigaadi (Swaraj 855), tractor-specs.net (MF 165), Nebraska test (Ferguson TE20), nzhistory.govt.nz (Hilari na Južnom polu, 1958).\n3D modeli (CC BY 4.0, Sketchfab): socolouy (Claas Axion), superwortel (John Deere 9RX), Rick_modding_ (Valtra A750), sanjaysinghfazilka (Swaraj 855), heredita-scan (Massey Ferguson), kird3rf (Ferguson TE20). IMT 539: FS22 mod (STEVA; Baltich, Emrah, Xtveki, Rankelja99, Jovan89). Teksture: Poly Haven (CC0).\n\n#traktor #imt #trka #poljoprivreda #exyu",
+      "at": "2026-12-29 14:53"
+    }
   }
 }
