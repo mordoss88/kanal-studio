@@ -1,0 +1,26 @@
+{
+  "profile": "jugolab",
+  "status": "ready",
+  "made": "2026-12-29",
+  "id": "jl-ulica-1985",
+  "title": "Ulica, 1985. (cartoon 3D, ex-YU cars)",
+  "file": "ready/other/ulica-1985.mp4",
+  "length_s": 26,
+  "autopilot": false,
+  "autopilot_platforms": [],
+  "tiktok": "hand",
+  "sound": "Plavi orkestar – Goodbye Teens (or Suada)",
+  "note": "Silent cartoon 3D street at sunset; Milos adds a nostalgic YU song in the TikTok app. Captions ready/other/ulica-1985-opis.txt. AI label on.",
+  "caption": "Jedno predvečerje 1985. Fića, Stojadin, Jugo, Katrca, Niva i APN ispred trafike. Koji je bio vaš? 👇\n\n3D animacija napravljena uz pomoć AI. Modeli (CC BY 4.0): Stojadin i Yugo 45 – Tomislav_Tomljenovic, Fiat 600 – niev, Renault 4 – yugengen, Lada Niva – mckechniegreg6 (Sketchfab).\n#jugonostalgija #yugoslavia #fica #stojadin #yugo",
+  "media": {
+    "status": "pending",
+    "release": "media-jl-ulica-1985",
+    "files": {
+      "jl-ulica-1985.mp4": {
+        "sha256": "1de21267749e4304a148e878c5e76d52024fed33550dc0d5ed5a3e4825842a89",
+        "size": 7305824
+      }
+    },
+    "handed_over": "2026-12-29 18:10"
+  }
+}
