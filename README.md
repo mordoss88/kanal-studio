@@ -80,7 +80,7 @@ Slot times per channel are in `channels.json` `slots`.
 **One list of videos (2026-12-16).** Every video lives in `data/videos/<id>.json` in this repo and
 nowhere else: status, slot, caption, sound, what was posted where. The old `tracker/tracker.json` in the
 Video generation project files is retired; nothing reads or writes it. Profile and drama-series
-descriptions are in `data/tracker_extra.json`. The dashboard's Planned tab (Next up / TikTok to post /
+descriptions are in `data/tracker_extra.json`. The dashboard's Planned tab (Waiting on TikTok / TikTok to post / Next up /
 No date yet) is built from these files plus the platforms' live data at every stats run.
 
 - New video or changed fields: write the entry to a small JSON file and run
