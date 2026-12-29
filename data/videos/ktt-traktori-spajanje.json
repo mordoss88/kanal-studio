@@ -1,0 +1,30 @@
+{
+  "made": "2026-12-29",
+  "title": "Traktori spajanje: od 18 do 830 konja (merge igra)",
+  "file": "ready/other/traktori-spajanje-720.mp4",
+  "length_s": 52,
+  "status": "scheduled",
+  "autopilot": true,
+  "runner": "actions",
+  "scheduled": "2026-12-29 21:00 CET",
+  "caption": "Od 18 do ??? konja 🚜 Kako vi zovete svoj traktor? 👇 #traktor #imt #poljoprivreda #johndeere #balkan",
+  "id": "ktt-traktori-spajanje",
+  "profile": "kombend",
+  "autopilot_platforms": [
+    "tiktok"
+  ],
+  "tiktok": "inbox",
+  "source_video": "polj-traktori-spajanje",
+  "platforms": "TikTok inbox, Milos posts from the app with a sound",
+  "media": {
+    "status": "pending",
+    "release": "media-ktt-traktori-spajanje",
+    "files": {
+      "ktt-traktori-spajanje.mp4": {
+        "sha256": "d9ec67795d221e43beade4ea8b71176e943465ca38d1994335b80948ffb33105",
+        "size": 5645309
+      }
+    },
+    "handed_over": "2026-12-29 17:12"
+  }
+}
