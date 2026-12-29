@@ -43,11 +43,11 @@ class Alerts(unittest.TestCase):
 
     def test_comments_listed_once(self):
         state = Path(tempfile.mkdtemp()) / "seen.json"
-        rows = [{"page": "istorija", "platform": "facebook", "id": "c1", "post": "Post", "text": "Bravo", "time": "1", "ours": False}]
+        rows = [{"page": "istorija", "platform": "facebook", "id": "c1", "post": "Post 🚜\n\nmore", "text": "Bravo", "time": "1", "ours": False}]
         with mock.patch.object(comments, "STATE", state), mock.patch.object(comments, "collect", lambda: rows):
             out, res = alerts.comments()
             self.assertEqual(res["count"], 1)
-            self.assertIn("c1", self.calls[-1][2]["body"])
+            self.assertIn("`c1` on _Post 🚜 more_: Bravo", self.calls[-1][2]["body"])   # on one line
             out, res = alerts.comments()
             self.assertEqual(res["count"], 0)
 

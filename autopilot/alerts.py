@@ -111,7 +111,8 @@ def comments():
              "to factual questions, never political ones, hide only with Milos's OK.", ""]
     for r in sorted(rows, key=lambda r: r.get("time") or "")[:60]:
         text = (r["text"] or "").replace("\n", " ")[:200]
-        lines.append(f"- {r['page']} {r['platform']} `{r['id']}` on _{r['post'][:50]}_: {text}")
+        post = " ".join((r["post"] or "").split())[:50].strip()   # one line per comment, digest.py reads lines
+        lines.append(f"- {r['page']} {r['platform']} `{r['id']}` on _{post}_: {text}")
     out = report("alert-comments", f"New comments ({len(rows)})", "\n".join(lines), True)
     C.mark_seen([r["id"] for r in rows])   # listed once; the state file is committed back by the workflow
     return out, res
