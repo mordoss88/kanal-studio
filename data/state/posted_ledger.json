@@ -2190,6 +2190,13 @@
    "video": "ist-tuca-skupstina",
    "url": "https://youtube.com/shorts/piMsqOHvS8s",
    "status": "published"
+  },
+  {
+   "key": "kombend:tiktok",
+   "sha256": "0b3f85cfd8787122628781e2f3bc086a897e5dcbe37df7995863a1be2edcffa7",
+   "video": "ktt-traktori-spajanje",
+   "url": null,
+   "status": "in-inbox-needs-tap"
   }
  ]
 }

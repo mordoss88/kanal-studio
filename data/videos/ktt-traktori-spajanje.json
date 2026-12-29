@@ -1,37 +1,48 @@
 {
- "made": "2026-12-29",
- "title": "Traktori spajanje: od 18 do 830 konja (merge igra)",
- "file": "ready/other/traktori-spajanje-720.mp4",
- "length_s": 52,
- "status": "scheduled",
- "autopilot": true,
- "runner": "actions",
- "scheduled": "2026-12-29 21:00 CET",
- "caption": "Od 18 do ??? konja 🚜 Kako vi zovete svoj traktor? 👇 #traktor #imt #poljoprivreda #johndeere #balkan",
- "id": "ktt-traktori-spajanje",
- "profile": "kombend",
- "autopilot_platforms": [
-  "tiktok"
- ],
- "tiktok": "inbox",
- "source_video": "polj-traktori-spajanje",
- "platforms": "TikTok inbox, Milos posts from the app with a sound",
- "media": {
-  "status": "ready",
-  "release": "media-ktt-traktori-spajanje",
-  "files": {
-   "ktt-traktori-spajanje.mp4": {
-    "asset_id": 966886457,
-    "name": "ktt-traktori-spajanje.mp4",
-    "size": 5598497,
-    "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/966886457",
-    "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-ktt-traktori-spajanje/ktt-traktori-spajanje.mp4",
-    "sha256": "0b3f85cfd8787122628781e2f3bc086a897e5dcbe37df7995863a1be2edcffa7",
-    "role": "video"
-   }
+  "made": "2026-12-29",
+  "title": "Traktori spajanje: od 18 do 830 konja (merge igra)",
+  "file": "ready/other/traktori-spajanje-720.mp4",
+  "length_s": 52,
+  "status": "posted",
+  "autopilot": true,
+  "runner": "actions",
+  "scheduled": "2026-12-29 21:00 CET",
+  "caption": "Od 18 do ??? konja 🚜 Kako vi zovete svoj traktor? 👇 #traktor #imt #poljoprivreda #johndeere #balkan",
+  "id": "ktt-traktori-spajanje",
+  "profile": "kombend",
+  "autopilot_platforms": [
+    "tiktok"
+  ],
+  "tiktok": "inbox",
+  "source_video": "polj-traktori-spajanje",
+  "platforms": "TikTok inbox, Milos posts from the app with a sound",
+  "media": {
+    "status": "ready",
+    "release": "media-ktt-traktori-spajanje",
+    "files": {
+      "ktt-traktori-spajanje.mp4": {
+        "asset_id": 966886457,
+        "name": "ktt-traktori-spajanje.mp4",
+        "size": 5598497,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/966886457",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-ktt-traktori-spajanje/ktt-traktori-spajanje.mp4",
+        "sha256": "0b3f85cfd8787122628781e2f3bc086a897e5dcbe37df7995863a1be2edcffa7",
+        "role": "video"
+      }
+    },
+    "handed_over": "2026-12-29 19:53",
+    "ingested": "2026-12-29 19:53"
   },
-  "handed_over": "2026-12-29 19:53",
-  "ingested": "2026-12-29 19:53"
- },
- "note": " 2026-12-29 19:55: re-cut (nickname-only voice), old inbox upload v_inbox_file~v2.7724797110578726920 replaced, resent."
+  "note": " 2026-12-29 19:55: re-cut (nickname-only voice), old inbox upload v_inbox_file~v2.7724797110578726920 replaced, resent.",
+  "publish": {
+    "tiktok": {
+      "status": "in-inbox-needs-tap",
+      "publish_id": "v_inbox_file~v2.7724802975557978132",
+      "note": "Open TikTok, tap the inbox notification, paste caption, turn ON the AI label (mandatory, never skip), check Stitch + Duet + Comments are ON, post.",
+      "caption_to_paste": "Od 18 do ??? konja 🚜 Kako vi zovete svoj traktor? 👇 #traktor #imt #poljoprivreda #johndeere #balkan",
+      "chat_message": "TikTok inbox: Traktori spajanje: od 18 do 830 konja (merge igra)\nOpen TikTok, tap the inbox notification, paste this caption, add a sound, turn the AI label ON (mandatory, never skip it), check Stitch/Duet/Comments are ON, Post.\n\nOd 18 do ??? konja 🚜 Kako vi zovete svoj traktor? 👇 #traktor #imt #poljoprivreda #johndeere #balkan",
+      "at": "2026-12-29 20:01"
+    }
+  },
+  "posted": "2026-12-29 20:01 CET"
 }
