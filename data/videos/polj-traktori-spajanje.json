@@ -1,0 +1,32 @@
+{
+  "made": "2026-12-29",
+  "title": "Traktori spajanje: od 18 do 830 konja (merge igra)",
+  "file": "ready/other/traktori-spajanje-720.mp4",
+  "length_s": 52,
+  "status": "scheduled",
+  "autopilot": true,
+  "runner": "actions",
+  "scheduled": "2026-12-29 21:00 CET",
+  "caption": "Spoji dva ista traktora i dobiješ jači 🚜 Od Tomo Vinkovića 420 (18 KS) do... pogledaj do kraja!\n\nKako vi zovete svoj traktor? 👇\n\nSnaga (nazivna): TV 420 18 KS, IMT 533 35 KS, IMT 539 39 KS, Ursus C-360 52 KS, IMT 560 58 KS, Rakovica 65 63 KS, IMT 577 70 KS, John Deere 9RX 830 830 KS. Izvori: tractordata.com, deere.com, Wikipedia (IMT, IMR), auto-swiat.pl. Simulacija igre, 3D modeli traktora iz Farming Simulator modova.\n\n#traktor #imt #poljoprivreda #johndeere #balkan",
+  "id": "polj-traktori-spajanje",
+  "profile": "poljoprivreda",
+  "autopilot_platforms": [
+    "instagram",
+    "facebook",
+    "youtube"
+  ],
+  "tiktok": "no",
+  "platforms": "Poljo IG+FB+YouTube via Actions; TikTok copy = ktt-traktori-spajanje",
+  "first_comment": "Koji traktor fali u igri? 👇",
+  "media": {
+    "status": "pending",
+    "release": "media-polj-traktori-spajanje",
+    "files": {
+      "polj-traktori-spajanje.mp4": {
+        "sha256": "d9ec67795d221e43beade4ea8b71176e943465ca38d1994335b80948ffb33105",
+        "size": 5645309
+      }
+    },
+    "handed_over": "2026-12-29 17:11"
+  }
+}
