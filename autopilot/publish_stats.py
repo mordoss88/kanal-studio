@@ -213,6 +213,10 @@ a.chip{text-decoration:none;display:inline-flex;align-items:center}.chip.warn{ba
 .tr .no{font-size:20px;font-weight:900;color:var(--mu);text-align:center}.tr:nth-child(1) .no{color:var(--yel)}.tr:nth-child(2) .no{color:#d7dbe6}.tr:nth-child(3) .no{color:#e0a36b}
 .tr .tt2{font-weight:700;font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tr .pp{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:12px;color:var(--mu);margin-top:3px}.tr .pp a{color:var(--mu);text-decoration:none;display:inline-flex;align-items:center;gap:4px}.tr .pp a:hover{color:var(--lime)}.tr .pp .ic{width:13px;height:13px}
 .tr .vv{font-size:18px;font-weight:900;color:var(--lime);text-align:right;font-variant-numeric:tabular-nums}.tr .vv small{display:block;font-size:11px;color:var(--mu);font-weight:700}
+.aud h3{display:flex;align-items:center;gap:8px}.aud h3 .av{width:24px;height:24px;margin:0;flex:none}
+.ag{display:grid;gap:14px 26px;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr))}.ab h4{margin:4px 0 6px;font-size:13px;color:var(--mu)}
+.al{display:grid;grid-template-columns:1fr auto;gap:2px 8px;font-size:13.5px;margin:0 0 7px}.al span{min-width:0;overflow-wrap:anywhere}.al em{font-style:normal;font-weight:700;font-variant-numeric:tabular-nums}
+.al i{grid-column:1/-1;height:6px;border-radius:4px;background:var(--grid);overflow:hidden}.al i b{display:block;height:100%;border-radius:0 4px 4px 0;background:var(--c)}
 .fan a{color:var(--tx);text-decoration:none}.fan a:hover{color:var(--lime)}
 .paid{font-size:11px;font-weight:800;padding:2px 7px;border-radius:8px;background:var(--yel);color:#101010}
 @media(max-width:520px){.rc .rv{font-size:30px}.tr{grid-template-columns:26px 1fr auto;padding:10px}}
@@ -400,6 +404,27 @@ function renderFans(){
  <div class=rsec>💬 Comment the most · ${span}</div>`+(L.length?`<div class=tops>${L.slice(0,50).map((x,i)=>row(x,i,`<span>♥ ${n(x.likes)} on their comments</span><span>last ${t(x)}</span>`,n(x.n)+"<small>comments</small>")).join("")}</div>`:`<div class=empty>${D.fans?"Nobody with 2 or more comments here. Try a longer time.":"Top fans show up after the next stats update (↻)."}</div>`)
  +`<div class=rsec>🔔 Newest YouTube subscribers · ${span}</div>`+(N.length?`<div class=tops>${N.slice(0,50).map((x,i)=>row(x,i,"",`<small>${t(x)}</small>`)).join("")}</div>`:`<div class=empty>No public subscribers here.</div>`);
 }
+// ---- Audience (2026-12-29): countries, cities, age, gender per account (D.audience, autopilot/audience.py). Totals only.
+const REG=(()=>{try{return new Intl.DisplayNames(["en"],{type:"region"})}catch(e){return null}})();
+const cname=k=>{try{return /^[A-Z]{2}$/.test(k)&&k!="ZZ"&&REG?REG.of(k):k=="ZZ"?"Unknown":k}catch(e){return k}};
+const AWHY={small:"Not enough people yet. The platforms share this from about 100 followers or viewers.",permission:"The saved login may not read this yet. It needs a new sign-in with the insights permission.",api_off:"The YouTube Analytics API is still switched off in the Google Cloud project.",error:"The platform did not answer. It is tried again at the next update."};
+function renderAudience(){
+ const A=D.audience||[],cs=chans.filter(c=>A.some(x=>x.c==c));if(cmc!="all"&&!cs.includes(cmc))cmc="all";
+ const ps=GP.filter(p=>A.some(x=>x.p==p&&(cmc=="all"||x.c==cmc)));if(pl!="all"&&!ps.includes(pl))pl="all";
+ $("chips").innerHTML=["all",...ps].map(p=>pchip(p,p==pl,"p")).join(" ");
+ $("chips2").innerHTML=cs.length>1?["all",...cs].map(c=>`<button class="chip ${c==cmc?"on":""}" data-cmc="${c}">${c=="all"?"All channels":AV(c)+esc(NAMES[c]||c)}</button>`).join(" "):"";
+ const size=x=>((D.followers||{})[x.c]||{})[x.p]||0;
+ const L=A.filter(x=>(cmc=="all"||x.c==cmc)&&(pl=="all"||x.p==pl)).sort((a,b)=>!!(b.country||[]).length-!!(a.country||[]).length||size(b)-size(a));
+ const has=L.filter(x=>(x.country||[]).length),none=L.filter(x=>!(x.country||[]).length),top=has[0];
+ const pct=v=>(v>=10?Math.round(v):v)+"%";
+ const bars=(t,rows,f=x=>x,k=10)=>{if(!(rows||[]).length)return"";const m=Math.max(...rows.map(r=>r[1]));return `<div class=ab><h4>${t}</h4>${rows.slice(0,k).map(([l,v])=>`<div class=al title="${esc(f(l)).replace(/"/g,"&quot;")}: ${v}%"><span>${esc(f(l))}</span><em>${pct(v)}</em><i><b style="width:${Math.max(1,100*v/m)}%"></b></i></div>`).join("")}</div>`};
+ const lead=(x,k,f=y=>y)=>x&&(x[k]||[]).length?f([...x[k]].sort((a,b)=>b[1]-a[1])[0][0]):"–";
+ $("kpi").innerHTML=[["Top country",lead(top,"country",cname)],["Top city",lead(top,"city",s=>s.split(",")[0])],["Biggest age group",lead(has.find(x=>(x.age||[]).length),"age")],["Mostly",lead(has.find(x=>(x.gender||[]).length),"gender")]].map(([a,b])=>`<div class=k><b style="font-size:20px">${esc(b)}</b><span>${a}</span></div>`).join("");
+ $("list").innerHTML=`<div class=charts style="grid-template-columns:1fr">`+has.map(x=>`<div class="cc aud" style="--c:${VC(x.p)}"><h3>${AV(x.c)}${esc(NAMES[x.c]||x.c)} · ${PL[x.p]}</h3><div class=sub>${x.base=="viewers"?"Share of views and viewers, last 90 days":"Share of followers whose details are known ("+n(size(x))+" followers in all)"}${asDate(x.at)?" · read "+ago(asDate(x.at)):""}${x.why?" · "+AWHY[x.why]:""}</div><div class=ag>${bars("Countries",x.country,cname)}${bars("Cities",x.city)}${bars("Age",x.age)}${bars("Gender",x.gender)}</div>${x.p=="facebook"?"<div class=sub>Facebook shares no age or gender for Pages.</div>":""}</div>`).join("")
+ +(none.length?`<div class=cc><h3>No numbers yet</h3>${none.map(x=>`<div class=sub><b>${esc(NAMES[x.c]||x.c)} · ${PL[x.p]}:</b> ${AWHY[x.why]||AWHY.error}</div>`).join("")}</div>`:"")
+ +(D.audience?"":`<div class=empty>The audience shows up after the next stats update (↻).</div>`)
+ +`<div class=tip2>These are totals for the whole audience. No platform tells the age or gender of one follower. TikTok keeps this in its app: TikTok Studio, Analytics, Followers.</div></div>`;
+}
 // ---- Growth charts: followers & totals per day (D.daily, grows run by run) + views/likes by week posted (from posts)
 const GP=["facebook","youtube","instagram","tiktok"],VC=p=>`var(--v-${p})`;let gc="all",gmode=localStorage.gmode||"gain";
 const tip=document.createElement("div");tip.id="tip";document.body.appendChild(tip);
@@ -554,13 +579,14 @@ function renderRecords(){
 }
 let rz;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{if(ch=="growth")renderGrowth()},150)});
 function render(){
- $("tabs").innerHTML=["planned","all",...chans,"comments","fans","growth","records"].map(c=>`<button class="tab ${c==ch?"on":""}" data-c="${c}">${c=="all"||c=="planned"||c=="growth"||c=="comments"||c=="fans"||c=="records"?"":AV(c)}${c=="all"?"All channels":c=="records"?"🏆 Records":c=="comments"?"💬 Top comments":c=="fans"?"⭐ Top fans":c=="growth"?"📈 Growth charts":c=="planned"?"Planned videos ("+P.filter(isNext).length+")":NAMES[c]||c}</button>`).join("");
- const G=ch=="growth",FN2=ch=="fans",CM=ch=="comments"||FN2,R=ch=="records";$("live").style.display=$("sort").style.display=$("seg").style.display=ch=="planned"||G||CM||R?"none":"";$("range").style.display=ch=="planned"||G||CM?"none":"";$("psort").style.display="none";$("crange").style.display=CM?"":"none";$("q").placeholder=FN2?"Search people...":CM?"Search comments...":"Search videos...";
+ $("tabs").innerHTML=["planned","all",...chans,"comments","fans","audience","growth","records"].map(c=>`<button class="tab ${c==ch?"on":""}" data-c="${c}">${c=="all"||c=="planned"||c=="growth"||c=="comments"||c=="fans"||c=="audience"||c=="records"?"":AV(c)}${c=="all"?"All channels":c=="records"?"🏆 Records":c=="comments"?"💬 Top comments":c=="fans"?"⭐ Top fans":c=="audience"?"🌍 Audience":c=="growth"?"📈 Growth charts":c=="planned"?"Planned videos ("+P.filter(isNext).length+")":NAMES[c]||c}</button>`).join("");
+ const G=ch=="growth",FN2=ch=="fans",CM=ch=="comments"||FN2,R=ch=="records"||ch=="audience";$("live").style.display=$("sort").style.display=$("seg").style.display=ch=="planned"||G||CM||R?"none":"";$("range").style.display=ch=="planned"||G||CM?"none":"";$("psort").style.display="none";$("crange").style.display=CM?"":"none";$("q").placeholder=FN2?"Search people...":CM?"Search comments...":"Search videos...";
  $("q").style.display=$("view").style.display=G||R?"none":"";if(FN2)$("view").style.display="none";$("grange").style.display=$("gmode").style.display=G?"":"none";$("list").classList.toggle("gr",G||R);
  if(ch=="planned"){return renderPlanned()}
  if(G){return renderGrowth()}
  if(FN2){return renderFans()}
  if(CM){return renderComments()}
+ if(ch=="audience"){$("range").style.display="none";return renderAudience()}
  if(R){return renderRecords()}
  $("chips2").innerHTML="";
  const all=rows();
@@ -1058,6 +1084,19 @@ def top_comments(out):
     print(f"Top fans: {len(out['fans']['people'].get('0', []))} commenters, {len(out['fans']['subs'])} subscribers")
 
 
+def audience(out):
+    """Countries, cities, age and gender per account (audience.py). Never stops the deploy."""
+    from . import audience as aud, breakout
+    prev = []
+    try:
+        prev = (breakout.fetch_stats(PATH) or {}).get("audience") or []
+        out["audience"] = aud.build(out, prev)
+        print("Audience:", ", ".join(f"{r['c']}/{r['p']} {r.get('why') or 'ok'}" for r in out["audience"]) or "no logins")
+    except Exception as e:  # noqa: BLE001
+        out["audience"] = prev
+        out.setdefault("notes", []).append(f"audience: {type(e).__name__}")
+
+
 if __name__ == "__main__":
     out = stats.pull(write_tracker=False)   # the page build never rewrites data/videos
     out["planned"] = build_planned(out=out)
@@ -1066,6 +1105,7 @@ if __name__ == "__main__":
     add_promoted(out)
     hold_last_good(out)
     top_comments(out)
+    audience(out)
     history = breakouts(out)
     build(out, history)
     print(stats.summary(out)[-600:])
