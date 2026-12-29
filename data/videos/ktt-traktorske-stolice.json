@@ -1,0 +1,29 @@
+{
+  "made": "2026-12-29",
+  "title": "Traktorske stolice (muzičke stolice sa traktorima i balama)",
+  "file": "ready/other/traktorske-stolice-720.mp4",
+  "length_s": 51,
+  "status": "ready",
+  "autopilot": false,
+  "runner": "actions",
+  "id": "ktt-traktorske-stolice",
+  "profile": "kombend",
+  "autopilot_platforms": [
+    "tiktok"
+  ],
+  "tiktok": "inbox",
+  "source_video": "polj-traktorske-stolice",
+  "caption": "Traktorske stolice 🌾 Ko bi dobio revanš: IMT ili Tomo? 👇 (šala, izmišljena igra) #traktor #imt #rakovica #tomovinkovic #balkan",
+  "platforms": "TikTok inbox, Milos posts from the app with a sound",
+  "media": {
+    "status": "pending",
+    "release": "media-ktt-traktorske-stolice",
+    "files": {
+      "ktt-traktorske-stolice.mp4": {
+        "sha256": "f602bc0a45386d9cbeec8645d47ef35edddeb1d96203fdcc76778143a4861b34",
+        "size": 8843321
+      }
+    },
+    "handed_over": "2026-12-29 22:00"
+  }
+}
