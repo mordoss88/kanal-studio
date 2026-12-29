@@ -1,7 +1,7 @@
 {
   "id": "ta-differential",
   "profile": "tractoranatomy-yt",
-  "status": "ready",
+  "status": "scheduled",
   "made": "2026-12-22",
   "title": "How a differential works (Tractor Anatomy #8)",
   "file": "ready/tractor-anatomy/08-differential.mp4",
@@ -29,6 +29,16 @@
       }
     },
     "handed_over": "2026-12-28 23:52",
-    "ingested": "2026-12-28 23:53"
+    "ingested": "2026-12-28 23:59"
+  },
+  "publish": {
+    "youtube": {
+      "status": "scheduled",
+      "id": "ZFEzJmfmUjQ",
+      "url": "https://youtube.com/shorts/ZFEzJmfmUjQ",
+      "account": "Tractor Anatomy",
+      "at": "2026-12-28 23:53",
+      "publish_at": "2026-12-31 15:00"
+    }
   }
 }

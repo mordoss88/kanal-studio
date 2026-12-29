@@ -118,17 +118,20 @@ No date yet) is built from these files plus the platforms' live data at every st
 
 ## Daily checks as GitHub issues (step 5)
 
-- `runway.yml`, 08:47 Belgrade: `python -m autopilot.alerts runway`. Low schedule or material opens (or
-  comments on) the issue labelled `alert-runway`; it closes itself when everything is fine again.
+- `runway.yml`, 08:47 Belgrade: `python -m autopilot.alerts runway` writes low schedule or material into the
+  issue labelled `alert-runway`.
 - `comments.yml`, 19:47 Belgrade: `python -m autopilot.alerts comments` lists new Facebook/Instagram
-  comments on the issue labelled `alert-comments` and commits the seen list to `data/state/`.
-  Nothing is liked, answered or hidden automatically. Close the issue when you've gone through it.
-- Issue comments reach your phone through the GitHub app. Locally, without `GITHUB_REPOSITORY`, the
-  text is printed instead.
+  comments in the issue labelled `alert-comments` and commits the seen list to `data/state/`.
+  Nothing is liked, answered or hidden automatically.
+- **Emails (2026-12-28).** Runway, comments, breakouts, trends and weekly picks only edit their issue's text,
+  which sends no email. `autopilot/digest.py` puts what is new into one comment a day on the issue labelled
+  `daily-summary`, from the first stats run after 08:00 Belgrade. TikTok inbox, failed or overdue posts and
+  dead logins still email at once. Preview: `python -m autopilot.digest`.
+- Locally, without `GITHUB_REPOSITORY`, the text is printed instead.
 
 ## Breakout alerts (2026-12-09)
 
-`autopilot/breakout.py` runs inside every stats run. A live post up to 7 days old is compared only with the last 20 posts of the **same account on the same platform**: views at the same age (from `history.json`, which is deployed next to `stats.json` and read back next run), or, while that history is still thin, their median lifetime views. 🔥 breakout = 2x usual (1.5x the lifetime median), 🚀 viral = 5x, 💜 loved = likes+comments+shares per view at 2x usual. Each level is alerted once per post as a comment on the open GitHub issue labelled `alert-breakout`; the dashboard shows the badge and has a "Doing better than usual" sort. Tune with env `BREAKOUT_X`, `BREAKOUT_VIRAL_X`, `BREAKOUT_MIN_VIEWS` (default 100).
+`autopilot/breakout.py` runs inside every stats run. A live post up to 7 days old is compared only with the last 20 posts of the **same account on the same platform**: views at the same age (from `history.json`, which is deployed next to `stats.json` and read back next run), or, while that history is still thin, their median lifetime views. 🔥 breakout = 2x usual (1.5x the lifetime median), 🚀 viral = 5x, 💜 loved = likes+comments+shares per view at 2x usual. Each level is recorded once per post in the GitHub issue labelled `alert-breakout` and emailed in the daily summary; the dashboard shows the badge and has a "Doing better than usual" sort. Tune with env `BREAKOUT_X`, `BREAKOUT_VIRAL_X`, `BREAKOUT_MIN_VIEWS` (default 100).
 
 ## Top fans (2026-12-25)
 
@@ -136,3 +139,10 @@ Dashboard tab "Top fans" (`autopilot/fans.py`): people with 2+ comments (Instagr
 name) and the newest YouTube subscribers whose subscriptions are public. No official API tells who liked a post, or who
 follows on Facebook, Instagram or TikTok. Every commenter's name sits only in the site's private Netlify Blobs
 (store `live`, key `fans`), never in git; `stats.json` gets just the lists the page shows.
+
+## Audience (2026-12-29)
+
+Dashboard tab "Audience" (`autopilot/audience.py`): top countries, cities, age and gender per account, in percent.
+Instagram and Facebook describe followers (100+ needed; Facebook's API has no age or gender), YouTube describes viewers of the
+last 90 days and needs the YouTube Analytics API switched on in the Google Cloud project. TikTok gives none of it to our
+login. Read again every 12 h; when an API refuses, the last good lists stay and the tab says why.

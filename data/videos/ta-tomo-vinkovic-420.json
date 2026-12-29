@@ -1,7 +1,7 @@
 {
   "id": "ta-tomo-vinkovic-420",
   "profile": "tractoranatomy-yt",
-  "status": "ready",
+  "status": "scheduled",
   "made": "2026-12-28",
   "title": "A tiny tractor that bends in the middle: Tomo Vinković 420 (Tractor Anatomy #13)",
   "file": "ready/tractor-anatomy/13-tomo-vinkovic-420-bends.mp4",
@@ -13,7 +13,7 @@
   "tiktok": "no",
   "scheduled": "2027-01-06 15:00 CET",
   "caption": "A Tiny Tractor That Bends in the Middle (Tomo Vinković 420) #shorts\n\nTiny, one cylinder, and it bends in the middle. The Tomo Vinković 420 from Bjelovar, Croatia (then Yugoslavia) is still in demand decades after the factory closed.\n\n⚙️ Italian Lombardini diesel: 1 cylinder, 817 cc, about 18 hp, air-cooled (no radiator, no water)\n🔀 Articulated 4x4: all four wheels pull and the frame bends to slip through orchard and vineyard rows\n🔌 PTO + hydraulics for a tiller, mower or sprayer\n⚖️ Only 851 kg · built 1953-2003 · exported to Poland, Czechoslovakia and Portugal\n💶 Used today: about €2,500-4,650 (ads, December 2026)\n\nWhat would you pay for one? 👇\n\n3D model: FS22 mod \"Tomo Vinković 419\" by AcaDorcol312, Djordjevich, Bof, used with the authors' permission. Background: Poly Haven (CC0). 3D simulation, not real footage. Narration is an AI voice.\nSources: en.wikipedia.org/wiki/Tomo_Vinković (company), landwirt.com and bazos.sk listings (specs), Wikipedia (Lombardini)\n#tractor #articulated #yugoslavia #farming #shorts",
-  "note": "English cut of the Poljo Tomo Vinković 420 (same render, English labels over the Serbian, Charon). Planned Wed Jan 6 15:00; waits for Milos's OK.",
+  "note": "English cut of the Poljo Tomo Vinković 420 (same render, English labels over the Serbian, Charon). Milos OK 2026-12-28 22:52: YouTube natively scheduled.",
   "media": {
     "status": "ready",
     "release": "media-ta-tomo-vinkovic-420",
@@ -30,5 +30,15 @@
     },
     "handed_over": "2026-12-28 22:21",
     "ingested": "2026-12-28 22:21"
+  },
+  "publish": {
+    "youtube": {
+      "status": "scheduled",
+      "id": "yxSRdnxGpzE",
+      "url": "https://youtube.com/shorts/yxSRdnxGpzE",
+      "account": "Tractor Anatomy",
+      "at": "2026-12-28 23:53",
+      "publish_at": "2027-01-06 15:00"
+    }
   }
 }
