@@ -38,5 +38,15 @@
     },
     "handed_over": "2026-12-28 00:21",
     "ingested": "2026-12-28 00:22"
+  },
+  "publish": {
+    "tiktok": {
+      "status": "in-inbox-needs-tap",
+      "publish_id": "v_inbox_file~v2.7724777430862563346",
+      "note": "Open TikTok, tap the inbox notification, paste caption, turn ON the AI label (mandatory, never skip), check Stitch + Duet + Comments are ON, post.",
+      "caption_to_paste": "The Nile starts HERE 🌊🇺🇬\nRafting, bungee, the giant embaire xylophone, rolex on the go and the warmest greetings in Uganda. Kodheyo? 😄\n\nBasoga, what did I miss? Drop it in the comments 👇\nAnd you… when are you coming to Busoga? ✈️\n\nAI-generated images, real places.\n#Busoga #Jinja #Uganda #SourceOfTheNile #VisitUganda",
+      "chat_message": "TikTok inbox: Where the Nile starts (Busoga fun)\nOpen TikTok, tap the inbox notification, paste this caption, add a sound, turn the AI label ON (mandatory, never skip it), check Stitch/Duet/Comments are ON, Post.\n\nThe Nile starts HERE 🌊🇺🇬\nRafting, bungee, the giant embaire xylophone, rolex on the go and the warmest greetings in Uganda. Kodheyo? 😄\n\nBasoga, what did I miss? Drop it in the comments 👇\nAnd you… when are you coming to Busoga? ✈️\n\nAI-generated images, real places.\n#Busoga #Jinja #Uganda #SourceOfTheNile #VisitUganda",
+      "at": "2026-12-29 18:23"
+    }
   }
 }
