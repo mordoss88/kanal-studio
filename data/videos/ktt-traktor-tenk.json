@@ -33,5 +33,15 @@
     },
     "handed_over": "2026-12-27 19:54",
     "ingested": "2026-12-27 19:54"
+  },
+  "publish": {
+    "tiktok": {
+      "status": "in-inbox-needs-tap",
+      "publish_id": "v_inbox_file~v2.7724845331057362945",
+      "note": "Open TikTok, tap the inbox notification, paste caption, turn ON the AI label (mandatory, never skip), check Stitch + Duet + Comments are ON, post.",
+      "caption_to_paste": "Može li IMT da postane tenk? 😅 Odesa 1941. su to stvarno uradili. Oklopljeni IMT je šala. Da li bi IMT bio bolji tenk?\n#traktor #tenk #istorija #imt #exyu",
+      "chat_message": "TikTok inbox: Može li IMT da postane tenk? (3D)\nOpen TikTok, tap the inbox notification, paste this caption, add a sound, turn the AI label ON (mandatory, never skip it), check Stitch/Duet/Comments are ON, Post.\n\nMože li IMT da postane tenk? 😅 Odesa 1941. su to stvarno uradili. Oklopljeni IMT je šala. Da li bi IMT bio bolji tenk?\n#traktor #tenk #istorija #imt #exyu",
+      "at": "2026-12-29 22:45"
+    }
   }
 }
