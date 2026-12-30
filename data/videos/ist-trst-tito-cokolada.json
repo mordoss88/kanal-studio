@@ -1,0 +1,37 @@
+{
+  "autopilot": true,
+  "autopilot_platforms": [
+    "facebook",
+    "youtube",
+    "tiktok"
+  ],
+  "ai_label_meta": true,
+  "runner": "actions",
+  "profile": "istorija",
+  "status": "scheduled",
+  "made": "2026-12-30",
+  "platforms": "FB+YouTube now via Actions post_now; IG after Milos deletes the old IG reel by hand (API can't delete IG); TikTok inbox voice-only file",
+  "id": "ist-trst-tito-cokolada",
+  "title": "Šta povezuje Trst, Tita i fabriku čokolade?",
+  "file": "ready/istorija-bez-filtera/40-trst-tito-cokolada.mp4",
+  "file_tiktok": "ready/istorija-bez-filtera/40-trst-tito-cokolada-tiktok.mp4",
+  "length_s": 112.0,
+  "scheduled": "2026-12-30 20:30 CET",
+  "caption": "Šta povezuje Trst, Tita i fabriku čokolade? 🍫\n„Trst je naš!“ orilo se Beogradom, a Moša Pijade je američkoj ambasadorki u Rimu poručio da „nudi samo ono što je njeno“. Iza prostačke aluzije krila se istinita špijunska priča, a kraj nećete pogoditi.\nDa li je Pijade preterao? 👇\n#istorija #trst #tito #jugoslavija #istorijabezfiltera",
+  "note": "2026-12-30 replacement of ist-ambasadorka-dal (Milos: hook not relevant locally; new hook his idea 'Šta povezuje Trst, Tita i fabriku čokolade?'). Old FB reel + YT short deleted 20:27; old IG reel DhlXi1QRq6O needs hand delete; old TikTok made private by Milos. Old posts had FB 349 plays, IG 65 views, YT 0, no viewer comments.",
+  "media": {
+    "status": "pending",
+    "release": "media-ist-trst-tito-cokolada",
+    "files": {
+      "ist-trst-tito-cokolada.mp4": {
+        "sha256": "37bb7a99fe10d9b18cd0d0a7f893f7ace38791ba5734b60bfb42b179bc3ff043",
+        "size": 27768299
+      },
+      "ist-trst-tito-cokolada-tiktok.mp4": {
+        "sha256": "f39c1cfe8eb14883fd834ebe77b3a1b862357bb7835ebc15d6972f71b88fb901",
+        "size": 30475154
+      }
+    },
+    "handed_over": "2026-12-30 21:26"
+  }
+}
