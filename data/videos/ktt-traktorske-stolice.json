@@ -3,8 +3,8 @@
   "title": "Traktorske stolice (muzičke stolice sa traktorima i balama)",
   "file": "ready/other/traktorske-stolice-720.mp4",
   "length_s": 51,
-  "status": "ready",
-  "autopilot": false,
+  "status": "scheduled",
+  "autopilot": true,
   "runner": "actions",
   "id": "ktt-traktorske-stolice",
   "profile": "kombend",
@@ -31,5 +31,6 @@
     },
     "handed_over": "2026-12-29 22:00",
     "ingested": "2026-12-29 22:00"
-  }
+  },
+  "scheduled": "2027-01-02 16:00 CET"
 }
