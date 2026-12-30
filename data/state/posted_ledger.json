@@ -2309,6 +2309,27 @@
    "video": "ist-ambasadorka-dal",
    "url": "https://youtube.com/shorts/EHzKsY-P6zM",
    "status": "published"
+  },
+  {
+   "key": "istorija:facebook",
+   "sha256": "37bb7a99fe10d9b18cd0d0a7f893f7ace38791ba5734b60bfb42b179bc3ff043",
+   "video": "ist-trst-tito-cokolada",
+   "url": "https://www.facebook.com/reel/2237831136805458",
+   "status": "published"
+  },
+  {
+   "key": "istorija:youtube",
+   "sha256": "37bb7a99fe10d9b18cd0d0a7f893f7ace38791ba5734b60bfb42b179bc3ff043",
+   "video": "ist-trst-tito-cokolada",
+   "url": "https://youtube.com/shorts/LmZgrUZHACs",
+   "status": "published"
+  },
+  {
+   "key": "istorija:tiktok",
+   "sha256": "f39c1cfe8eb14883fd834ebe77b3a1b862357bb7835ebc15d6972f71b88fb901",
+   "video": "ist-trst-tito-cokolada",
+   "url": null,
+   "status": "in-inbox-needs-tap"
   }
  ]
 }
