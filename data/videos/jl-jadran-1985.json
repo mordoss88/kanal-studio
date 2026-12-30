@@ -1,6 +1,6 @@
 {
   "profile": "jugolab",
-  "status": "ready",
+  "status": "posted",
   "made": "2026-12-29",
   "id": "jl-jadran-1985",
   "title": "Jadran, 1985. (comic coast road, ex-YU cars, own ballad)",
@@ -29,5 +29,6 @@
     },
     "handed_over": "2026-12-29 19:47",
     "ingested": "2026-12-29 19:48"
-  }
+  },
+  "posted": "2026-12-30 11:36 CET"
 }
