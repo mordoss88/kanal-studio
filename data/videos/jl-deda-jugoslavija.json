@@ -1,6 +1,6 @@
 {
   "profile": "jugolab",
-  "status": "posted",
+  "status": "scheduled",
   "made": "2026-12-30",
   "id": "jl-deda-jugoslavija",
   "title": "Deda objašnjava Jugu (stickman, Vukajlija 'Jugoslavija')",
@@ -14,7 +14,7 @@
   "runner": "actions",
   "sound": "Tiha jugo-nostalgična muzika ispod glasa (po želji)",
   "scheduled": "2026-12-30 16:00 CET",
-  "note": "Stickman cartoon, two Gemini voices, photo-style AI pictures. Milos asked 2026-12-30 for 16:00 today on Jugo Lab. AI label on.",
+  "note": "Stickman cartoon, two Gemini voices, photo-style AI pictures. Milos asked 2026-12-30 for 16:00 today on Jugo Lab. AI label on. 2026-12-30: first post (16:00) deleted by Milos because the AI label was off; re-sent to inbox for a repost.",
   "caption": "Deda objašnjava unuku kakva je bila Juga 😂 Da li i vaš deda ovako priča?\n(Šala, deda malo preteruje 😄)\n\n#jugoslavija #jugonostalgija #deda #humor #sfrj",
   "media": {
     "status": "ready",
@@ -43,5 +43,5 @@
       "at": "2026-12-30 13:06"
     }
   },
-  "posted": "2026-12-30 16:00 CET"
+  "posted": null
 }
