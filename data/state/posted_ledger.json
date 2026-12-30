@@ -2288,6 +2288,27 @@
    "video": "ist-ambasadorka-dal",
    "url": null,
    "status": "in-inbox-needs-tap"
+  },
+  {
+   "key": "istorija:instagram",
+   "sha256": "7b3e2a23c71f3c8c738c2b37029e1b000125657732e912c6a1dc9bc93a32be6b",
+   "video": "ist-ambasadorka-dal",
+   "url": "https://www.instagram.com/reel/DhlXi1QRq6O/",
+   "status": "published"
+  },
+  {
+   "key": "istorija:facebook",
+   "sha256": "7b3e2a23c71f3c8c738c2b37029e1b000125657732e912c6a1dc9bc93a32be6b",
+   "video": "ist-ambasadorka-dal",
+   "url": "https://www.facebook.com/reel/1486427680314950",
+   "status": "published"
+  },
+  {
+   "key": "istorija:youtube",
+   "sha256": "7b3e2a23c71f3c8c738c2b37029e1b000125657732e912c6a1dc9bc93a32be6b",
+   "video": "ist-ambasadorka-dal",
+   "url": "https://youtube.com/shorts/EHzKsY-P6zM",
+   "status": "published"
   }
  ]
 }

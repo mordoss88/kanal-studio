@@ -9,7 +9,7 @@
   "ai_label_meta": true,
   "runner": "actions",
   "profile": "istorija",
-  "status": "scheduled",
+  "status": "posted",
   "made": "2026-12-26",
   "platforms": "IG+FB+YouTube via Actions at the slot; TikTok inbox gets the voice-only file",
   "id": "ist-ambasadorka-dal",
@@ -54,6 +54,58 @@
       "caption_to_paste": "„Trst je naš!“ U krizi oko Trsta Beograd je ključao, a Moša Pijade je američkoj ambasadorki Kler But Lus poručio da „nudi samo ono što je njeno“. 🕵️\nIza prostačke aluzije stajala je istinita priča: tokom rata britanska služba poslala joj je mladog agenta. Taj agent je kasnije napisao Čarlija i fabriku čokolade. 🍫\nDa li bi ovo mogla da bude scena iz filma o Džejmsu Bondu? 👇\n#istorija #trst #jugoslavija #roalddal #istorijabezfiltera",
       "chat_message": "TikTok inbox: Špijun koji je zaveo ambasadorku (Trst, Roald Dal)\nOpen TikTok, tap the inbox notification, paste this caption, add a sound, turn the AI label ON (mandatory, never skip it), check Stitch/Duet/Comments are ON, Post.\n\n„Trst je naš!“ U krizi oko Trsta Beograd je ključao, a Moša Pijade je američkoj ambasadorki Kler But Lus poručio da „nudi samo ono što je njeno“. 🕵️\nIza prostačke aluzije stajala je istinita priča: tokom rata britanska služba poslala joj je mladog agenta. Taj agent je kasnije napisao Čarlija i fabriku čokolade. 🍫\nDa li bi ovo mogla da bude scena iz filma o Džejmsu Bondu? 👇\n#istorija #trst #jugoslavija #roalddal #istorijabezfiltera",
       "at": "2026-12-30 18:38"
+    },
+    "instagram": {
+      "status": "published",
+      "id": "18147360049644315",
+      "url": "https://www.instagram.com/reel/DhlXi1QRq6O/",
+      "at": "2026-12-30 20:08",
+      "first_comment": {
+        "status": "posted",
+        "id": "18135358072915688",
+        "text": "Koju zanimljivu priču iz istorije biste voleli da vidite? Pišite u komentarima 👇"
+      }
+    },
+    "facebook": {
+      "status": "published",
+      "id": "1486427680314950",
+      "url": "https://www.facebook.com/reel/1486427680314950",
+      "scheduled_for": null,
+      "at": "2026-12-30 20:09",
+      "first_comment": {
+        "status": "posted",
+        "id": "1486427680314950_1863441658187977",
+        "text": "Koju zanimljivu priču iz istorije biste voleli da vidite? Pišite u komentarima 👇"
+      }
+    },
+    "youtube": {
+      "status": "published",
+      "id": "EHzKsY-P6zM",
+      "url": "https://youtube.com/shorts/EHzKsY-P6zM",
+      "account": "Istorija bez filtera TV",
+      "playlists": [
+        "nothing to do"
+      ],
+      "at": "2026-12-30 20:09"
     }
-  }
+  },
+  "stories": {
+    "instagram": {
+      "status": "published",
+      "id": "17933787303186239",
+      "url": "https://www.instagram.com/stories/istorijabezfiltera/4063759970284697736",
+      "note": "cut to 59.5 s (stories max 60 s)",
+      "at": "2026-12-30 20:13"
+    },
+    "facebook": {
+      "status": "published",
+      "id": "1753634016286564",
+      "post_id": "1973602790288900",
+      "url": "https://www.facebook.com/stories/1478540475350326",
+      "timeline_unpublish": "200 {\"success\":true}",
+      "note": "cut to 59.5 s (stories max 60 s)",
+      "at": "2026-12-30 20:13"
+    }
+  },
+  "posted": "2026-12-30 20:13 CET"
 }
