@@ -1,6 +1,6 @@
 {
   "profile": "jugolab",
-  "status": "ready",
+  "status": "posted",
   "made": "2026-12-29",
   "id": "jl-ulica-1985",
   "title": "Ulica, 1985. (cartoon 3D, ex-YU cars)",
@@ -29,5 +29,6 @@
     "handed_over": "2026-12-29 18:10",
     "ingested": "2026-12-29 18:10"
   },
-  "scheduled": "2026-12-30 18:00 CET"
+  "scheduled": "2026-12-30 18:00 CET",
+  "posted": "2026-12-29 23:30 CET"
 }
