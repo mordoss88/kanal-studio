@@ -1,7 +1,7 @@
 {
   "id": "polj-traktor-tenk",
   "profile": "poljoprivreda",
-  "status": "scheduled",
+  "status": "posted",
   "title": "Može li IMT da postane tenk? (Odesa 1941, 3D)",
   "file": "ready/other/traktor-u-tenk-9mb.mp4",
   "scheduled": "2026-12-30 16:00 CET",
@@ -35,5 +35,57 @@
     },
     "handed_over": "2026-12-27 19:52",
     "ingested": "2026-12-27 19:53"
-  }
+  },
+  "publish": {
+    "instagram": {
+      "status": "published",
+      "id": "18081854990476960",
+      "url": "https://www.instagram.com/reel/Dhk58L9BW3y/",
+      "at": "2026-12-30 15:50",
+      "first_comment": {
+        "status": "posted",
+        "id": "18517818229102088",
+        "text": "Šta mislite, od kog našeg traktora bi ispao najbolji tenk: IMT 560, Rakovica 65 ili IMT 533? 🚜"
+      }
+    },
+    "facebook": {
+      "status": "published",
+      "id": "1217555437517723",
+      "url": "https://www.facebook.com/reel/1217555437517723",
+      "scheduled_for": null,
+      "at": "2026-12-30 15:50",
+      "first_comment": {
+        "status": "posted",
+        "id": "1217555437517723_2174072833315259",
+        "text": "Šta mislite, od kog našeg traktora bi ispao najbolji tenk: IMT 560, Rakovica 65 ili IMT 533? 🚜"
+      }
+    },
+    "youtube": {
+      "status": "published",
+      "id": "vRbCsv1xVv0",
+      "url": "https://youtube.com/shorts/vRbCsv1xVv0",
+      "account": "Zanimljiva Poljoprivreda",
+      "playlists": [
+        "nothing to do"
+      ],
+      "at": "2026-12-30 15:50"
+    }
+  },
+  "stories": {
+    "instagram": {
+      "status": "published",
+      "id": "18154244503564866",
+      "url": "https://www.instagram.com/stories/zanimljivapoljoprivreda/4063628833428132369",
+      "at": "2026-12-30 15:52"
+    },
+    "facebook": {
+      "status": "published",
+      "id": "1163889399880650",
+      "post_id": "1200304809012727",
+      "url": "https://www.facebook.com/stories/1480478261825840",
+      "timeline_unpublish": "200 {\"success\":true}",
+      "at": "2026-12-30 15:52"
+    }
+  },
+  "posted": "2026-12-30 15:52 CET"
 }
