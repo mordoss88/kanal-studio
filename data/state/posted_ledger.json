@@ -2281,6 +2281,13 @@
    "video": "polj-traktor-tenk",
    "url": "https://youtube.com/shorts/vRbCsv1xVv0",
    "status": "published"
+  },
+  {
+   "key": "istorija:tiktok",
+   "sha256": "f3c03d58d946bff5331f5c24ce60f9f928182b6fec58209b14ec1cf7a3ce16aa",
+   "video": "ist-ambasadorka-dal",
+   "url": null,
+   "status": "in-inbox-needs-tap"
   }
  ]
 }

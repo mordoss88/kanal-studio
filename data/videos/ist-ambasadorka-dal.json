@@ -45,5 +45,15 @@
     },
     "handed_over": "2026-12-26 13:12",
     "ingested": "2026-12-26 13:13"
+  },
+  "publish": {
+    "tiktok": {
+      "status": "in-inbox-needs-tap",
+      "publish_id": "v_inbox_file~v2.7725152503360325633",
+      "note": "Open TikTok, tap the inbox notification, paste caption, turn ON the AI label (mandatory, never skip), check Stitch + Duet + Comments are ON, post.",
+      "caption_to_paste": "„Trst je naš!“ U krizi oko Trsta Beograd je ključao, a Moša Pijade je američkoj ambasadorki Kler But Lus poručio da „nudi samo ono što je njeno“. 🕵️\nIza prostačke aluzije stajala je istinita priča: tokom rata britanska služba poslala joj je mladog agenta. Taj agent je kasnije napisao Čarlija i fabriku čokolade. 🍫\nDa li bi ovo mogla da bude scena iz filma o Džejmsu Bondu? 👇\n#istorija #trst #jugoslavija #roalddal #istorijabezfiltera",
+      "chat_message": "TikTok inbox: Špijun koji je zaveo ambasadorku (Trst, Roald Dal)\nOpen TikTok, tap the inbox notification, paste this caption, add a sound, turn the AI label ON (mandatory, never skip it), check Stitch/Duet/Comments are ON, Post.\n\n„Trst je naš!“ U krizi oko Trsta Beograd je ključao, a Moša Pijade je američkoj ambasadorki Kler But Lus poručio da „nudi samo ono što je njeno“. 🕵️\nIza prostačke aluzije stajala je istinita priča: tokom rata britanska služba poslala joj je mladog agenta. Taj agent je kasnije napisao Čarlija i fabriku čokolade. 🍫\nDa li bi ovo mogla da bude scena iz filma o Džejmsu Bondu? 👇\n#istorija #trst #jugoslavija #roalddal #istorijabezfiltera",
+      "at": "2026-12-30 18:38"
+    }
   }
 }
