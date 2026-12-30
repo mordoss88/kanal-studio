@@ -17,14 +17,20 @@
   "note": "Stickman cartoon, two Gemini voices, photo-style AI pictures. Milos asked 2026-12-30 for 16:00 today on Jugo Lab. AI label on.",
   "caption": "Deda objašnjava unuku kakva je bila Juga 😂 Da li i vaš deda ovako priča?\n(Šala, deda malo preteruje 😄)\n\n#jugoslavija #jugonostalgija #deda #humor #sfrj",
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-jl-deda-jugoslavija",
     "files": {
       "jl-deda-jugoslavija.mp4": {
+        "asset_id": 971452181,
+        "name": "jl-deda-jugoslavija.mp4",
+        "size": 12555579,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/971452181",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-jl-deda-jugoslavija/jl-deda-jugoslavija.mp4",
         "sha256": "71c2efe9a43687ddd64af72d524713c5fdaa662a0d93576e05dadf9e80c7ca72",
-        "size": 12555579
+        "role": "video"
       }
     },
-    "handed_over": "2026-12-30 13:05"
+    "handed_over": "2026-12-30 13:05",
+    "ingested": "2026-12-30 13:05"
   }
 }
