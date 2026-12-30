@@ -35,5 +35,15 @@
     },
     "handed_over": "2026-12-23 12:16",
     "ingested": "2026-12-23 12:17"
+  },
+  "publish": {
+    "tiktok": {
+      "status": "in-inbox-needs-tap",
+      "publish_id": "v_inbox_file~v2.7725083187164121140",
+      "note": "Open TikTok, tap the inbox notification, paste caption, turn ON the AI label (mandatory, never skip), check Stitch + Duet + Comments are ON, post.",
+      "caption_to_paste": "Kampala Hearts • S3 Part 1: Two Names 💔\nSEASON 3 IS HERE 👶👶 Twins. Two grandmas. One birth form.\nMama wants Kato. Margaret wants Charles… and Kato had the pen 😱\nTeam Mama or Team Margaret? 👇\n#kampalahearts #ugandandrama #kampala #uganda #lovestory",
+      "chat_message": "TikTok inbox: Kampala Hearts S3 Part 1: Two Names\nOpen TikTok, tap the inbox notification, paste this caption, add a sound, turn the AI label ON (mandatory, never skip it), check Stitch/Duet/Comments are ON, Post.\n\nKampala Hearts • S3 Part 1: Two Names 💔\nSEASON 3 IS HERE 👶👶 Twins. Two grandmas. One birth form.\nMama wants Kato. Margaret wants Charles… and Kato had the pen 😱\nTeam Mama or Team Margaret? 👇\n#kampalahearts #ugandandrama #kampala #uganda #lovestory",
+      "at": "2026-12-30 14:08"
+    }
   }
 }
