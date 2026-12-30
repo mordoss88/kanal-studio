@@ -2239,6 +2239,27 @@
    "video": "kh-s3e01",
    "url": null,
    "status": "in-inbox-needs-tap"
+  },
+  {
+   "key": "lovelies:instagram",
+   "sha256": "4110f4c783cd9dcea9888368efc9377c304b0faf0e083278f51785ea52eee23d",
+   "video": "kh-s3e01",
+   "url": "https://www.instagram.com/reel/Dhk2z1mvS3a/",
+   "status": "published"
+  },
+  {
+   "key": "lovelies:facebook",
+   "sha256": "4110f4c783cd9dcea9888368efc9377c304b0faf0e083278f51785ea52eee23d",
+   "video": "kh-s3e01",
+   "url": "https://www.facebook.com/reel/1199490782561781",
+   "status": "published"
+  },
+  {
+   "key": "lovelies:youtube",
+   "sha256": "4110f4c783cd9dcea9888368efc9377c304b0faf0e083278f51785ea52eee23d",
+   "video": "kh-s3e01",
+   "url": "https://youtube.com/shorts/p6ztAQxfiKc",
+   "status": "published"
   }
  ]
 }
