@@ -159,6 +159,7 @@ html{scrollbar-width:auto;scrollbar-color:var(--lime) var(--sf)}
 .pn{font-size:12.5px;color:var(--mu);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .pcard .pls{margin-top:auto;display:flex;flex-wrap:wrap;gap:6px}.pcard .pls .tag{margin:0}
 .chip .av{width:18px;height:18px;margin-right:6px;box-shadow:none}
+.fl{align-self:center;font-size:12px;font-weight:700;color:var(--mu)}.fch b{margin-left:3px;opacity:.75}
 .sep{display:inline-block;width:12px}
 .dh{grid-column:1/-1;margin:14px 4px 0;font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;color:var(--lime)}.dh:first-child{margin-top:0}
 .pvb{font-size:14px;padding:10px 15px}.pvb b{margin-left:4px;opacity:.8}.pvb .ic{display:inline-block;width:15px;height:15px;vertical-align:-2px}
@@ -259,7 +260,7 @@ const IC={facebook:'<path d="M13.4 21v-7.3h2.5l.4-2.9h-2.9V9c0-.8.2-1.4 1.4-1.4h
  tiktok:'<path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6l.8.1V9.7a5.7 5.7 0 1 0 4.9 5.7V9.1a7.3 7.3 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.2-1.6z"/>'};
 const ICO=p=>IC[p]?`<svg class=ic viewBox="0 0 24 24" fill="currentColor">${IC[p]}</svg>`:(PL[p]||p);
 const pchip=(p,on,key)=>`<button class="chip pchip ${p} ${on?"on":""}" data-${key}="${p}" title="${p=="all"?"All platforms":PL[p]||p}">${p=="all"?"All":ICO(p)}</button>`;const PL={facebook:"Facebook",instagram:"Instagram",youtube:"YouTube",tiktok:"TikTok"};
-let sortv="new",ch=location.hash.slice(1)||"all",pl="all",ps="all",pp="all",pc="all";const isS=r=>r.publish_at&&new Date(r.publish_at)>Date.now();
+let sortv="new",ch=location.hash.slice(1)||"all",pl="all",ps="all",pp="all",pc="all";try{pc=sessionStorage.pc||"all"}catch(e){}const isS=r=>r.publish_at&&new Date(r.publish_at)>Date.now();
 const fmt=d=>new Date(d).toLocaleString("sv-SE",{timeZone:"Europe/Belgrade"}).slice(0,16);
 const AV=(c,p)=>{const a=(D.avatars||{})[c]||{};const u=p?a[p]:(a.instagram||a.facebook||a.youtube);return u?`<img class=${p?"mini":"av"} src="${u}">`:""};
 const TZ="Europe/Belgrade";
@@ -330,15 +331,20 @@ async function postNow(id){const st=PN[id]||{};if(st.busy)return;
 function renderPlanned(){
  const now=Date.now(),NX=P.filter(x=>isNext(x)&&(x.status=="Overdue"||asDate(x.when)>now-6*36e5)),ND=P.filter(x=>!isNext(x));
  const WT=TT.filter(x=>x.inbox),TP=TT.filter(x=>!x.inbox),left=L=>L.filter(x=>!ttDone[x.id]).length;
- if(!pv)pv=left(WT)?"waiting":"tiktok";
- const base={waiting:WT,next:NX,tiktok:TP,nodate:ND}[pv]||NX;
- $("chips").innerHTML=[["waiting","Waiting on TikTok",left(WT)],["tiktok","TikTok to post",left(TP)],["next","Next up",NX.length],["nodate","No date yet",ND.length]].map(([k,l,c])=>`<button class="chip pvb ${k==pv?"on":""}" data-pv="${k}">${k=="tiktok"||k=="waiting"?ICO("tiktok")+" ":""}${l} <b>${c}</b></button>`).join(" ");
- const chs=[...new Set(base.map(x=>x.channel))];if(pc!="all"&&!chs.includes(pc))pc="all";
- $("chips2").innerHTML=["all",...chs].map(c=>`<button class="chip ${c==pc?"on":""}" data-pc="${c}">${c=="all"?"All channels":AV(chanId(c))+c}</button>`).join(" ")
+ // Channel filter (2026-12-30, Milos): one choice for all four lists, with counts; it survives list switches and
+ // the page's own reloads (sessionStorage), and a fresh visit starts on All channels.
+ const chs=chans.map(c=>NAMES[c]||c).filter(c=>[...P,...TT].some(x=>x.channel==c));for(const x of[...P,...TT])if(!chs.includes(x.channel))chs.push(x.channel);
+ if(pc!="all"&&!chs.includes(pc))pc="all";
+ const inC=L=>pc=="all"?L:L.filter(x=>x.channel==pc);
+ if(!pv)pv=left(inC(WT))?"waiting":left(inC(TP))||pc=="all"?"tiktok":"next";
+ const all={waiting:WT,next:NX,tiktok:TP,nodate:ND}[pv]||NX,base=inC(all),num=L=>pv=="waiting"||pv=="tiktok"?left(L):L.length;
+ if(!base.some(x=>(x.platforms||[]).includes(pp)))pp="all";
+ $("chips").innerHTML=[["waiting","Waiting on TikTok",left(inC(WT))],["tiktok","TikTok to post",left(inC(TP))],["next","Next up",inC(NX).length],["nodate","No date yet",inC(ND).length]].map(([k,l,c])=>`<button class="chip pvb ${k==pv?"on":""}" data-pv="${k}">${k=="tiktok"||k=="waiting"?ICO("tiktok")+" ":""}${l} <b>${c}</b></button>`).join(" ");
+ $("chips2").innerHTML='<span class=fl>Channel</span>'+["all",...chs].map(c=>`<button class="chip fch ${c==pc?"on":""}" data-pc="${esc(c)}" aria-pressed=${c==pc}>${c=="all"?"All channels":AV(chanId(c))+esc(c)} <b>${num(c=="all"?all:all.filter(x=>x.channel==c))}</b></button>`).join(" ")
   +(pv=="next"?'<span class=sep></span>'+["all",...new Set(base.flatMap(x=>x.platforms||[]))].map(p=>pchip(p,p==pp,"pp")).join(" "):"")
   +((pv=="tiktok"||pv=="waiting")&&base.length>left(base)?`<span class=sep></span><button class="chip ${ttShow?"on":""}" data-tts=1>Show ticked (${base.length-left(base)})</button>`:"");
  const q=$("q").value.toLowerCase();
- let L=base.filter(x=>(pc=="all"||x.channel==pc)&&(pv!="next"||pp=="all"||(x.platforms||[]).includes(pp))&&(!q||(x.title+" "+x.channel+" "+(x.note||"")+" "+(x.caption||"")).toLowerCase().includes(q)));
+ let L=base.filter(x=>(pv!="next"||pp=="all"||(x.platforms||[]).includes(pp))&&(!q||(x.title+" "+x.channel+" "+(x.note||"")+" "+(x.caption||"")).toLowerCase().includes(q)));
  const cmp=(a,b)=>a<b?-1:a>b?1:0;L.sort((a,b)=>cmp(a.when||"9999",b.when||"9999")||cmp(a.channel,b.channel));
  const td=ymd(new Date()),cnt=f=>L.filter(f).length;
  if(pv=="tiktok"||pv=="waiting"){const W=pv=="waiting";
@@ -353,7 +359,7 @@ function renderPlanned(){
    <div class=cap>${esc(x.caption)}</div>
    ${x.tags_cut?`<div class=pn>Cut to 5 hashtags for TikTok (${x.tags_cut} removed).</div>`:""}
    <div class=snd>🎵 ${x.sound?"<b>"+esc(x.sound)+"</b>":"<span>"+esc(x.sound_hint||"Pick a trending sound in the app.")+"</span>"}</div>
-   <div class=bts><button class="chip on" data-cc="${i}">Copy caption</button>${x.sound?`<button class=chip data-cs="${i}">Copy sound name</button>`:""}${x.dl?`<a class=chip href="/.netlify/functions/video?for=tiktok&id=${encodeURIComponent(x.id)}" rel=noopener>⬇ Download${x.dl.mb?" ("+x.dl.mb+" MB)":""}</a>`:""}<button class=chip data-td="${x.id}">${dn?"↩ Not posted":"✓ Posted"}</button></div></div>`}):`<div class=empty>${W?"Nothing is waiting in your TikTok inbox 🎉":"Nothing to post on TikTok 🎉"}</div>`;
+   <div class=bts><button class="chip on" data-cc="${i}">Copy caption</button>${x.sound?`<button class=chip data-cs="${i}">Copy sound name</button>`:""}${x.dl?`<a class=chip href="/.netlify/functions/video?for=tiktok&id=${encodeURIComponent(x.id)}" rel=noopener>⬇ Download${x.dl.mb?" ("+x.dl.mb+" MB)":""}</a>`:""}<button class=chip data-td="${x.id}">${dn?"↩ Not posted":"✓ Posted"}</button></div></div>`}):`<div class=empty>${q?"No videos match":(W?"Nothing is waiting in your TikTok inbox":"Nothing to post on TikTok")+(pc=="all"?"":" for "+esc(pc))+" 🎉"}</div>`;
   return}
  const C={Idea:"mu","On hold":"pink",Made:"yel",Overdue:"pink",Scheduled:"grn"};
  $("kpi").innerHTML=(pv=="next"?[["Coming up",L.length],["Today",cnt(x=>x.when.slice(0,10)==td)],["Overdue",cnt(x=>x.status=="Overdue")]]:[["Made",cnt(x=>x.status=="Made")],["Ideas",cnt(x=>x.status=="Idea")],["On hold",cnt(x=>x.status=="On hold")]]).map(([a,b])=>`<div class=k><b>${b}</b><span>${a}</span></div>`).join("");
@@ -364,7 +370,7 @@ function renderPlanned(){
   ${t?`<div class=pw><b>${hm(t)}</b> · ${ago(t)}${due?" · tap ↻ to see if it went out":""}</div>`:""}
   ${x.note?`<div class=pn>${esc(x.note)}</div>`:""}
   <div class=pls>${(x.platforms||[]).map(p=>{const q=(x.ps||{})[p],m={done:"\u2713 ",inbox:"\u23f3 ",error:"\u2717 ",wait:""}[q]||"";return `<span class="tag ${PL[p]}${q=="done"?" pdone":""}" title="${q=="done"?"already posted":q||""}">${m}${PL[p]||p}</span>`}).join("")}${COST(x.cost)}</div>${acts(x)}</div>`};
- $("list").innerHTML=L.length?(pv=="next"?byDay(L,card):L.map(card).join("")):'<div class=empty>Nothing here</div>';
+ $("list").innerHTML=L.length?(pv=="next"?byDay(L,card):L.map(card).join("")):`<div class=empty>${q?"No videos match":"Nothing here"+(pc=="all"?"":" for "+esc(pc))}</div>`;
 }
 // ---- Top comments (2026-12-16): most liked comments on FB, IG and YouTube (D.top_comments, autopilot/top_comments.py),
 // filtered by when the comment was written. TikTok has no comments API, so it never shows here.
@@ -612,7 +618,7 @@ function render(){
   <div class=meta>${NAMES[r.c]||r.c} · ${fdt(r.at)} · ${n(r.likes)} likes · ${n(r.comments)} comments${r.shares!=null?" · "+n(r.shares)+" shares":""}${r.avg_watch_s!=null?` · <span title="average watched${r.hold_3s!=null?"; "+r.hold_3s+"% still watching at ~3 s":""}">⏱ ${r.avg_watch_s.toFixed(1)} s${r.watched_pct!=null?" ("+Math.round(r.watched_pct)+"%)":""}</span>`:""}${r.cost?" · "+COST(r.cost):""}</div></div>
   <div class=num>${isS(r)?'<span class="st s-Scheduled">Scheduled</span><small>'+nice(r.publish_at)+'</small>':n(r.views)+'<small>views</small>'}</div></div>`}).join(""):'<div class=empty>No videos match</div>';
 }
-document.addEventListener("click",e=>{const t=e.target.closest("button")||e.target;if(t.dataset.c){ch=t.dataset.c;pl="all";render()}if(t.dataset.p){pl=t.dataset.p;render()}if(t.dataset.s){ps=t.dataset.s;render()}if(t.dataset.pp){pp=t.dataset.pp;render()}if(t.dataset.pc){pc=t.dataset.pc;render()}if(t.dataset.cmc){cmc=t.dataset.cmc;render()}if(t.dataset.sort){sortv=t.dataset.sort;render()}if(t.dataset.gc){gc=t.dataset.gc;render()}if(t.dataset.gm){gmode=localStorage.gmode=t.dataset.gm;render()}if(t.dataset.pv){pv=t.dataset.pv;pc=pp="all";render()}if(t.dataset.tts){ttShow=!ttShow;render()}if(t.dataset.cc)copyText(TL[+t.dataset.cc].caption,t);if(t.dataset.cs)copyText(TL[+t.dataset.cs].sound.split(/ \(/)[0],t);if(t.dataset.pn)postNow(t.dataset.pn);if(t.dataset.td){const k=t.dataset.td;if(ttDone[k])delete ttDone[k];else ttDone[k]=Date.now();localStorage.tt_done=JSON.stringify(ttDone);render()}});
+document.addEventListener("click",e=>{const t=e.target.closest("button")||e.target;if(t.dataset.c){ch=t.dataset.c;pl="all";render()}if(t.dataset.p){pl=t.dataset.p;render()}if(t.dataset.s){ps=t.dataset.s;render()}if(t.dataset.pp){pp=t.dataset.pp;render()}if(t.dataset.pc){pc=t.dataset.pc;try{sessionStorage.pc=pc}catch(e){}render()}if(t.dataset.cmc){cmc=t.dataset.cmc;render()}if(t.dataset.sort){sortv=t.dataset.sort;render()}if(t.dataset.gc){gc=t.dataset.gc;render()}if(t.dataset.gm){gmode=localStorage.gmode=t.dataset.gm;render()}if(t.dataset.pv){pv=t.dataset.pv;pp="all";render()}if(t.dataset.tts){ttShow=!ttShow;render()}if(t.dataset.cc)copyText(TL[+t.dataset.cc].caption,t);if(t.dataset.cs)copyText(TL[+t.dataset.cs].sound.split(/ \(/)[0],t);if(t.dataset.pn)postNow(t.dataset.pn);if(t.dataset.td){const k=t.dataset.td;if(ttDone[k])delete ttDone[k];else ttDone[k]=Date.now();localStorage.tt_done=JSON.stringify(ttDone);render()}});
 ["q","range","live","psort","grange","crange"].forEach(i=>$(i).addEventListener("input",render));$("sort").addEventListener("input",e=>{sortv=e.target.value||"new";render()});
 const FN="/.netlify/functions/refresh";
 let busy=false;const say=t=>$("rmsg").textContent=t;const HINT="Numbers update by themselves every few minutes. Tap ↻ for right now.";
