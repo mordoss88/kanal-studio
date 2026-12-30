@@ -14,7 +14,7 @@
   "runner": "actions",
   "sound": "Tiha jugo-nostalgična muzika ispod glasa (po želji)",
   "scheduled": "2026-12-30 16:00 CET",
-  "note": "Stickman cartoon, two Gemini voices, photo-style AI pictures. Milos asked 2026-12-30 for 16:00 today on Jugo Lab. AI label on. 2026-12-30: first post (16:00) deleted by Milos because the AI label was off; re-sent to inbox for a repost.",
+  "note": "Stickman cartoon, two Gemini voices, photo-style AI pictures. Milos asked 2026-12-30 for 16:00 today on Jugo Lab. AI label on. 2026-12-30: first post (16:00) deleted by Milos because the AI label was off; re-sent to inbox for a repost. Old inbox publish_id v_inbox_file~v2.7725067253158250548 cleared.",
   "caption": "Deda objašnjava unuku kakva je bila Juga 😂 Da li i vaš deda ovako priča?\n(Šala, deda malo preteruje 😄)\n\n#jugoslavija #jugonostalgija #deda #humor #sfrj",
   "media": {
     "status": "ready",
@@ -33,15 +33,6 @@
     "handed_over": "2026-12-30 13:05",
     "ingested": "2026-12-30 13:05"
   },
-  "publish": {
-    "tiktok": {
-      "status": "in-inbox-needs-tap",
-      "publish_id": "v_inbox_file~v2.7725067253158250548",
-      "note": "Open TikTok, tap the inbox notification, paste caption, turn ON the AI label (mandatory, never skip), check Stitch + Duet + Comments are ON, post.",
-      "caption_to_paste": "Deda objašnjava unuku kakva je bila Juga 😂 Da li i vaš deda ovako priča?\n(Šala, deda malo preteruje 😄)\n\n#jugoslavija #jugonostalgija #deda #humor #sfrj",
-      "chat_message": "TikTok inbox: Deda objašnjava Jugu (stickman, Vukajlija 'Jugoslavija')\nOpen TikTok, tap the inbox notification, paste this caption, add a sound, turn the AI label ON (mandatory, never skip it), check Stitch/Duet/Comments are ON, Post.\n\nDeda objašnjava unuku kakva je bila Juga 😂 Da li i vaš deda ovako priča?\n(Šala, deda malo preteruje 😄)\n\n#jugoslavija #jugonostalgija #deda #humor #sfrj",
-      "at": "2026-12-30 13:06"
-    }
-  },
+  "publish": {},
   "posted": null
 }
