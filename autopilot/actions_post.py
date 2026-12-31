@@ -29,8 +29,10 @@ def tiktok_inbox_issue(entry):
     head, _, caption = msg.partition("\n\n")
     body = (f"{head}\n\nCaption to paste:\n\n```\n{caption.strip()}\n```\n\n"
             "Close this issue once it is posted.")
+    # the title is the email subject: the video's name, not its id (Milos 2026-12-31)
+    name = " ".join(head.split("\n")[0].removeprefix("TikTok inbox:").split()) or entry["video"]
     try:
-        alerts.report("tiktok-inbox", f"TikTok inbox: {entry['video']} waiting for you", body, True)
+        alerts.report("tiktok-inbox", f"TikTok inbox: {name[:200]}", body, True)
     except BaseException as e:  # noqa: BLE001  a failed ping must not hide the post result
         print(f"tiktok inbox issue failed: {e}", file=sys.stderr)
 
