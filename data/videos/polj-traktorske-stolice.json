@@ -3,7 +3,7 @@
   "title": "Traktorske stolice (muzičke stolice sa traktorima i balama)",
   "file": "ready/other/traktorske-stolice-720.mp4",
   "length_s": 51,
-  "status": "scheduled",
+  "status": "dropped",
   "autopilot": true,
   "runner": "actions",
   "id": "polj-traktorske-stolice",
@@ -34,5 +34,6 @@
     "handed_over": "2026-12-29 21:58",
     "ingested": "2026-12-29 21:59"
   },
-  "scheduled": "2027-01-02 16:00 CET"
+  "scheduled": "2027-01-02 16:00 CET",
+  "note": "2026-12-31 Milos: off Poljo, Jan 2 16:00 goes to the Belarus vs IMT 577 battle; chairs moved to Jugo Lab as jl-traktorske-stolice."
 }
