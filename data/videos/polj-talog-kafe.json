@@ -1,0 +1,33 @@
+{
+  "profile": "poljoprivreda",
+  "status": "scheduled",
+  "made": "2026-12-30",
+  "autopilot": true,
+  "autopilot_platforms": [
+    "instagram",
+    "facebook",
+    "youtube"
+  ],
+  "tiktok": "no",
+  "platforms": "IG+FB+YT via autopilot (Actions) live at the slot; advice, never Poljo TikTok",
+  "id": "polj-talog-kafe",
+  "title": "Talog od kafe: mit ili đubrivo?",
+  "file": "ready/zanimljiva-poljoprivreda/29-talog-kafe.mp4",
+  "length_s": 29.3,
+  "scheduled": "2027-01-05 19:30 CET",
+  "caption": "Talog od kafe ne zakiseljava zemlju. ☕\nKiselina ode u šoljicu, a debeo sloj taloga pravi koru i može da uspori rast biljaka. Pravo mesto mu je kompost, tanko i pomešano sa lišćem.\nGde vi bacate talog? 👇\n#kafa #kompost #bašta #borovnica #zanimljivapoljoprivreda",
+  "first_comment": "Da li stavljate talog od kafe u baštu? 👇",
+  "runner": "actions",
+  "note": "ElevenLabs Vuk voice (one-week EL trial). Milos 2026-12-31: advice every evening 19:30 from Jan 2.",
+  "media": {
+    "status": "pending",
+    "release": "media-polj-talog-kafe",
+    "files": {
+      "polj-talog-kafe.mp4": {
+        "sha256": "566843cbdbc7bcd741576cbf271f1f8da063b5d161c1b505319b3e9678801a22",
+        "size": 4148325
+      }
+    },
+    "handed_over": "2026-12-31 12:49"
+  }
+}
