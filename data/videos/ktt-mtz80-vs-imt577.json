@@ -17,20 +17,14 @@
   "caption": "Belorusija vs Jugoslavija: Belarus MTZ-80 protiv IMT 577, lancem ⛓️🚜 Ko je jači? A Belarus sa prednjom vučom? 👇\n3D simulacija po fabričkim podacima.\n#belarus #imt577 #traktor #exyu #poljoprivreda",
   "platforms": "TikTok inbox, Milos posts from the app with a sound",
   "media": {
-    "status": "ready",
+    "status": "pending",
     "release": "media-ktt-mtz80-vs-imt577",
     "files": {
       "ktt-mtz80-vs-imt577.mp4": {
-        "asset_id": 977735182,
-        "name": "ktt-mtz80-vs-imt577.mp4",
-        "size": 9436727,
-        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/977735182",
-        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-ktt-mtz80-vs-imt577/ktt-mtz80-vs-imt577.mp4",
-        "sha256": "79bc43cfeb97b154029772cc1f05acec592d04732e737bc5dc24e2f18e5dde29",
-        "role": "video"
+        "sha256": "019d1590942831c012f14b9ee9ba7089ada2d58c715428410cc7b7e252a89ea0",
+        "size": 9444992
       }
     },
-    "handed_over": "2026-12-31 12:43",
-    "ingested": "2026-12-31 12:43"
+    "handed_over": "2026-12-31 13:48"
   }
 }
