@@ -20,14 +20,20 @@
   "runner": "actions",
   "note": "ElevenLabs Vuk voice (one-week EL trial). Milos 2026-12-31: advice every evening 19:30 from Jan 2.",
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-polj-beli-luk-zima",
     "files": {
       "polj-beli-luk-zima.mp4": {
+        "asset_id": 977754217,
+        "name": "polj-beli-luk-zima.mp4",
+        "size": 3639972,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/977754217",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-polj-beli-luk-zima/polj-beli-luk-zima.mp4",
         "sha256": "1a54cb1d08d678a04adb7c2b5c9331c1475dfbc5e577dfc63f311ef0f145ba7f",
-        "size": 3639972
+        "role": "video"
       }
     },
-    "handed_over": "2026-12-31 12:47"
+    "handed_over": "2026-12-31 12:47",
+    "ingested": "2026-12-31 12:48"
   }
 }
