@@ -10,11 +10,11 @@
   "source_video": "polj-krompir-sladak",
   "title": "Krompir ti je sladak?",
   "file": "ready/zanimljiva-poljoprivreda/fast/03-krompir-sladak.mp4",
-  "scheduled": "2027-01-13 19:30 CET",
+  "scheduled": "2027-01-12 19:30 CET",
   "caption": "Ako ti je krompir sladak, bio je prehladno. 🥔\nDrži ga u mraku na oko 6-8 stepeni, a jabuke posebno, jer etilen kvari povrće.\nGde vi čuvate krompir preko zime, podrum ili trap? 👇\n#krompir #zimnica #podrum #srbija #zanimljivapoljoprivreda",
   "first_comment": "Da li vam se krompir nekad zasladio preko zime? 👇",
   "runner": "actions",
-  "note": "Backfill onto new FB page, 2/day (Milos 2026-12-13). Needs handoff + meta:poljo-fb in TOKENS_JSON. 2026-12-31: moved from Jan 3-5 to make room for new ElevenLabs advice (Milos: advice every evening 19:30).",
+  "note": "Backfill onto new FB page, 2/day (Milos 2026-12-13). Needs handoff + meta:poljo-fb in TOKENS_JSON. 2026-12-31: moved from Jan 3-5 to make room for new ElevenLabs advice (Milos: advice every evening 19:30). 2026-12-31: moved one day earlier (Milos: start advice Jan 1).",
   "media": {
     "status": "ready",
     "release": "media-pfb-krompir-sladak",
