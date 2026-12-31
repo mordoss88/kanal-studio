@@ -76,6 +76,11 @@ def _url(u):
     return u.replace("youtube.com/watch?v=", "youtube.com/shorts/").replace("youtu.be/", "youtube.com/shorts/")
 
 
+def find_post(index, p, r):
+    """What index ({_post_keys key: value}) holds for the live row r of platform p."""
+    return index.get((p, str(r.get("id")))) or (r.get("url") and index.get(("url", _url(r["url"]))))
+
+
 def attach(out, videos=None, tiktok_live=None):
     """Put "cost" on every posted row in out["channels"] that belongs to a known video, and return
     {video id: cost} for the Planned cards. tiktok_live = {video id: live TikTok row} (TikTok posts
@@ -97,7 +102,7 @@ def attach(out, videos=None, tiktok_live=None):
     for plats in (out.get("channels") or {}).values():
         for p, rows in plats.items():
             for r in rows:
-                c = index.get((p, str(r.get("id")))) or (r.get("url") and index.get(("url", _url(r["url"]))))
+                c = find_post(index, p, r)
                 if c:
                     r["cost"] = c
     return costs

@@ -4,6 +4,7 @@ Run from a clone of the repo, in the Video generation project:
 
   python3 -m autopilot.handoff <video-id> --from entry.json [--runner actions]   # new video / changed fields
   python3 -m autopilot.handoff <video-id> [--dry-run] [--no-push]               # files changed, entry as stored
+  python3 -m autopilot.handoff <video-id> --from entry.json      # a test: {"profile": "none", "title", "file"}, no caption
   python3 -m autopilot.handoff --verify     # queued copies still equal to the files in project files?
 
 1. Pushes the mp4 (and the optional TikTok cut, "file_tiktok") to the
@@ -25,6 +26,9 @@ from .gitops import INBOX, build_tree, commit_tree, fetch_inbox, git
 
 MAX_BYTES = 100 * 1000 * 1000
 WARN_BYTES = 50 * 1000 * 1000
+
+
+NO_ACCOUNT = "none"   # profile of a test or a video with no account yet: only watched on the dashboard, never posted
 
 
 def sha256(path):
@@ -58,7 +62,7 @@ def video_json(v, files, old=None):
     out = dict(v)
     if not out.get("caption") and out.get("caption_file"):
         out["caption"] = (store.ROOT / out["caption_file"]).read_text(encoding="utf-8").strip()
-    if not out.get("caption"):
+    if not out.get("caption") and out.get("profile") != NO_ACCOUNT:
         raise SystemExit(f"Video '{v['id']}' has no caption")
     sums = {name: sha256(p) for name, p in files.items()}
     old_media = (old or {}).get("media") or {}
@@ -173,6 +177,11 @@ def source_entry(video_id, old, entry=None):
     for need in ("profile", "title"):
         if not v.get(need):
             raise SystemExit(f"Video '{video_id}' needs a '{need}'")
+    if v["profile"] == NO_ACCOUNT:   # 2026-12-31: shows under "Watch videos", and nothing may queue it
+        if v.get("autopilot") or v.get("runner"):
+            raise SystemExit(f"Video '{video_id}' has no account (profile 'none'), so it can't be queued")
+        v.setdefault("status", "ready")
+        return v
     store.channel_for_profile(v["profile"])   # unknown profile = stop here, not at posting time
     return v
 
@@ -182,6 +191,8 @@ def handoff(video_id, dry_run=False, push=True, remote="origin", branch="main", 
     path = store.video_file(video_id)
     old = store.load_json(path)
     v = source_entry(video_id, old, entry)
+    if runner and v["profile"] == NO_ACCOUNT:
+        raise SystemExit(f"Video '{video_id}' has no account (profile 'none'), so it can't be queued")
     files = media_files(v)
     data, new_media = video_json(v, files, old)
     if runner:   # e.g. "actions": post.yml posts it from now on (stop the old scheduled task first)

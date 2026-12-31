@@ -146,3 +146,13 @@ Dashboard tab "Audience" (`autopilot/audience.py`): top countries, cities, age a
 Instagram and Facebook describe followers (100+ needed; Facebook's API has no age or gender), YouTube describes viewers of the
 last 90 days and needs the YouTube Analytics API switched on in the Google Cloud project. TikTok gives none of it to our
 login. Read again every 12 h; when an API refuses, the last good lists stay and the tab says why.
+
+## Watch videos (2026-12-31)
+
+Every card has ▶ Watch, and the dashboard tab "Watch videos" (`#watch`, `publish_stats.build_library`) lists every made video:
+No account yet / Not posted yet / Posted / Dropped. Our own file plays when it was handed over (Netlify function `video` ->
+Release asset, no views counted); a post without a file plays in the platform's own player.
+
+To show a test or a video that has no account yet, hand it over with profile `none`. No caption is needed and it can never be
+queued for posting: `{"profile": "none", "title": "...", "file": "path/in/project/files.mp4"}`, then
+`python3 handoff.py <video-id> --from entry.json`. The repo is public, so its Release file is public too.
