@@ -1,0 +1,33 @@
+{
+  "made": "2026-12-31",
+  "title": "Ursus C-360 sa vodom u gumama vs IMT 558: revanš (3D)",
+  "file": "ready/other/ursus-vs-imt558-small.mp4",
+  "status": "scheduled",
+  "autopilot": true,
+  "runner": "actions",
+  "scheduled": "2027-01-04 16:00 CET",
+  "id": "polj-ursus-vs-imt558",
+  "profile": "poljoprivreda",
+  "caption": "Revanš! Prošli put je Ursus izgubio. Sada mu u gume sipamo 400 litara vode 💧🚜 Da li je to dovoljno protiv IMT 558?\n\n🟡 Ursus C-360: 52 KS, 2.170 kg + oko 400 kg vode u zadnjim gumama (14.9-28)\n🔴 IMT 558: 58 KS, 3,3 L, 2.300 kg, zadnje gume 16.9-28\n🏆 Vuča: pobeđuje Ursus, odlučila je voda\n\n💡 Savet: voda u gumama daje vuču, ali sipajte najviše do 3/4 gume i ventil okrenite na vrh. Zimi obavezno antifriz ili kalcijum hlorid, inače se voda zaledi i može da ošteti gumu i felnu.\n\nU vuči ne pobeđuju konji, nego težina na pogonskim točkovima. Guma 14.9-28 do 3/4 prima oko 200 litara vode. Simulacija po fabričkim podacima (TractorData), a ishod je naša procena.\n\nA da i IMT dobije vodu, ko bi pobedio? Pišite ispod 👇\n\n3D modeli: IMT 558 iz FS moda (AgroSyrmia), Ursus C-360 iz FS moda (Miziuu, Driver300, Gracjan26, Prezes, Orzech), korišćeni uz dozvolu autora. Vozači: \"Old Village Grandpa\" by atomizr (Sketchfab, CC BY). Trava: Poly Haven (CC0).\n#ursus #imt558 #traktor #zanimljivapoljoprivreda #exyu",
+  "autopilot_platforms": [
+    "instagram",
+    "facebook",
+    "youtube"
+  ],
+  "tiktok": "no",
+  "platforms": "Poljo IG+FB+YouTube via Actions; TikTok copy = ktt-ursus-vs-imt558",
+  "first_comment": "A da i IMT dobije vodu, ko bi pobedio? Pišite ispod 👇",
+  "note": "Milos 2026-12-31: tractor 16:00 Jan 3-7, advice 19:30. Gemini voice. Full-size file ready/other/ursus-vs-imt558.mp4; handed-off copy re-encoded <10 MB for Instagram. Size-fixed render (Ursus scaled 0.84, Milos 2026-12-31 \"Fix\").",
+  "length_s": 61.5,
+  "media": {
+    "status": "pending",
+    "release": "media-polj-ursus-vs-imt558",
+    "files": {
+      "polj-ursus-vs-imt558.mp4": {
+        "sha256": "db9156b04ef284316a8e0a1cd055711d1d511fe896a2ad2af050cd601be3dada",
+        "size": 8652156
+      }
+    },
+    "handed_over": "2026-12-31 19:38"
+  }
+}
