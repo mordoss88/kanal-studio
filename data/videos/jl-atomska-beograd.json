@@ -1,0 +1,30 @@
+{
+  "profile": "jugolab",
+  "status": "scheduled",
+  "made": "2026-12-31",
+  "title": "Atomska bomba nad Beogradom 1985 (simulacija na mapi)",
+  "file": "ready/other/atomska-beograd.mp4",
+  "length_s": 64,
+  "autopilot": true,
+  "autopilot_platforms": [
+    "tiktok"
+  ],
+  "tiktok": "inbox",
+  "sound": "Tiha napeta muzika je već u videu (po želji dodaj tamni ambient zvuk)",
+  "scheduled": "2027-01-02 18:00 CET",
+  "note": "Animated map simulation, 1 Mt airburst over Terazije, radii from NUKEMAP formulas, Gemini voice, music zavera-4 + synth booms. Milos OK'd story+frames 2026-12-31. AI label on.",
+  "caption": "Šta bi ostalo od Beograda da je 1985. pala jedna atomska bomba? ☢️ Da li biste stigli do skloništa?\nHipotetička simulacija: 1 megatona, 3 km iznad Terazija. Podaci: NUKEMAP (Glasstone & Dolan), mapa © OpenStreetMap.\n\n#beograd #jugoslavija #hladnirat #atomskabomba #simulacija",
+  "id": "jl-atomska-beograd",
+  "media": {
+    "status": "pending",
+    "release": "media-jl-atomska-beograd",
+    "files": {
+      "jl-atomska-beograd.mp4": {
+        "sha256": "a704baab45322be15b6a957584b06efde8d51a9449b8005cf1bcbd47b21acbab",
+        "size": 6169078
+      }
+    },
+    "handed_over": "2026-12-31 16:02"
+  },
+  "runner": "actions"
+}
