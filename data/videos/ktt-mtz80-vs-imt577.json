@@ -1,0 +1,30 @@
+{
+  "made": "2026-12-31",
+  "title": "Belarus MTZ-80 vs IMT 577: vuča lancem (3D, crveni Belarus)",
+  "file": "ready/other/mtz80-vs-imt577-small.mp4",
+  "length_s": 67.1,
+  "status": "scheduled",
+  "autopilot": true,
+  "runner": "actions",
+  "scheduled": "2027-01-02 16:00 CET",
+  "id": "ktt-mtz80-vs-imt577",
+  "profile": "kombend",
+  "autopilot_platforms": [
+    "tiktok"
+  ],
+  "tiktok": "inbox",
+  "source_video": "polj-mtz80-vs-imt577",
+  "caption": "Belorusija vs Jugoslavija: Belarus MTZ-80 protiv IMT 577, lancem ⛓️🚜 Ko je jači? A Belarus sa prednjom vučom? 👇\n3D simulacija po fabričkim podacima.\n#belarus #imt577 #traktor #exyu #poljoprivreda",
+  "platforms": "TikTok inbox, Milos posts from the app with a sound",
+  "media": {
+    "status": "pending",
+    "release": "media-ktt-mtz80-vs-imt577",
+    "files": {
+      "ktt-mtz80-vs-imt577.mp4": {
+        "sha256": "79bc43cfeb97b154029772cc1f05acec592d04732e737bc5dc24e2f18e5dde29",
+        "size": 9436727
+      }
+    },
+    "handed_over": "2026-12-31 12:43"
+  }
+}
