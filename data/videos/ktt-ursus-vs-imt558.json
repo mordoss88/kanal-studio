@@ -1,0 +1,30 @@
+{
+  "made": "2026-12-31",
+  "title": "Ursus C-360 sa vodom u gumama vs IMT 558: revanš (3D)",
+  "file": "ready/other/ursus-vs-imt558-small.mp4",
+  "status": "scheduled",
+  "autopilot": true,
+  "runner": "actions",
+  "scheduled": "2027-01-04 16:00 CET",
+  "id": "ktt-ursus-vs-imt558",
+  "profile": "kombend",
+  "autopilot_platforms": [
+    "tiktok"
+  ],
+  "tiktok": "inbox",
+  "source_video": "polj-ursus-vs-imt558",
+  "caption": "Revanš: Ursus C-360 sa 400 litara vode u gumama protiv IMT 558 💧🚜 A da i IMT dobije vodu? 👇\n3D simulacija po fabričkim podacima.\n#ursus #imt558 #traktor #exyu #poljoprivreda",
+  "platforms": "TikTok inbox, Milos posts from the app with a sound",
+  "length_s": 61.5,
+  "media": {
+    "status": "pending",
+    "release": "media-ktt-ursus-vs-imt558",
+    "files": {
+      "ktt-ursus-vs-imt558.mp4": {
+        "sha256": "db9156b04ef284316a8e0a1cd055711d1d511fe896a2ad2af050cd601be3dada",
+        "size": 8652156
+      }
+    },
+    "handed_over": "2026-12-31 19:40"
+  }
+}
