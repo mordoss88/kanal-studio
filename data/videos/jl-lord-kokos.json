@@ -1,0 +1,30 @@
+{
+  "profile": "jugolab",
+  "status": "scheduled",
+  "made": "2026-12-30",
+  "id": "jl-lord-kokos",
+  "title": "Postapokaliptični lord Kokos (comic sci-fi, Jagodina 2049)",
+  "file": "ready/other/lord-kokos.mp4",
+  "length_s": 88,
+  "autopilot": true,
+  "autopilot_platforms": [
+    "tiktok"
+  ],
+  "tiktok": "inbox",
+  "sound": "Milos adds a dark sound in the app (video has voice only, no music)",
+  "scheduled": "2026-12-31 18:00 CET",
+  "note": "Moebius-like comic frames (Z-Image + nano-banana one-face), Gemini Vindemiatrix voice, glitch captions, no music. Invented character; caption says fiction. Milos 2026-12-31: 'Send kokos' to the Jugo Lab TikTok inbox for 18:00. AI label on.",
+  "caption": "Jagodina, 2049. Svi su ga mrzeli... a sada samo mrtav Kokos može da ih spase. Da li biste ga vi probudili? 👁️\nPriča i likovi su izmišljeni, svaka sličnost je slučajna.\n\n#jagodina #scifi #postapokalipsa #animacija #lordkokos",
+  "media": {
+    "status": "pending",
+    "release": "media-jl-lord-kokos",
+    "files": {
+      "jl-lord-kokos.mp4": {
+        "sha256": "2e5978185c49e1cba9db6fef2d768db9928ad549f0b854f107092f723d535b6b",
+        "size": 17691132
+      }
+    },
+    "handed_over": "2026-12-31 13:41"
+  },
+  "runner": "actions"
+}
