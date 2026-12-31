@@ -32,5 +32,15 @@
     "handed_over": "2026-12-31 13:41",
     "ingested": "2026-12-31 13:42"
   },
-  "runner": "actions"
+  "runner": "actions",
+  "publish": {
+    "tiktok": {
+      "status": "in-inbox-needs-tap",
+      "publish_id": "v_inbox_file~v2.7725447517487450118",
+      "note": "Open TikTok, tap the inbox notification, paste caption, turn ON the AI label (mandatory, never skip), check Stitch + Duet + Comments are ON, post.",
+      "caption_to_paste": "Jagodina, 2049. Svi su ga mrzeli... a sada samo mrtav Kokos može da ih spase. Da li biste ga vi probudili? 👁️\nPriča i likovi su izmišljeni, svaka sličnost je slučajna.\n\n#jagodina #scifi #postapokalipsa #animacija #lordkokos",
+      "chat_message": "TikTok inbox: Postapokaliptični lord Kokos (comic sci-fi, Jagodina 2049)\nOpen TikTok, tap the inbox notification, paste this caption, add a sound, turn the AI label ON (mandatory, never skip it), check Stitch/Duet/Comments are ON, Post.\n\nJagodina, 2049. Svi su ga mrzeli... a sada samo mrtav Kokos može da ih spase. Da li biste ga vi probudili? 👁️\nPriča i likovi su izmišljeni, svaka sličnost je slučajna.\n\n#jagodina #scifi #postapokalipsa #animacija #lordkokos",
+      "at": "2026-12-31 13:43"
+    }
+  }
 }
