@@ -1,0 +1,33 @@
+{
+  "profile": "poljoprivreda",
+  "status": "scheduled",
+  "made": "2026-12-30",
+  "autopilot": true,
+  "autopilot_platforms": [
+    "instagram",
+    "facebook",
+    "youtube"
+  ],
+  "tiktok": "no",
+  "platforms": "IG+FB+YT via autopilot (Actions) live at the slot; advice, never Poljo TikTok",
+  "id": "polj-sneg-djubrivo",
+  "title": "Sneg je đubrivo sirotinje?",
+  "file": "ready/zanimljiva-poljoprivreda/26-sneg-djubrivo.mp4",
+  "length_s": 33.8,
+  "scheduled": "2027-01-02 19:30 CET",
+  "caption": "„Sneg je đubrivo sirotinje”, kažu stari. ❄️\nAzota u snegu ima tek malo, ali sneg je pokrivač: pod njim zemlja ostaje oko nule, pšenica lakše prezimi, a voda od kopnjenja polako ulazi u zemlju.\nŠta su vaši stari govorili o snegu? 👇\n#sneg #pšenica #njiva #selo #zanimljivapoljoprivreda",
+  "first_comment": "Da li je kod vas ove zime bilo snega na njivi? 👇",
+  "runner": "actions",
+  "note": "ElevenLabs Vuk voice (one-week EL trial). Milos 2026-12-31: advice every evening 19:30 from Jan 2.",
+  "media": {
+    "status": "pending",
+    "release": "media-polj-sneg-djubrivo",
+    "files": {
+      "polj-sneg-djubrivo.mp4": {
+        "sha256": "a7c5dba3a491f75a8c7309abc954a32da850b23a696e76a5be0ea1144a4bb672",
+        "size": 5409717
+      }
+    },
+    "handed_over": "2026-12-31 12:46"
+  }
+}
