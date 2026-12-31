@@ -20,14 +20,20 @@
   "first_comment": "A tebi plug vuče levo ili desno? Pišite ispod 👇",
   "note": "Answer to Zarđali Traktorista format (thread 'Learn from Zarđali Traktorista'). Milos OK 2026-12-31 for Jan 8 16:00. Gemini Iapetus voice. Full-size ready/other/plug-u-stranu.mp4.",
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-polj-plug-u-stranu",
     "files": {
       "polj-plug-u-stranu.mp4": {
+        "asset_id": 979816373,
+        "name": "polj-plug-u-stranu.mp4",
+        "size": 9039644,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/979816373",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-polj-plug-u-stranu/polj-plug-u-stranu.mp4",
         "sha256": "073bca14a5d7f9723ba64a76e8bcc2731ebca19ff15b7e53202eb90f0cfd360a",
-        "size": 9039644
+        "role": "video"
       }
     },
-    "handed_over": "2026-12-31 20:24"
+    "handed_over": "2026-12-31 20:24",
+    "ingested": "2026-12-31 20:24"
   }
 }
