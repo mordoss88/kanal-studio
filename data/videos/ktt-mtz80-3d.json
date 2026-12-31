@@ -1,0 +1,30 @@
+{
+  "made": "2026-12-31",
+  "title": "Belarus MTZ-80: motor koji pali motor (3D presentation)",
+  "file": "ready/other/mtz80-3d-small.mp4",
+  "status": "scheduled",
+  "autopilot": true,
+  "runner": "actions",
+  "scheduled": "2027-01-07 16:00 CET",
+  "id": "ktt-mtz80-3d",
+  "profile": "kombend",
+  "autopilot_platforms": [
+    "tiktok"
+  ],
+  "tiktok": "inbox",
+  "source_video": "polj-mtz80-3d",
+  "caption": "Ovaj traktor ima motor koji pali motor ❄️🚜 Pusk motor ili anlaser, šta je bolje zimi? 👇\n#belarus #mtz80 #traktor #exyu #poljoprivreda",
+  "platforms": "TikTok inbox, Milos posts from the app with a sound",
+  "length_s": 57.3,
+  "media": {
+    "status": "pending",
+    "release": "media-ktt-mtz80-3d",
+    "files": {
+      "ktt-mtz80-3d.mp4": {
+        "sha256": "305861bcfcf2ca9ac4b4770291895bee37e5259e448f5f9362df0985e6e6488e",
+        "size": 8083646
+      }
+    },
+    "handed_over": "2026-12-31 16:35"
+  }
+}
