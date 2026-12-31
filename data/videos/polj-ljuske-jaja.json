@@ -12,28 +12,22 @@
   "platforms": "IG+FB+YT via autopilot (Actions) live at the slot; advice, never Poljo TikTok",
   "id": "polj-ljuske-jaja",
   "title": "Ljuske od jaja u bašti",
-  "file": "ready/zanimljiva-poljoprivreda/28-ljuske-jaja.mp4",
-  "length_s": 31.9,
+  "file": "ready/zanimljiva-poljoprivreda/28-ljuske-jaja-gemini-iapetus.mp4",
+  "length_s": 42.5,
   "scheduled": "2027-01-04 19:30 CET",
   "caption": "Ljuske od jaja nisu čarobno đubrivo. 🥚\nCela ljuska se u zemlji raspada godinama, crne vrhove na paradajzu najčešće pravi neujednačeno zalivanje, a puževe ljuske ne zaustavljaju.\nNajbolje: osušene i usitnjene nazad kokoškama.\nŠta vi radite sa ljuskama? 👇\n#ljuskeodjaja #paradajz #bašta #kokoške #zanimljivapoljoprivreda",
   "first_comment": "Da li ste i vi bacali ljuske oko paradajza? 👇",
   "runner": "actions",
-  "note": "ElevenLabs Vuk voice (one-week EL trial). Milos 2026-12-31: advice every evening 19:30 from Jan 2.",
+  "note": "Gemini Iapetus voice (Milos 2026-12-31 \"Voice is bad\" on ElevenLabs Vuk). Milos 2026-12-31: advice every evening 19:30 from Jan 2.",
   "media": {
-    "status": "ready",
+    "status": "pending",
     "release": "media-polj-ljuske-jaja",
     "files": {
       "polj-ljuske-jaja.mp4": {
-        "asset_id": 977764757,
-        "name": "polj-ljuske-jaja.mp4",
-        "size": 3769311,
-        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/977764757",
-        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-polj-ljuske-jaja/polj-ljuske-jaja.mp4",
-        "sha256": "de2eff5620f5a5a6be626c7533bd627dfd20d7475a304fc61ed66416d4cdc72f",
-        "role": "video"
+        "sha256": "f7c385a0a0f828f51fffb4380a079e6806df5d1a0f14c3ca27d5f62ccfa1c2d5",
+        "size": 4560673
       }
     },
-    "handed_over": "2026-12-31 12:48",
-    "ingested": "2026-12-31 12:50"
+    "handed_over": "2026-12-31 14:08"
   }
 }
