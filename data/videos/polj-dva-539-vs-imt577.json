@@ -1,0 +1,33 @@
+{
+  "made": "2026-12-31",
+  "title": "Dva IMT 539 protiv IMT 577: vuča lancem (3D)",
+  "file": "ready/other/dva-539-vs-imt577-small.mp4",
+  "status": "scheduled",
+  "autopilot": true,
+  "runner": "actions",
+  "scheduled": "2027-01-06 16:00 CET",
+  "id": "polj-dva-539-vs-imt577",
+  "profile": "poljoprivreda",
+  "caption": "Dva mala protiv jednog velikog: 2 × IMT 539 protiv IMT 577, vezani lancem ⛓️🚜 Ko je jači?\n\n🔴 2 × IMT 539: po 39 KS i oko 1.630 kg, zajedno 78 KS i oko 3.260 kg\n🔴 IMT 577: 70 KS, motor IMR S44 4,1 L, oko 3.635 kg\n🏆 Vuča: pobeđuje IMT 577\n\n💡 Savet: lanac ili sajlu vežite samo nisko, za poteznicu. Ako vežete visoko (za hidrauliku, ram ili kabinu), traktor se propne i može da se prevrne unazad.\n\nMali imaju više konja zajedno, ali kad jedan prokliže, drugi vuče sam. Veliki svu snagu i težinu ima na jednom mestu, a u vuči odlučuje težina na pogonskim točkovima. Simulacija po fabričkim podacima (TractorData), a ishod je naša procena.\n\nA da dodamo i treći mali IMT, ko bi tada dobio? Pišite ispod 👇\n\n3D modeli: IMT 577 iz FS moda (SPL MODDING), IMT 539 iz FS moda (STEVA), vozači \"Old Village Grandpa\" by atomizr (Sketchfab, CC BY). Trava: Poly Haven (CC0).\n#imt539 #imt577 #traktor #zanimljivapoljoprivreda #exyu",
+  "autopilot_platforms": [
+    "instagram",
+    "facebook",
+    "youtube"
+  ],
+  "tiktok": "no",
+  "platforms": "Poljo IG+FB+YouTube via Actions; TikTok copy = ktt-dva-539-vs-imt577",
+  "first_comment": "A da dodamo i treći mali IMT, ko bi tada dobio? Pišite ispod 👇",
+  "note": "Milos 2026-12-31: tractor 16:00 Jan 3-7, advice 19:30. Gemini voice. Full-size file ready/other/dva-539-vs-imt577.mp4; handed-off copy re-encoded <10 MB for Instagram.",
+  "length_s": 69.0,
+  "media": {
+    "status": "pending",
+    "release": "media-polj-dva-539-vs-imt577",
+    "files": {
+      "polj-dva-539-vs-imt577.mp4": {
+        "sha256": "4843027c0fc02c2932eb7e3fde9aa1e8368c85a7397f8682d5c731089dd2903d",
+        "size": 9706204
+      }
+    },
+    "handed_over": "2026-12-31 16:31"
+  }
+}
