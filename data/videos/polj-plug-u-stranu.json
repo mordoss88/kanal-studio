@@ -1,0 +1,33 @@
+{
+  "made": "2026-12-31",
+  "title": "Zašto plug vuče traktor u stranu? (3D savet, IMT 539)",
+  "file": "ready/other/plug-u-stranu-small.mp4",
+  "status": "scheduled",
+  "autopilot": true,
+  "runner": "actions",
+  "scheduled": "2027-01-08 16:00 CET",
+  "length_s": 59.3,
+  "id": "polj-plug-u-stranu",
+  "profile": "poljoprivreda",
+  "caption": "Zašto plug vuče traktor u stranu? 🚜\n\nCeo dan držiš volan ukoso, a brazda ide kao zmija? Krivac nije volan nego plug. Pokazujemo gde se skuplja otpor zemlje, zašto linija vuče mora da prolazi kroz sredinu zadnje osovine i kako se to rešava poprečnom osovinom i razmakom točkova.\n\nSavet: posle svakog podešavanja preori desetak metara i gledaj brazdu, ne volan.\n\nA tebi plug vuče levo ili desno? 👇\n\n3D model traktora napravljen iz fotografije \"IMT 539 2020\", rom@nski photo (CC BY 2.0). Vozač: atomizr (Sketchfab, CC BY). Napravljeno uz pomoć AI.\n\n#traktor #plug #oranje #zanimljivapoljoprivreda #exyu",
+  "autopilot_platforms": [
+    "instagram",
+    "facebook",
+    "youtube"
+  ],
+  "tiktok": "no",
+  "platforms": "Poljo IG+FB+YouTube via Actions; TikTok copy = ktt-plug-u-stranu",
+  "first_comment": "A tebi plug vuče levo ili desno? Pišite ispod 👇",
+  "note": "Answer to Zarđali Traktorista format (thread 'Learn from Zarđali Traktorista'). Milos OK 2026-12-31 for Jan 8 16:00. Gemini Iapetus voice. Full-size ready/other/plug-u-stranu.mp4.",
+  "media": {
+    "status": "pending",
+    "release": "media-polj-plug-u-stranu",
+    "files": {
+      "polj-plug-u-stranu.mp4": {
+        "sha256": "073bca14a5d7f9723ba64a76e8bcc2731ebca19ff15b7e53202eb90f0cfd360a",
+        "size": 9039644
+      }
+    },
+    "handed_over": "2026-12-31 20:24"
+  }
+}
