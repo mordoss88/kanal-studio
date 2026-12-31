@@ -17,14 +17,20 @@
   "platforms": "TikTok inbox, Milos posts from the app with a sound",
   "length_s": 57.3,
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-ktt-mtz80-3d",
     "files": {
       "ktt-mtz80-3d.mp4": {
+        "asset_id": 978810580,
+        "name": "ktt-mtz80-3d.mp4",
+        "size": 8083646,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/978810580",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-ktt-mtz80-3d/ktt-mtz80-3d.mp4",
         "sha256": "305861bcfcf2ca9ac4b4770291895bee37e5259e448f5f9362df0985e6e6488e",
-        "size": 8083646
+        "role": "video"
       }
     },
-    "handed_over": "2026-12-31 16:35"
+    "handed_over": "2026-12-31 16:35",
+    "ingested": "2026-12-31 16:35"
   }
 }
