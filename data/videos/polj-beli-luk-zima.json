@@ -1,0 +1,33 @@
+{
+  "profile": "poljoprivreda",
+  "status": "scheduled",
+  "made": "2026-12-30",
+  "autopilot": true,
+  "autopilot_platforms": [
+    "instagram",
+    "facebook",
+    "youtube"
+  ],
+  "tiktok": "no",
+  "platforms": "IG+FB+YT via autopilot (Actions) live at the slot; advice, never Poljo TikTok",
+  "id": "polj-beli-luk-zima",
+  "title": "Zašto beli luk mora da prezimi",
+  "file": "ready/zanimljiva-poljoprivreda/27-beli-luk-zima.mp4",
+  "length_s": 31.0,
+  "scheduled": "2027-01-03 19:30 CET",
+  "caption": "Beli luk mora da oseti zimu. 🧄\nBez nekoliko nedelja hladnoće (otprilike 0-10 °C) glavica se često ne podeli na čenove, pa dobiješ jednu okruglicu.\nZakasnili ste sa sadnjom? Čenovi 4-6 nedelja u frižider pa u zemlju.\nKada vi sadite beli luk? 👇\n#beliluk #bašta #povrće #selo #zanimljivapoljoprivreda",
+  "first_comment": "Da li vam je beli luk nekad ispao bez čenova? 👇",
+  "runner": "actions",
+  "note": "ElevenLabs Vuk voice (one-week EL trial). Milos 2026-12-31: advice every evening 19:30 from Jan 2.",
+  "media": {
+    "status": "pending",
+    "release": "media-polj-beli-luk-zima",
+    "files": {
+      "polj-beli-luk-zima.mp4": {
+        "sha256": "1a54cb1d08d678a04adb7c2b5c9331c1475dfbc5e577dfc63f311ef0f145ba7f",
+        "size": 3639972
+      }
+    },
+    "handed_over": "2026-12-31 12:47"
+  }
+}
