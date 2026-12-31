@@ -17,14 +17,20 @@
   "platforms": "TikTok inbox, Milos posts from the app with a sound",
   "length_s": 61.5,
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-ktt-ursus-vs-imt558",
     "files": {
       "ktt-ursus-vs-imt558.mp4": {
+        "asset_id": 979633541,
+        "name": "ktt-ursus-vs-imt558.mp4",
+        "size": 8652156,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/979633541",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-ktt-ursus-vs-imt558/ktt-ursus-vs-imt558.mp4",
         "sha256": "db9156b04ef284316a8e0a1cd055711d1d511fe896a2ad2af050cd601be3dada",
-        "size": 8652156
+        "role": "video"
       }
     },
-    "handed_over": "2026-12-31 19:40"
+    "handed_over": "2026-12-31 19:40",
+    "ingested": "2026-12-31 19:40"
   }
 }
