@@ -16,14 +16,20 @@
   "caption": "Traktorske stolice 🚜🌾 Šest traktora, pet bala. Kad zatrubi, svako na svoju balu! Ko bi dobio revanš: IMT ili Tomo? 👇 (šala, izmišljena igra) #traktor #imt #rakovica #tomovinkovic #balkan",
   "note": "Milos 2026-12-31: moved off Poljo (was polj-/ktt-traktorske-stolice Jan 2 16:00) to Jugo Lab. AI label on.",
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-jl-traktorske-stolice",
     "files": {
       "jl-traktorske-stolice.mp4": {
+        "asset_id": 977740343,
+        "name": "jl-traktorske-stolice.mp4",
+        "size": 8843321,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/977740343",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-jl-traktorske-stolice/jl-traktorske-stolice.mp4",
         "sha256": "f602bc0a45386d9cbeec8645d47ef35edddeb1d96203fdcc76778143a4861b34",
-        "size": 8843321
+        "role": "video"
       }
     },
-    "handed_over": "2026-12-31 12:44"
+    "handed_over": "2026-12-31 12:44",
+    "ingested": "2026-12-31 12:44"
   }
 }
