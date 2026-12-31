@@ -20,14 +20,20 @@
   "note": "Milos 2026-12-31: tractor 16:00 Jan 3-7, advice 19:30. Gemini voice. Full-size file ready/other/ursus-vs-imt558.mp4; handed-off copy re-encoded <10 MB for Instagram. Size-fixed render (Ursus scaled 0.84, Milos 2026-12-31 \"Fix\").",
   "length_s": 61.5,
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-polj-ursus-vs-imt558",
     "files": {
       "polj-ursus-vs-imt558.mp4": {
+        "asset_id": 979628411,
+        "name": "polj-ursus-vs-imt558.mp4",
+        "size": 8652156,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/979628411",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-polj-ursus-vs-imt558/polj-ursus-vs-imt558.mp4",
         "sha256": "db9156b04ef284316a8e0a1cd055711d1d511fe896a2ad2af050cd601be3dada",
-        "size": 8652156
+        "role": "video"
       }
     },
-    "handed_over": "2026-12-31 19:38"
+    "handed_over": "2026-12-31 19:38",
+    "ingested": "2026-12-31 19:39"
   }
 }
