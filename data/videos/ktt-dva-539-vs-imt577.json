@@ -1,0 +1,30 @@
+{
+  "made": "2026-12-31",
+  "title": "Dva IMT 539 protiv IMT 577: vuča lancem (3D)",
+  "file": "ready/other/dva-539-vs-imt577-small.mp4",
+  "status": "scheduled",
+  "autopilot": true,
+  "runner": "actions",
+  "scheduled": "2027-01-06 16:00 CET",
+  "id": "ktt-dva-539-vs-imt577",
+  "profile": "kombend",
+  "autopilot_platforms": [
+    "tiktok"
+  ],
+  "tiktok": "inbox",
+  "source_video": "polj-dva-539-vs-imt577",
+  "caption": "2 × IMT 539 protiv IMT 577, lancem ⛓️🚜 Konji ili kilaža? A da dodamo trećeg? 👇\n3D simulacija po fabričkim podacima.\n#imt539 #imt577 #traktor #exyu #poljoprivreda",
+  "platforms": "TikTok inbox, Milos posts from the app with a sound",
+  "length_s": 69.0,
+  "media": {
+    "status": "pending",
+    "release": "media-ktt-dva-539-vs-imt577",
+    "files": {
+      "ktt-dva-539-vs-imt577.mp4": {
+        "sha256": "4843027c0fc02c2932eb7e3fde9aa1e8368c85a7397f8682d5c731089dd2903d",
+        "size": 9706204
+      }
+    },
+    "handed_over": "2026-12-31 16:32"
+  }
+}
