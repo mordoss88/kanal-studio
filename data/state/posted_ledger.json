@@ -2358,6 +2358,27 @@
    "video": "ktt-tomo-vs-imt533",
    "url": null,
    "status": "in-inbox-needs-tap"
+  },
+  {
+   "key": "lovelies:instagram",
+   "sha256": "3a37471161009a88504cacc6eb4919af0190fba9c68cfe91a65aace53283bbe1",
+   "video": "kh-s3-x13-boda-confessions",
+   "url": "https://www.instagram.com/reel/DhnbcMFgFEe/",
+   "status": "published"
+  },
+  {
+   "key": "lovelies:facebook",
+   "sha256": "3a37471161009a88504cacc6eb4919af0190fba9c68cfe91a65aace53283bbe1",
+   "video": "kh-s3-x13-boda-confessions",
+   "url": "https://www.facebook.com/reel/941156505685330",
+   "status": "published"
+  },
+  {
+   "key": "lovelies:youtube",
+   "sha256": "3a37471161009a88504cacc6eb4919af0190fba9c68cfe91a65aace53283bbe1",
+   "video": "kh-s3-x13-boda-confessions",
+   "url": "https://youtube.com/shorts/ISTvxVW1yAA",
+   "status": "published"
   }
  ]
 }
