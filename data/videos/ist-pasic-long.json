@@ -2,22 +2,25 @@
   "id": "ist-pasic-long",
   "profile": "istorija",
   "title": "Sin koji je srušio Pašića (YouTube 16:9, 7:26, 6 poglavlja)",
-  "status": "scheduled",
+  "status": "posted",
   "file": "ready/istorija-bez-filtera/44-sin-koji-je-srusio-pasica-youtube.mp4",
   "note": "First long Istorija video (2026-12-30): 1910s newspaper-drawing style, real photo cut-outs, ElevenLabs Vuk voice. Thumbnail + opis + SRT next to the file in ready/. Custom thumbnail must be set by Milos in Studio (API 403).",
   "scheduled": "2026-12-31 13:00 CET",
   "platforms": "YouTube long natively scheduled 13:00 (1P1dCA7PJdE, SRT uploaded, 3 playlists); FB uploaded unpublished (1193610659714850), Claude makes it live at 13:00 (scheduled task trig_01JAzB2FTsGfhVJRaoMHfEDk)",
   "publish": {
     "youtube": {
-      "status": "scheduled",
+      "status": "published",
       "id": "1P1dCA7PJdE",
       "url": "https://youtu.be/1P1dCA7PJdE",
       "publish_at": "2026-12-31 13:00"
     },
     "facebook": {
-      "status": "uploaded-unpublished",
-      "id": "1193610659714850"
+      "status": "published",
+      "id": "1193610659714850",
+      "url": "https://www.facebook.com/reel/1193610659714850",
+      "at": "2026-12-31 13:06"
     }
   },
-  "tiktok": "no"
+  "tiktok": "no",
+  "posted": "2026-12-31 13:00 CET (FB live 13:06)"
 }
