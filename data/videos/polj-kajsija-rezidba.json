@@ -13,7 +13,7 @@
   "title": "Kajsiju ne orezuj zimi",
   "file": "ready/zanimljiva-poljoprivreda/19-kajsija-rezidba.mp4",
   "length_s": 31.9,
-  "scheduled": "2027-01-07 19:30 CET",
+  "scheduled": "2027-01-06 19:30 CET",
   "caption": "Kajsija se ne orezuje zimi, nego u proleće ili leti posle berbe. ✂️\nZimi joj rane sporo zarastaju i kroz njih ulaze bolesti. Isto važi i za trešnju.\nKad vi orezujete kajsiju, zimi ili leti? 👇\n#kajsija #rezidba #voćnjak #voćke #zanimljivapoljoprivreda",
   "first_comment": "Da li vam je kajsija nekad stradala posle zimske rezidbe? 👇",
   "runner": "actions",
@@ -34,5 +34,6 @@
     },
     "handed_over": "2026-12-24 12:52",
     "ingested": "2026-12-24 12:54"
-  }
+  },
+  "note": "2026-12-31: moved one day earlier (Milos: start advice Jan 1)."
 }

@@ -13,7 +13,7 @@
   "title": "Prazan akumulator se zaledi",
   "file": "ready/zanimljiva-poljoprivreda/24-akumulator-zima.mp4",
   "length_s": 37.0,
-  "scheduled": "2027-01-11 19:30 CET",
+  "scheduled": "2027-01-10 19:30 CET",
   "caption": "Prazan akumulator se zimi zaledi i pukne, a pun izdrži i najjači mraz. 🔋\nKad se isprazni, u njemu ostane skoro čista voda.\nDa li vi akumulator sa traktora preko zime skidate ili ga ostavljate? 👇\n#traktor #akumulator #zima #selo #zanimljivapoljoprivreda",
   "first_comment": "Koliko vam traje akumulator na traktoru? 👇",
   "runner": "actions",
@@ -34,5 +34,6 @@
     },
     "handed_over": "2026-12-24 12:51",
     "ingested": "2026-12-24 12:54"
-  }
+  },
+  "note": "2026-12-31: moved one day earlier (Milos: start advice Jan 1)."
 }
