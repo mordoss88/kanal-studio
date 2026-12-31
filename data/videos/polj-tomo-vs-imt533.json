@@ -36,5 +36,44 @@
     "handed_over": "2026-12-26 10:47",
     "ingested": "2026-12-26 10:48"
   },
-  "scheduled": "2026-12-31 16:00 CET"
+  "scheduled": "2026-12-31 16:00 CET",
+  "publish": {
+    "instagram": {
+      "status": "error",
+      "error": "RuntimeError: Instagram upload failed after 8 attempts: Meta API error 400: {'debug_info': {'retriable': False, 'type': 'ProcessingFailedError', 'message': 'Request processing failed'}}",
+      "at": "2026-12-31 15:59"
+    },
+    "facebook": {
+      "status": "published",
+      "id": "2052725732065816",
+      "url": "https://www.facebook.com/reel/2052725732065816",
+      "scheduled_for": null,
+      "at": "2026-12-31 15:59",
+      "first_comment": {
+        "status": "posted",
+        "id": "2052725732065816_3026028771108431",
+        "text": "Tomo ili IMT: koji je kod vas na imanju? 👇"
+      }
+    },
+    "youtube": {
+      "status": "published",
+      "id": "3Oy3FzmikSQ",
+      "url": "https://youtube.com/shorts/3Oy3FzmikSQ",
+      "account": "Zanimljiva Poljoprivreda",
+      "playlists": [
+        "nothing to do"
+      ],
+      "at": "2026-12-31 15:59"
+    }
+  },
+  "stories": {
+    "facebook": {
+      "status": "published",
+      "id": "1194815589952614",
+      "post_id": "1538634581443905",
+      "url": "https://www.facebook.com/stories/1480478261825840",
+      "timeline_unpublish": "200 {\"success\":true}",
+      "at": "2026-12-31 16:00"
+    }
+  }
 }
