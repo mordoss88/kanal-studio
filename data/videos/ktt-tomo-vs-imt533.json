@@ -34,5 +34,15 @@
     "handed_over": "2026-12-26 10:48",
     "ingested": "2026-12-26 10:49"
   },
-  "scheduled": "2026-12-31 16:00 CET"
+  "scheduled": "2026-12-31 16:00 CET",
+  "publish": {
+    "tiktok": {
+      "status": "in-inbox-needs-tap",
+      "publish_id": "v_inbox_file~v2.7725465469158852629",
+      "note": "Open TikTok, tap the inbox notification, paste caption, turn ON the AI label (mandatory, never skip), check Stitch + Duet + Comments are ON, post.",
+      "caption_to_paste": "Tomo Vinković 420 ili IMT 533 za malo imanje? 🚜 Snaga, težina, teren, hidraulika... Koji bi ti izabrao? 👇\n3D ilustracija.\n#tomovinkovic #imt533 #traktor #exyu #poljoprivreda",
+      "chat_message": "TikTok inbox: Tomo Vinković 420 ili IMT 533: koji za malo imanje? (3D)\nOpen TikTok, tap the inbox notification, paste this caption, add a sound, turn the AI label ON (mandatory, never skip it), check Stitch/Duet/Comments are ON, Post.\n\nTomo Vinković 420 ili IMT 533 za malo imanje? 🚜 Snaga, težina, teren, hidraulika... Koji bi ti izabrao? 👇\n3D ilustracija.\n#tomovinkovic #imt533 #traktor #exyu #poljoprivreda",
+      "at": "2026-12-31 14:53"
+    }
+  }
 }
