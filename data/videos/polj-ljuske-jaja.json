@@ -20,14 +20,20 @@
   "runner": "actions",
   "note": "Gemini Iapetus voice (Milos 2026-12-31 \"Voice is bad\" on ElevenLabs Vuk). Milos 2026-12-31: advice every evening 19:30 from Jan 2.",
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-polj-ljuske-jaja",
     "files": {
       "polj-ljuske-jaja.mp4": {
+        "asset_id": 978128374,
+        "name": "polj-ljuske-jaja.mp4",
+        "size": 4560673,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/978128374",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-polj-ljuske-jaja/polj-ljuske-jaja.mp4",
         "sha256": "f7c385a0a0f828f51fffb4380a079e6806df5d1a0f14c3ca27d5f62ccfa1c2d5",
-        "size": 4560673
+        "role": "video"
       }
     },
-    "handed_over": "2026-12-31 14:08"
+    "handed_over": "2026-12-31 14:08",
+    "ingested": "2026-12-31 14:09"
   }
 }
