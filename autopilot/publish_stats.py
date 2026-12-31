@@ -159,6 +159,15 @@ html{scrollbar-width:auto;scrollbar-color:var(--lime) var(--sf)}
 .pn{font-size:12.5px;color:var(--mu);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .pcard .pls{margin-top:auto;display:flex;flex-wrap:wrap;gap:6px}.pcard .pls .tag{margin:0}
 .chip .av{width:18px;height:18px;margin-right:6px;box-shadow:none}
+.play{color:#101010!important;background:linear-gradient(135deg,var(--lime),var(--grn))}[data-theme=light] .play{color:#fff!important;background:linear-gradient(90deg,#6d6875,#b5838d)}
+.num .play{margin-left:auto;align-self:center;letter-spacing:0}.list.one .num .play{margin-left:10px}
+#wv{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.86);display:none;align-items:center;justify-content:center;padding:12px}#wv.on{display:flex}
+#wv .wb{display:flex;flex-direction:column;gap:10px;max-width:100%;max-height:100%;min-width:min(340px,100%)}
+#wv .wh{display:flex;align-items:center;gap:12px;color:#fff;font-weight:700;width:0;min-width:100%}#wv .wh span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#wv .wx{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:#fff;color:#101010;font:900 18px/1 system-ui;cursor:pointer}
+#wv video{display:block;margin:auto;max-width:100%;height:calc(100dvh - 150px);min-height:200px;background:#000;border-radius:14px;object-fit:contain}
+#wv iframe{display:block;margin:auto;border:0;width:min(420px,calc(100vw - 24px));height:min(747px,calc(100dvh - 150px));background:#000;border-radius:14px}
+#wv .wm{color:#fff;font-size:14px;max-width:420px}#wv .bts{justify-content:center}#wv .chip{color:#fff;background:#262a36;box-shadow:none}
 .fl{align-self:center;font-size:12px;font-weight:700;color:var(--mu)}.fch b{margin-left:3px;opacity:.75}
 .sep{display:inline-block;width:12px}
 .dh{grid-column:1/-1;margin:14px 4px 0;font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;color:var(--lime)}.dh:first-child{margin-top:0}
@@ -251,6 +260,7 @@ a.chip{text-decoration:none;display:inline-flex;align-items:center}.chip.warn{ba
 </div>
 <div class=list id=list></div>
 </main></div>
+<div id=wv role=dialog aria-modal=true aria-label="Video player"></div>
 <button id=top type=button title="Back to the top" aria-label="Back to the top">↑</button>
 <script>
 const D=__DATA__;const NAMES=__NAMES__;
@@ -287,6 +297,7 @@ const chanId=n=>chans.find(c=>NAMES[c]==n)||"";
 const TT=D.tiktok||[];// Page opens on All channels (latest videos); Planned opens on Waiting on TikTok, or TikTok to post when nothing waits. #waiting / #tiktok / #next / #nodate open those views.
 // Waiting on TikTok (2026-12-29, Milos): already in his TikTok inbox but not public; it opens first while it has videos.
 let pv="",ttShow=false,TL=[];
+if(location.hash=="#watch")ch="library";
 if(["#waiting","#tiktok","#next","#nodate"].includes(location.hash)){ch="planned";pv=location.hash.slice(1)}
 let ttDone={};try{ttDone=JSON.parse(localStorage.tt_done||"{}")}catch(e){}
 // Videos sent with Post it on this device (2026-12-16): hide them from Next up at once, until a page
@@ -307,10 +318,53 @@ async function copyText(text,btn){let ok=false;try{await navigator.clipboard.wri
 // Post it + Download (2026-12-16). Post it: two taps, then Netlify function post-now starts post.yml for
 // this one video (every platform it still misses, now). Download: function video -> GitHub file link.
 const PNF="/.netlify/functions/post-now",PN={};
+// ---- Watch (2026-12-31, Milos). Our own file plays when Kanal Studio has it (function video -> GitHub file, no
+// views counted); a post without a file plays in that platform's own player. LIB = every made video.
+const LIB=D.library||[],LIBI=new Map(LIB.map(x=>[x.id,x])),VF="/.netlify/functions/video?id=";
+const postsOf={};const mapPosts=()=>{for(const k in postsOf)delete postsOf[k];for(const c of chans)for(const[p,items]of Object.entries(D.channels[c]))for(const r of items)if(r.vid)(postsOf[r.vid]=postsOf[r.vid]||[]).push({...r,c,p})};mapPosts();
+const embed=r=>{const id=encodeURIComponent(r.id),u=encodeURIComponent(r.url||"");if(isS(r)||r.p=="youtube"&&r.privacy&&r.privacy=="private")return"";
+ return r.p=="youtube"?`https://www.youtube.com/embed/${id}?autoplay=1&playsinline=1&rel=0`:r.p=="tiktok"?`https://www.tiktok.com/player/v1/${id}?autoplay=1`:
+ r.p=="facebook"&&r.url?`https://www.facebook.com/plugins/video.php?href=${u}&show_text=false&autoplay=true`:r.p=="instagram"&&/instagram\.com\/(reel|p)\//.test(r.url||"")?r.url.split("?")[0].replace(/\/?$/,"/")+"embed/":""};
+const hasFile=id=>!!(LIBI.get(id)||{}).dl;
+const canWatch=id=>hasFile(id)||(postsOf[id]||[]).some(embed);
+const wbtn=(attr,label="▶ Watch")=>`<button type=button class="chip play" ${attr}>${label}</button>`;
+const qa=t=>esc(String(t)).replace(/"/g,"&quot;");
+let wOpen=false,wReload=false;
+function watch({title,src,frame,dl,links}){wOpen=true;const el=$("wv");
+ el.innerHTML=`<div class=wb><div class=wh><span>${esc(title)}</span><button type=button class=wx data-wx=1 aria-label=Close>✕</button></div>
+ ${src?`<video controls autoplay playsinline src="${qa(src)}"></video>`:`<iframe src="${qa(frame)}" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen referrerpolicy=strict-origin-when-cross-origin></iframe>`}
+ <div class=wm hidden></div><div class=bts>${(links||[]).map(r=>`<a class=chip href="${qa(r.url)}" target=_blank rel=noopener>${PL[r.p]||r.p} ↗</a>`).join("")}${dl?`<a class=chip href="${qa(src)}" rel=noopener>⬇ Download</a>`:""}</div></div>`;
+ const v=el.querySelector("video");if(v)v.onerror=()=>{const m=el.querySelector(".wm");m.hidden=false;m.textContent="This video didn't load. Try again in a minute, or use Download."};
+ el.classList.add("on");document.body.style.overflow="hidden";el.querySelector(".wx").focus();history.pushState({w:1},"")}
+function wClose(){if(!wOpen)return;wOpen=false;$("wv").classList.remove("on");$("wv").innerHTML="";document.body.style.overflow="";if(wReload)location.reload()}
+addEventListener("popstate",wClose);addEventListener("keydown",e=>{if(e.key=="Escape"&&wOpen)history.back()});
+function watchVid(id,tt){const x=LIBI.get(id)||(tt?TT:P).find(x=>x.id==id)||{},ps=(postsOf[id]||[]).filter(r=>r.url&&!isS(r)),dl=tt?(TT.find(x=>x.id==id)||{}).dl:x.dl;
+ if(dl)return watch({title:x.title||id,src:VF+encodeURIComponent(id)+(tt?"&for=tiktok":""),dl,links:ps});
+ const r=(postsOf[id]||[]).find(embed);if(r)watch({title:x.title||id,frame:embed(r),links:ps})}
+function watchPost(key){const[c,p,...i]=key.split("|"),r=((D.channels[c]||{})[p]||[]).find(r=>String(r.id)==i.join("|"));if(!r)return;
+ if(hasFile(r.vid))return watchVid(r.vid);const f=embed({...r,p});if(f)watch({title:(r.title||r.caption||"").split("\n")[0],frame:f,links:r.url?[{p,url:r.url}]:[]})}
+// ---- Watch videos tab: every made video, also the ones with no account yet.
+let lg="",lc="all";
+const GR=[["none","No account yet"],["made","Not posted yet"],["posted","Posted"],["dropped","Dropped"]];
+function renderLibrary(){
+ if(!lg)lg=LIB.some(x=>x.group=="none")?"none":"made";
+ const q=$("q").value.toLowerCase(),G=LIB.filter(x=>x.group==lg),cs=chans.filter(c=>G.some(x=>x.cid==c));if(lc!="all"&&!cs.includes(lc))lc="all";
+ $("chips").innerHTML=GR.map(([k,l])=>`<button class="chip pvb ${k==lg?"on":""}" data-lg="${k}" aria-pressed=${k==lg}>${l} <b>${LIB.filter(x=>x.group==k).length}</b></button>`).join(" ");
+ $("chips2").innerHTML=cs.length?'<span class=fl>Channel</span>'+["all",...cs].map(c=>`<button class="chip fch ${c==lc?"on":""}" data-lc="${qa(c)}" aria-pressed=${c==lc}>${c=="all"?"All channels":AV(c)+esc(NAMES[c]||c)} <b>${G.filter(x=>c=="all"||x.cid==c).length}</b></button>`).join(" "):"";
+ const L=G.filter(x=>(lc=="all"||x.cid==lc)&&(!q||(x.title+" "+x.id+" "+(NAMES[x.cid]||"")+" "+(x.note||"")).toLowerCase().includes(q))).sort((a,b)=>(b.when||"").localeCompare(a.when||"")||a.title.localeCompare(b.title));
+ $("kpi").innerHTML=[["Videos",L.length],["Can watch",L.filter(x=>canWatch(x.id)).length]].map(([a,b])=>`<div class=k><b>${b}</b><span>${a}</span></div>`).join("");
+ $("list").innerHTML=L.length?L.map(x=>{const ok=canWatch(x.id),ps=[...new Set((postsOf[x.id]||[]).map(r=>r.p))],t=x.when&&asDate(x.when.length>10?x.when:x.when+" 12:00");
+  return `<div class="row pcard" style="--c:var(--${{none:"lil",made:"yel",posted:"grn",dropped:"mu"}[x.group]})">
+  <div class=ph>${x.cid?AV(x.cid):""}<span class=pch>${x.cid?esc(NAMES[x.cid]||x.cid):"No account yet"}</span>${x.hold?'<span class="st s-Onhold">On hold</span>':""}</div>
+  <b class=pt>${esc(x.title)}</b>
+  <div class=pw>${[t&&!isNaN(t)?(x.group=="posted"?"posted ":x.group=="made"&&t>Date.now()?"goes out ":"")+day(t):"",x.len?Math.round(x.len)+" s":""].filter(Boolean).join(" · ")}</div>
+  ${x.note?`<div class=pn>${esc(x.note)}</div>`:""}
+  ${ps.length?`<div class=pls>${ps.map(p=>`<span class="tag ${PL[p]}">${PL[p]||p}</span>`).join("")}</div>`:""}
+  ${ok?`<div class=bts>${wbtn(`data-w="${qa(x.id)}"`)}${x.dl?`<a class=chip href="${VF+encodeURIComponent(x.id)}" rel=noopener>⬇ Download${x.dl.mb?" ("+x.dl.mb+" MB)":""}</a>`:""}</div>`:`<div class=pn>The file isn't in Kanal Studio yet, so it can't play here.</div>`}</div>`}).join(""):`<div class=empty>${q?"No videos match":"Nothing here"}</div>`}
 const acts=x=>{if(!x.dl&&!x.can_post)return"";const st=PN[x.id]||{};
  const post=x.can_post&&isNext(x)?`<button class="chip ${st.arm?"warn":"on"}" data-pn="${esc(x.id)}" ${st.busy?"disabled":""}>${st.busy?"⏳ Posting…":st.arm?"Tap again to post now":"▶ Post it now"}</button>`:"";
  const dl=x.dl?`<a class=chip href="/.netlify/functions/video?id=${encodeURIComponent(x.id)}" rel=noopener>⬇ Download${x.dl.mb?" ("+x.dl.mb+" MB)":""}</a>`:"";
- return `<div class=bts>${post}${dl}</div>${st.msg?`<div class=pn>${st.msg}</div>`:""}`};
+ return `<div class=bts>${x.dl?wbtn(`data-w="${qa(x.id)}"`):""}${post}${dl}</div>${st.msg?`<div class=pn>${st.msg}</div>`:""}`};
 function pnSet(id,o){PN[id]={...(PN[id]||{}),...o};if(ch=="planned")render()}
 async function postNow(id){const st=PN[id]||{};if(st.busy)return;
  if(!st.arm){pnSet(id,{arm:true,msg:"Posts it on every platform still missing, right now instead of at its time."});setTimeout(()=>{if(PN[id]&&PN[id].arm&&!PN[id].busy)pnSet(id,{arm:false,msg:""})},5000);return}
@@ -359,7 +413,7 @@ function renderPlanned(){
    <div class=cap>${esc(x.caption)}</div>
    ${x.tags_cut?`<div class=pn>Cut to 5 hashtags for TikTok (${x.tags_cut} removed).</div>`:""}
    <div class=snd>🎵 ${x.sound?"<b>"+esc(x.sound)+"</b>":"<span>"+esc(x.sound_hint||"Pick a trending sound in the app.")+"</span>"}</div>
-   <div class=bts><button class="chip on" data-cc="${i}">Copy caption</button>${x.sound?`<button class=chip data-cs="${i}">Copy sound name</button>`:""}${x.dl?`<a class=chip href="/.netlify/functions/video?for=tiktok&id=${encodeURIComponent(x.id)}" rel=noopener>⬇ Download${x.dl.mb?" ("+x.dl.mb+" MB)":""}</a>`:""}<button class=chip data-td="${x.id}">${dn?"↩ Not posted":"✓ Posted"}</button></div></div>`}):`<div class=empty>${q?"No videos match":(W?"Nothing is waiting in your TikTok inbox":"Nothing to post on TikTok")+(pc=="all"?"":" for "+esc(pc))+" 🎉"}</div>`;
+   <div class=bts>${x.dl?wbtn(`data-w="${qa(x.id)}" data-wt=1`):""}<button class="chip on" data-cc="${i}">Copy caption</button>${x.sound?`<button class=chip data-cs="${i}">Copy sound name</button>`:""}${x.dl?`<a class=chip href="/.netlify/functions/video?for=tiktok&id=${encodeURIComponent(x.id)}" rel=noopener>⬇ Download${x.dl.mb?" ("+x.dl.mb+" MB)":""}</a>`:""}<button class=chip data-td="${x.id}">${dn?"↩ Not posted":"✓ Posted"}</button></div></div>`}):`<div class=empty>${q?"No videos match":(W?"Nothing is waiting in your TikTok inbox":"Nothing to post on TikTok")+(pc=="all"?"":" for "+esc(pc))+" 🎉"}</div>`;
   return}
  const C={Idea:"mu","On hold":"pink",Made:"yel",Overdue:"pink",Scheduled:"grn"};
  $("kpi").innerHTML=(pv=="next"?[["Coming up",L.length],["Today",cnt(x=>x.when.slice(0,10)==td)],["Overdue",cnt(x=>x.status=="Overdue")]]:[["Made",cnt(x=>x.status=="Made")],["Ideas",cnt(x=>x.status=="Idea")],["On hold",cnt(x=>x.status=="On hold")]]).map(([a,b])=>`<div class=k><b>${b}</b><span>${a}</span></div>`).join("");
@@ -589,10 +643,11 @@ function renderRecords(){
 }
 let rz;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{if(ch=="growth")renderGrowth()},150)});
 function render(){
- $("tabs").innerHTML=["planned","all",...chans,"comments","fans","audience","growth","records"].map(c=>`<button class="tab ${c==ch?"on":""}" data-c="${c}">${c=="all"||c=="planned"||c=="growth"||c=="comments"||c=="fans"||c=="audience"||c=="records"?"":AV(c)}${c=="all"?"All channels":c=="records"?"🏆 Records":c=="comments"?"💬 Top comments":c=="fans"?"⭐ Top fans":c=="audience"?"🌍 Audience":c=="growth"?"📈 Growth charts":c=="planned"?"Planned videos ("+P.filter(isNext).length+")":NAMES[c]||c}</button>`).join("");
- const G=ch=="growth",FN2=ch=="fans",CM=ch=="comments"||FN2,R=ch=="records"||ch=="audience";$("live").style.display=$("sort").style.display=$("seg").style.display=ch=="planned"||G||CM||R?"none":"";$("range").style.display=ch=="planned"||G||CM?"none":"";$("psort").style.display="none";$("crange").style.display=CM?"":"none";$("q").placeholder=FN2?"Search people...":CM?"Search comments...":"Search videos...";
+ $("tabs").innerHTML=["planned","all",...chans,"library","comments","fans","audience","growth","records"].map(c=>`<button class="tab ${c==ch?"on":""}" data-c="${c}">${c=="all"||c=="planned"||c=="library"||c=="growth"||c=="comments"||c=="fans"||c=="audience"||c=="records"?"":AV(c)}${c=="all"?"All channels":c=="library"?"🎬 Watch videos":c=="records"?"🏆 Records":c=="comments"?"💬 Top comments":c=="fans"?"⭐ Top fans":c=="audience"?"🌍 Audience":c=="growth"?"📈 Growth charts":c=="planned"?"Planned videos ("+P.filter(isNext).length+")":NAMES[c]||c}</button>`).join("");
+ const G=ch=="growth",FN2=ch=="fans",CM=ch=="comments"||FN2,R=ch=="records"||ch=="audience",LB=ch=="library";$("live").style.display=$("sort").style.display=$("seg").style.display=ch=="planned"||G||CM||R||LB?"none":"";$("range").style.display=ch=="planned"||G||CM||LB?"none":"";$("psort").style.display="none";$("crange").style.display=CM?"":"none";$("q").placeholder=FN2?"Search people...":CM?"Search comments...":"Search videos...";
  $("q").style.display=$("view").style.display=G||R?"none":"";if(FN2)$("view").style.display="none";$("grange").style.display=$("gmode").style.display=G?"":"none";$("list").classList.toggle("gr",G||R);
  if(ch=="planned"){return renderPlanned()}
+ if(LB){return renderLibrary()}
  if(G){return renderGrowth()}
  if(FN2){return renderFans()}
  if(CM){return renderComments()}
@@ -616,9 +671,9 @@ function render(){
   const tag=PL[r.p]||r.p;
   return `<div class="row ${tag}"><div>${AV(r.c,r.p)}<span class="tag ${tag}">${tag}</span>${r.hot?`<span class="st s-hot" title="${r.hot.level}: vs this account's usual on ${tag}">${{viral:"🚀",breakout:"🔥",loved:"💜"}[r.hot.level]} ${r.hot.level=="loved"?"loved":r.hot.x+"×"}</span>`:""}${r.url?`<a href="${r.url}" target=_blank rel=noopener>${t}</a>`:t}
   <div class=meta>${NAMES[r.c]||r.c} · ${fdt(r.at)} · ${n(r.likes)} likes · ${n(r.comments)} comments${r.shares!=null?" · "+n(r.shares)+" shares":""}${r.avg_watch_s!=null?` · <span title="average watched${r.hold_3s!=null?"; "+r.hold_3s+"% still watching at ~3 s":""}">⏱ ${r.avg_watch_s.toFixed(1)} s${r.watched_pct!=null?" ("+Math.round(r.watched_pct)+"%)":""}</span>`:""}${r.cost?" · "+COST(r.cost):""}</div></div>
-  <div class=num>${isS(r)?'<span class="st s-Scheduled">Scheduled</span><small>'+nice(r.publish_at)+'</small>':n(r.views)+'<small>views</small>'}</div></div>`}).join(""):'<div class=empty>No videos match</div>';
+  <div class=num>${isS(r)?'<span class="st s-Scheduled">Scheduled</span><small>'+nice(r.publish_at)+'</small>':n(r.views)+'<small>views</small>'}${hasFile(r.vid)||embed(r)?wbtn(`data-wp="${qa(r.c+"|"+r.p+"|"+r.id)}"`):""}</div></div>`}).join(""):'<div class=empty>No videos match</div>';
 }
-document.addEventListener("click",e=>{const t=e.target.closest("button")||e.target;if(t.dataset.c){ch=t.dataset.c;pl="all";render()}if(t.dataset.p){pl=t.dataset.p;render()}if(t.dataset.s){ps=t.dataset.s;render()}if(t.dataset.pp){pp=t.dataset.pp;render()}if(t.dataset.pc){pc=t.dataset.pc;try{sessionStorage.pc=pc}catch(e){}render()}if(t.dataset.cmc){cmc=t.dataset.cmc;render()}if(t.dataset.sort){sortv=t.dataset.sort;render()}if(t.dataset.gc){gc=t.dataset.gc;render()}if(t.dataset.gm){gmode=localStorage.gmode=t.dataset.gm;render()}if(t.dataset.pv){pv=t.dataset.pv;pp="all";render()}if(t.dataset.tts){ttShow=!ttShow;render()}if(t.dataset.cc)copyText(TL[+t.dataset.cc].caption,t);if(t.dataset.cs)copyText(TL[+t.dataset.cs].sound.split(/ \(/)[0],t);if(t.dataset.pn)postNow(t.dataset.pn);if(t.dataset.td){const k=t.dataset.td;if(ttDone[k])delete ttDone[k];else ttDone[k]=Date.now();localStorage.tt_done=JSON.stringify(ttDone);render()}});
+document.addEventListener("click",e=>{const t=e.target.closest("button")||e.target;if(t.dataset.wx||t.id=="wv")return history.back();if(t.dataset.w)return watchVid(t.dataset.w,!!t.dataset.wt);if(t.dataset.wp)return watchPost(t.dataset.wp);if(t.dataset.lg){lg=t.dataset.lg;render()}if(t.dataset.lc){lc=t.dataset.lc;render()}if(t.dataset.c){ch=t.dataset.c;pl="all";render()}if(t.dataset.p){pl=t.dataset.p;render()}if(t.dataset.s){ps=t.dataset.s;render()}if(t.dataset.pp){pp=t.dataset.pp;render()}if(t.dataset.pc){pc=t.dataset.pc;try{sessionStorage.pc=pc}catch(e){}render()}if(t.dataset.cmc){cmc=t.dataset.cmc;render()}if(t.dataset.sort){sortv=t.dataset.sort;render()}if(t.dataset.gc){gc=t.dataset.gc;render()}if(t.dataset.gm){gmode=localStorage.gmode=t.dataset.gm;render()}if(t.dataset.pv){pv=t.dataset.pv;pp="all";render()}if(t.dataset.tts){ttShow=!ttShow;render()}if(t.dataset.cc)copyText(TL[+t.dataset.cc].caption,t);if(t.dataset.cs)copyText(TL[+t.dataset.cs].sound.split(/ \(/)[0],t);if(t.dataset.pn)postNow(t.dataset.pn);if(t.dataset.td){const k=t.dataset.td;if(ttDone[k])delete ttDone[k];else ttDone[k]=Date.now();localStorage.tt_done=JSON.stringify(ttDone);render()}});
 ["q","range","live","psort","grange","crange"].forEach(i=>$(i).addEventListener("input",render));$("sort").addEventListener("input",e=>{sortv=e.target.value||"new";render()});
 const FN="/.netlify/functions/refresh";
 let busy=false;const say=t=>$("rmsg").textContent=t;const HINT="Numbers update by themselves every few minutes. Tap ↻ for right now.";
@@ -644,7 +699,7 @@ const newest=()=>new Date(Math.max(Date.parse(BASE_AT),liveAt?Date.parse(liveAt)
 function showAt(){const t=newest();$("upd").textContent=hm(t)+" · "+ago(t);stale()}
 async function live(method){try{const r=await fetch(LF+(method?"":"?t="+Date.now()),{method:method||"GET",cache:"no-store"});
  const L=await r.json();if(applyLive(L)){render();showAt()}return L}catch(e){return null}}
-async function newer(){try{const n=await(await fetch("stats.json?"+Date.now(),{cache:"no-store"})).json();if(n.at!==BASE_AT){say("New data found, loading…");location.reload();return true}}catch(e){}return false}
+async function newer(){try{const n=await(await fetch("stats.json?"+Date.now(),{cache:"no-store"})).json();if(n.at!==BASE_AT){if(wOpen){wReload=true;return true}say("New data found, loading…");location.reload();return true}}catch(e){}return false}
 function done(t){busy=false;const b=$("refresh");b.disabled=false;b.classList.remove("spin");$("prog").style.width="0";if(t)say(t)}
 function follow(started){busy=true;const b=$("refresh");b.disabled=true;b.classList.add("spin");const t0=Date.parse(started)||Date.now(),EST=60e3;
  const tick=async()=>{const el=Date.now()-t0;$("prog").style.width=Math.min(95,5+el/EST*90)+"%";
@@ -951,6 +1006,58 @@ def build_tiktok(out, now=None):
     return sorted(rows, key=lambda r: r["when"])
 
 
+def build_library(out, videos=None):
+    """Every video that has been made, for the "Watch videos" tab (2026-12-31, Milos: "watching videos from
+    kanal studio ... also videos that are not connected to accounts yet, tests etc"). Returns the rows and puts
+    "vid" (the video's id) on each posted row in out["channels"], so its card can play our own file.
+    group: none = no account yet (profile "none", or one no channel covers), made = not posted yet,
+    posted, dropped. "dl" is missing when the file was never handed over to Kanal Studio."""
+    from . import costs
+    videos = store.tracker()["videos"] if videos is None else videos
+    index, rows, live = {}, [], set()
+    for v in videos:
+        for k in costs._post_keys(v):
+            index.setdefault(k, v["id"])
+        if v.get("status") in ("idea", "script") or not (v.get("file") or v.get("media") or v.get("publish")):
+            continue   # nothing to watch
+        cid = store.shown_as(_channel(v.get("profile"))[0] or "") or None
+        status = v.get("status")
+        group = ("dropped" if status == "dropped" else "none" if not cid else "posted" if status == "posted" else "made")
+        row = {"id": v["id"], "title": v.get("title") or v["id"], "cid": cid, "group": group,
+               "when": (v.get("posted") or v.get("scheduled") or v.get("made") or "")[:16], "len": v.get("length_s")}
+        if status in ("hold", "on-hold"):
+            row["hold"] = True
+        if group != "posted" and v.get("note"):
+            row["note"] = textwrap.shorten(v["note"], 120, placeholder="…")
+        dl = _asset(v, "video", "tiktok")
+        if dl:
+            row["dl"] = dl
+        rows.append(row)
+    for vid, r in _tiktok_state(out)[1].items():   # inbox uploads give no post id: matched by caption
+        if r.get("id"):
+            index.setdefault(("tiktok", str(r["id"])), vid)
+    for plats in (out.get("channels") or {}).values():
+        for p, posts in plats.items():
+            for r in posts or []:
+                vid = costs.find_post(index, p, r)
+                if vid:
+                    r["vid"] = vid
+                    if r.get("privacy", "public") == "public" and not r.get("publish_at"):
+                        live.add(vid)
+    for row in rows:   # e.g. YouTube-scheduled videos keep status "scheduled" after they go public
+        if row["group"] == "made" and row["id"] in live:
+            row["group"] = "posted"
+            row.pop("note", None)
+    return rows
+
+
+def add_library(out):
+    try:
+        out["library"] = build_library(out)
+    except Exception as e:  # noqa: BLE001  the dashboard deploys anyway
+        out.setdefault("notes", []).append(f"library: {e}")
+
+
 def glance(out):
     """The small part of stats.json that the Android widget reads. The phone takes at most 512 KB in one
     reply, and stats.json is larger (all posts, 800 days of daily totals). Same keys as stats.json, so the
@@ -1174,6 +1281,7 @@ if __name__ == "__main__":
     add_costs(out)
     add_promoted(out)
     hold_last_good(out)
+    add_library(out)   # after hold_last_good: posts kept from the last good run get their video too
     top_comments(out)
     audience(out)
     history = breakouts(out)
