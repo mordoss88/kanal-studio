@@ -21,14 +21,20 @@
   "first_comment": "A Belarus sa prednjim pogonom (MTZ-82), ko bi tada dobio? 👇",
   "note": "Milos 2026-12-31 (yes to both): Jan 2 16:00 in place of Traktorske stolice. Full-size file ready/other/mtz80-vs-imt577.mp4 (18.9 MB); handed-off copy re-encoded to 9.4 MB for Instagram.",
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-polj-mtz80-vs-imt577",
     "files": {
       "polj-mtz80-vs-imt577.mp4": {
+        "asset_id": 978024674,
+        "name": "polj-mtz80-vs-imt577.mp4",
+        "size": 9444992,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/978024674",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-polj-mtz80-vs-imt577/polj-mtz80-vs-imt577.mp4",
         "sha256": "019d1590942831c012f14b9ee9ba7089ada2d58c715428410cc7b7e252a89ea0",
-        "size": 9444992
+        "role": "video"
       }
     },
-    "handed_over": "2026-12-31 13:46"
+    "handed_over": "2026-12-31 13:46",
+    "ingested": "2026-12-31 13:47"
   }
 }
