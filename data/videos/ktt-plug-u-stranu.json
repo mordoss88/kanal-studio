@@ -1,0 +1,30 @@
+{
+  "made": "2026-12-31",
+  "title": "Zašto plug vuče traktor u stranu? (3D savet, IMT 539)",
+  "file": "ready/other/plug-u-stranu-small.mp4",
+  "status": "scheduled",
+  "autopilot": true,
+  "runner": "actions",
+  "scheduled": "2027-01-08 16:00 CET",
+  "length_s": 59.3,
+  "id": "ktt-plug-u-stranu",
+  "profile": "kombend",
+  "autopilot_platforms": [
+    "tiktok"
+  ],
+  "tiktok": "inbox",
+  "source_video": "polj-plug-u-stranu",
+  "caption": "Traktor ti beži u stranu dok oreš? Kriv je plug 🚜 A tebi vuče levo ili desno? 👇\n#traktor #plug #oranje #exyu #poljoprivreda",
+  "platforms": "TikTok inbox, Milos posts from the app with a sound",
+  "media": {
+    "status": "pending",
+    "release": "media-ktt-plug-u-stranu",
+    "files": {
+      "ktt-plug-u-stranu.mp4": {
+        "sha256": "a6524245c606a162cb6babdbe9c253e44d77860c3a30444309dabb0e36b53672",
+        "size": 9045519
+      }
+    },
+    "handed_over": "2026-12-31 20:25"
+  }
+}
