@@ -1,0 +1,30 @@
+{
+  "made": "2026-12-31",
+  "title": "IMT 558 u 3D: zašto ne pali na minusu (presentation)",
+  "file": "ready/other/imt558-3d-small.mp4",
+  "status": "scheduled",
+  "autopilot": true,
+  "runner": "actions",
+  "scheduled": "2027-01-05 16:00 CET",
+  "id": "ktt-imt558-3d",
+  "profile": "kombend",
+  "autopilot_platforms": [
+    "tiktok"
+  ],
+  "tiktok": "inbox",
+  "source_video": "polj-imt558-3d",
+  "caption": "Zašto stari IMT ne pali na minusu? ❄️ Da li vaš pali iz prve? 👇\n#imt558 #imt #traktor #exyu #poljoprivreda",
+  "platforms": "TikTok inbox, Milos posts from the app with a sound",
+  "length_s": 50.0,
+  "media": {
+    "status": "pending",
+    "release": "media-ktt-imt558-3d",
+    "files": {
+      "ktt-imt558-3d.mp4": {
+        "sha256": "1635357f55ce04e22c5a883b1fd9e6278935bb73ad87fc6135ca69a6ab0c285a",
+        "size": 7074121
+      }
+    },
+    "handed_over": "2026-12-31 16:30"
+  }
+}
