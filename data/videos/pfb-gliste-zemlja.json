@@ -10,11 +10,11 @@
   "source_video": "polj-gliste-zemlja",
   "title": "Glista je tvoj prijatelj",
   "file": "ready/zanimljiva-poljoprivreda/fast/09-gliste-zemlja.mp4",
-  "scheduled": "2027-01-05 19:30 CET",
+  "scheduled": "2027-01-15 19:30 CET",
   "caption": "Glista nije štetočina, ona je radnik u vašoj bašti. 🪱\nPravi tunele za vodu i vazduh, a njen izmet hrani biljke. Pokrijte zemlju slamom ili lišćem.\nImate li baštu? Šta sadite? 👇\n#bašta #zemlja #gliste #srbija #zanimljivapoljoprivreda",
   "first_comment": "Da li vi u bašti zemlju pokrivate slamom ili lišćem? 👇",
   "runner": "actions",
-  "note": "Backfill onto new FB page, 2/day (Milos 2026-12-13). Needs handoff + meta:poljo-fb in TOKENS_JSON.",
+  "note": "Backfill onto new FB page, 2/day (Milos 2026-12-13). Needs handoff + meta:poljo-fb in TOKENS_JSON. 2026-12-31: moved from Jan 3-5 to make room for new ElevenLabs advice (Milos: advice every evening 19:30).",
   "media": {
     "status": "ready",
     "release": "media-pfb-gliste-zemlja",
