@@ -1,61 +1,61 @@
 {
-  "at": "2026-12-30T15:26+00:00",
+  "at": "2026-12-31T15:36+00:00",
   "formats": {
-    "kako_radi": {
-      "x": 1.43,
-      "posts": 26,
-      "median": 55128
-    },
     "toplist": {
-      "x": 0.79,
-      "posts": 26,
-      "median": 30613
-    },
-    "advice": {
-      "x": 0.58,
-      "posts": 90,
-      "median": 22465
-    },
-    "whatif": {
-      "x": 1.52,
-      "posts": 14,
-      "median": 58443
+      "x": 0.83,
+      "posts": 24,
+      "median": 30801
     },
     "matchup": {
-      "x": 3.42,
-      "posts": 24,
-      "median": 131905
+      "x": 2.71,
+      "posts": 28,
+      "median": 101154
+    },
+    "whatif": {
+      "x": 1.57,
+      "posts": 14,
+      "median": 58503
+    },
+    "kako_radi": {
+      "x": 1.61,
+      "posts": 26,
+      "median": 60180
+    },
+    "advice": {
+      "x": 0.65,
+      "posts": 92,
+      "median": 24382
     }
   },
   "series": {
     "IMT vs Rakovica": {
       "views": [
-        1235542,
-        477008,
-        358586,
-        129114
+        1239309,
+        479991,
+        359921,
+        132743
       ],
-      "last_vs_first": 0.1
+      "last_vs_first": 0.11
     }
   },
   "tired_series": [
     "IMT vs Rakovica"
   ],
   "models_wanted": {
-    "Torpedo 7506": 26.7,
-    "Vladimirac": 11.1,
-    "Tomo Vinković 732": 8.9,
-    "IMT 542": 8.6,
-    "IMT 565DV": 7.4,
-    "John Deere 2140": 6.7,
-    "IMT 540": 4.4,
-    "Torpedo 60": 4.4,
-    "Zetor 6011": 4.4,
-    "Zetor 5011": 4.4,
-    "Deutz 6206": 4.4,
-    "Zetor 4340": 4.4,
-    "Belarus 82": 4.4,
-    "IMT 589": 4.4
+    "Torpedo 7506": 21.2,
+    "IMT 542": 9.7,
+    "Vladimirac": 8.8,
+    "Tomo Vinković 732": 7.0,
+    "John Deere 2140": 5.3,
+    "IMT 565DV": 5.0,
+    "IMT 540": 3.5,
+    "Torpedo 60": 3.5,
+    "Zetor 6011": 3.5,
+    "Zetor 5011": 3.5,
+    "Deutz 6206": 3.5,
+    "Zetor 4340": 3.5,
+    "Belarus 82": 3.5,
+    "IMT 589": 3.5
   },
   "ideas": [
     {
@@ -86,8 +86,8 @@
           "on": "youtube"
         }
       ],
-      "format_x": 3.42,
-      "score": 364.6,
+      "format_x": 2.71,
+      "score": 288.9,
       "title": "IMT 558 vs Rakovica 60: 3D duel",
       "have_model": [
         "IMT 558",
@@ -117,8 +117,8 @@
           "on": "facebook"
         }
       ],
-      "format_x": 3.42,
-      "score": 240.1,
+      "format_x": 2.71,
+      "score": 190.2,
       "title": "IMT 565 vs Rakovica 65: 3D duel",
       "have_model": [
         "IMT 565",
@@ -158,8 +158,8 @@
           "on": "facebook"
         }
       ],
-      "format_x": 3.42,
-      "score": 164.5,
+      "format_x": 2.71,
+      "score": 130.4,
       "title": "IMT 558 vs Rakovica 65: 3D duel",
       "have_model": [
         "IMT 558",
@@ -189,8 +189,8 @@
           "on": "instagram"
         }
       ],
-      "format_x": 3.42,
-      "score": 137.8,
+      "format_x": 2.71,
+      "score": 109.2,
       "title": "IMT 577 vs Rakovica 65: 3D duel",
       "have_model": [
         "IMT 577",
@@ -198,7 +198,7 @@
       ],
       "need_model": [],
       "ready": true,
-      "made_as": "polj-psenica-ep1",
+      "made_as": "polj-dva-539-vs-imt577",
       "status": "new",
       "first_seen": "2026-12-20"
     },
@@ -220,8 +220,8 @@
           "on": "instagram"
         }
       ],
-      "format_x": 3.42,
-      "score": 31.1,
+      "format_x": 2.71,
+      "score": 24.7,
       "title": "IMT 560 vs Rakovica 60: 3D duel",
       "have_model": [
         "IMT 560",
@@ -256,8 +256,8 @@
           "on": "instagram"
         }
       ],
-      "format_x": 3.42,
-      "score": 31.1,
+      "format_x": 2.71,
+      "score": 24.7,
       "title": "Rakovica 60 vs Rakovica 65: 3D duel",
       "have_model": [
         "Rakovica 60",
@@ -292,100 +292,12 @@
           "on": "youtube"
         }
       ],
-      "format_x": 3.42,
-      "score": 26.7,
+      "format_x": 2.71,
+      "score": 21.1,
       "title": "IMT 558 vs IMT 560: 3D duel",
       "have_model": [
         "IMT 558",
         "IMT 560"
-      ],
-      "need_model": [],
-      "ready": true,
-      "made_as": null,
-      "status": "new",
-      "first_seen": "2026-12-20"
-    },
-    {
-      "id": "matchup-imt560-torpedo7506",
-      "kind": "matchup",
-      "channel": "poljoprivreda",
-      "machines": [
-        "IMT 560",
-        "Torpedo 7506"
-      ],
-      "comments": 1,
-      "likes": 8,
-      "weight": 9.0,
-      "quotes": [
-        {
-          "text": "Ajde imt 560 protiv torpeda 7506 prednjom vucom",
-          "likes": 8,
-          "on": "instagram"
-        }
-      ],
-      "format_x": 3.42,
-      "score": 20.0,
-      "title": "IMT 560 vs Torpedo 7506: 3D duel",
-      "have_model": [
-        "IMT 560"
-      ],
-      "need_model": [
-        "Torpedo 7506"
-      ],
-      "ready": false,
-      "made_as": null,
-      "status": "new",
-      "first_seen": "2026-12-27"
-    },
-    {
-      "id": "trend-UoDoqbbIo1E",
-      "kind": "trend",
-      "channel": "poljoprivreda",
-      "machines": [],
-      "comments": 0,
-      "likes": 0,
-      "weight": 5.8,
-      "quotes": [
-        {
-          "text": "kad suma pokaze zube",
-          "likes": 0,
-          "on": "https://youtu.be/UoDoqbbIo1E"
-        }
-      ],
-      "format_x": 3.42,
-      "score": 19.7,
-      "title": "Our 3D take on: kad suma pokaze zube",
-      "have_model": [],
-      "need_model": [],
-      "ready": true,
-      "made_as": null,
-      "status": "new",
-      "first_seen": "2026-12-29"
-    },
-    {
-      "id": "matchup-imt558-imt577",
-      "kind": "matchup",
-      "channel": "poljoprivreda",
-      "machines": [
-        "IMT 558",
-        "IMT 577"
-      ],
-      "comments": 1,
-      "likes": 3,
-      "weight": 4.0,
-      "quotes": [
-        {
-          "text": "Ne mora 577 cak i 558 bi je oduvao kao ništa",
-          "likes": 3,
-          "on": "instagram"
-        }
-      ],
-      "format_x": 3.42,
-      "score": 17.8,
-      "title": "IMT 558 vs IMT 577: 3D duel",
-      "have_model": [
-        "IMT 558",
-        "IMT 577"
       ],
       "need_model": [],
       "ready": true,
@@ -420,17 +332,105 @@
           "on": "youtube"
         }
       ],
-      "format_x": 1.43,
-      "score": 15.7,
+      "format_x": 1.61,
+      "score": 17.7,
       "title": "IMT 558: 3D kako radi",
       "have_model": [
         "IMT 558"
       ],
       "need_model": [],
       "ready": true,
-      "made_as": null,
+      "made_as": "ktt-imt558-3d",
       "status": "new",
       "first_seen": "2026-12-23"
+    },
+    {
+      "id": "matchup-imt560-torpedo7506",
+      "kind": "matchup",
+      "channel": "poljoprivreda",
+      "machines": [
+        "IMT 560",
+        "Torpedo 7506"
+      ],
+      "comments": 1,
+      "likes": 8,
+      "weight": 9.0,
+      "quotes": [
+        {
+          "text": "Ajde imt 560 protiv torpeda 7506 prednjom vucom",
+          "likes": 8,
+          "on": "instagram"
+        }
+      ],
+      "format_x": 2.71,
+      "score": 15.9,
+      "title": "IMT 560 vs Torpedo 7506: 3D duel",
+      "have_model": [
+        "IMT 560"
+      ],
+      "need_model": [
+        "Torpedo 7506"
+      ],
+      "ready": false,
+      "made_as": null,
+      "status": "new",
+      "first_seen": "2026-12-27"
+    },
+    {
+      "id": "matchup-imt558-imt577",
+      "kind": "matchup",
+      "channel": "poljoprivreda",
+      "machines": [
+        "IMT 558",
+        "IMT 577"
+      ],
+      "comments": 1,
+      "likes": 3,
+      "weight": 4.0,
+      "quotes": [
+        {
+          "text": "Ne mora 577 cak i 558 bi je oduvao kao ništa",
+          "likes": 3,
+          "on": "instagram"
+        }
+      ],
+      "format_x": 2.71,
+      "score": 14.1,
+      "title": "IMT 558 vs IMT 577: 3D duel",
+      "have_model": [
+        "IMT 558",
+        "IMT 577"
+      ],
+      "need_model": [],
+      "ready": true,
+      "made_as": null,
+      "status": "new",
+      "first_seen": "2026-12-20"
+    },
+    {
+      "id": "trend-UoDoqbbIo1E",
+      "kind": "trend",
+      "channel": "poljoprivreda",
+      "machines": [],
+      "comments": 0,
+      "likes": 0,
+      "weight": 5.1,
+      "quotes": [
+        {
+          "text": "kad suma pokaze zube",
+          "likes": 0,
+          "on": "https://youtu.be/UoDoqbbIo1E"
+        }
+      ],
+      "format_x": 2.71,
+      "score": 13.8,
+      "title": "Our 3D take on: kad suma pokaze zube",
+      "have_model": [],
+      "need_model": [],
+      "ready": true,
+      "made_as": null,
+      "status": "new",
+      "first_seen": "2026-12-29"
     },
     {
       "id": "matchup-imt533-imt560",
@@ -450,8 +450,8 @@
           "on": "facebook"
         }
       ],
-      "format_x": 3.42,
-      "score": 13.3,
+      "format_x": 2.71,
+      "score": 10.6,
       "title": "IMT 533 vs IMT 560: 3D duel",
       "have_model": [
         "IMT 533",
@@ -462,6 +462,45 @@
       "made_as": "polj-traktori-spajanje",
       "status": "new",
       "first_seen": "2026-12-24"
+    },
+    {
+      "id": "kako_radi-imt542",
+      "kind": "kako_radi",
+      "channel": "poljoprivreda",
+      "machines": [
+        "IMT 542"
+      ],
+      "comments": 3,
+      "likes": 9,
+      "weight": 12.0,
+      "quotes": [
+        {
+          "text": "Mala razlika a ne moze se porediti sa 542",
+          "likes": 6,
+          "on": "youtube"
+        },
+        {
+          "text": "Može IMT 542",
+          "likes": 2,
+          "on": "instagram"
+        },
+        {
+          "text": "Sličan, ali neuporedivo je bolji IMT 542...Teži oko 180 kg, taman koliko treba.Duži je osovinski razmak za oko 20 cm i duplo manje se propinje uzbrdo.Masivnije ",
+          "likes": 1,
+          "on": "youtube"
+        }
+      ],
+      "format_x": 1.61,
+      "score": 9.7,
+      "title": "IMT 542: 3D kako radi",
+      "have_model": [],
+      "need_model": [
+        "IMT 542"
+      ],
+      "ready": false,
+      "made_as": null,
+      "status": "new",
+      "first_seen": "2026-12-31"
     },
     {
       "id": "matchup-imt539-vladimirac",
@@ -481,8 +520,8 @@
           "on": "instagram"
         }
       ],
-      "format_x": 3.42,
-      "score": 11.1,
+      "format_x": 2.71,
+      "score": 8.8,
       "title": "IMT 539 vs Vladimirac: 3D duel",
       "have_model": [
         "IMT 539"
@@ -513,8 +552,8 @@
           "on": "instagram"
         }
       ],
-      "format_x": 3.42,
-      "score": 8.9,
+      "format_x": 2.71,
+      "score": 7.0,
       "title": "IMT 539 vs Tomo Vinković 732: 3D duel",
       "have_model": [
         "IMT 539"
@@ -523,37 +562,6 @@
         "Tomo Vinković 732"
       ],
       "ready": false,
-      "made_as": null,
-      "status": "new",
-      "first_seen": "2026-12-30"
-    },
-    {
-      "id": "matchup-imt533-imt558",
-      "kind": "matchup",
-      "channel": "poljoprivreda",
-      "machines": [
-        "IMT 533",
-        "IMT 558"
-      ],
-      "comments": 1,
-      "likes": 1,
-      "weight": 2.0,
-      "quotes": [
-        {
-          "text": "Imt 558 sa imt 533",
-          "likes": 1,
-          "on": "youtube"
-        }
-      ],
-      "format_x": 3.42,
-      "score": 8.9,
-      "title": "IMT 533 vs IMT 558: 3D duel",
-      "have_model": [
-        "IMT 533",
-        "IMT 558"
-      ],
-      "need_model": [],
-      "ready": true,
       "made_as": null,
       "status": "new",
       "first_seen": "2026-12-30"
@@ -586,8 +594,8 @@
           "on": "facebook"
         }
       ],
-      "format_x": 3.42,
-      "score": 329.0,
+      "format_x": 2.71,
+      "score": 260.7,
       "title": "IMT 560 vs Rakovica 65: 3D duel",
       "have_model": [
         "IMT 560",
@@ -622,8 +630,8 @@
           "on": "facebook"
         }
       ],
-      "format_x": 3.42,
-      "score": 182.3,
+      "format_x": 2.71,
+      "score": 144.4,
       "title": "IMT 533 vs IMT 539: 3D duel",
       "have_model": [
         "IMT 533",
@@ -662,8 +670,8 @@
           "on": "facebook"
         }
       ],
-      "format_x": 1.43,
-      "score": 121.5,
+      "format_x": 1.61,
+      "score": 136.8,
       "title": "IMT 560: 3D kako radi",
       "have_model": [
         "IMT 560"
@@ -682,17 +690,17 @@
         "IMT 539"
       ],
       "comments": 1,
-      "likes": 61,
-      "weight": 62.0,
+      "likes": 63,
+      "weight": 64.0,
       "quotes": [
         {
           "text": "Za novi ne bih dao ni 1€ to nije 539 to je Tafe 42 sa nalepnizom od IMT, a za dobar ocuvan pravi IMT Made in Yugoslavia moze i do 5000€.",
-          "likes": 61,
+          "likes": 63,
           "on": "facebook"
         }
       ],
-      "format_x": 1.43,
-      "score": 88.7,
+      "format_x": 1.61,
+      "score": 103.0,
       "title": "IMT 539: 3D kako radi",
       "have_model": [
         "IMT 539"
@@ -702,35 +710,6 @@
       "made_as": "koma-imt-vs-mina",
       "status": "made",
       "first_seen": "2026-12-20"
-    },
-    {
-      "id": "trend-rBEUdhNFd6I",
-      "kind": "trend",
-      "channel": "poljoprivreda",
-      "machines": [
-        "IMT 539"
-      ],
-      "comments": 0,
-      "likes": 0,
-      "weight": 16.5,
-      "quotes": [
-        {
-          "text": "Kako funkcionišu kočnice na traktoru IMT 539?",
-          "likes": 0,
-          "on": "https://youtu.be/rBEUdhNFd6I"
-        }
-      ],
-      "format_x": 3.42,
-      "score": 56.3,
-      "title": "Our 3D take on: Kako funkcionišu kočnice na traktoru IMT 539?",
-      "have_model": [
-        "IMT 539"
-      ],
-      "need_model": [],
-      "ready": false,
-      "made_as": "koma-imt-vs-mina",
-      "status": "made",
-      "first_seen": "2026-12-30"
     },
     {
       "id": "matchup-imt560-ursusc360",
@@ -750,8 +729,8 @@
           "on": "youtube"
         }
       ],
-      "format_x": 3.42,
-      "score": 44.5,
+      "format_x": 2.71,
+      "score": 35.2,
       "title": "IMT 560 vs Ursus C-360: 3D duel",
       "have_model": [
         "IMT 560",
@@ -762,6 +741,35 @@
       "made_as": "ktt-ursus-c360",
       "status": "made",
       "first_seen": "2026-12-26"
+    },
+    {
+      "id": "trend-rBEUdhNFd6I",
+      "kind": "trend",
+      "channel": "poljoprivreda",
+      "machines": [
+        "IMT 539"
+      ],
+      "comments": 0,
+      "likes": 0,
+      "weight": 12.5,
+      "quotes": [
+        {
+          "text": "Kako funkcionišu kočnice na traktoru IMT 539?",
+          "likes": 0,
+          "on": "https://youtu.be/rBEUdhNFd6I"
+        }
+      ],
+      "format_x": 2.71,
+      "score": 33.8,
+      "title": "Our 3D take on: Kako funkcionišu kočnice na traktoru IMT 539?",
+      "have_model": [
+        "IMT 539"
+      ],
+      "need_model": [],
+      "ready": false,
+      "made_as": "koma-imt-vs-mina",
+      "status": "made",
+      "first_seen": "2026-12-30"
     }
   ]
 }
