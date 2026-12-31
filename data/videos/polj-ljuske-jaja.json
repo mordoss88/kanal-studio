@@ -1,0 +1,33 @@
+{
+  "profile": "poljoprivreda",
+  "status": "scheduled",
+  "made": "2026-12-30",
+  "autopilot": true,
+  "autopilot_platforms": [
+    "instagram",
+    "facebook",
+    "youtube"
+  ],
+  "tiktok": "no",
+  "platforms": "IG+FB+YT via autopilot (Actions) live at the slot; advice, never Poljo TikTok",
+  "id": "polj-ljuske-jaja",
+  "title": "Ljuske od jaja u bašti",
+  "file": "ready/zanimljiva-poljoprivreda/28-ljuske-jaja.mp4",
+  "length_s": 31.9,
+  "scheduled": "2027-01-04 19:30 CET",
+  "caption": "Ljuske od jaja nisu čarobno đubrivo. 🥚\nCela ljuska se u zemlji raspada godinama, crne vrhove na paradajzu najčešće pravi neujednačeno zalivanje, a puževe ljuske ne zaustavljaju.\nNajbolje: osušene i usitnjene nazad kokoškama.\nŠta vi radite sa ljuskama? 👇\n#ljuskeodjaja #paradajz #bašta #kokoške #zanimljivapoljoprivreda",
+  "first_comment": "Da li ste i vi bacali ljuske oko paradajza? 👇",
+  "runner": "actions",
+  "note": "ElevenLabs Vuk voice (one-week EL trial). Milos 2026-12-31: advice every evening 19:30 from Jan 2.",
+  "media": {
+    "status": "pending",
+    "release": "media-polj-ljuske-jaja",
+    "files": {
+      "polj-ljuske-jaja.mp4": {
+        "sha256": "de2eff5620f5a5a6be626c7533bd627dfd20d7475a304fc61ed66416d4cdc72f",
+        "size": 3769311
+      }
+    },
+    "handed_over": "2026-12-31 12:48"
+  }
+}
