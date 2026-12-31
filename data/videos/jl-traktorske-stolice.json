@@ -1,0 +1,29 @@
+{
+  "made": "2026-12-29",
+  "title": "Traktorske stolice (muzičke stolice sa traktorima i balama)",
+  "file": "ready/other/traktorske-stolice-720.mp4",
+  "length_s": 51,
+  "status": "scheduled",
+  "autopilot": true,
+  "runner": "actions",
+  "id": "jl-traktorske-stolice",
+  "profile": "jugolab",
+  "autopilot_platforms": [
+    "tiktok"
+  ],
+  "tiktok": "inbox",
+  "scheduled": "2027-01-02 13:00 CET",
+  "caption": "Traktorske stolice 🚜🌾 Šest traktora, pet bala. Kad zatrubi, svako na svoju balu! Ko bi dobio revanš: IMT ili Tomo? 👇 (šala, izmišljena igra) #traktor #imt #rakovica #tomovinkovic #balkan",
+  "note": "Milos 2026-12-31: moved off Poljo (was polj-/ktt-traktorske-stolice Jan 2 16:00) to Jugo Lab. AI label on.",
+  "media": {
+    "status": "pending",
+    "release": "media-jl-traktorske-stolice",
+    "files": {
+      "jl-traktorske-stolice.mp4": {
+        "sha256": "f602bc0a45386d9cbeec8645d47ef35edddeb1d96203fdcc76778143a4861b34",
+        "size": 8843321
+      }
+    },
+    "handed_over": "2026-12-31 12:44"
+  }
+}
