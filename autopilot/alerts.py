@@ -51,8 +51,9 @@ def report(label, title, body, open_it):
     found = gh_api(f"repos/{slug}/issues?labels={label}&state=open&per_page=1")
     issue = found[0]["number"] if found else None
     if open_it and issue:
-        gh_api(f"repos/{slug}/issues/{issue}/comments", "POST", body=body)
+        # title first: the comment's email uses the issue title as its subject
         gh_api(f"repos/{slug}/issues/{issue}", "PATCH", title=title)
+        gh_api(f"repos/{slug}/issues/{issue}/comments", "POST", body=body)
     elif open_it:
         issue = gh_api(f"repos/{slug}/issues", "POST", title=title, body=body,
                        labels=[label], assignees=[os.environ.get("ALERT_ASSIGNEE", "mordoss88")])["number"]

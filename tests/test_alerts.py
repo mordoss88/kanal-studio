@@ -7,7 +7,7 @@ from unittest import mock
 
 import _env  # noqa: F401  (test env before autopilot)
 
-from autopilot import alerts, comments
+from autopilot import actions_post, alerts, cli, comments
 
 
 class Alerts(unittest.TestCase):
@@ -34,6 +34,17 @@ class Alerts(unittest.TestCase):
         self.assertEqual(self.calls[-1][2], {"state": "closed"})
         n = len(self.calls); alerts.report("alert-overdue", "", "", False)
         self.assertEqual(len(self.calls), n + 1)   # only the lookup, nothing to close
+
+    def test_tiktok_inbox_names_the_video(self):
+        self.issues.append(7)
+        actions_post.tiktok_inbox_issue({"video": "jl-lord-kokos", "POST_THIS_TO_MILOS_IN_CHAT":
+                                         cli.tiktok_message("jl-lord-kokos", "Lord Kokos", "Caption #a")})
+        rename, comment = self.calls[-2:]   # renamed before the comment, whose email takes the title as subject
+        self.assertEqual(rename[2], {"title": "TikTok inbox: Lord Kokos"})
+        self.assertTrue(comment[1].endswith("/issues/7/comments"))
+        self.assertIn("Caption #a", comment[2]["body"])
+        actions_post.tiktok_inbox_issue({"video": "x1", "POST_THIS_TO_MILOS_IN_CHAT": cli.tiktok_message("x1", None, "c")})
+        self.assertEqual(self.calls[-2][2], {"title": "TikTok inbox: x1"})   # no name: the id
 
     def test_runway_text(self):
         lines = alerts.runway_text({"low": [{"profile": "P", "platform": "instagram", "days_left": 1, "last": "2026-12-07"}],
