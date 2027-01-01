@@ -1,0 +1,33 @@
+{
+  "title": "Ispovest IMT 539 (traktor priča)",
+  "file": "ready/other/imt539-ispovest.mp4",
+  "status": "scheduled",
+  "autopilot": true,
+  "made": "2027-01-01",
+  "length_s": 58,
+  "scheduled": "2027-01-11 16:00 CET",
+  "note": "Talking-objects viral format test (thread 'Make talking IMT 539 confession video'). Milos OK'd scheduling 2027-01-01 23:35.",
+  "id": "polj-imt539-ispovest",
+  "profile": "poljoprivreda",
+  "autopilot_platforms": [
+    "instagram",
+    "facebook",
+    "youtube"
+  ],
+  "tiktok": "no",
+  "caption": "Ispovest jednog IMT 539 🚜 47 godina rada, nula bolovanja.\n\n🔧 Motor 3 cilindra, 2,5 L, 39 KS (po licenci Perkinsa)\n⚙️ 6 brzina napred, 2 nazad, najviše 23 km/h\n🏗️ Hidraulika diže 1.100 kg, traktor teži 1.630 kg\n🏭 Pravljen od 1980. u IMT-u u Beogradu; 1988. fabrika je pravila 42.000 traktora godišnje\n\nKoliko je star traktor u vašem dvorištu? Piši u komentar 👇\n\nŠala: traktor ne priča, a deda, unuk i akumulator su izmišljeni za smeh. Podaci: koneviesti.fi, Wikipedia.\n3D model napravljen prema fotografiji \"IMT 539 2020\", rom@nski photo (CC BY 2.0). Video je napravljen uz pomoć AI.\n#imt539 #imt #traktor #poljoprivreda #exyu",
+  "first_comment": "Koji traktor da sledeći ispriča svoju priču? 👇",
+  "platforms": "Poljo IG+FB+YouTube via Actions; TikTok copy = ktt-imt539-ispovest",
+  "media": {
+    "status": "pending",
+    "release": "media-polj-imt539-ispovest",
+    "files": {
+      "polj-imt539-ispovest.mp4": {
+        "sha256": "1fe106b517f7afb28475d5dcc1bec8bde8a8aa449dd6f177c5d4fe1b99161632",
+        "size": 6514822
+      }
+    },
+    "handed_over": "2027-01-02 00:36"
+  },
+  "runner": "actions"
+}
