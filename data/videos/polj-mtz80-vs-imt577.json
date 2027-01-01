@@ -3,7 +3,7 @@
   "title": "Belarus MTZ-80 vs IMT 577: vuča lancem (3D, crveni Belarus)",
   "file": "ready/other/mtz80-vs-imt577-small.mp4",
   "length_s": 67.1,
-  "status": "scheduled",
+  "status": "posted",
   "autopilot": true,
   "runner": "actions",
   "scheduled": "2027-01-02 16:00 CET",
@@ -36,5 +36,59 @@
     },
     "handed_over": "2026-12-31 13:46",
     "ingested": "2026-12-31 13:47"
-  }
+  },
+  "publish": {
+    "instagram": {
+      "status": "published",
+      "id": "18115742027220413",
+      "url": "https://www.instagram.com/reel/DhqLDUvIuIf/",
+      "at": "2027-01-01 16:55",
+      "first_comment": {
+        "status": "posted",
+        "id": "18149480278721081",
+        "text": "A Belarus sa prednjim pogonom (MTZ-82), ko bi tada dobio? 👇"
+      }
+    },
+    "facebook": {
+      "status": "published",
+      "id": "1648387156588719",
+      "url": "https://www.facebook.com/reel/1648387156588719",
+      "scheduled_for": null,
+      "at": "2027-01-01 16:56",
+      "first_comment": {
+        "status": "posted",
+        "id": "1648387156588719_1751374469738737",
+        "text": "A Belarus sa prednjim pogonom (MTZ-82), ko bi tada dobio? 👇"
+      }
+    },
+    "youtube": {
+      "status": "published",
+      "id": "uIlIQdB72QY",
+      "url": "https://youtube.com/shorts/uIlIQdB72QY",
+      "account": "Zanimljiva Poljoprivreda",
+      "playlists": [
+        "nothing to do"
+      ],
+      "at": "2027-01-01 16:56"
+    }
+  },
+  "stories": {
+    "instagram": {
+      "status": "published",
+      "id": "17894177367689209",
+      "url": "https://www.instagram.com/stories/zanimljivapoljoprivreda/4065112403063548325",
+      "note": "cut to 59.5 s (stories max 60 s)",
+      "at": "2027-01-01 17:00"
+    },
+    "facebook": {
+      "status": "published",
+      "id": "1871191450589405",
+      "post_id": "1496553992589030",
+      "url": "https://www.facebook.com/stories/1480478261825840",
+      "timeline_unpublish": "200 {\"success\":true}",
+      "note": "cut to 59.5 s (stories max 60 s)",
+      "at": "2027-01-01 17:00"
+    }
+  },
+  "posted": "2027-01-01 17:00 CET"
 }
