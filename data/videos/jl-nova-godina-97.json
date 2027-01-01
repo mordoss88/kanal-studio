@@ -14,20 +14,14 @@
   "note": "VIDEO now (Milos 2027-01-01: lights must blink, so no photo slideshow). Post as is, AI label on. If it does well: FB/IG/YouTube on Jan 2.",
   "caption": "Nova godina '97, gledano sa visine od 1 metar 🎄 Ko se seća ovih lampica i ove melodije?\n\n#novagodina #jugonostalgija #devedesete #detinjstvo #nostalgija",
   "media": {
-    "status": "ready",
+    "status": "pending",
     "release": "media-jl-nova-godina-97",
     "files": {
       "jl-nova-godina-97.mp4": {
-        "asset_id": 985419336,
-        "name": "jl-nova-godina-97.mp4",
-        "size": 6252409,
-        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/985419336",
-        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-jl-nova-godina-97/jl-nova-godina-97.mp4",
-        "sha256": "ab11e2a6661d373cee84c179c6c732e4f30150e38e0ba17db457f385bf5b85f9",
-        "role": "video"
+        "sha256": "901d05a09d7e472ba9766e625ab1b3315665e5eb3c54d33d6237b97cf01df12c",
+        "size": 6247568
       }
     },
-    "handed_over": "2027-01-01 20:14",
-    "ingested": "2027-01-01 20:14"
+    "handed_over": "2027-01-01 20:16"
   }
 }
