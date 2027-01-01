@@ -1,0 +1,32 @@
+{
+  "title": "Zašto Jugo juri četvorku? (YU auto trka, 1. deo)",
+  "file": "ready/other/yu-auto-trka-1-9mb.mp4",
+  "status": "scheduled",
+  "autopilot": true,
+  "runner": "actions",
+  "scheduled": "2027-01-08 16:00 CET",
+  "made": "2027-01-01",
+  "length_s": 80,
+  "profile": "poljoprivreda",
+  "autopilot_platforms": [
+    "instagram",
+    "facebook",
+    "youtube"
+  ],
+  "caption": "Zašto Jugo juri Reno četvorku kroz Novi Beograd? 🚗💨 (1. deo)\n\nŠest automobila, svi pravljeni u Jugoslaviji: Fića i Stojadin iz Kragujevca, Golf dvojka iz Vogošće, spaček iz Kopra, četvorka iz Novog Mesta. I Jugo.\n\nŠta misliš, šta je u koferu? 👇\n\n⚠️ Izmišljena priča, 3D animacija (AI). Činjenice o automobilima su stvarne (menjač četvorke iz instrument table, Fićin motor pozadi, nagib spačeka u krivini, gde je koji auto pravljen).\n\n3D modeli (CC BY, Sketchfab): \"Yugo Koral 55\" i \"Zastava 101\" – 3DDomino; \"Fiat 600 D 1960\" – niev; \"Renault 4 GTL\" i \"Citroen 2 CV Spot\" – maxipub; \"VW Golf 2\" – teofels.\n\n#jugo #yugo #jugoslavija #stojadin #fica #exyu #automobili #3d",
+  "tiktok": "no",
+  "platforms": "Poljo IG+FB+YouTube via Actions; TikTok copy = ktt-yu-auto-trka-1",
+  "note": "Blender 3D sunset chase of 6 YU-made cars, VHS look, part 1 of 2 (part 2 owed: kofer + wife). Milos 2027-01-01 22:09: 'It's ok schedule it'. 9 MB copy (IG refuses >10 MB).",
+  "id": "polj-yu-auto-trka-1",
+  "media": {
+    "status": "pending",
+    "release": "media-polj-yu-auto-trka-1",
+    "files": {
+      "polj-yu-auto-trka-1.mp4": {
+        "sha256": "8da485885447732ed7b6b3810b18da12e4212c0e183994be68d817695aa75acd",
+        "size": 9238449
+      }
+    },
+    "handed_over": "2027-01-01 22:11"
+  }
+}
