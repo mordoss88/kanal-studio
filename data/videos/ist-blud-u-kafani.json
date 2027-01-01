@@ -45,5 +45,15 @@
     },
     "handed_over": "2026-12-26 13:35",
     "ingested": "2026-12-26 13:36"
+  },
+  "publish": {
+    "tiktok": {
+      "status": "in-inbox-needs-tap",
+      "publish_id": "v_inbox_file~v2.7725898264410851346",
+      "note": "Open TikTok, tap the inbox notification, paste caption, turn ON the AI label (mandatory, never skip), check Stitch + Duet + Comments are ON, post.",
+      "caption_to_paste": "Stari Beograd i najstariji zanat: knez Miloš je naredio da se prostitutke bacaju u Savu, a pola veka kasnije dame su utorkom i petkom išle kod lekara u pratnji žandarma. 🏮\nZa jedan groš dobijao si litar rakije ili deset jaja, a usluga je koštala 5-15 groša.\nDa li bi stari Beograđani preživeli današnji Beograd? 👇\n#istorija #starbeograd #beograd #kafana #istorijabezfiltera",
+      "chat_message": "TikTok inbox: Knez Miloš: prostitutke u Savu (Blud u kafani)\nOpen TikTok, tap the inbox notification, paste this caption, add a sound, turn the AI label ON (mandatory, never skip it), check Stitch/Duet/Comments are ON, Post.\n\nStari Beograd i najstariji zanat: knez Miloš je naredio da se prostitutke bacaju u Savu, a pola veka kasnije dame su utorkom i petkom išle kod lekara u pratnji žandarma. 🏮\nZa jedan groš dobijao si litar rakije ili deset jaja, a usluga je koštala 5-15 groša.\nDa li bi stari Beograđani preživeli današnji Beograd? 👇\n#istorija #starbeograd #beograd #kafana #istorijabezfiltera",
+      "at": "2027-01-01 18:53"
+    }
   }
 }
