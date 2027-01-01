@@ -21,18 +21,29 @@
   "caption": "Kraljica Natalija Obrenović, maj 1891: vlada je šalje iz Beograda, žandarmi je guraju u kočije, a narod kamenicama zaustavlja kolonu kod Saborne crkve i vraća je kući na rukama. Iste noći vojska puca. 👑\nDa li je vlada smela da puca na narod zbog jedne kraljice? 👇\n\nInspiracija za ovaj video: priča „Nekoliko sekundi do mračnog beskraja“ našeg pratioca Nenada Nicovića. Hvala, Nenade! 🙏\nIzvori: Vreme (Istorijski muzej Srbije), „Male novine“ maj 1891.\n#istorija #kraljicanatalija #obrenovici #beograd #istorijabezfiltera",
   "note": "Outside the books. Inspired by follower Nenad Nicović's story (credited on screen at start and in caption). Sources: Vreme/Istorijski muzej Srbije, Male novine 1891. Work files shorts/srpska-istorija/natalija-proterivanje/. Veo hook clip $0.30. Milos approved v2 2026-12-29. v3 2027-01-02: cut to 87 s (Milos OK: under 90 s); dropped Milan's million and the return + son's ban ending (caption question changed to match). Old files ready/istorija-bez-filtera/v1/.",
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-ist-kraljica-natalija",
     "files": {
-      "ist-kraljica-natalija.mp4": {
-        "sha256": "25a3918758c14a23cc9cb69c4bd2e1e2f6ceaa9781976e016a797bc8aeaec48b",
-        "size": 22478165
-      },
       "ist-kraljica-natalija-tiktok.mp4": {
+        "asset_id": 986578742,
+        "name": "ist-kraljica-natalija-tiktok.mp4",
+        "size": 26880951,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/986578742",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-ist-kraljica-natalija/ist-kraljica-natalija-tiktok.mp4",
         "sha256": "12c7932bfd9d90381646e4a80ef8990c16a1dcaed5639a6b909cff161d8ca819",
-        "size": 26880951
+        "role": "tiktok"
+      },
+      "ist-kraljica-natalija.mp4": {
+        "asset_id": 986578989,
+        "name": "ist-kraljica-natalija.mp4",
+        "size": 22478165,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/986578989",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-ist-kraljica-natalija/ist-kraljica-natalija.mp4",
+        "sha256": "25a3918758c14a23cc9cb69c4bd2e1e2f6ceaa9781976e016a797bc8aeaec48b",
+        "role": "video"
       }
     },
-    "handed_over": "2027-01-02 00:57"
+    "handed_over": "2027-01-02 00:57",
+    "ingested": "2027-01-02 00:57"
   }
 }
