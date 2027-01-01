@@ -21,18 +21,29 @@
   "caption": "Kolubarska bitka 1914: srpski general je pustio neprijatelja u Beograd. Namerno. ⚔️\nAustrougari su 2. decembra ušli u prazan Beograd i poklonili ga caru za jubilej. Trinaest dana kasnije Srbija je bila slobodna.\nDa li biste vi predali prestonicu da biste spasili vojsku? 👇\n#istorija #kolubarskabitka #zivojinmisic #prvisvetskirat #istorijabezfiltera",
   "note": "Outside the books (Milos asked for better battle visuals, 2027-01-01). New format: oil-painting stills + animated relief map with soldier figures, question-and-answer script. Work files shorts/srpska-istorija/kolubara-1914/. Sources: Wikipedia Battle of Kolubara, 1300 Corporals, Oskar Potiorek; mod.gov.rs. Milos OK'd queueing 2027-01-01 (yes to coordinator list).",
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-ist-kolubarska-bitka",
     "files": {
-      "ist-kolubarska-bitka.mp4": {
-        "sha256": "755a74e6a2463aa67b3cf5b8c79e44f65d99e834a2a9b110d1fff1c0a8296ac6",
-        "size": 15944340
-      },
       "ist-kolubarska-bitka-tiktok.mp4": {
+        "asset_id": 986501395,
+        "name": "ist-kolubarska-bitka-tiktok.mp4",
+        "size": 16268781,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/986501395",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-ist-kolubarska-bitka/ist-kolubarska-bitka-tiktok.mp4",
         "sha256": "8d133a54faec0d16cba4cb6cb73273b74ddd58a7a7d0debe0aaf6248a305b5ae",
-        "size": 16268781
+        "role": "tiktok"
+      },
+      "ist-kolubarska-bitka.mp4": {
+        "asset_id": 986501546,
+        "name": "ist-kolubarska-bitka.mp4",
+        "size": 15944340,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/986501546",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-ist-kolubarska-bitka/ist-kolubarska-bitka.mp4",
+        "sha256": "755a74e6a2463aa67b3cf5b8c79e44f65d99e834a2a9b110d1fff1c0a8296ac6",
+        "role": "video"
       }
     },
-    "handed_over": "2027-01-02 00:37"
+    "handed_over": "2027-01-02 00:37",
+    "ingested": "2027-01-02 00:37"
   }
 }
