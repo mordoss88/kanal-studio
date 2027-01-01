@@ -54,6 +54,44 @@
       "caption_to_paste": "Stari Beograd i najstariji zanat: knez Miloš je naredio da se prostitutke bacaju u Savu, a pola veka kasnije dame su utorkom i petkom išle kod lekara u pratnji žandarma. 🏮\nZa jedan groš dobijao si litar rakije ili deset jaja, a usluga je koštala 5-15 groša.\nDa li bi stari Beograđani preživeli današnji Beograd? 👇\n#istorija #starbeograd #beograd #kafana #istorijabezfiltera",
       "chat_message": "TikTok inbox: Knez Miloš: prostitutke u Savu (Blud u kafani)\nOpen TikTok, tap the inbox notification, paste this caption, add a sound, turn the AI label ON (mandatory, never skip it), check Stitch/Duet/Comments are ON, Post.\n\nStari Beograd i najstariji zanat: knez Miloš je naredio da se prostitutke bacaju u Savu, a pola veka kasnije dame su utorkom i petkom išle kod lekara u pratnji žandarma. 🏮\nZa jedan groš dobijao si litar rakije ili deset jaja, a usluga je koštala 5-15 groša.\nDa li bi stari Beograđani preživeli današnji Beograd? 👇\n#istorija #starbeograd #beograd #kafana #istorijabezfiltera",
       "at": "2027-01-01 18:53"
+    },
+    "instagram": {
+      "status": "error",
+      "error": "RuntimeError: Instagram upload failed after 8 attempts: Meta API error 400: {'debug_info': {'retriable': False, 'type': 'ProcessingFailedError', 'message': 'Request processing failed'}}",
+      "at": "2027-01-01 20:00"
+    },
+    "facebook": {
+      "status": "published",
+      "id": "1728698232192738",
+      "url": "https://www.facebook.com/reel/1728698232192738",
+      "scheduled_for": null,
+      "at": "2027-01-01 20:00",
+      "first_comment": {
+        "status": "posted",
+        "id": "1728698232192738_1734574604747876",
+        "text": "Koju zanimljivu priču iz istorije biste voleli da vidite? Pišite u komentarima 👇"
+      }
+    },
+    "youtube": {
+      "status": "published",
+      "id": "MsdFZ_wE86E",
+      "url": "https://youtube.com/shorts/MsdFZ_wE86E",
+      "account": "Istorija bez filtera TV",
+      "playlists": [
+        "nothing to do"
+      ],
+      "at": "2027-01-01 20:00"
+    }
+  },
+  "stories": {
+    "facebook": {
+      "status": "published",
+      "id": "1198394186069483",
+      "post_id": "1535966342938797",
+      "url": "https://www.facebook.com/stories/1478540475350326",
+      "timeline_unpublish": "200 {\"success\":true}",
+      "note": "cut to 59.5 s (stories max 60 s)",
+      "at": "2027-01-01 20:01"
     }
   }
 }
