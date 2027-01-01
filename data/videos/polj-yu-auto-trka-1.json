@@ -19,14 +19,20 @@
   "note": "Blender 3D sunset chase of 6 YU-made cars, VHS look, part 1 of 2 (part 2 owed: kofer + wife). Milos 2027-01-01 22:09: 'It's ok schedule it'. 9 MB copy (IG refuses >10 MB).",
   "id": "polj-yu-auto-trka-1",
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-polj-yu-auto-trka-1",
     "files": {
       "polj-yu-auto-trka-1.mp4": {
+        "asset_id": 985922238,
+        "name": "polj-yu-auto-trka-1.mp4",
+        "size": 9238449,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/985922238",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-polj-yu-auto-trka-1/polj-yu-auto-trka-1.mp4",
         "sha256": "8da485885447732ed7b6b3810b18da12e4212c0e183994be68d817695aa75acd",
-        "size": 9238449
+        "role": "video"
       }
     },
-    "handed_over": "2027-01-01 22:11"
+    "handed_over": "2027-01-01 22:11",
+    "ingested": "2027-01-01 22:12"
   }
 }

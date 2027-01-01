@@ -20,14 +20,20 @@
   "note": "Weekly viral-AI pick (wordless family story + 3 short lines). Milos 2027-01-01 'Schedule it'. Gemini Charon/Puck. Full-size file ready/other/deda-imt.mp4. Jan 10 = first free 16:00 after the Yugo chase (Jan 8-9).",
   "id": "polj-deda-imt",
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-polj-deda-imt",
     "files": {
       "polj-deda-imt.mp4": {
+        "asset_id": 985922028,
+        "name": "polj-deda-imt.mp4",
+        "size": 5539787,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/985922028",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-polj-deda-imt/polj-deda-imt.mp4",
         "sha256": "3887a4e0fe17ffe95e4c2e6058627f1cd0785991ffdb5ea6638699d66ab87b6f",
-        "size": 5539787
+        "role": "video"
       }
     },
-    "handed_over": "2027-01-01 22:11"
+    "handed_over": "2027-01-01 22:11",
+    "ingested": "2027-01-01 22:12"
   }
 }
