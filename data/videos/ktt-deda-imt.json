@@ -1,0 +1,30 @@
+{
+  "made": "2027-01-01",
+  "title": "Deda i njegov IMT 539 (priča bez reči, 1982-2027)",
+  "file": "ready/other/deda-imt-small.mp4",
+  "status": "scheduled",
+  "autopilot": true,
+  "runner": "actions",
+  "scheduled": "2027-01-10 16:00 CET",
+  "length_s": 53.5,
+  "profile": "kombend",
+  "autopilot_platforms": [
+    "tiktok"
+  ],
+  "tiktok": "inbox",
+  "source_video": "polj-deda-imt",
+  "caption": "Deda ga je kupio 1982. Unuk ga je upalio 2027. 🚜❤️ Ko još čuva dedin traktor? 👇\n#imt539 #traktor #deda #selo #exyu",
+  "platforms": "TikTok inbox, Milos posts from the app with a sound",
+  "id": "ktt-deda-imt",
+  "media": {
+    "status": "pending",
+    "release": "media-ktt-deda-imt",
+    "files": {
+      "ktt-deda-imt.mp4": {
+        "sha256": "3887a4e0fe17ffe95e4c2e6058627f1cd0785991ffdb5ea6638699d66ab87b6f",
+        "size": 5539787
+      }
+    },
+    "handed_over": "2027-01-01 22:13"
+  }
+}
