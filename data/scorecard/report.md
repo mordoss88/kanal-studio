@@ -1,4 +1,4 @@
-# Scorecard (2027-01-01 17:36 UTC)
+# Scorecard (2027-01-01 17:38 UTC)
 
 1.0x = a normal post on that channel and platform (median views at 7 days). 204 videos scored, 24 posts still under 48 h.
 
