@@ -1,0 +1,30 @@
+{
+  "profile": "jugolab",
+  "status": "scheduled",
+  "made": "2027-01-01",
+  "title": "Rade pokušava da ode sa slave (stara 3D igrica)",
+  "file": "ready/other/rade-slava-igra.mp4",
+  "length_s": 64,
+  "autopilot": true,
+  "autopilot_platforms": [
+    "tiktok"
+  ],
+  "tiktok": "inbox",
+  "sound": "Glasovi i efekti su već u videu (po želji tiha muzika ispod)",
+  "scheduled": "2027-01-03 13:00 CET",
+  "note": "PS2-era game cutscene look: Z-Image + Nano Banana stills (consistent Rade), 2.5D parallax, pixel HUD + subtitles, 6 Gemini voices, synth SFX. Brašno/buksna as hints only. Milos OK'd v4 to post 2027-01-01. AI label on.",
+  "caption": "Rade je samo hteo da ode kući sa slave... 🎮 Koliko puta ste vi rekli \"samo još jednu\"?\n(izmišljena šala, AI video. Brašno je samo brašno 😉)\n\n#slava #sarma #rakija #balkan #jugolab",
+  "id": "jl-rade-slava-igra",
+  "runner": "actions",
+  "media": {
+    "status": "pending",
+    "release": "media-jl-rade-slava-igra",
+    "files": {
+      "jl-rade-slava-igra.mp4": {
+        "sha256": "3e63cf0911703d58207a1aa5e9633bd8db07f94d0930bde56cf04d5b4dd7ad77",
+        "size": 8038218
+      }
+    },
+    "handed_over": "2027-01-02 00:36"
+  }
+}
