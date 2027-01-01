@@ -14,14 +14,20 @@
   "note": "TikTok = PHOTO slideshow: the 10 pictures in ready/other/nova-godina-97/slajdovi (01-10 in order) + nostalgic sound, AI label on. The mp4 is the silent video version for other networks (page not chosen yet).",
   "caption": "Nova godina '97, gledano sa visine od 1 metar 🎄 Ko je još čuvao paketić do februara?\n\n#novagodina #jugonostalgija #devedesete #detinjstvo #nostalgija",
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-jl-nova-godina-97",
     "files": {
       "jl-nova-godina-97.mp4": {
+        "asset_id": 985323127,
+        "name": "jl-nova-godina-97.mp4",
+        "size": 6215138,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/985323127",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-jl-nova-godina-97/jl-nova-godina-97.mp4",
         "sha256": "c79b0bf75d9cdc62e538e1b78d14572d53b451a1ef2cc262059f7f133ccf125a",
-        "size": 6215138
+        "role": "video"
       }
     },
-    "handed_over": "2027-01-01 19:50"
+    "handed_over": "2027-01-01 19:50",
+    "ingested": "2027-01-01 19:50"
   }
 }
