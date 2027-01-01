@@ -5,7 +5,7 @@
   "status": "scheduled",
   "autopilot": true,
   "runner": "actions",
-  "scheduled": "2027-01-08 16:00 CET",
+  "scheduled": "2027-01-07 16:00 CET",
   "length_s": 59.3,
   "id": "polj-plug-u-stranu",
   "profile": "poljoprivreda",
@@ -18,7 +18,7 @@
   "tiktok": "no",
   "platforms": "Poljo IG+FB+YouTube via Actions; TikTok copy = ktt-plug-u-stranu",
   "first_comment": "A tebi plug vuče levo ili desno? Pišite ispod 👇",
-  "note": "Answer to Zarđali Traktorista format (thread 'Learn from Zarđali Traktorista'). Milos OK 2026-12-31 for Jan 8 16:00. Gemini Iapetus voice. Full-size ready/other/plug-u-stranu.mp4.",
+  "note": "Answer to Zarđali Traktorista format (thread 'Learn from Zarđali Traktorista'). Milos OK 2026-12-31 for Jan 8 16:00. Gemini Iapetus voice. Full-size ready/other/plug-u-stranu.mp4. 2027-01-01: one day earlier (Belarus battle posted early on Jan 1, Milos \"post now and reschedule\").",
   "media": {
     "status": "ready",
     "release": "media-polj-plug-u-stranu",
