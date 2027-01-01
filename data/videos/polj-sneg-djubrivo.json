@@ -1,6 +1,6 @@
 {
   "profile": "poljoprivreda",
-  "status": "scheduled",
+  "status": "posted",
   "made": "2026-12-30",
   "autopilot": true,
   "autopilot_platforms": [
@@ -35,5 +35,57 @@
     },
     "handed_over": "2026-12-31 14:06",
     "ingested": "2026-12-31 14:06"
-  }
+  },
+  "publish": {
+    "instagram": {
+      "status": "published",
+      "id": "18102073925139597",
+      "url": "https://www.instagram.com/reel/DhqbfV7gEOz/",
+      "at": "2027-01-01 19:19",
+      "first_comment": {
+        "status": "posted",
+        "id": "17972904861248963",
+        "text": "Da li je kod vas ove zime bilo snega na njivi? 👇"
+      }
+    },
+    "facebook": {
+      "status": "published",
+      "id": "2312884862592483",
+      "url": "https://www.facebook.com/reel/2312884862592483",
+      "scheduled_for": null,
+      "at": "2027-01-01 19:19",
+      "first_comment": {
+        "status": "posted",
+        "id": "2312884862592483_1037459156088676",
+        "text": "Da li je kod vas ove zime bilo snega na njivi? 👇"
+      }
+    },
+    "youtube": {
+      "status": "published",
+      "id": "gqjrF0QUczI",
+      "url": "https://youtube.com/shorts/gqjrF0QUczI",
+      "account": "Zanimljiva Poljoprivreda",
+      "playlists": [
+        "nothing to do"
+      ],
+      "at": "2027-01-01 19:19"
+    }
+  },
+  "stories": {
+    "instagram": {
+      "status": "published",
+      "id": "17985878420919253",
+      "url": "https://www.instagram.com/stories/zanimljivapoljoprivreda/4065183204657795962",
+      "at": "2027-01-01 19:20"
+    },
+    "facebook": {
+      "status": "published",
+      "id": "1862815584983076",
+      "post_id": "1713776017163477",
+      "url": "https://www.facebook.com/stories/1480478261825840",
+      "timeline_unpublish": "200 {\"success\":true}",
+      "at": "2027-01-01 19:21"
+    }
+  },
+  "posted": "2027-01-01 19:21 CET"
 }
