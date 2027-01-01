@@ -92,3 +92,19 @@ def test_truth_is_written_after_7_days():
 def test_spearman():
     assert sc.spearman([1, 2, 3, 4], [10, 20, 30, 40]) == 1.0
     assert sc.spearman([1, 2, 3, 4], [4, 3, 2, 1]) == -1.0
+
+
+def test_idea_and_worldwide_proof_move_the_score():
+    vids = _videos()
+    base = dict(vids["polj-new-3d"])
+    rep, _ = sc.build(_stats(), {"videos": {}}, vids=vids, now=NOW)
+    plain = {q["id"]: q for q in rep["queue"]}["polj-new-3d"]["x"]
+    vids["polj-new-3d"] = dict(base, idea={"score": 5, "why": "viewers asked"},
+                               **{"global": {"proof": "strong", "evidence": "1M+ abroad"}})
+    rep, _ = sc.build(_stats(), {"videos": {}}, vids=vids, now=NOW)
+    q = {q["id"]: q for q in rep["queue"]}["polj-new-3d"]
+    assert q["idea"] == "5" and q["proof"] == "strong"
+    assert q["x"] > plain
+    vids["polj-new-3d"] = dict(base, idea=1, **{"global": {"proof": "past-peak"}})
+    rep, _ = sc.build(_stats(), {"videos": {}}, vids=vids, now=NOW)
+    assert {q["id"]: q for q in rep["queue"]}["polj-new-3d"]["x"] < plain
