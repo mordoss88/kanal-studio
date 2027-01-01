@@ -1,0 +1,27 @@
+{
+ "about": "How good each video's IDEA is, 1-5, for the scorecard. Rubric: 5 = shocking/controversial or viewers asked for it AND a proven topic; 4 = strong curiosity or a requested machine/sequel; 3 = solid, useful, nothing special; 2 = filler or weak hook; 1 = we'd skip it. New videos: the thread that writes the script puts \"idea\": {\"score\": N, \"why\": \"...\"} in data/videos/<id>.json instead. These first ratings: Claude, 2027-01-01.",
+ "videos": {
+  "ist-blud-u-kafani": {"score": 4, "why": "prince + prostitutes scandal, royal series"},
+  "ist-vlasnik-harema": {"score": 5, "why": "a Serbian duke with a 42-woman harem: shock + disbelief"},
+  "ist-kraljica-natalija": {"score": 4, "why": "continues the royal scandal run (Milan 1-2 did 2-7x)"},
+  "polj-imt577-3d": {"score": 4, "why": "teardown + 'buying used?' money angle"},
+  "polj-ursus-vs-imt558": {"score": 4, "why": "rematch viewers asked for, IMT 558 most wanted model"},
+  "polj-imt558-3d": {"score": 4, "why": "IMT 558 = most requested model in comments"},
+  "polj-dva-539-vs-imt577": {"score": 4, "why": "2-vs-1 twist on the best format"},
+  "polj-mtz80-3d": {"score": 3, "why": "foreign machine, engine-starts-engine curiosity"},
+  "polj-plug-u-stranu": {"score": 3, "why": "useful, lower curiosity"},
+  "polj-beli-luk-zima": {"score": 2, "why": "plain tip, weak hook"},
+  "polj-ljuske-jaja": {"score": 3, "why": "myth check"},
+  "polj-talog-kafe": {"score": 3, "why": "myth check"},
+  "polj-tri-sestre": {"score": 2, "why": "nice but slow topic"},
+  "polj-kajsija-rezidba": {"score": 2, "why": "plain tip"},
+  "polj-krompir-zelen": {"score": 3, "why": "health warning claim"},
+  "polj-bundeva-ormar": {"score": 2, "why": "plain tip"},
+  "polj-tuja-zima": {"score": 2, "why": "plain tip"},
+  "polj-akumulator-zima": {"score": 3, "why": "practical, strong claim"},
+  "polj-sneg-djubrivo": {"score": 3, "why": "folk-saying myth check"},
+  "jl-atomska-beograd": {"score": 4, "why": "shock what-if on a home city"},
+  "jl-traktorske-stolice": {"score": 2, "why": "game format, weak so far"},
+  "jl-lord-kokos": {"score": 3, "why": "odd local sci-fi, untested"}
+ }
+}

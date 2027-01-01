@@ -316,14 +316,15 @@ def match_captions(rows, vids):
 
 def tags_for(key, o, vids):
     if key in vids:
-        return guess_tags(vids[key])
+        return enrich(vids[key], guess_tags(vids[key]))
     # a post with no video file: guess from its caption
     vid = "kh-post" if o["ch"] == "lovelies" and re.search(r"kampala|hearts|part \d|season", o["caption"], re.I) else key
-    return guess_tags({"id": vid, "title": o["caption"], "profile": o["ch"]})
+    fake = {"id": vid, "title": o["caption"], "profile": o["ch"]}
+    return enrich(fake, guess_tags(fake))
 
 
 # ---------------------------------------------------------------- model
-DIMS = ("theme", "style", "format", "length", "machines")
+DIMS = ("theme", "style", "format", "length", "machines", "idea", "proof")
 CROSS = ()   # per-channel copies of tags: tested 2027-01-01, no better in the backtest
 
 
@@ -337,6 +338,14 @@ def features(ch, tags):
             if d == "format" and "+sequel" in tags[d]:
                 f.append(f"format={tags[d].split('+')[0]}")
     return f
+
+
+def _counts(samples):
+    c = {}
+    for fs, _ in samples:
+        for f in fs:
+            c[f] = c.get(f, 0) + 1
+    return c
 
 
 def fit(samples, lam=RIDGE, iters=200):
@@ -370,11 +379,92 @@ def fit(samples, lam=RIDGE, iters=200):
     return b0, w
 
 
-def predict(model, ch, tags):
-    b0, w = model
+def predict(model, ch, tags, counts=None):
+    """counts = how many of our videos had each feature. Idea and proof features with too few of our own
+    videos use their prior (IDEA_X / the global.json factor) instead of the learned weight; a tag we have
+    few videos of also leans on the worldwide proof of that tag."""
+    b0, w = model[0], model[1]
+    counts = counts if counts is not None else (model[2] if len(model) > 2 else {})
     fs = features(ch, tags)
-    parts = [(f, w.get(f, 0.0)) for f in fs]
+    parts = []
+    for f in fs:
+        k, _, val = f.partition("=")
+        if k in ("idea", "proof") and counts.get(f, 0) < PRIOR_N:
+            prior = IDEA_X.get(val, 1.0) if k == "idea" else GLOBAL["factor"].get(val, 1.0)
+            parts.append((f, math.log(prior)))
+        else:
+            parts.append((f, w.get(f, 0.0)))
     return math.exp(b0 + sum(x for _, x in parts)), parts
+
+
+PRIOR_N = 6          # own videos with an idea/proof value before our numbers replace the prior
+IDEA_X = {"1": 0.6, "2": 0.8, "3": 1.0, "4": 1.3, "5": 1.6}
+try:
+    GLOBAL = json.loads((store.DATA / "scorecard" / "global.json").read_text(encoding="utf-8"))
+except (OSError, ValueError):
+    GLOBAL = {"tags": {}}
+GLOBAL["factor"] = {"strong": 1.5, "some": 1.15, "none": 1.0, "past-peak": 0.7, **(GLOBAL.get("factor") or {})}
+_IDEAS = None
+try:   # ratings given outside the video files (data/scorecard/ideas_rated.json: {id: {score, why}})
+    RATED = json.loads((store.DATA / "scorecard" / "ideas_rated.json").read_text(encoding="utf-8")).get("videos", {})
+except (OSError, ValueError):
+    RATED = {}
+
+
+def _ideas():
+    global _IDEAS
+    if _IDEAS is None:
+        try:
+            _IDEAS = {i["id"]: i for i in json.loads((store.DATA / "ideas.json").read_text(encoding="utf-8")).get("ideas", [])}
+        except (OSError, ValueError):
+            _IDEAS = {}
+    return _IDEAS
+
+
+def idea_score(v):
+    """How good the idea is, 1-5: the writer's own rating ("idea": {"score": 4, "why": ...}) or, for an
+    auto-made video, viewers asking for it in comments / a trend breakout. None = not rated (no effect)."""
+    i = v.get("idea") or RATED.get(v.get("id"))
+    if isinstance(i, dict) and str(i.get("score")) in IDEA_X:
+        return str(i["score"]), i.get("why") or "rated by the writer"
+    if isinstance(i, (int, str)) and str(i) in IDEA_X:
+        return str(i), "rated by the writer"
+    a = v.get("auto_idea") or ""
+    q = _ideas().get(a)
+    if q and (q.get("likes") or 0) >= 20:
+        return "4", f"viewers asked in comments ({q.get('likes')} likes)"
+    if a.startswith("trend-"):
+        return "4", "copies a trend breakout"
+    return None, None
+
+
+def global_proof(v, tags):
+    """Is this kind of video proven worldwide: the video's own "global" note, else global.json by tag."""
+    g = v.get("global")
+    if isinstance(g, dict) and g.get("proof") in GLOBAL["factor"]:
+        return g["proof"], g.get("evidence") or ""
+    best = None
+    order = ["past-peak", "strong", "some", "none"]   # a past-peak tag wins (warning), then the strongest proof
+    for d in ("format", "style", "theme"):
+        val = (tags.get(d) or "").split("+")[0]
+        e = GLOBAL["tags"].get(f"{d}={val}")
+        if e and (best is None or order.index(e["proof"]) < order.index(best["proof"])):
+            best = e
+    return (best["proof"], best["evidence"]) if best else (None, None)
+
+
+def enrich(v, tags):
+    """Add idea + proof to a video's tags (kept apart from the look/theme tags in the report)."""
+    t = dict(tags)
+    t["idea"], t["idea_why"] = idea_score(v)
+    t["proof"], t["proof_why"] = global_proof(v, tags)
+    return {k: x for k, x in t.items() if x}
+
+
+def _why(f, x):
+    k, _, val = f.partition("=")
+    name = f"idea {val}/5" if k == "idea" else f"worldwide: {val}" if k == "proof" else val
+    return f"{name} {math.exp(x):.1f}x"
 
 
 def grade(mult):
@@ -419,7 +509,7 @@ def backtest(outs, weeks=6, now=None):
         test = [o for at, o in done if start <= at < end]
         if len(train) < 20 or len(test) < 3:
             continue
-        model = fit(train)
+        model = fit(train) + (_counts(train),)
         p = [predict(model, o["ch"], o["tags"])[0] for o in test]
         a = [o["mult"] for o in test]
         good = [y for x, y in zip(p, a) if x >= 1]
@@ -451,10 +541,10 @@ def build(stats, history, vids=None, log=None, now=None):
         tags = tags_for(key, o, vids)
         o["tags"] = tags
         samples.append((features(o["ch"], tags), o["lift"]))
-    model = fit(samples)
+    model = fit(samples) + (_counts(samples),)
 
     # what works: average multiple per tag (raw, not the model) + learned effect
-    _, w = model
+    w = model[1]
     table = {}
     for key, o in outs.items():
         for d in DIMS:
@@ -492,7 +582,7 @@ def build(stats, history, vids=None, log=None, now=None):
         ch = CHANNEL.get(v.get("profile"))
         if not ch:
             continue
-        tags = guess_tags(v)
+        tags = enrich(v, guess_tags(v))
         mult, parts = predict(model, ch, tags)
         plats = [p for p in (v.get("autopilot_platforms") or []) if p in med_ch.get(ch, {})]
         twin = next((k for k, x in vids.items() if x.get("source_video") == vid), None)
@@ -503,8 +593,10 @@ def build(stats, history, vids=None, log=None, now=None):
                       "slot": v.get("scheduled") if v["status"] == "scheduled" or (v.get("scheduled") or "") >= now.strftime("%Y-%m-%d") else None,
                       "tags": tags, "x": round(mult, 2), "grade": grade(mult),
                       "expected_views": exp_views,
-                      "why": [f"{f.split('=', 1)[1]} {math.exp(x):.1f}x" for f, x in sorted(parts, key=lambda p: -abs(p[1]))
-                              if abs(x) > 0.15 and not f.startswith("channel=")][:3]})
+                      "why": [_why(f, x) for f, x in sorted(parts, key=lambda p: -abs(p[1]))
+                              if abs(x) > 0.1 and not f.startswith("channel=")][:4],
+                      "idea": tags.get("idea"), "idea_why": tags.get("idea_why"),
+                      "proof": tags.get("proof"), "proof_why": tags.get("proof_why")})
         # freeze the first guess before it goes live
         e = log["videos"].setdefault(vid, {})
         if "predicted_x" not in e:

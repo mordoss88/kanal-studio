@@ -24,6 +24,17 @@ Four groups, guessed from id/title/series/length: theme, style, format, length (
 Override on any video: `"score_tags": {"style": "cel-shade-3d", "format": "what-if"}` in data/videos/<id>.json.
 New style or format? Add it to `guess_tags` or set `score_tags`, otherwise it is lumped in with an old one.
 
+## Idea quality and worldwide proof (Milos 2027-01-01: "it also should count is idea good and is it proven on global scene")
+- Idea 1-5: `"idea": {"score": 4, "why": "..."}` in data/videos/<id>.json, set by the thread that writes the
+  script (rubric in data/scorecard/ideas_rated.json, which also holds ratings for videos made before this).
+  Auto-made videos get 4 when viewers asked for them (ideas.json, 20+ likes) or they copy a trend breakout.
+  Prior: 1 = 0.6x, 2 = 0.8x, 3 = 1x, 4 = 1.3x, 5 = 1.6x.
+- Worldwide proof: data/scorecard/global.json per format/style/theme (strong 1.5x, some 1.15x, past-peak
+  0.7x), or `"global": {"proof": "strong", "evidence": "..."}` on a video. The Sunday viral research run
+  adds what it finds there.
+- Both start as priors. Once 6+ of our own videos have a value, our real numbers replace the prior, so the
+  log shows whether good ideas and worldwide hits really do better here.
+
 ## Rules for video threads and the auto video maker
 - Before picking the next video to make, look at the "What works" tab / report.json: prefer tags marked
   works, and avoid a weak tag unless it is a deliberate test (then say so).
