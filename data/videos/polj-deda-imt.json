@@ -1,0 +1,33 @@
+{
+  "made": "2027-01-01",
+  "title": "Deda i njegov IMT 539 (priča bez reči, 1982-2027)",
+  "file": "ready/other/deda-imt-small.mp4",
+  "status": "scheduled",
+  "autopilot": true,
+  "runner": "actions",
+  "scheduled": "2027-01-10 16:00 CET",
+  "length_s": 53.5,
+  "profile": "poljoprivreda",
+  "caption": "Deda ga je kupio 1982. Unuk ga je upalio 2027. 🚜❤️\n\nKo od vas još čuva dedin traktor u šupi? Napiši koji je 👇\n\nPriča je izmišljena, likovi nisu stvarni ljudi. Muzika: originalna (AI).\n#imt539 #traktor #deda #selo #poljoprivreda",
+  "autopilot_platforms": [
+    "instagram",
+    "facebook",
+    "youtube"
+  ],
+  "tiktok": "no",
+  "platforms": "Poljo IG+FB+YouTube via Actions; TikTok copy = ktt-deda-imt",
+  "first_comment": "Ko od vas još čuva dedin traktor u šupi? 👇",
+  "note": "Weekly viral-AI pick (wordless family story + 3 short lines). Milos 2027-01-01 'Schedule it'. Gemini Charon/Puck. Full-size file ready/other/deda-imt.mp4. Jan 10 = first free 16:00 after the Yugo chase (Jan 8-9).",
+  "id": "polj-deda-imt",
+  "media": {
+    "status": "pending",
+    "release": "media-polj-deda-imt",
+    "files": {
+      "polj-deda-imt.mp4": {
+        "sha256": "3887a4e0fe17ffe95e4c2e6058627f1cd0785991ffdb5ea6638699d66ab87b6f",
+        "size": 5539787
+      }
+    },
+    "handed_over": "2027-01-01 22:11"
+  }
+}
