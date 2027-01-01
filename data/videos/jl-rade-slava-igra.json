@@ -17,14 +17,20 @@
   "id": "jl-rade-slava-igra",
   "runner": "actions",
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-jl-rade-slava-igra",
     "files": {
       "jl-rade-slava-igra.mp4": {
+        "asset_id": 986499741,
+        "name": "jl-rade-slava-igra.mp4",
+        "size": 8038218,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/986499741",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-jl-rade-slava-igra/jl-rade-slava-igra.mp4",
         "sha256": "3e63cf0911703d58207a1aa5e9633bd8db07f94d0930bde56cf04d5b4dd7ad77",
-        "size": 8038218
+        "role": "video"
       }
     },
-    "handed_over": "2027-01-02 00:36"
+    "handed_over": "2027-01-02 00:36",
+    "ingested": "2027-01-02 00:37"
   }
 }
