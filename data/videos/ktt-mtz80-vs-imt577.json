@@ -32,5 +32,15 @@
     },
     "handed_over": "2026-12-31 13:48",
     "ingested": "2026-12-31 13:48"
+  },
+  "publish": {
+    "tiktok": {
+      "status": "in-inbox-needs-tap",
+      "publish_id": "v_inbox_file~v2.7725870000300640257",
+      "note": "Open TikTok, tap the inbox notification, paste caption, turn ON the AI label (mandatory, never skip), check Stitch + Duet + Comments are ON, post.",
+      "caption_to_paste": "Belorusija vs Jugoslavija: Belarus MTZ-80 protiv IMT 577, lancem ⛓️🚜 Ko je jači? A Belarus sa prednjom vučom? 👇\n3D simulacija po fabričkim podacima.\n#belarus #imt577 #traktor #exyu #poljoprivreda",
+      "chat_message": "TikTok inbox: Belarus MTZ-80 vs IMT 577: vuča lancem (3D, crveni Belarus)\nOpen TikTok, tap the inbox notification, paste this caption, add a sound, turn the AI label ON (mandatory, never skip it), check Stitch/Duet/Comments are ON, Post.\n\nBelorusija vs Jugoslavija: Belarus MTZ-80 protiv IMT 577, lancem ⛓️🚜 Ko je jači? A Belarus sa prednjom vučom? 👇\n3D simulacija po fabričkim podacima.\n#belarus #imt577 #traktor #exyu #poljoprivreda",
+      "at": "2027-01-01 17:01"
+    }
   }
 }
