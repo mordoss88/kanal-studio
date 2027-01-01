@@ -1,0 +1,38 @@
+{
+  "autopilot": true,
+  "autopilot_platforms": [
+    "instagram",
+    "facebook",
+    "youtube",
+    "tiktok"
+  ],
+  "ai_label_meta": true,
+  "runner": "actions",
+  "profile": "istorija",
+  "status": "scheduled",
+  "made": "2027-01-01",
+  "platforms": "IG+FB+YouTube via Actions at the slot; TikTok inbox gets the voice-only file",
+  "id": "ist-kolubarska-bitka",
+  "title": "Kolubarska bitka 1914: Mišić pušta neprijatelja u Beograd (animirana mapa)",
+  "file": "ready/istorija-bez-filtera/45-kolubarska-bitka.mp4",
+  "file_tiktok": "ready/istorija-bez-filtera/45-kolubarska-bitka-tiktok.mp4",
+  "length_s": 82.0,
+  "scheduled": "2027-01-06 20:00 CET",
+  "caption": "Kolubarska bitka 1914: srpski general je pustio neprijatelja u Beograd. Namerno. ⚔️\nAustrougari su 2. decembra ušli u prazan Beograd i poklonili ga caru za jubilej. Trinaest dana kasnije Srbija je bila slobodna.\nDa li biste vi predali prestonicu da biste spasili vojsku? 👇\n#istorija #kolubarskabitka #zivojinmisic #prvisvetskirat #istorijabezfiltera",
+  "note": "Outside the books (Milos asked for better battle visuals, 2027-01-01). New format: oil-painting stills + animated relief map with soldier figures, question-and-answer script. Work files shorts/srpska-istorija/kolubara-1914/. Sources: Wikipedia Battle of Kolubara, 1300 Corporals, Oskar Potiorek; mod.gov.rs. Milos OK'd queueing 2027-01-01 (yes to coordinator list).",
+  "media": {
+    "status": "pending",
+    "release": "media-ist-kolubarska-bitka",
+    "files": {
+      "ist-kolubarska-bitka.mp4": {
+        "sha256": "755a74e6a2463aa67b3cf5b8c79e44f65d99e834a2a9b110d1fff1c0a8296ac6",
+        "size": 15944340
+      },
+      "ist-kolubarska-bitka-tiktok.mp4": {
+        "sha256": "8d133a54faec0d16cba4cb6cb73273b74ddd58a7a7d0debe0aaf6248a305b5ae",
+        "size": 16268781
+      }
+    },
+    "handed_over": "2027-01-02 00:37"
+  }
+}
