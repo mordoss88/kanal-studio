@@ -34,5 +34,15 @@
     "handed_over": "2026-12-26 11:51",
     "ingested": "2026-12-26 11:52"
   },
-  "scheduled": "2027-01-01 16:00 CET"
+  "scheduled": "2027-01-01 16:00 CET",
+  "publish": {
+    "tiktok": {
+      "status": "in-inbox-needs-tap",
+      "publish_id": "v_inbox_file~v2.7725836453971822599",
+      "note": "Open TikTok, tap the inbox notification, paste caption, turn ON the AI label (mandatory, never skip), check Stitch + Duet + Comments are ON, post.",
+      "caption_to_paste": "IMT 539 od 39 konja protiv MiG-a 21 ✈️🚜 Koliko lovaca može da povuče pre nego što gume prokližu? Koliko bi povukla Rakovica? 👇\n3D simulacija po objavljenim podacima.\n#imt539 #mig21 #traktor #exyu #poljoprivreda",
+      "chat_message": "TikTok inbox: Koliko MiG-ova 21 može da vuče IMT 539? (3D)\nOpen TikTok, tap the inbox notification, paste this caption, add a sound, turn the AI label ON (mandatory, never skip it), check Stitch/Duet/Comments are ON, Post.\n\nIMT 539 od 39 konja protiv MiG-a 21 ✈️🚜 Koliko lovaca može da povuče pre nego što gume prokližu? Koliko bi povukla Rakovica? 👇\n3D simulacija po objavljenim podacima.\n#imt539 #mig21 #traktor #exyu #poljoprivreda",
+      "at": "2027-01-01 14:53"
+    }
+  }
 }
