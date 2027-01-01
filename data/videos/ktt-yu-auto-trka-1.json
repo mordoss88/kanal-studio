@@ -18,14 +18,20 @@
   "source_video": "polj-yu-auto-trka-1",
   "id": "ktt-yu-auto-trka-1",
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-ktt-yu-auto-trka-1",
     "files": {
       "ktt-yu-auto-trka-1.mp4": {
+        "asset_id": 985927578,
+        "name": "ktt-yu-auto-trka-1.mp4",
+        "size": 9238449,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/985927578",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-ktt-yu-auto-trka-1/ktt-yu-auto-trka-1.mp4",
         "sha256": "8da485885447732ed7b6b3810b18da12e4212c0e183994be68d817695aa75acd",
-        "size": 9238449
+        "role": "video"
       }
     },
-    "handed_over": "2027-01-01 22:13"
+    "handed_over": "2027-01-01 22:13",
+    "ingested": "2027-01-01 22:13"
   }
 }
