@@ -1,7 +1,7 @@
 {
   "title": "Koliko MiG-ova 21 može da vuče IMT 539? (3D)",
   "file": "ready/other/imt539-vs-mig21-sr.mp4",
-  "status": "scheduled",
+  "status": "posted",
   "autopilot": true,
   "runner": "actions",
   "made": "2026-12-25",
@@ -36,5 +36,59 @@
     "handed_over": "2026-12-26 11:50",
     "ingested": "2026-12-26 11:51"
   },
-  "scheduled": "2027-01-01 16:00 CET"
+  "scheduled": "2027-01-01 16:00 CET",
+  "publish": {
+    "instagram": {
+      "status": "published",
+      "id": "18038857373723809",
+      "url": "https://www.instagram.com/reel/DhqDhgjtKuH/",
+      "at": "2027-01-01 15:50",
+      "first_comment": {
+        "status": "posted",
+        "id": "18154608589564472",
+        "text": "Šta da IMT 539 vuče sledeće? 👇"
+      }
+    },
+    "facebook": {
+      "status": "published",
+      "id": "1205900681795091",
+      "url": "https://www.facebook.com/reel/1205900681795091",
+      "scheduled_for": null,
+      "at": "2027-01-01 15:50",
+      "first_comment": {
+        "status": "posted",
+        "id": "1205900681795091_1711965567608421",
+        "text": "Šta da IMT 539 vuče sledeće? 👇"
+      }
+    },
+    "youtube": {
+      "status": "published",
+      "id": "hcGdR_UHx74",
+      "url": "https://youtube.com/shorts/hcGdR_UHx74",
+      "account": "Zanimljiva Poljoprivreda",
+      "playlists": [
+        "nothing to do"
+      ],
+      "at": "2027-01-01 15:50"
+    }
+  },
+  "stories": {
+    "instagram": {
+      "status": "published",
+      "id": "17877152610659465",
+      "url": "https://www.instagram.com/stories/zanimljivapoljoprivreda/4065079149696856812",
+      "note": "cut to 59.5 s (stories max 60 s)",
+      "at": "2027-01-01 15:54"
+    },
+    "facebook": {
+      "status": "published",
+      "id": "1509967874591219",
+      "post_id": "1504272601146393",
+      "url": "https://www.facebook.com/stories/1480478261825840",
+      "timeline_unpublish": "200 {\"success\":true}",
+      "note": "cut to 59.5 s (stories max 60 s)",
+      "at": "2027-01-01 15:54"
+    }
+  },
+  "posted": "2027-01-01 15:54 CET"
 }
