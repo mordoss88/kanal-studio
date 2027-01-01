@@ -1,0 +1,480 @@
+{
+ "videos": {
+  "ist-blud-u-kafani": {
+   "grade": "B",
+   "model": 1,
+   "predicted_on": "2027-01-01",
+   "predicted_x": 1.05,
+   "tags": {
+    "format": "story",
+    "length": "90s-3min",
+    "style": "ai-photos-voice",
+    "theme": "history-scandal"
+   }
+  },
+  "ist-cer-tabla": {
+   "grade": "D",
+   "model": 1,
+   "predicted_on": "2027-01-01",
+   "predicted_x": 0.22,
+   "tags": {
+    "format": "game",
+    "length": "unknown",
+    "style": "3d-board-game",
+    "theme": "history-quiet"
+   }
+  },
+  "ist-hodzis": {
+   "grade": "B",
+   "model": 1,
+   "predicted_on": "2027-01-01",
+   "predicted_x": 1.04,
+   "tags": {
+    "format": "story",
+    "length": "40-60s",
+    "style": "ai-photos-voice",
+    "theme": "history-quiet"
+   }
+  },
+  "ist-kraljica-natalija": {
+   "grade": "B",
+   "model": 1,
+   "predicted_on": "2027-01-01",
+   "predicted_x": 1.05,
+   "tags": {
+    "format": "story",
+    "length": "90s-3min",
+    "style": "ai-photos-voice",
+    "theme": "history-scandal"
+   }
+  },
+  "ist-revolver-prva-vazdusna-borba": {
+   "grade": "C",
+   "model": 1,
+   "predicted_on": "2027-01-01",
+   "predicted_x": 0.85,
+   "tags": {
+    "format": "story",
+    "length": "unknown",
+    "style": "ai-photos-voice",
+    "theme": "history-quiet"
+   }
+  },
+  "ist-slideshow-aleksandar-i-draga": {
+   "grade": "B",
+   "model": 1,
+   "predicted_on": "2027-01-01",
+   "predicted_x": 1.27,
+   "tags": {
+    "format": "battle",
+    "length": "under-40s",
+    "style": "slideshow-sound",
+    "theme": "history-quiet"
+   }
+  },
+  "ist-slideshow-kneginja-ljubica": {
+   "grade": "B",
+   "model": 1,
+   "predicted_on": "2027-01-01",
+   "predicted_x": 1.73,
+   "tags": {
+    "format": "slideshow-sound",
+    "length": "under-40s",
+    "style": "slideshow-sound",
+    "theme": "history-scandal"
+   }
+  },
+  "ist-slideshow-pijani-poslanik": {
+   "grade": "B",
+   "model": 1,
+   "predicted_on": "2027-01-01",
+   "predicted_x": 1.73,
+   "tags": {
+    "format": "slideshow-sound",
+    "length": "under-40s",
+    "style": "slideshow-sound",
+    "theme": "history-scandal"
+   }
+  },
+  "ist-slideshow-telepata": {
+   "grade": "B",
+   "model": 1,
+   "predicted_on": "2027-01-01",
+   "predicted_x": 1.0,
+   "tags": {
+    "format": "slideshow-sound",
+    "length": "under-40s",
+    "style": "slideshow-sound",
+    "theme": "history-quiet"
+   }
+  },
+  "ist-travari": {
+   "grade": "C",
+   "model": 1,
+   "predicted_on": "2027-01-01",
+   "predicted_x": 0.85,
+   "tags": {
+    "format": "story",
+    "length": "unknown",
+    "style": "ai-photos-voice",
+    "theme": "history-quiet"
+   }
+  },
+  "ist-vlasnik-harema": {
+   "grade": "B",
+   "model": 1,
+   "predicted_on": "2027-01-01",
+   "predicted_x": 1.05,
+   "tags": {
+    "format": "story",
+    "length": "90s-3min",
+    "style": "ai-photos-voice",
+    "theme": "history-scandal"
+   }
+  },
+  "istorija-srpski-klan": {
+   "grade": "C",
+   "model": 1,
+   "predicted_on": "2027-01-01",
+   "predicted_x": 0.64,
+   "tags": {
+    "format": "story",
+    "length": "90s-3min",
+    "style": "edit-montage",
+    "theme": "history-quiet"
+   }
+  },
+  "jl-atomska-beograd": {
+   "grade": "C",
+   "model": 1,
+   "predicted_on": "2027-01-01",
+   "predicted_x": 0.6,
+   "tags": {
+    "format": "what-if",
+    "length": "60-90s",
+    "style": "map-sim",
+    "theme": "other"
+   }
+  },
+  "jl-lord-kokos": {
+   "grade": "B",
+   "model": 1,
+   "predicted_on": "2027-01-01",
+   "predicted_x": 1.03,
+   "tags": {
+    "format": "story",
+    "length": "60-90s",
+    "style": "2d-comic",
+    "theme": "other"
+   }
+  },
+  "jl-traktorske-stolice": {
+   "grade": "D",
+   "model": 1,
+   "predicted_on": "2027-01-01",
+   "predicted_x": 0.19,
+   "tags": {
+    "format": "game",
+    "length": "40-60s",
+    "style": "2d-game",
+    "theme": "machines"
+   }
+  },
+  "kh-s3-x14-grace-reviews": {
+   "grade": "B",
+   "model": 1,
+   "predicted_on": "2027-01-01",
+   "predicted_x": 1.11,
+   "tags": {
+    "format": "drama-episode",
+    "length": "40-60s",
+    "style": "ai-photos-drama",
+    "theme": "drama"
+   }
+  },
+  "kh-s3-x15-margaret-luganda": {
+   "grade": "B",
+   "model": 1,
+   "predicted_on": "2027-01-01",
+   "predicted_x": 1.86,
+   "tags": {
+    "format": "drama-episode",
+    "length": "under-40s",
+    "style": "ai-photos-drama",
+    "theme": "drama"
+   }
+  },
+  "kh-s3-x16-kwanjula": {
+   "grade": "B",
+   "model": 1,
+   "predicted_on": "2027-01-01",
+   "predicted_x": 1.11,
+   "tags": {
+    "format": "drama-episode",
+    "length": "40-60s",
+    "style": "ai-photos-drama",
+    "theme": "drama"
+   }
+  },
+  "kh-s3e03": {
+   "grade": "B",
+   "model": 1,
+   "predicted_on": "2027-01-01",
+   "predicted_x": 1.59,
+   "tags": {
+    "format": "drama-episode+sequel",
+    "length": "60-90s",
+    "style": "ai-photos-drama",
+    "theme": "drama"
+   }
+  },
+  "kh-s3e04": {
+   "grade": "B",
+   "model": 1,
+   "predicted_on": "2027-01-01",
+   "predicted_x": 1.51,
+   "tags": {
+    "format": "drama-episode+sequel",
+    "length": "40-60s",
+    "style": "ai-photos-drama",
+    "theme": "drama"
+   }
+  },
+  "kh-s3e05": {
+   "grade": "B",
+   "model": 1,
+   "predicted_on": "2027-01-01",
+   "predicted_x": 1.59,
+   "tags": {
+    "format": "drama-episode+sequel",
+    "length": "60-90s",
+    "style": "ai-photos-drama",
+    "theme": "drama"
+   }
+  },
+  "polj-akumulator-zima": {
+   "grade": "D",
+   "model": 1,
+   "predicted_on": "2027-01-01",
+   "predicted_x": 0.2,
+   "tags": {
+    "format": "tip-myth",
+    "length": "under-40s",
+    "style": "ai-photos-voice",
+    "theme": "farm-tip"
+   }
+  },
+  "polj-beli-luk-zima": {
+   "grade": "D",
+   "model": 1,
+   "predicted_on": "2027-01-01",
+   "predicted_x": 0.2,
+   "tags": {
+    "format": "tip-myth",
+    "length": "under-40s",
+    "style": "ai-photos-voice",
+    "theme": "farm-tip"
+   }
+  },
+  "polj-bundeva-ormar": {
+   "grade": "D",
+   "model": 1,
+   "predicted_on": "2027-01-01",
+   "predicted_x": 0.2,
+   "tags": {
+    "format": "tip-myth",
+    "length": "under-40s",
+    "style": "ai-photos-voice",
+    "theme": "farm-tip"
+   }
+  },
+  "polj-dva-539-vs-imt577": {
+   "grade": "A",
+   "model": 1,
+   "predicted_on": "2027-01-01",
+   "predicted_x": 3.28,
+   "tags": {
+    "format": "battle",
+    "length": "60-90s",
+    "machines": "ex-yu",
+    "style": "3d-real",
+    "theme": "machines"
+   }
+  },
+  "polj-imt558-3d": {
+   "grade": "A",
+   "model": 1,
+   "predicted_on": "2027-01-01",
+   "predicted_x": 2.53,
+   "tags": {
+    "format": "teardown-explainer",
+    "length": "40-60s",
+    "machines": "ex-yu",
+    "style": "3d-real",
+    "theme": "machines"
+   }
+  },
+  "polj-imt577-3d": {
+   "grade": "A",
+   "model": 1,
+   "predicted_on": "2027-01-01",
+   "predicted_x": 2.53,
+   "tags": {
+    "format": "teardown-explainer",
+    "length": "40-60s",
+    "machines": "ex-yu",
+    "style": "3d-real",
+    "theme": "machines"
+   }
+  },
+  "polj-kajsija-rezidba": {
+   "grade": "D",
+   "model": 1,
+   "predicted_on": "2027-01-01",
+   "predicted_x": 0.2,
+   "tags": {
+    "format": "tip-myth",
+    "length": "under-40s",
+    "style": "ai-photos-voice",
+    "theme": "farm-tip"
+   }
+  },
+  "polj-kocnice-pedale": {
+   "grade": "A",
+   "model": 1,
+   "predicted_on": "2027-01-01",
+   "predicted_x": 3.42,
+   "tags": {
+    "format": "other",
+    "length": "40-60s",
+    "machines": "ex-yu",
+    "style": "3d-real",
+    "theme": "machines"
+   }
+  },
+  "polj-krompir-zelen": {
+   "grade": "D",
+   "model": 1,
+   "predicted_on": "2027-01-01",
+   "predicted_x": 0.2,
+   "tags": {
+    "format": "tip-myth",
+    "length": "under-40s",
+    "style": "ai-photos-voice",
+    "theme": "farm-tip"
+   }
+  },
+  "polj-ljuske-jaja": {
+   "grade": "D",
+   "model": 1,
+   "predicted_on": "2027-01-01",
+   "predicted_x": 0.12,
+   "tags": {
+    "format": "tip-myth",
+    "length": "40-60s",
+    "style": "ai-photos-voice",
+    "theme": "farm-tip"
+   }
+  },
+  "polj-mtz80-3d": {
+   "grade": "A",
+   "model": 1,
+   "predicted_on": "2027-01-01",
+   "predicted_x": 2.93,
+   "tags": {
+    "format": "teardown-explainer",
+    "length": "40-60s",
+    "machines": "foreign",
+    "style": "3d-real",
+    "theme": "machines"
+   }
+  },
+  "polj-plug-u-stranu": {
+   "grade": "A",
+   "model": 1,
+   "predicted_on": "2027-01-01",
+   "predicted_x": 2.53,
+   "tags": {
+    "format": "teardown-explainer",
+    "length": "40-60s",
+    "machines": "ex-yu",
+    "style": "3d-real",
+    "theme": "machines"
+   }
+  },
+  "polj-sneg-djubrivo": {
+   "grade": "D",
+   "model": 1,
+   "predicted_on": "2027-01-01",
+   "predicted_x": 0.12,
+   "tags": {
+    "format": "tip-myth",
+    "length": "40-60s",
+    "style": "ai-photos-voice",
+    "theme": "farm-tip"
+   }
+  },
+  "polj-stihl-vs-husqvarna": {
+   "grade": "B",
+   "model": 1,
+   "predicted_on": "2027-01-01",
+   "predicted_x": 1.3,
+   "tags": {
+    "format": "battle",
+    "length": "60-90s",
+    "style": "3d-real",
+    "theme": "farm-tip"
+   }
+  },
+  "polj-talog-kafe": {
+   "grade": "D",
+   "model": 1,
+   "predicted_on": "2027-01-01",
+   "predicted_x": 0.2,
+   "tags": {
+    "format": "tip-myth",
+    "length": "under-40s",
+    "style": "ai-photos-voice",
+    "theme": "farm-tip"
+   }
+  },
+  "polj-tri-sestre": {
+   "grade": "D",
+   "model": 1,
+   "predicted_on": "2027-01-01",
+   "predicted_x": 0.12,
+   "tags": {
+    "format": "tip-myth",
+    "length": "40-60s",
+    "style": "ai-photos-voice",
+    "theme": "farm-tip"
+   }
+  },
+  "polj-tuja-zima": {
+   "grade": "D",
+   "model": 1,
+   "predicted_on": "2027-01-01",
+   "predicted_x": 0.2,
+   "tags": {
+    "format": "tip-myth",
+    "length": "under-40s",
+    "style": "ai-photos-voice",
+    "theme": "farm-tip"
+   }
+  },
+  "polj-ursus-vs-imt558": {
+   "grade": "A",
+   "model": 1,
+   "predicted_on": "2027-01-01",
+   "predicted_x": 2.49,
+   "tags": {
+    "format": "battle",
+    "length": "60-90s",
+    "machines": "ex-yu+foreign",
+    "style": "3d-real",
+    "theme": "machines"
+   }
+  }
+ },
+ "weeks": {}
+}
