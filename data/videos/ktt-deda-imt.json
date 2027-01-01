@@ -17,14 +17,20 @@
   "platforms": "TikTok inbox, Milos posts from the app with a sound",
   "id": "ktt-deda-imt",
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-ktt-deda-imt",
     "files": {
       "ktt-deda-imt.mp4": {
+        "asset_id": 985926048,
+        "name": "ktt-deda-imt.mp4",
+        "size": 5539787,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/985926048",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-ktt-deda-imt/ktt-deda-imt.mp4",
         "sha256": "3887a4e0fe17ffe95e4c2e6058627f1cd0785991ffdb5ea6638699d66ab87b6f",
-        "size": 5539787
+        "role": "video"
       }
     },
-    "handed_over": "2027-01-01 22:13"
+    "handed_over": "2027-01-01 22:13",
+    "ingested": "2027-01-01 22:13"
   }
 }
