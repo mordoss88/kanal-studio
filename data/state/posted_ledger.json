@@ -2414,6 +2414,27 @@
    "video": "ktt-imt539-vs-mig21",
    "url": null,
    "status": "in-inbox-needs-tap"
+  },
+  {
+   "key": "lovelies:instagram",
+   "sha256": "dfc3bb80170801b87a5f8bcc32c7d4765a1b022d363d8ba7f03affabad160d62",
+   "video": "kh-s3e02",
+   "url": "https://www.instagram.com/reel/DhqATaosjPS/",
+   "status": "published"
+  },
+  {
+   "key": "lovelies:facebook",
+   "sha256": "dfc3bb80170801b87a5f8bcc32c7d4765a1b022d363d8ba7f03affabad160d62",
+   "video": "kh-s3e02",
+   "url": "https://www.facebook.com/reel/1402954175157217",
+   "status": "published"
+  },
+  {
+   "key": "lovelies:youtube",
+   "sha256": "dfc3bb80170801b87a5f8bcc32c7d4765a1b022d363d8ba7f03affabad160d62",
+   "video": "kh-s3e02",
+   "url": "https://youtube.com/shorts/YHjyMzXWrqI",
+   "status": "published"
   }
  ]
 }
