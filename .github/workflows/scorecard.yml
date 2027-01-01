@@ -1,0 +1,38 @@
+name: scorecard
+# What works + best bets (autopilot/scorecard.py): learns from views at 7 days which themes, styles and
+# formats beat each channel's normal post, scores every planned video, freezes each video's first score
+# in data/scorecard/log.json and checks it against the real views once the video is 7 days old.
+# Commits data/scorecard/; the push redeploys the dashboard ("What works" tab). No Claude, no logins.
+# 08:15 Belgrade = 07:15 UTC in winter, before the ideas queue (08:30) and the auto video maker (09:17).
+on:
+  schedule:
+    - cron: "15 7 * * *"
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency:
+  group: scorecard
+jobs:
+  scorecard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v6
+        with: { python-version: "3.12" }
+      - name: Score
+        run: python -m autopilot.scorecard --save >> "$GITHUB_STEP_SUMMARY"
+      - name: Save data/scorecard
+        run: |
+          git config user.name kanal-studio
+          git config user.email kanal-studio@users.noreply.github.com
+          git add data/scorecard
+          git diff --cached --quiet && exit 0
+          git commit -m "scorecard: $(date -u +%F)"
+          for i in 1 2 3 4; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            sleep $((i * 3))
+          done
+          exit 1

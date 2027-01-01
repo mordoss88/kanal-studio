@@ -10,6 +10,7 @@ import difflib
 import html
 from datetime import timedelta
 import io
+import json
 import os
 import re
 import shutil
@@ -216,6 +217,7 @@ a.chip{text-decoration:none;display:inline-flex;align-items:center}.chip.warn{ba
 .rc .rv{font-size:34px;font-weight:900;color:var(--lime);line-height:1.05;font-variant-numeric:tabular-nums}.rc .rv small{font-size:14px;color:var(--mu);font-weight:700;margin-left:6px}
 .rc .rt{font-size:15px;font-weight:700;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--tx);text-decoration:none}.rc a.rt:hover{color:var(--lime)}
 .rc .rm{font-size:12.5px;color:var(--mu);display:flex;align-items:center;flex-wrap:wrap;gap:4px 6px}.rc .rm .av{width:20px;height:20px;margin:0;flex:none}.rc .rm span:not(.tag){flex:0 1 auto;min-width:0}.rc .rm .tag{margin:0}
+.sct{grid-column:1/-1;overflow-x:auto}.sct table{border-collapse:collapse;width:100%;font-size:13.5px;font-variant-numeric:tabular-nums}.sct td,.sct th{padding:6px 8px;text-align:left;border-bottom:1px solid var(--grid);vertical-align:top}.sct th{color:var(--mu);font-size:12px;font-weight:700}.sct td.x{text-align:right;font-weight:800;white-space:nowrap}.gA{color:var(--lime)}.gB{color:var(--grn)}.gC{color:var(--yel)}.gD{color:var(--pink)}.sct small{color:var(--mu)}
 .rsec{grid-column:1/-1;margin:10px 4px 0;font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;color:var(--lime)}
 .mile{display:flex;flex-direction:column;gap:6px}.mile .bar2{height:12px;border-radius:8px;box-shadow:var(--neoin);overflow:hidden}.mile .bar2 b{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,var(--lime),var(--grn))}
 .mile .mt{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mu)}.mile .mt b{color:var(--tx)}
@@ -641,10 +643,30 @@ function renderRecords(){
  const tv=topBy(org,r=>r.views);
  $("kpi").innerHTML=[["Views",cnum(views)],["Likes",cnum(likes)],["Followers",n(fol)],["Best video",tv?cnum(tv.v):"–"],["Videos 100K+",n(over(1e5))],[days?"Videos":"Days posting",n(days?all.length:since)]].map(([a,b])=>`<div class=k><b>${b}</b><span>${a}</span></div>`).join("");
 }
+// ---- Scorecard (2027-01-01, Milos: "prioritize most likely better videos sooner ... track that progress,
+// along with what is successful and what is not, based on themes, ideas, video style"). Data: autopilot/scorecard.py
+function renderScorecard(){
+ $("chips").innerHTML=$("chips2").innerHTML="";const S=D.scorecard;
+ if(!S){$("list").innerHTML='<div class=empty>No scorecard yet. It is built each morning by the scorecard workflow.</div>';$("kpi").innerHTML="";return}
+ const gc=g=>`<b class=g${g}>${g}</b>`,xx=v=>v==null?"–":v+"x",H=[];
+ H.push(`<div class=tip2>1.0x = a normal post on that channel and platform (median views at 7 days). Grade A = 2x normal or more, B = 1-2x, C = half to normal, D = under half. Tags are guessed from the title; set "score_tags" on a video to correct them.</div>`);
+ H.push(`<div class=rsec>📋 Planned videos, best bet first</div><div class=sct><table><tr><th>Grade</th><th>Video</th><th>Slot</th><th>Why</th><th>Score</th></tr>${(S.queue||[]).map(q=>`<tr><td>${gc(q.grade)}</td><td>${esc(q.title||q.id)}<br><small>${esc(q.channel)} · ${esc(q.tags.style||"")} · ${esc(q.tags.format||"")}</small></td><td>${esc(q.slot?q.slot.slice(5,16).replace("-","/"):"no date")}</td><td><small>${esc((q.why||[]).join(", "))}</small></td><td class=x>${xx(q.x)}${q.expected_views?`<br><small>~${cnum(q.expected_views)}</small>`:""}</td></tr>`).join("")}</table></div>`);
+ const G={theme:"🎭 Themes",style:"🎨 Styles",format:"🧩 Formats",length:"⏱ Length",machines:"🚜 Machines"};
+ for(const[g,lab]of Object.entries(G)){const L=(S.what_works||[]).filter(r=>r.group==g);if(!L.length)continue;
+  H.push(`<div class=rsec>${lab}</div><div class=sct><table><tr><th>Tag</th><th>Videos</th><th>Verdict</th><th>Best example</th><th>Typical</th></tr>${L.map(r=>`<tr><td>${esc(r.tag)}</td><td>${r.videos}</td><td>${r.verdict=="works"?"✅ works":r.verdict=="weak"?"❌ weak":r.verdict=="ok"?"🟡 ok":"🧪 too few"}</td><td><small>${esc(r.best)} (${r.best_x}x)</small></td><td class=x>${xx(r.typical_x)}${r.typical_views!=null?`<br><small>~${cnum(r.typical_views)} views</small>`:""}</td></tr>`).join("")}</table></div>`)}
+ const W=Object.entries(S.weeks||{}),B=Object.entries(S.backtest||{});
+ const wt=(L)=>`<div class=sct><table><tr><th>Week</th><th>Videos</th><th>Rank agreement</th><th>A/B picks got</th><th>C/D picks got</th><th>Within 2x</th></tr>${L.map(([w,s])=>`<tr><td>${w}</td><td>${s.videos}</td><td>${s.rank_agreement??"–"}</td><td>${xx(s.ab_picks_x)}</td><td>${xx(s.cd_picks_x)}</td><td>${Math.round((s.within_2x||0)*100)}%</td></tr>`).join("")}</table></div>`;
+ H.push(`<div class=rsec>📈 How good the guesses are</div><div class=tip2>Each video's first score is frozen before it goes live and checked at 7 days. Rank agreement: 1 = ordered videos perfectly, 0 = no better than chance. Goal: A/B picks beat C/D picks every week.</div>`);
+ H.push(W.length?wt(W):`<div class=tip2>No checked guesses yet: the first frozen scores are checked 7 days after those videos go live.</div>`);
+ if(B.length)H.push(`<div class=tip2>Backtest on past weeks (learned only from older videos):</div>`+wt(B));
+ $("list").innerHTML=`<div class=rec>${H.join("")}</div>`;
+ const Q=S.queue||[],ra=(W.length?W:B).map(([,s])=>s.rank_agreement).filter(v=>v!=null),skill=ra.length?(ra.reduce((a,b)=>a+b,0)/ra.length).toFixed(2):"–";
+ $("kpi").innerHTML=[["Videos learned from",n(S.videos_scored)],["Planned A",n(Q.filter(q=>q.grade=="A").length)],["Planned D",n(Q.filter(q=>q.grade=="D").length)],[W.length?"Guess skill (avg)":"Guess skill (backtest)",skill],["Updated",esc((S.at||"").slice(5,16))]].map(([a,b])=>`<div class=k><b>${b}</b><span>${a}</span></div>`).join("");
+}
 let rz;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{if(ch=="growth")renderGrowth()},150)});
 function render(){
- $("tabs").innerHTML=["planned","all",...chans,"library","comments","fans","audience","growth","records"].map(c=>`<button class="tab ${c==ch?"on":""}" data-c="${c}">${c=="all"||c=="planned"||c=="library"||c=="growth"||c=="comments"||c=="fans"||c=="audience"||c=="records"?"":AV(c)}${c=="all"?"All channels":c=="library"?"🎬 Watch videos":c=="records"?"🏆 Records":c=="comments"?"💬 Top comments":c=="fans"?"⭐ Top fans":c=="audience"?"🌍 Audience":c=="growth"?"📈 Growth charts":c=="planned"?"Planned videos ("+P.filter(isNext).length+")":NAMES[c]||c}</button>`).join("");
- const G=ch=="growth",FN2=ch=="fans",CM=ch=="comments"||FN2,R=ch=="records"||ch=="audience",LB=ch=="library";$("live").style.display=$("sort").style.display=$("seg").style.display=ch=="planned"||G||CM||R||LB?"none":"";$("range").style.display=ch=="planned"||G||CM||LB?"none":"";$("psort").style.display="none";$("crange").style.display=CM?"":"none";$("q").placeholder=FN2?"Search people...":CM?"Search comments...":"Search videos...";
+ $("tabs").innerHTML=["planned","all",...chans,"library","comments","fans","audience","growth","records","scorecard"].map(c=>`<button class="tab ${c==ch?"on":""}" data-c="${c}">${c=="all"||c=="planned"||c=="library"||c=="growth"||c=="comments"||c=="fans"||c=="audience"||c=="records"||c=="scorecard"?"":AV(c)}${c=="all"?"All channels":c=="library"?"🎬 Watch videos":c=="records"?"🏆 Records":c=="scorecard"?"🎯 What works":c=="comments"?"💬 Top comments":c=="fans"?"⭐ Top fans":c=="audience"?"🌍 Audience":c=="growth"?"📈 Growth charts":c=="planned"?"Planned videos ("+P.filter(isNext).length+")":NAMES[c]||c}</button>`).join("");
+ const G=ch=="growth",FN2=ch=="fans",CM=ch=="comments"||FN2,R=ch=="records"||ch=="audience"||ch=="scorecard",LB=ch=="library";$("live").style.display=$("sort").style.display=$("seg").style.display=ch=="planned"||G||CM||R||LB?"none":"";$("range").style.display=ch=="planned"||G||CM||LB?"none":"";$("psort").style.display="none";$("crange").style.display=CM?"":"none";$("q").placeholder=FN2?"Search people...":CM?"Search comments...":"Search videos...";
  $("q").style.display=$("view").style.display=G||R?"none":"";if(FN2)$("view").style.display="none";$("grange").style.display=$("gmode").style.display=G?"":"none";$("list").classList.toggle("gr",G||R);
  if(ch=="planned"){return renderPlanned()}
  if(LB){return renderLibrary()}
@@ -652,6 +674,7 @@ function render(){
  if(FN2){return renderFans()}
  if(CM){return renderComments()}
  if(ch=="audience"){$("range").style.display="none";return renderAudience()}
+ if(ch=="scorecard"){$("range").style.display="none";return renderScorecard()}
  if(R){return renderRecords()}
  $("chips2").innerHTML="";
  const all=rows();
@@ -1051,6 +1074,16 @@ def build_library(out, videos=None):
     return rows
 
 
+def add_scorecard(out):
+    """data/scorecard/report.json (autopilot/scorecard.py, daily workflow) -> the "What works" tab."""
+    p = store.DATA / "scorecard" / "report.json"
+    try:
+        if p.exists():
+            out["scorecard"] = json.loads(p.read_text(encoding="utf-8"))
+    except Exception as e:  # noqa: BLE001  the dashboard deploys anyway
+        out.setdefault("notes", []).append(f"scorecard: {e}")
+
+
 def add_library(out):
     try:
         out["library"] = build_library(out)
@@ -1281,6 +1314,7 @@ if __name__ == "__main__":
     add_costs(out)
     add_promoted(out)
     hold_last_good(out)
+    add_scorecard(out)
     add_library(out)   # after hold_last_good: posts kept from the last good run get their video too
     top_comments(out)
     audience(out)

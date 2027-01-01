@@ -69,3 +69,7 @@ Two halves:
 
 `data/ideas.json` + `stats.json`: auto-made videos carry `auto_idea`, so their views can be compared with
 hand-picked ones after two weeks.
+
+
+## Scorecard (2027-01-01)
+Before choosing among ideas, check data/scorecard/report.json (dashboard tab "What works"): prefer themes/styles/formats marked works, and put A/B-graded videos in the earlier slots. See docs/SCORECARD.md.

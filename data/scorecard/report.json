@@ -1,0 +1,1621 @@
+{
+ "at": "2027-01-01 17:36 UTC",
+ "model": 1,
+ "videos_scored": 204,
+ "waiting": 24,
+ "normal_7d_views": {
+  "Istorija facebook": 11530,
+  "Istorija instagram": 177,
+  "Istorija tiktok": 835,
+  "Istorija youtube": 142,
+  "Jugo Lab tiktok": 694,
+  "Kiki Tells facebook": 235,
+  "Kiki Tells instagram": 8,
+  "Kiki Tells tiktok": 83,
+  "Kiki Tells youtube": 5,
+  "Poljo facebook": 82827,
+  "Poljo instagram": 15103,
+  "Poljo tiktok": 57697,
+  "Poljo youtube": 19085,
+  "Tractor Anatomy youtube": 462
+ },
+ "fit_rank_agreement": 0.59,
+ "what_works": [
+  {
+   "group": "theme",
+   "tag": "music-mood",
+   "videos": 1,
+   "typical_x": 2.8,
+   "effect_x": 1.68,
+   "typical_views": 1312,
+   "hold_3s": null,
+   "verdict": "too few",
+   "best": "Tractors play a Christmas song (Tractor Anatomy #7)",
+   "best_x": 2.8
+  },
+  {
+   "group": "theme",
+   "tag": "history-scandal",
+   "videos": 18,
+   "typical_x": 1.6,
+   "effect_x": 1.58,
+   "typical_views": 36883,
+   "hold_3s": 98.9,
+   "verdict": "works",
+   "best": "Kralj Milan Obrenović kočijom do ljubavnice (1. deo)",
+   "best_x": 6.9
+  },
+  {
+   "group": "theme",
+   "tag": "other",
+   "videos": 6,
+   "typical_x": 1.25,
+   "effect_x": 2.41,
+   "typical_views": 720,
+   "hold_3s": null,
+   "verdict": "ok",
+   "best": "One tractor from every continent: drag race (Tractor Anatomy #6)",
+   "best_x": 4.9
+  },
+  {
+   "group": "theme",
+   "tag": "machines",
+   "videos": 40,
+   "typical_x": 1.19,
+   "effect_x": 0.98,
+   "typical_views": 180779,
+   "hold_3s": 97.6,
+   "verdict": "ok",
+   "best": "IMT vs Rakovica · Epizoda 1: vuča",
+   "best_x": 9.4
+  },
+  {
+   "group": "theme",
+   "tag": "drama",
+   "videos": 67,
+   "typical_x": 1.17,
+   "effect_x": 1.33,
+   "typical_views": 217,
+   "hold_3s": 92.9,
+   "verdict": "ok",
+   "best": "Kampala Hearts • Part 7 of 10: Two Lines 💔 Her stall burned.",
+   "best_x": 7.4
+  },
+  {
+   "group": "theme",
+   "tag": "kiki-other",
+   "videos": 12,
+   "typical_x": 1.01,
+   "effect_x": 0.79,
+   "typical_views": 28,
+   "hold_3s": 87.6,
+   "verdict": "ok",
+   "best": "Busoga in 50 seconds",
+   "best_x": 6.8
+  },
+  {
+   "group": "theme",
+   "tag": "fishing",
+   "videos": 2,
+   "typical_x": 0.94,
+   "effect_x": 0.65,
+   "typical_views": 179006,
+   "hold_3s": 98.5,
+   "verdict": "ok",
+   "best": "Gde je riba na Moravi? 4 mesta za pecanje (3D)",
+   "best_x": 1.4
+  },
+  {
+   "group": "theme",
+   "tag": "history-quiet",
+   "videos": 22,
+   "typical_x": 0.89,
+   "effect_x": 0.91,
+   "typical_views": 4982,
+   "hold_3s": 98.2,
+   "verdict": "ok",
+   "best": "Sin koji je srušio Pašića (YouTube 16:9, 7:26, 6 poglavlja)",
+   "best_x": 6.7
+  },
+  {
+   "group": "theme",
+   "tag": "cars",
+   "videos": 5,
+   "typical_x": 0.23,
+   "effect_x": 0.47,
+   "typical_views": 34975,
+   "hold_3s": 97.7,
+   "verdict": "weak",
+   "best": "Yugo 45 rastavljen do poslednjeg šrafa (3D)",
+   "best_x": 2.3
+  },
+  {
+   "group": "theme",
+   "tag": "farm-tip",
+   "videos": 31,
+   "typical_x": 0.17,
+   "effect_x": 0.54,
+   "typical_views": 12076,
+   "hold_3s": 100,
+   "verdict": "weak",
+   "best": "Zašto deda kreči voćke?",
+   "best_x": 4.6
+  },
+  {
+   "group": "style",
+   "tag": "ai-video-clips",
+   "videos": 1,
+   "typical_x": 5.47,
+   "effect_x": 1.61,
+   "typical_views": 49138,
+   "hold_3s": 96,
+   "verdict": "too few",
+   "best": "Prvi Srbin koji je poleteo (full motion test)",
+   "best_x": 5.5
+  },
+  {
+   "group": "style",
+   "tag": "3d-real",
+   "videos": 25,
+   "typical_x": 2.5,
+   "effect_x": 3.18,
+   "typical_views": 399318,
+   "hold_3s": 97.8,
+   "verdict": "works",
+   "best": "IMT vs Rakovica · Epizoda 1: vuča",
+   "best_x": 9.4
+  },
+  {
+   "group": "style",
+   "tag": "ai-photos-drama",
+   "videos": 78,
+   "typical_x": 1.15,
+   "effect_x": 1.23,
+   "typical_views": 147,
+   "hold_3s": 92.0,
+   "verdict": "ok",
+   "best": "Kampala Hearts • Part 7 of 10: Two Lines 💔 Her stall burned.",
+   "best_x": 7.4
+  },
+  {
+   "group": "style",
+   "tag": "3d-mannequins",
+   "videos": 1,
+   "typical_x": 1.08,
+   "effect_x": 0.96,
+   "typical_views": 3996,
+   "hold_3s": 100,
+   "verdict": "too few",
+   "best": "Srbija je izvozila pijavice (3D manekeni test)",
+   "best_x": 1.1
+  },
+  {
+   "group": "style",
+   "tag": "stickman",
+   "videos": 1,
+   "typical_x": 1.0,
+   "effect_x": 0.89,
+   "typical_views": 692,
+   "hold_3s": null,
+   "verdict": "too few",
+   "best": "Deda objašnjava Jugu (stickman, Vukajlija 'Jugoslavija')",
+   "best_x": 1.0
+  },
+  {
+   "group": "style",
+   "tag": "slideshow-sound",
+   "videos": 2,
+   "typical_x": 0.97,
+   "effect_x": 0.97,
+   "typical_views": 6016,
+   "hold_3s": 100,
+   "verdict": "ok",
+   "best": "Slideshow: Car Dušan: ništa nisam uradio ove godine",
+   "best_x": 1.8
+  },
+  {
+   "group": "style",
+   "tag": "detective-board",
+   "videos": 1,
+   "typical_x": 0.68,
+   "effect_x": 1.0,
+   "typical_views": 2940,
+   "hold_3s": 98,
+   "verdict": "too few",
+   "best": "Da li je Noje upoznao Gilgameša? (dosije, v2)",
+   "best_x": 0.7
+  },
+  {
+   "group": "style",
+   "tag": "ai-photos-voice",
+   "videos": 75,
+   "typical_x": 0.51,
+   "effect_x": 0.84,
+   "typical_views": 8816,
+   "hold_3s": 99.1,
+   "verdict": "weak",
+   "best": "Kralj Milan Obrenović kočijom do ljubavnice (1. deo)",
+   "best_x": 6.9
+  },
+  {
+   "group": "style",
+   "tag": "edit-montage",
+   "videos": 1,
+   "typical_x": 0.5,
+   "effect_x": 0.88,
+   "typical_views": 620,
+   "hold_3s": null,
+   "verdict": "too few",
+   "best": "Božićni klan (Christmas gangster edit)",
+   "best_x": 0.5
+  },
+  {
+   "group": "style",
+   "tag": "2d-comic",
+   "videos": 4,
+   "typical_x": 0.47,
+   "effect_x": 0.69,
+   "typical_views": 56813,
+   "hold_3s": 100,
+   "verdict": "weak",
+   "best": "Kokoškama ne smeta mraz, nego vlaga",
+   "best_x": 1.5
+  },
+  {
+   "group": "style",
+   "tag": "photo-list",
+   "videos": 10,
+   "typical_x": 0.43,
+   "effect_x": 1.21,
+   "typical_views": 75868,
+   "hold_3s": 97.7,
+   "verdict": "weak",
+   "best": "Top 5 IMT traktora",
+   "best_x": 1.5
+  },
+  {
+   "group": "style",
+   "tag": "cel-shade-3d",
+   "videos": 3,
+   "typical_x": 0.3,
+   "effect_x": 1.11,
+   "typical_views": 2021,
+   "hold_3s": 100,
+   "verdict": "weak",
+   "best": "Ulica, 1985. (cartoon 3D, ex-YU cars)",
+   "best_x": 1.0
+  },
+  {
+   "group": "style",
+   "tag": "2d-game",
+   "videos": 1,
+   "typical_x": 0.15,
+   "effect_x": 0.65,
+   "typical_views": 13294,
+   "hold_3s": 100,
+   "verdict": "too few",
+   "best": "Traktori spajanje: od 18 do 830 konja (merge igra)",
+   "best_x": 0.1
+  },
+  {
+   "group": "style",
+   "tag": "3d-board-game",
+   "videos": 1,
+   "typical_x": 0.08,
+   "effect_x": 0.42,
+   "typical_views": 656,
+   "hold_3s": 86,
+   "verdict": "too few",
+   "best": "Cerska bitka 1914 na stolu (YouTube 16:9, 2:33, 6 poglavlja)",
+   "best_x": 0.1
+  },
+  {
+   "group": "format",
+   "tag": "story+sequel",
+   "videos": 3,
+   "typical_x": 1.95,
+   "effect_x": 1.17,
+   "typical_views": 39885,
+   "hold_3s": 100,
+   "verdict": "works",
+   "best": "Kralj Milan, 2. deo: otima sina kraljici",
+   "best_x": 2.2
+  },
+  {
+   "group": "format",
+   "tag": "other",
+   "videos": 8,
+   "typical_x": 1.94,
+   "effect_x": 1.35,
+   "typical_views": 231694,
+   "hold_3s": 98.6,
+   "verdict": "works",
+   "best": "Tomo Vinković 420 3D - zašto ga i danas kupuju",
+   "best_x": 6.7
+  },
+  {
+   "group": "format",
+   "tag": "what-if",
+   "videos": 3,
+   "typical_x": 1.77,
+   "effect_x": 0.77,
+   "typical_views": 167368,
+   "hold_3s": 98.3,
+   "verdict": "works",
+   "best": "Ursus C-360 može da pukne na pola (3D)",
+   "best_x": 5.9
+  },
+  {
+   "group": "format",
+   "tag": "battle+sequel",
+   "videos": 3,
+   "typical_x": 1.35,
+   "effect_x": 0.62,
+   "typical_views": 478793,
+   "hold_3s": 95.7,
+   "verdict": "ok",
+   "best": "IMT vs Rakovica · Epizoda 3: hidraulika",
+   "best_x": 2.9
+  },
+  {
+   "group": "format",
+   "tag": "drama-episode+sequel",
+   "videos": 38,
+   "typical_x": 1.31,
+   "effect_x": 1.36,
+   "typical_views": 179,
+   "hold_3s": 97.4,
+   "verdict": "ok",
+   "best": "Kampala Hearts • Part 7 of 10: Two Lines 💔 Her stall burned.",
+   "best_x": 7.4
+  },
+  {
+   "group": "format",
+   "tag": "battle",
+   "videos": 10,
+   "typical_x": 1.25,
+   "effect_x": 1.23,
+   "typical_views": 70541,
+   "hold_3s": 98.8,
+   "verdict": "ok",
+   "best": "IMT vs Rakovica · Epizoda 1: vuča",
+   "best_x": 9.4
+  },
+  {
+   "group": "format",
+   "tag": "story",
+   "videos": 53,
+   "typical_x": 1.05,
+   "effect_x": 1.93,
+   "typical_views": 3996,
+   "hold_3s": 96.9,
+   "verdict": "ok",
+   "best": "Kralj Milan Obrenović kočijom do ljubavnice (1. deo)",
+   "best_x": 6.9
+  },
+  {
+   "group": "format",
+   "tag": "teardown-explainer",
+   "videos": 18,
+   "typical_x": 1.04,
+   "effect_x": 1.0,
+   "typical_views": 128908,
+   "hold_3s": 97.2,
+   "verdict": "ok",
+   "best": "IMT 539 – kako radi (3D)",
+   "best_x": 7.1
+  },
+  {
+   "group": "format",
+   "tag": "drama-episode",
+   "videos": 29,
+   "typical_x": 1.01,
+   "effect_x": 1.33,
+   "typical_views": 227,
+   "hold_3s": 89.1,
+   "verdict": "ok",
+   "best": "Kampala Hearts • Grand Finale: I Object 💛",
+   "best_x": 1.9
+  },
+  {
+   "group": "format",
+   "tag": "slideshow-sound",
+   "videos": 2,
+   "typical_x": 0.97,
+   "effect_x": 0.97,
+   "typical_views": 6016,
+   "hold_3s": 100,
+   "verdict": "ok",
+   "best": "Slideshow: Car Dušan: ništa nisam uradio ove godine",
+   "best_x": 1.8
+  },
+  {
+   "group": "format",
+   "tag": "game",
+   "videos": 1,
+   "typical_x": 0.68,
+   "effect_x": 1.0,
+   "typical_views": 2940,
+   "hold_3s": 98,
+   "verdict": "too few",
+   "best": "Da li je Noje upoznao Gilgameša? (dosije, v2)",
+   "best_x": 0.7
+  },
+  {
+   "group": "format",
+   "tag": "top-list",
+   "videos": 11,
+   "typical_x": 0.34,
+   "effect_x": 0.68,
+   "typical_views": 34975,
+   "hold_3s": 97.7,
+   "verdict": "weak",
+   "best": "Top 5 IMT traktora",
+   "best_x": 1.5
+  },
+  {
+   "group": "format",
+   "tag": "tip-myth",
+   "videos": 25,
+   "typical_x": 0.14,
+   "effect_x": 0.46,
+   "typical_views": 5557,
+   "hold_3s": 100,
+   "verdict": "weak",
+   "best": "Pepeo iz peći nije smeće",
+   "best_x": 3.0
+  },
+  {
+   "group": "length",
+   "tag": "60-90s",
+   "videos": 25,
+   "typical_x": 1.29,
+   "effect_x": 1.35,
+   "typical_views": 30823,
+   "hold_3s": 92.3,
+   "verdict": "ok",
+   "best": "Prvi Srbin koji je poleteo (full motion test)",
+   "best_x": 5.5
+  },
+  {
+   "group": "length",
+   "tag": "unknown",
+   "videos": 72,
+   "typical_x": 0.95,
+   "effect_x": 1.05,
+   "typical_views": 197,
+   "hold_3s": 93.8,
+   "verdict": "ok",
+   "best": "IMT vs Rakovica · Epizoda 1: vuča",
+   "best_x": 9.4
+  },
+  {
+   "group": "length",
+   "tag": "40-60s",
+   "videos": 70,
+   "typical_x": 0.88,
+   "effect_x": 1.28,
+   "typical_views": 1986,
+   "hold_3s": 98.4,
+   "verdict": "ok",
+   "best": "Ursus C-360 vs IMT 560: vuča (3D)",
+   "best_x": 7.6
+  },
+  {
+   "group": "length",
+   "tag": "90s-3min",
+   "videos": 10,
+   "typical_x": 0.8,
+   "effect_x": 0.75,
+   "typical_views": 9892,
+   "hold_3s": 98.8,
+   "verdict": "ok",
+   "best": "Kralj na testu muškosti (Aleksandar I)",
+   "best_x": 3.4
+  },
+  {
+   "group": "length",
+   "tag": "under-40s",
+   "videos": 25,
+   "typical_x": 0.48,
+   "effect_x": 2.13,
+   "typical_views": 9236,
+   "hold_3s": 97.1,
+   "verdict": "weak",
+   "best": "Pepeo iz peći nije smeće",
+   "best_x": 3.0
+  },
+  {
+   "group": "length",
+   "tag": "long-form",
+   "videos": 2,
+   "typical_x": 0.01,
+   "effect_x": 0.35,
+   "typical_views": 289,
+   "hold_3s": null,
+   "verdict": "weak",
+   "best": "Da li se malina isplati u 2027? Računica za 40 ari (long-form)",
+   "best_x": 0.0
+  },
+  {
+   "group": "machines",
+   "tag": "foreign",
+   "videos": 1,
+   "typical_x": 5.9,
+   "effect_x": 1.61,
+   "typical_views": 1121720,
+   "hold_3s": 100,
+   "verdict": "too few",
+   "best": "Ursus C-360 može da pukne na pola (3D)",
+   "best_x": 5.9
+  },
+  {
+   "group": "machines",
+   "tag": "ex-yu",
+   "videos": 26,
+   "typical_x": 1.77,
+   "effect_x": 1.39,
+   "typical_views": 305456,
+   "hold_3s": 97.5,
+   "verdict": "works",
+   "best": "IMT vs Rakovica · Epizoda 1: vuča",
+   "best_x": 9.4
+  },
+  {
+   "group": "machines",
+   "tag": "ex-yu+foreign",
+   "videos": 5,
+   "typical_x": 0.84,
+   "effect_x": 1.05,
+   "typical_views": 36515,
+   "hold_3s": 97.5,
+   "verdict": "ok",
+   "best": "Ursus C-360 vs IMT 560: vuča (3D)",
+   "best_x": 7.6
+  }
+ ],
+ "queue": [
+  {
+   "id": "ist-slideshow-kneginja-ljubica",
+   "title": "Slideshow: Kneginja Ljubica i Miloševa ljubavnica",
+   "channel": "Istorija",
+   "status": "ready",
+   "slot": null,
+   "tags": {
+    "theme": "history-scandal",
+    "format": "slideshow-sound",
+    "style": "slideshow-sound",
+    "length": "under-40s"
+   },
+   "x": 1.73,
+   "grade": "B",
+   "expected_views": null,
+   "why": [
+    "under-40s 2.1x",
+    "history-scandal 1.6x"
+   ]
+  },
+  {
+   "id": "ist-slideshow-pijani-poslanik",
+   "title": "Slideshow: Pijani poslanik puca na premijera (1936)",
+   "channel": "Istorija",
+   "status": "ready",
+   "slot": null,
+   "tags": {
+    "theme": "history-scandal",
+    "format": "slideshow-sound",
+    "style": "slideshow-sound",
+    "length": "under-40s"
+   },
+   "x": 1.73,
+   "grade": "B",
+   "expected_views": null,
+   "why": [
+    "under-40s 2.1x",
+    "history-scandal 1.6x"
+   ]
+  },
+  {
+   "id": "ist-slideshow-aleksandar-i-draga",
+   "title": "Slideshow: Aleksandar i Draga: ljubav protiv svih",
+   "channel": "Istorija",
+   "status": "ready",
+   "slot": null,
+   "tags": {
+    "theme": "history-quiet",
+    "format": "battle",
+    "style": "slideshow-sound",
+    "length": "under-40s"
+   },
+   "x": 1.27,
+   "grade": "B",
+   "expected_views": null,
+   "why": [
+    "under-40s 2.1x",
+    "battle 1.2x"
+   ]
+  },
+  {
+   "id": "ist-blud-u-kafani",
+   "title": "Knez Miloš: prostitutke u Savu (Blud u kafani)",
+   "channel": "Istorija",
+   "status": "scheduled",
+   "slot": "2027-01-01 20:00 CET",
+   "tags": {
+    "theme": "history-scandal",
+    "format": "story",
+    "style": "ai-photos-voice",
+    "length": "90s-3min"
+   },
+   "x": 1.05,
+   "grade": "B",
+   "expected_views": 13350,
+   "why": [
+    "story 1.9x",
+    "history-scandal 1.6x",
+    "90s-3min 0.7x"
+   ]
+  },
+  {
+   "id": "ist-kraljica-natalija",
+   "title": "Policija proteruje kraljicu Nataliju, narod je otima nazad (1891)",
+   "channel": "Istorija",
+   "status": "scheduled",
+   "slot": "2027-01-05 20:00 CET",
+   "tags": {
+    "theme": "history-scandal",
+    "format": "story",
+    "style": "ai-photos-voice",
+    "length": "90s-3min"
+   },
+   "x": 1.05,
+   "grade": "B",
+   "expected_views": 13350,
+   "why": [
+    "story 1.9x",
+    "history-scandal 1.6x",
+    "90s-3min 0.7x"
+   ]
+  },
+  {
+   "id": "ist-vlasnik-harema",
+   "title": "Srpski vojvoda i harem od 42 žene (Milenko Stojković)",
+   "channel": "Istorija",
+   "status": "scheduled",
+   "slot": "2027-01-02 20:00 CET",
+   "tags": {
+    "theme": "history-scandal",
+    "format": "story",
+    "style": "ai-photos-voice",
+    "length": "90s-3min"
+   },
+   "x": 1.05,
+   "grade": "B",
+   "expected_views": 13350,
+   "why": [
+    "story 1.9x",
+    "history-scandal 1.6x",
+    "90s-3min 0.7x"
+   ]
+  },
+  {
+   "id": "ist-hodzis",
+   "title": "Britanski konzul i Milošev viski",
+   "channel": "Istorija",
+   "status": "on-hold",
+   "slot": null,
+   "tags": {
+    "theme": "history-quiet",
+    "format": "story",
+    "style": "ai-photos-voice",
+    "length": "40-60s"
+   },
+   "x": 1.04,
+   "grade": "B",
+   "expected_views": 12336,
+   "why": [
+    "story 1.9x",
+    "40-60s 1.3x",
+    "ai-photos-voice 0.8x"
+   ]
+  },
+  {
+   "id": "ist-slideshow-telepata",
+   "title": "Slideshow: Policija zove telepatu (Beograd 1936)",
+   "channel": "Istorija",
+   "status": "ready",
+   "slot": null,
+   "tags": {
+    "theme": "history-quiet",
+    "format": "slideshow-sound",
+    "style": "slideshow-sound",
+    "length": "under-40s"
+   },
+   "x": 1.0,
+   "grade": "B",
+   "expected_views": null,
+   "why": [
+    "under-40s 2.1x"
+   ]
+  },
+  {
+   "id": "ist-revolver-prva-vazdusna-borba",
+   "title": "Prva vazdušna borba: revolverom iz aviona (1914) – remake",
+   "channel": "Istorija",
+   "status": "idea",
+   "slot": null,
+   "tags": {
+    "theme": "history-quiet",
+    "format": "story",
+    "style": "ai-photos-voice",
+    "length": "unknown"
+   },
+   "x": 0.85,
+   "grade": "C",
+   "expected_views": null,
+   "why": [
+    "story 1.9x",
+    "ai-photos-voice 0.8x"
+   ]
+  },
+  {
+   "id": "ist-travari",
+   "title": "Od čaja do operacija na mozgu (travari, pijavice)",
+   "channel": "Istorija",
+   "status": "idea",
+   "slot": null,
+   "tags": {
+    "theme": "history-quiet",
+    "format": "story",
+    "style": "ai-photos-voice",
+    "length": "unknown"
+   },
+   "x": 0.85,
+   "grade": "C",
+   "expected_views": null,
+   "why": [
+    "story 1.9x",
+    "ai-photos-voice 0.8x"
+   ]
+  },
+  {
+   "id": "istorija-srpski-klan",
+   "title": "Srpski klan (gangster edit)",
+   "channel": "Istorija",
+   "status": "ready",
+   "slot": null,
+   "tags": {
+    "theme": "history-quiet",
+    "format": "story",
+    "style": "edit-montage",
+    "length": "90s-3min"
+   },
+   "x": 0.64,
+   "grade": "C",
+   "expected_views": null,
+   "why": [
+    "story 1.9x",
+    "90s-3min 0.7x"
+   ]
+  },
+  {
+   "id": "ist-cer-tabla",
+   "title": "Cerska bitka na tabli (3D board game, 20 s)",
+   "channel": "Istorija",
+   "status": "ready",
+   "slot": null,
+   "tags": {
+    "theme": "history-quiet",
+    "format": "game",
+    "style": "3d-board-game",
+    "length": "unknown"
+   },
+   "x": 0.22,
+   "grade": "D",
+   "expected_views": null,
+   "why": [
+    "3d-board-game 0.4x"
+   ]
+  },
+  {
+   "id": "jl-lord-kokos",
+   "title": "Postapokaliptični lord Kokos (comic sci-fi, Jagodina 2049)",
+   "channel": "Jugo Lab",
+   "status": "scheduled",
+   "slot": "2026-12-31 18:00 CET",
+   "tags": {
+    "theme": "other",
+    "format": "story",
+    "style": "2d-comic",
+    "length": "60-90s"
+   },
+   "x": 1.03,
+   "grade": "B",
+   "expected_views": 712,
+   "why": [
+    "other 2.4x",
+    "story 1.9x",
+    "2d-comic 0.7x"
+   ]
+  },
+  {
+   "id": "jl-atomska-beograd",
+   "title": "Atomska bomba nad Beogradom 1985 (simulacija na mapi)",
+   "channel": "Jugo Lab",
+   "status": "scheduled",
+   "slot": "2027-01-02 18:00 CET",
+   "tags": {
+    "theme": "other",
+    "format": "what-if",
+    "style": "map-sim",
+    "length": "60-90s"
+   },
+   "x": 0.6,
+   "grade": "C",
+   "expected_views": 413,
+   "why": [
+    "other 2.4x",
+    "60-90s 1.3x",
+    "what-if 0.8x"
+   ]
+  },
+  {
+   "id": "jl-traktorske-stolice",
+   "title": "Traktorske stolice (muzičke stolice sa traktorima i balama)",
+   "channel": "Jugo Lab",
+   "status": "scheduled",
+   "slot": "2027-01-02 13:00 CET",
+   "tags": {
+    "theme": "machines",
+    "format": "game",
+    "style": "2d-game",
+    "length": "40-60s"
+   },
+   "x": 0.19,
+   "grade": "D",
+   "expected_views": 134,
+   "why": [
+    "2d-game 0.7x",
+    "40-60s 1.3x"
+   ]
+  },
+  {
+   "id": "kh-s3-x15-margaret-luganda",
+   "title": "Kampala Hearts Special: Margaret Learns Luganda",
+   "channel": "Kiki Tells",
+   "status": "scheduled",
+   "slot": "2027-01-04 15:30 CET",
+   "tags": {
+    "theme": "drama",
+    "format": "drama-episode",
+    "style": "ai-photos-drama",
+    "length": "under-40s"
+   },
+   "x": 1.86,
+   "grade": "B",
+   "expected_views": 615,
+   "why": [
+    "under-40s 2.1x",
+    "drama 1.3x",
+    "drama-episode 1.3x"
+   ]
+  },
+  {
+   "id": "kh-s3e03",
+   "title": "Kampala Hearts S3 Part 3: Brian Is Back",
+   "channel": "Kiki Tells",
+   "status": "scheduled",
+   "slot": "2027-01-03 15:30 CET",
+   "tags": {
+    "theme": "drama",
+    "format": "drama-episode+sequel",
+    "style": "ai-photos-drama",
+    "length": "60-90s"
+   },
+   "x": 1.59,
+   "grade": "B",
+   "expected_views": 528,
+   "why": [
+    "drama-episode+sequel 1.4x",
+    "60-90s 1.3x",
+    "drama 1.3x"
+   ]
+  },
+  {
+   "id": "kh-s3e05",
+   "title": "Kampala Hearts S3 Part 5: The Christening",
+   "channel": "Kiki Tells",
+   "status": "scheduled",
+   "slot": "2027-01-07 15:30 CET",
+   "tags": {
+    "theme": "drama",
+    "format": "drama-episode+sequel",
+    "style": "ai-photos-drama",
+    "length": "60-90s"
+   },
+   "x": 1.59,
+   "grade": "B",
+   "expected_views": 528,
+   "why": [
+    "drama-episode+sequel 1.4x",
+    "60-90s 1.3x",
+    "drama 1.3x"
+   ]
+  },
+  {
+   "id": "kh-s3e04",
+   "title": "Kampala Hearts S3 Part 4: Reverse Psychology, Part Three",
+   "channel": "Kiki Tells",
+   "status": "scheduled",
+   "slot": "2027-01-05 15:30 CET",
+   "tags": {
+    "theme": "drama",
+    "format": "drama-episode+sequel",
+    "style": "ai-photos-drama",
+    "length": "40-60s"
+   },
+   "x": 1.51,
+   "grade": "B",
+   "expected_views": 500,
+   "why": [
+    "drama-episode+sequel 1.4x",
+    "drama 1.3x",
+    "drama-episode 1.3x"
+   ]
+  },
+  {
+   "id": "kh-s3-x14-grace-reviews",
+   "title": "Kampala Hearts Special: Grace Reviews Kampala",
+   "channel": "Kiki Tells",
+   "status": "scheduled",
+   "slot": "2027-01-02 15:30 CET",
+   "tags": {
+    "theme": "drama",
+    "format": "drama-episode",
+    "style": "ai-photos-drama",
+    "length": "40-60s"
+   },
+   "x": 1.11,
+   "grade": "B",
+   "expected_views": 369,
+   "why": [
+    "drama 1.3x",
+    "drama-episode 1.3x",
+    "40-60s 1.3x"
+   ]
+  },
+  {
+   "id": "kh-s3-x16-kwanjula",
+   "title": "Kampala Hearts Special: How Daniel Survived the Introduction Ceremony",
+   "channel": "Kiki Tells",
+   "status": "scheduled",
+   "slot": "2027-01-06 15:30 CET",
+   "tags": {
+    "theme": "drama",
+    "format": "drama-episode",
+    "style": "ai-photos-drama",
+    "length": "40-60s"
+   },
+   "x": 1.11,
+   "grade": "B",
+   "expected_views": 369,
+   "why": [
+    "drama 1.3x",
+    "drama-episode 1.3x",
+    "40-60s 1.3x"
+   ]
+  },
+  {
+   "id": "polj-kocnice-pedale",
+   "title": "Zašto traktor ima dve pedale kočnice? (3D)",
+   "channel": "Poljo",
+   "status": "ready",
+   "slot": null,
+   "tags": {
+    "theme": "machines",
+    "format": "other",
+    "style": "3d-real",
+    "length": "40-60s",
+    "machines": "ex-yu"
+   },
+   "x": 3.42,
+   "grade": "A",
+   "expected_views": 596916,
+   "why": [
+    "3d-real 3.2x",
+    "ex-yu 1.4x",
+    "other 1.4x"
+   ]
+  },
+  {
+   "id": "polj-dva-539-vs-imt577",
+   "title": "Dva IMT 539 protiv IMT 577: vuča lancem (3D)",
+   "channel": "Poljo",
+   "status": "scheduled",
+   "slot": "2027-01-05 16:00 CET",
+   "tags": {
+    "theme": "machines",
+    "format": "battle",
+    "style": "3d-real",
+    "length": "60-90s",
+    "machines": "ex-yu"
+   },
+   "x": 3.28,
+   "grade": "A",
+   "expected_views": 573675,
+   "why": [
+    "3d-real 3.2x",
+    "ex-yu 1.4x",
+    "60-90s 1.3x"
+   ]
+  },
+  {
+   "id": "polj-mtz80-3d",
+   "title": "Belarus MTZ-80: motor koji pali motor (3D presentation)",
+   "channel": "Poljo",
+   "status": "scheduled",
+   "slot": "2027-01-06 16:00 CET",
+   "tags": {
+    "theme": "machines",
+    "format": "teardown-explainer",
+    "style": "3d-real",
+    "length": "40-60s",
+    "machines": "foreign"
+   },
+   "x": 2.93,
+   "grade": "A",
+   "expected_views": 511789,
+   "why": [
+    "3d-real 3.2x",
+    "foreign 1.6x",
+    "40-60s 1.3x"
+   ]
+  },
+  {
+   "id": "polj-imt558-3d",
+   "title": "IMT 558 u 3D: zašto ne pali na minusu (presentation)",
+   "channel": "Poljo",
+   "status": "scheduled",
+   "slot": "2027-01-04 16:00 CET",
+   "tags": {
+    "theme": "machines",
+    "format": "teardown-explainer",
+    "style": "3d-real",
+    "length": "40-60s",
+    "machines": "ex-yu"
+   },
+   "x": 2.53,
+   "grade": "A",
+   "expected_views": 441389,
+   "why": [
+    "3d-real 3.2x",
+    "ex-yu 1.4x",
+    "40-60s 1.3x"
+   ]
+  },
+  {
+   "id": "polj-imt577-3d",
+   "title": "IMT 577 rastavljen u 3D: kupuješ polovan? (presentation)",
+   "channel": "Poljo",
+   "status": "scheduled",
+   "slot": "2027-01-02 16:00 CET",
+   "tags": {
+    "theme": "machines",
+    "format": "teardown-explainer",
+    "style": "3d-real",
+    "length": "40-60s",
+    "machines": "ex-yu"
+   },
+   "x": 2.53,
+   "grade": "A",
+   "expected_views": 441389,
+   "why": [
+    "3d-real 3.2x",
+    "ex-yu 1.4x",
+    "40-60s 1.3x"
+   ]
+  },
+  {
+   "id": "polj-plug-u-stranu",
+   "title": "Zašto plug vuče traktor u stranu? (3D savet, IMT 539)",
+   "channel": "Poljo",
+   "status": "scheduled",
+   "slot": "2027-01-07 16:00 CET",
+   "tags": {
+    "theme": "machines",
+    "format": "teardown-explainer",
+    "style": "3d-real",
+    "length": "40-60s",
+    "machines": "ex-yu"
+   },
+   "x": 2.53,
+   "grade": "A",
+   "expected_views": 441389,
+   "why": [
+    "3d-real 3.2x",
+    "ex-yu 1.4x",
+    "40-60s 1.3x"
+   ]
+  },
+  {
+   "id": "polj-ursus-vs-imt558",
+   "title": "Ursus C-360 sa vodom u gumama vs IMT 558: revanš (3D)",
+   "channel": "Poljo",
+   "status": "scheduled",
+   "slot": "2027-01-03 16:00 CET",
+   "tags": {
+    "theme": "machines",
+    "format": "battle",
+    "style": "3d-real",
+    "length": "60-90s",
+    "machines": "ex-yu+foreign"
+   },
+   "x": 2.49,
+   "grade": "A",
+   "expected_views": 434937,
+   "why": [
+    "3d-real 3.2x",
+    "60-90s 1.3x",
+    "battle 1.2x"
+   ]
+  },
+  {
+   "id": "polj-stihl-vs-husqvarna",
+   "title": "Stihl ili Husqvarna? (5 rundi)",
+   "channel": "Poljo",
+   "status": "hold",
+   "slot": null,
+   "tags": {
+    "theme": "farm-tip",
+    "format": "battle",
+    "style": "3d-real",
+    "length": "60-90s"
+   },
+   "x": 1.3,
+   "grade": "B",
+   "expected_views": 227399,
+   "why": [
+    "3d-real 3.2x",
+    "farm-tip 0.5x",
+    "60-90s 1.3x"
+   ]
+  },
+  {
+   "id": "polj-akumulator-zima",
+   "title": "Prazan akumulator se zaledi",
+   "channel": "Poljo",
+   "status": "scheduled",
+   "slot": "2027-01-10 19:30 CET",
+   "tags": {
+    "theme": "farm-tip",
+    "format": "tip-myth",
+    "style": "ai-photos-voice",
+    "length": "under-40s"
+   },
+   "x": 0.2,
+   "grade": "D",
+   "expected_views": 23603,
+   "why": [
+    "tip-myth 0.5x",
+    "under-40s 2.1x",
+    "farm-tip 0.5x"
+   ]
+  },
+  {
+   "id": "polj-beli-luk-zima",
+   "title": "Zašto beli luk mora da prezimi",
+   "channel": "Poljo",
+   "status": "scheduled",
+   "slot": "2027-01-02 19:30 CET",
+   "tags": {
+    "theme": "farm-tip",
+    "format": "tip-myth",
+    "style": "ai-photos-voice",
+    "length": "under-40s"
+   },
+   "x": 0.2,
+   "grade": "D",
+   "expected_views": 23603,
+   "why": [
+    "tip-myth 0.5x",
+    "under-40s 2.1x",
+    "farm-tip 0.5x"
+   ]
+  },
+  {
+   "id": "polj-bundeva-ormar",
+   "title": "Bundevi nije mesto u podrumu",
+   "channel": "Poljo",
+   "status": "scheduled",
+   "slot": "2027-01-08 19:30 CET",
+   "tags": {
+    "theme": "farm-tip",
+    "format": "tip-myth",
+    "style": "ai-photos-voice",
+    "length": "under-40s"
+   },
+   "x": 0.2,
+   "grade": "D",
+   "expected_views": 23603,
+   "why": [
+    "tip-myth 0.5x",
+    "under-40s 2.1x",
+    "farm-tip 0.5x"
+   ]
+  },
+  {
+   "id": "polj-kajsija-rezidba",
+   "title": "Kajsiju ne orezuj zimi",
+   "channel": "Poljo",
+   "status": "scheduled",
+   "slot": "2027-01-06 19:30 CET",
+   "tags": {
+    "theme": "farm-tip",
+    "format": "tip-myth",
+    "style": "ai-photos-voice",
+    "length": "under-40s"
+   },
+   "x": 0.2,
+   "grade": "D",
+   "expected_views": 23603,
+   "why": [
+    "tip-myth 0.5x",
+    "under-40s 2.1x",
+    "farm-tip 0.5x"
+   ]
+  },
+  {
+   "id": "polj-krompir-zelen",
+   "title": "Pozeleneo krompir nije samo boja",
+   "channel": "Poljo",
+   "status": "scheduled",
+   "slot": "2027-01-07 19:30 CET",
+   "tags": {
+    "theme": "farm-tip",
+    "format": "tip-myth",
+    "style": "ai-photos-voice",
+    "length": "under-40s"
+   },
+   "x": 0.2,
+   "grade": "D",
+   "expected_views": 23603,
+   "why": [
+    "tip-myth 0.5x",
+    "under-40s 2.1x",
+    "farm-tip 0.5x"
+   ]
+  },
+  {
+   "id": "polj-talog-kafe",
+   "title": "Talog od kafe: mit ili đubrivo?",
+   "channel": "Poljo",
+   "status": "scheduled",
+   "slot": "2027-01-04 19:30 CET",
+   "tags": {
+    "theme": "farm-tip",
+    "format": "tip-myth",
+    "style": "ai-photos-voice",
+    "length": "under-40s"
+   },
+   "x": 0.2,
+   "grade": "D",
+   "expected_views": 23603,
+   "why": [
+    "tip-myth 0.5x",
+    "under-40s 2.1x",
+    "farm-tip 0.5x"
+   ]
+  },
+  {
+   "id": "polj-tuja-zima",
+   "title": "Tuja se zimi ne smrzne, nego osuši",
+   "channel": "Poljo",
+   "status": "scheduled",
+   "slot": "2027-01-09 19:30 CET",
+   "tags": {
+    "theme": "farm-tip",
+    "format": "tip-myth",
+    "style": "ai-photos-voice",
+    "length": "under-40s"
+   },
+   "x": 0.2,
+   "grade": "D",
+   "expected_views": 23603,
+   "why": [
+    "tip-myth 0.5x",
+    "under-40s 2.1x",
+    "farm-tip 0.5x"
+   ]
+  },
+  {
+   "id": "polj-ljuske-jaja",
+   "title": "Ljuske od jaja u bašti",
+   "channel": "Poljo",
+   "status": "scheduled",
+   "slot": "2027-01-03 19:30 CET",
+   "tags": {
+    "theme": "farm-tip",
+    "format": "tip-myth",
+    "style": "ai-photos-voice",
+    "length": "40-60s"
+   },
+   "x": 0.12,
+   "grade": "D",
+   "expected_views": 14177,
+   "why": [
+    "tip-myth 0.5x",
+    "farm-tip 0.5x",
+    "40-60s 1.3x"
+   ]
+  },
+  {
+   "id": "polj-sneg-djubrivo",
+   "title": "Sneg je đubrivo sirotinje?",
+   "channel": "Poljo",
+   "status": "scheduled",
+   "slot": "2027-01-01 19:30 CET",
+   "tags": {
+    "theme": "farm-tip",
+    "format": "tip-myth",
+    "style": "ai-photos-voice",
+    "length": "40-60s"
+   },
+   "x": 0.12,
+   "grade": "D",
+   "expected_views": 14177,
+   "why": [
+    "tip-myth 0.5x",
+    "farm-tip 0.5x",
+    "40-60s 1.3x"
+   ]
+  },
+  {
+   "id": "polj-tri-sestre",
+   "title": "Tri sestre: kukuruz, pasulj i bundeva",
+   "channel": "Poljo",
+   "status": "scheduled",
+   "slot": "2027-01-05 19:30 CET",
+   "tags": {
+    "theme": "farm-tip",
+    "format": "tip-myth",
+    "style": "ai-photos-voice",
+    "length": "40-60s"
+   },
+   "x": 0.12,
+   "grade": "D",
+   "expected_views": 14177,
+   "why": [
+    "tip-myth 0.5x",
+    "farm-tip 0.5x",
+    "40-60s 1.3x"
+   ]
+  }
+ ],
+ "weeks": {},
+ "backtest": {
+  "2026-W50": {
+   "videos": 49,
+   "rank_agreement": 0.3,
+   "ab_picks_x": 1.03,
+   "cd_picks_x": 0.23,
+   "within_2x": 0.39
+  },
+  "2026-W51": {
+   "videos": 46,
+   "rank_agreement": 0.7,
+   "ab_picks_x": 1.47,
+   "cd_picks_x": 0.23,
+   "within_2x": 0.5
+  },
+  "2026-W52": {
+   "videos": 19,
+   "rank_agreement": -0.18,
+   "ab_picks_x": 1.36,
+   "cd_picks_x": 3.5,
+   "within_2x": 0.47
+  }
+ },
+ "top": [
+  {
+   "id": "pfb-imt-vs-rak-1",
+   "title": "IMT vs Rakovica · Epizoda 1: vuča",
+   "channel": "Poljo",
+   "x": 9.4,
+   "views_7d": 777505,
+   "tags": {
+    "theme": "machines",
+    "format": "battle",
+    "style": "3d-real",
+    "length": "unknown",
+    "machines": "ex-yu"
+   }
+  },
+  {
+   "id": "polj-ursus-vs-imt560",
+   "title": "Ursus C-360 vs IMT 560: vuča (3D)",
+   "channel": "Poljo",
+   "x": 7.6,
+   "views_7d": 1394687,
+   "tags": {
+    "theme": "machines",
+    "format": "battle",
+    "style": "3d-real",
+    "length": "40-60s",
+    "machines": "ex-yu+foreign"
+   }
+  },
+  {
+   "id": "post:lovelies:tiktok:7714332525098978578",
+   "title": "Kampala Hearts • Part 7 of 10: Two Lines 💔 Her stall burned.",
+   "channel": "Kiki Tells",
+   "x": 7.4,
+   "views_7d": 678,
+   "tags": {
+    "theme": "drama",
+    "format": "drama-episode+sequel",
+    "style": "ai-photos-drama",
+    "length": "unknown"
+   }
+  },
+  {
+   "id": "polj-imt539-3d",
+   "title": "IMT 539 – kako radi (3D)",
+   "channel": "Poljo",
+   "x": 7.1,
+   "views_7d": 770031,
+   "tags": {
+    "theme": "machines",
+    "format": "teardown-explainer",
+    "style": "3d-real",
+    "length": "40-60s",
+    "machines": "ex-yu"
+   }
+  },
+  {
+   "id": "ist-kralj-milan-1",
+   "title": "Kralj Milan Obrenović kočijom do ljubavnice (1. deo)",
+   "channel": "Istorija",
+   "x": 6.9,
+   "views_7d": 103553,
+   "tags": {
+    "theme": "history-scandal",
+    "format": "story",
+    "style": "ai-photos-voice",
+    "length": "40-60s"
+   }
+  },
+  {
+   "id": "post:lovelies:tiktok:7714344336758131975",
+   "title": "Kampala Hearts • Part 8 of 10: Who Paid 💔 The answer changes",
+   "channel": "Kiki Tells",
+   "x": 6.8,
+   "views_7d": 629,
+   "tags": {
+    "theme": "drama",
+    "format": "drama-episode+sequel",
+    "style": "ai-photos-drama",
+    "length": "unknown"
+   }
+  },
+  {
+   "id": "kiki-busoga",
+   "title": "Busoga in 50 seconds",
+   "channel": "Kiki Tells",
+   "x": 6.8,
+   "views_7d": 92,
+   "tags": {
+    "theme": "kiki-other",
+    "format": "story",
+    "style": "ai-photos-drama",
+    "length": "40-60s"
+   }
+  },
+  {
+   "id": "polj-tomo-vinkovic-3d",
+   "title": "Tomo Vinković 420 3D - zašto ga i danas kupuju",
+   "channel": "Poljo",
+   "x": 6.7,
+   "views_7d": 907823,
+   "tags": {
+    "theme": "machines",
+    "format": "other",
+    "style": "3d-real",
+    "length": "40-60s",
+    "machines": "ex-yu"
+   }
+  },
+  {
+   "id": "ist-pasic-long",
+   "title": "Sin koji je srušio Pašića (YouTube 16:9, 7:26, 6 poglavlja)",
+   "channel": "Istorija",
+   "x": 6.7,
+   "views_7d": 77142,
+   "tags": {
+    "theme": "history-quiet",
+    "format": "story",
+    "style": "ai-photos-voice",
+    "length": "unknown"
+   }
+  },
+  {
+   "id": "koma-imt-vs-rak-1",
+   "title": "IMT vs Rakovica · Epizoda 1: vuča",
+   "channel": "Poljo",
+   "x": 6.4,
+   "views_7d": 506466,
+   "tags": {
+    "theme": "machines",
+    "format": "battle",
+    "style": "3d-real",
+    "length": "unknown",
+    "machines": "ex-yu"
+   }
+  },
+  {
+   "id": "polj-ursus-c360",
+   "title": "Ursus C-360 može da pukne na pola (3D)",
+   "channel": "Poljo",
+   "x": 5.9,
+   "views_7d": 1121720,
+   "tags": {
+    "theme": "machines",
+    "format": "what-if",
+    "style": "3d-real",
+    "length": "40-60s",
+    "machines": "foreign"
+   }
+  },
+  {
+   "id": "ist-manojlo",
+   "title": "Prvi Srbin koji je poleteo (full motion test)",
+   "channel": "Istorija",
+   "x": 5.5,
+   "views_7d": 49138,
+   "tags": {
+    "theme": "history-quiet",
+    "format": "story",
+    "style": "ai-video-clips",
+    "length": "60-90s"
+   }
+  },
+  {
+   "id": "post:lovelies:tiktok:7714344926288284936",
+   "title": "Kampala Hearts • Part 9 of 10: Blessing 💔 Mama knows who pai",
+   "channel": "Kiki Tells",
+   "x": 5.2,
+   "views_7d": 472,
+   "tags": {
+    "theme": "drama",
+    "format": "drama-episode+sequel",
+    "style": "ai-photos-drama",
+    "length": "unknown"
+   }
+  },
+  {
+   "id": "ta-continents-race",
+   "title": "One tractor from every continent: drag race (Tractor Anatomy #6)",
+   "channel": "Tractor Anatomy",
+   "x": 4.9,
+   "views_7d": 2322,
+   "tags": {
+    "theme": "other",
+    "format": "battle",
+    "style": "ai-photos-voice",
+    "length": "60-90s"
+   }
+  },
+  {
+   "id": "polj-kreci-vocke",
+   "title": "Zašto deda kreči voćke?",
+   "channel": "Poljo",
+   "x": 4.6,
+   "views_7d": 378142,
+   "tags": {
+    "theme": "farm-tip",
+    "format": "story",
+    "style": "ai-photos-voice",
+    "length": "40-60s"
+   }
+  }
+ ]
+}
