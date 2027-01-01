@@ -5,7 +5,7 @@
   "status": "scheduled",
   "autopilot": true,
   "runner": "actions",
-  "scheduled": "2027-01-04 16:00 CET",
+  "scheduled": "2027-01-03 16:00 CET",
   "id": "ktt-ursus-vs-imt558",
   "profile": "kombend",
   "autopilot_platforms": [
@@ -32,5 +32,6 @@
     },
     "handed_over": "2026-12-31 19:40",
     "ingested": "2026-12-31 19:40"
-  }
+  },
+  "note": "2027-01-01: one day earlier (Belarus battle posted early on Jan 1, Milos \"post now and reschedule\")."
 }
