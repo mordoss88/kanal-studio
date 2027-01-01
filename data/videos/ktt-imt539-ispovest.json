@@ -16,15 +16,21 @@
   "caption": "IMT 539 priča svoju ispovest 🚜 Koliko je star traktor kod vas? 👇 (šala, traktor ne priča)\n#imt539 #traktor #imt #poljoprivreda #exyu",
   "source_video": "polj-imt539-ispovest",
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-ktt-imt539-ispovest",
     "files": {
       "ktt-imt539-ispovest.mp4": {
+        "asset_id": 986505063,
+        "name": "ktt-imt539-ispovest.mp4",
+        "size": 6520697,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/986505063",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-ktt-imt539-ispovest/ktt-imt539-ispovest.mp4",
         "sha256": "400f47dbfbd7799645427a4e79e0a3801fa1f1cf385312182050905c13510a40",
-        "size": 6520697
+        "role": "video"
       }
     },
-    "handed_over": "2027-01-02 00:38"
+    "handed_over": "2027-01-02 00:38",
+    "ingested": "2027-01-02 00:38"
   },
   "runner": "actions"
 }
