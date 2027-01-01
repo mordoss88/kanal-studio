@@ -1,0 +1,30 @@
+{
+  "title": "Ispovest IMT 539 (traktor priča)",
+  "file": "ready/other/imt539-ispovest.mp4",
+  "status": "scheduled",
+  "autopilot": true,
+  "made": "2027-01-01",
+  "length_s": 58,
+  "scheduled": "2027-01-11 16:00 CET",
+  "note": "Talking-objects viral format test (thread 'Make talking IMT 539 confession video'). Milos OK'd scheduling 2027-01-01 23:35.",
+  "id": "ktt-imt539-ispovest",
+  "profile": "kombend",
+  "autopilot_platforms": [
+    "tiktok"
+  ],
+  "tiktok": "inbox",
+  "caption": "IMT 539 priča svoju ispovest 🚜 Koliko je star traktor kod vas? 👇 (šala, traktor ne priča)\n#imt539 #traktor #imt #poljoprivreda #exyu",
+  "source_video": "polj-imt539-ispovest",
+  "media": {
+    "status": "pending",
+    "release": "media-ktt-imt539-ispovest",
+    "files": {
+      "ktt-imt539-ispovest.mp4": {
+        "sha256": "400f47dbfbd7799645427a4e79e0a3801fa1f1cf385312182050905c13510a40",
+        "size": 6520697
+      }
+    },
+    "handed_over": "2027-01-02 00:38"
+  },
+  "runner": "actions"
+}
