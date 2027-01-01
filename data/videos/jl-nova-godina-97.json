@@ -1,0 +1,27 @@
+{
+  "profile": "jugolab",
+  "status": "scheduled",
+  "made": "2027-01-01",
+  "id": "jl-nova-godina-97",
+  "title": "Nova godina 1997. iz ugla deteta (foto slideshow)",
+  "file": "ready/other/nova-godina-97/nova-godina-97-video.mp4",
+  "length_s": 33,
+  "autopilot": false,
+  "autopilot_platforms": [],
+  "tiktok": "hand",
+  "sound": "Milos picks a nostalgic sound",
+  "scheduled": "2027-01-01 21:00 CET",
+  "note": "TikTok = PHOTO slideshow: the 10 pictures in ready/other/nova-godina-97/slajdovi (01-10 in order) + nostalgic sound, AI label on. The mp4 is the silent video version for other networks (page not chosen yet).",
+  "caption": "Nova godina '97, gledano sa visine od 1 metar 🎄 Ko je još čuvao paketić do februara?\n\n#novagodina #jugonostalgija #devedesete #detinjstvo #nostalgija",
+  "media": {
+    "status": "pending",
+    "release": "media-jl-nova-godina-97",
+    "files": {
+      "jl-nova-godina-97.mp4": {
+        "sha256": "c79b0bf75d9cdc62e538e1b78d14572d53b451a1ef2cc262059f7f133ccf125a",
+        "size": 6215138
+      }
+    },
+    "handed_over": "2027-01-01 19:50"
+  }
+}
