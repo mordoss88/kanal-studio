@@ -1,0 +1,31 @@
+{
+  "title": "Zašto Jugo juri četvorku? (YU auto trka, 1. deo)",
+  "file": "ready/other/yu-auto-trka-1-9mb.mp4",
+  "status": "scheduled",
+  "autopilot": true,
+  "runner": "actions",
+  "scheduled": "2027-01-08 16:00 CET",
+  "made": "2027-01-01",
+  "length_s": 80,
+  "profile": "kombend",
+  "autopilot_platforms": [
+    "tiktok"
+  ],
+  "caption": "Zašto Jugo juri Reno četvorku? 🚗💨 Svih 6 auta pravljeno u Jugoslaviji. Šta je u koferu? 👇\n3D modeli: 3DDomino, niev, maxipub, teofels (CC BY). Izmišljena priča, AI 3D.\n#jugo #yugo #jugoslavija #stojadin #exyu",
+  "tiktok": "inbox",
+  "platforms": "TikTok inbox, Milos posts from the app with a sound",
+  "note": "TikTok copy of polj-yu-auto-trka-1.",
+  "source_video": "polj-yu-auto-trka-1",
+  "id": "ktt-yu-auto-trka-1",
+  "media": {
+    "status": "pending",
+    "release": "media-ktt-yu-auto-trka-1",
+    "files": {
+      "ktt-yu-auto-trka-1.mp4": {
+        "sha256": "8da485885447732ed7b6b3810b18da12e4212c0e183994be68d817695aa75acd",
+        "size": 9238449
+      }
+    },
+    "handed_over": "2027-01-01 22:13"
+  }
+}
