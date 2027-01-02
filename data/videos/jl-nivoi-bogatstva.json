@@ -1,0 +1,30 @@
+{
+  "profile": "jugolab",
+  "status": "scheduled",
+  "made": "2027-01-02",
+  "title": "Nivoi bogatstva na selu (stara 3D igrica)",
+  "file": "ready/other/nivoi-bogatstva.mp4",
+  "length_s": 60,
+  "autopilot": true,
+  "autopilot_platforms": [
+    "tiktok"
+  ],
+  "tiktok": "inbox",
+  "sound": "Glas i efekti su već u videu (po želji tiha muzika ispod)",
+  "scheduled": "2027-01-05 18:00 CET",
+  "note": "Retro 3D game look (Z-Image + lip-line cut-out talking, pixel HUD level list 1-7), Gemini narrator Algenib. Format after Casually Explained 'Levels of Wealth'. Milos OK'd 2027-01-02 ('nivoi bogatstva is good, schedule'). AI label on.",
+  "caption": "Sedam nivoa bogatstva na selu. Do sedmog je stigao samo jedan čovek, i on ne zna da je bogat.\nA ti? Koji si nivo?\n\n(Video je napravljen uz pomoć veštačke inteligencije.)\n\n#selo #humor #traktor #imt539 #srbija",
+  "id": "jl-nivoi-bogatstva",
+  "media": {
+    "status": "pending",
+    "release": "media-jl-nivoi-bogatstva",
+    "files": {
+      "jl-nivoi-bogatstva.mp4": {
+        "sha256": "dd0c43e5575a1997ca31aac4242d5b402c514be28411ae34506498337fe1a512",
+        "size": 14521279
+      }
+    },
+    "handed_over": "2027-01-02 14:04"
+  },
+  "runner": "actions"
+}
