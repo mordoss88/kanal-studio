@@ -29,14 +29,20 @@
   },
   "note": "Milos 2027-01-01: story+frames 'It looks great'; 'Plum video can go into next free advice slot' (Jan 15 = first free 19:30). Procedural Blender tree, cloud CPU render (no RunPod), Gemini Algenib voice. Sources in shorts/sljiva-rezidba/script.json. Full-quality master not kept (frames container-local).",
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-polj-sljiva-rezidba-3d",
     "files": {
       "polj-sljiva-rezidba-3d.mp4": {
+        "asset_id": 987255709,
+        "name": "polj-sljiva-rezidba-3d.mp4",
+        "size": 9066975,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/987255709",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-polj-sljiva-rezidba-3d/polj-sljiva-rezidba-3d.mp4",
         "sha256": "d7d3e8e83b4c761166af90fab7360782ecf6e2e0e44bbe27d2233232b8ff3b3e",
-        "size": 9066975
+        "role": "video"
       }
     },
-    "handed_over": "2027-01-02 03:50"
+    "handed_over": "2027-01-02 03:50",
+    "ingested": "2027-01-02 03:51"
   }
 }
