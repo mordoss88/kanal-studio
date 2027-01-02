@@ -1,0 +1,42 @@
+{
+  "id": "polj-sljiva-rezidba-3d",
+  "profile": "poljoprivreda",
+  "title": "Kako orezati šljivu (3D vodič)",
+  "made": "2027-01-02",
+  "file": "ready/zanimljiva-poljoprivreda/sljiva-rezidba-3d.mp4",
+  "length_s": 83.5,
+  "status": "scheduled",
+  "autopilot": true,
+  "runner": "actions",
+  "scheduled": "2027-01-15 19:30 CET",
+  "autopilot_platforms": [
+    "instagram",
+    "facebook",
+    "youtube"
+  ],
+  "tiktok": "no",
+  "platforms": "Poljo IG+FB+YouTube via Actions (garden tip: no TikTok)",
+  "caption": "Ovu granu na šljivi mnogi seku pogrešno, i umesto jedne dobiju tri. ✂️🌳\nVodopije od osnove, suve i ukrštene grane napolje, a kratke rodne grančice NE DIRAJ, na njima je rod.\n\nVi šljivu orezujete svake godine, ili je pustite da raste kako hoće? 👇\n\n3D animacija. Izvori: RHS (rezidba šljive, srebrnasta bolest lista), Agroklub \"Rezidba u voćarstvu\".\n#šljiva #rezidba #voćnjak #voćke #zanimljivapoljoprivreda",
+  "first_comment": "Kad vi orezujete šljivu: krajem zime ili leti? 👇",
+  "score_tags": {
+    "style": "real-3d",
+    "format": "how-to-guide",
+    "theme": "garden-tip"
+  },
+  "idea": {
+    "score": 3,
+    "why": "Seasonal practical how-to; first 3D pruning guide, tests whether 3D lifts farm tips (0.17x) toward real-3D (2.5x)."
+  },
+  "note": "Milos 2027-01-01: story+frames 'It looks great'; 'Plum video can go into next free advice slot' (Jan 15 = first free 19:30). Procedural Blender tree, cloud CPU render (no RunPod), Gemini Algenib voice. Sources in shorts/sljiva-rezidba/script.json. Full-quality master not kept (frames container-local).",
+  "media": {
+    "status": "pending",
+    "release": "media-polj-sljiva-rezidba-3d",
+    "files": {
+      "polj-sljiva-rezidba-3d.mp4": {
+        "sha256": "d7d3e8e83b4c761166af90fab7360782ecf6e2e0e44bbe27d2233232b8ff3b3e",
+        "size": 9066975
+      }
+    },
+    "handed_over": "2027-01-02 03:50"
+  }
+}
