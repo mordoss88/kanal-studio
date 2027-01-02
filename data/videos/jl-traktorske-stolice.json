@@ -31,5 +31,15 @@
     },
     "handed_over": "2026-12-31 12:44",
     "ingested": "2026-12-31 12:44"
+  },
+  "publish": {
+    "tiktok": {
+      "status": "in-inbox-needs-tap",
+      "publish_id": "v_inbox_file~v2.7726157533743745045",
+      "note": "Open TikTok, tap the inbox notification, paste caption, turn ON the AI label (mandatory, never skip), check Stitch + Duet + Comments are ON, post.",
+      "caption_to_paste": "Traktorske stolice 🚜🌾 Šest traktora, pet bala. Kad zatrubi, svako na svoju balu! Ko bi dobio revanš: IMT ili Tomo? 👇 (šala, izmišljena igra) #traktor #imt #rakovica #tomovinkovic #balkan",
+      "chat_message": "TikTok inbox: Traktorske stolice (muzičke stolice sa traktorima i balama)\nOpen TikTok, tap the inbox notification, paste this caption, add a sound, turn the AI label ON (mandatory, never skip it), check Stitch/Duet/Comments are ON, Post.\n\nTraktorske stolice 🚜🌾 Šest traktora, pet bala. Kad zatrubi, svako na svoju balu! Ko bi dobio revanš: IMT ili Tomo? 👇 (šala, izmišljena igra) #traktor #imt #rakovica #tomovinkovic #balkan",
+      "at": "2027-01-02 11:38"
+    }
   }
 }
