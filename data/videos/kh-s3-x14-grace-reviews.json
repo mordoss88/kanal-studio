@@ -35,5 +35,15 @@
     },
     "handed_over": "2026-12-23 12:20",
     "ingested": "2026-12-23 12:20"
+  },
+  "publish": {
+    "tiktok": {
+      "status": "in-inbox-needs-tap",
+      "publish_id": "v_inbox_file~v2.7726200142450001941",
+      "note": "Open TikTok, tap the inbox notification, paste caption, turn ON the AI label (mandatory, never skip), check Stitch + Duet + Comments are ON, post.",
+      "caption_to_paste": "Kampala Hearts • Grace Reviews Kampala ⭐💔\n\"Kampala. One star. Absolutely not.\" 🙄\nRolex, boda, matooke: Grace from London rates them all.\nIs she right? YES or NO? 👇\n#kampalahearts #ugandandrama #kampala #uganda #lovestory",
+      "chat_message": "TikTok inbox: Kampala Hearts Special: Grace Reviews Kampala\nOpen TikTok, tap the inbox notification, paste this caption, add a sound, turn the AI label ON (mandatory, never skip it), check Stitch/Duet/Comments are ON, Post.\n\nKampala Hearts • Grace Reviews Kampala ⭐💔\n\"Kampala. One star. Absolutely not.\" 🙄\nRolex, boda, matooke: Grace from London rates them all.\nIs she right? YES or NO? 👇\n#kampalahearts #ugandandrama #kampala #uganda #lovestory",
+      "at": "2027-01-02 14:23"
+    }
   }
 }
