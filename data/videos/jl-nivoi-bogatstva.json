@@ -16,15 +16,21 @@
   "caption": "Sedam nivoa bogatstva na selu. Do sedmog je stigao samo jedan čovek, i on ne zna da je bogat.\nA ti? Koji si nivo?\n\n(Video je napravljen uz pomoć veštačke inteligencije.)\n\n#selo #humor #traktor #imt539 #srbija",
   "id": "jl-nivoi-bogatstva",
   "media": {
-    "status": "pending",
+    "status": "ready",
     "release": "media-jl-nivoi-bogatstva",
     "files": {
       "jl-nivoi-bogatstva.mp4": {
+        "asset_id": 989720109,
+        "name": "jl-nivoi-bogatstva.mp4",
+        "size": 14521279,
+        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/989720109",
+        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-jl-nivoi-bogatstva/jl-nivoi-bogatstva.mp4",
         "sha256": "dd0c43e5575a1997ca31aac4242d5b402c514be28411ae34506498337fe1a512",
-        "size": 14521279
+        "role": "video"
       }
     },
-    "handed_over": "2027-01-02 14:04"
+    "handed_over": "2027-01-02 14:04",
+    "ingested": "2027-01-02 14:04"
   },
   "runner": "actions"
 }
