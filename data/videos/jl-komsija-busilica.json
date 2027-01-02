@@ -16,21 +16,15 @@
   "caption": "Sedam godina. Svake nedelje u 10. Isti zid. 🔨 Ko je ovde gori komšija? 👇\n(izmišljena priča, AI video)\nMuzika: Kevin MacLeod \"Scheming Weasel\" (incompetech.com), CC BY 4.0\n\n#komsija #nedelja #balkan #humor #jugolab",
   "id": "jl-komsija-busilica",
   "media": {
-    "status": "ready",
+    "status": "pending",
     "release": "media-jl-komsija-busilica",
     "files": {
       "jl-komsija-busilica.mp4": {
-        "asset_id": 989147449,
-        "name": "jl-komsija-busilica.mp4",
-        "size": 12022055,
-        "api_url": "https://api.github.com/repos/mordoss88/kanal-studio/releases/assets/989147449",
-        "download_url": "https://github.com/mordoss88/kanal-studio/releases/download/media-jl-komsija-busilica/jl-komsija-busilica.mp4",
-        "sha256": "6c91e0ac39cad267c1a073bbb01e89af3bee78239db102f291b5b12a294a7706",
-        "role": "video"
+        "sha256": "3bc859699e7e5ab5b9269a0a84147c5d29fd084f0270f9ef938613e1dc296ec3",
+        "size": 11968200
       }
     },
-    "handed_over": "2027-01-02 11:56",
-    "ingested": "2027-01-02 11:56"
+    "handed_over": "2027-01-02 12:02"
   },
   "runner": "actions"
 }
